@@ -57,6 +57,27 @@ tool calls (`MCP_MAX_TOOL_CALLS`), proposes at most once per payment, and is tra
 `traces/mcp/<session-id>.jsonl`. Setup and the warning about proposals:
 [docs/claude-desktop.md](docs/claude-desktop.md).
 
+## Running the stack in Docker
+
+`docker-compose.yml` runs PayFlow, its PostgreSQL, the agent's pgvector runbook store and the
+agent's HTTP API together (compose project `payflow-ops-stack`). PayFlow is built from a local
+checkout, so check out the pinned commit first:
+
+```bash
+git -C ../Payflow-reliability checkout 75067db
+cp .env.example .env   # then fill in the keys
+docker compose --profile payflow up -d --build
+```
+
+`--profile scenarios` starts PayFlow with its `dev-scenarios` profile instead, which seeds the
+seven ops-agent scenarios into a fresh database: the evals' `dev` world. `--profile seeded`
+starts the `seeded` world, PayFlow's default profile with its background workers off, for
+`evals/seed/seed_payflow.py` to fill ([evals/README.md](evals/README.md)). Each profile has its
+own database volume and they share host ports, so run one at a time. `docker compose down`
+keeps the data; `down -v` deletes every world's database and the runbook index. Every host port
+binds to 127.0.0.1 and can be changed in `.env`. The agent image runs as a non-root user and
+leaves out the `retrieval` extra unless built with `WITH_RETRIEVAL=1`.
+
 ## Guardrails
 
 The agent reads payments that may hold text written by anyone: a merchant reference, a review

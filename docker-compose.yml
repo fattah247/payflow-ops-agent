@@ -1,15 +1,107 @@
-# The agent's own runbook store: PostgreSQL 16 with pgvector. Never PayFlow's database.
-# Port 5433 on the host, so it can run next to a local PayFlow on 5432.
+# PayFlow, its database, the agent's runbook store and the agent's HTTP API, as one stack.
+# Host ports bind to 127.0.0.1 and can all be changed in .env. Keys come only from .env.
+#
+#   docker compose --profile payflow up -d --build     PayFlow as it is
+#   docker compose --profile scenarios up -d --build   the eval `dev` world: PayFlow's dev scenarios
+#   docker compose --profile seeded up -d --build      the eval `seeded` world, for evals/seed
+#   docker compose up -d runbooks-db                   only the runbook store
+#
+# Each PayFlow profile has its own database volume, so the worlds never share data. They use the
+# same host ports, so run one at a time: `docker compose --profile <name> down` keeps its data.
+name: payflow-ops-stack
+
+x-payflow-db: &payflow-db
+  # PostgreSQL 16.15 (2026-11-05), pinned by digest.
+  image: postgres:16.15-alpine3.23@sha256:8dc5ce2495b2aeafbf033e4be590764f611248e9eb8495b5202170a6afcb64a4
+  environment:
+    POSTGRES_DB: payflow_reliability
+    POSTGRES_USER: payflow_reliability
+    POSTGRES_PASSWORD: ${PAYFLOW_DB_PASSWORD:-payflow_reliability}
+  ports:
+    - "127.0.0.1:${PAYFLOW_DB_PORT:-5432}:5432"
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U payflow_reliability -d payflow_reliability"]
+    interval: 5s
+    timeout: 3s
+    retries: 10
+
+x-payflow: &payflow
+  # PayFlow's own Dockerfile, from a checkout at the pinned commit (see the README).
+  build: ${PAYFLOW_DIR:-../Payflow-reliability}
+  ports:
+    - "127.0.0.1:${PAYFLOW_PORT:-8080}:8080"
+  networks:
+    default:
+      # The agent reaches whichever PayFlow is running by this name.
+      aliases: [payflow]
+
+x-payflow-env: &payflow-env
+  PAYFLOW_DB_USERNAME: payflow_reliability
+  PAYFLOW_DB_PASSWORD: ${PAYFLOW_DB_PASSWORD:-payflow_reliability}
+
 services:
+  payflow-db:
+    <<: *payflow-db
+    profiles: [payflow]
+    volumes:
+      - payflow-data:/var/lib/postgresql/data
+
+  payflow:
+    <<: *payflow
+    profiles: [payflow]
+    depends_on:
+      payflow-db:
+        condition: service_healthy
+    environment:
+      <<: *payflow-env
+      PAYFLOW_DB_URL: jdbc:postgresql://payflow-db:5432/payflow_reliability
+
+  payflow-dev-db:
+    <<: *payflow-db
+    profiles: [scenarios]
+    volumes:
+      - payflow-dev-data:/var/lib/postgresql/data
+
+  payflow-scenarios:
+    <<: *payflow
+    profiles: [scenarios]
+    depends_on:
+      payflow-dev-db:
+        condition: service_healthy
+    environment:
+      <<: *payflow-env
+      PAYFLOW_DB_URL: jdbc:postgresql://payflow-dev-db:5432/payflow_reliability
+      # Seeds PayFlow's seven ops-agent scenarios into a fresh database (its docs/dev-scenarios.md).
+      SPRING_PROFILES_ACTIVE: dev-scenarios
+
+  payflow-seeded-db:
+    <<: *payflow-db
+    profiles: [seeded]
+    volumes:
+      - payflow-seeded-data:/var/lib/postgresql/data
+
+  payflow-seeded:
+    <<: *payflow
+    profiles: [seeded]
+    depends_on:
+      payflow-seeded-db:
+        condition: service_healthy
+    environment:
+      <<: *payflow-env
+      PAYFLOW_DB_URL: jdbc:postgresql://payflow-seeded-db:5432/payflow_reliability
+      # Background workers off, so the seeded cases stay as evals/seed/seed_payflow.py leaves them.
+      PAYFLOW_WORKERS_ENABLED: "false"
+
+  # The agent's own runbook store: PostgreSQL 16 with pgvector. Never PayFlow's database.
   runbooks-db:
     # pgvector 0.8.7 on PostgreSQL 16 (2026-11-12), pinned by digest; never a floating tag.
     image: pgvector/pgvector:0.8.7-pg16@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f
     environment:
       POSTGRES_DB: ops_agent
       POSTGRES_USER: ops_agent
-      POSTGRES_PASSWORD: ops_agent
+      POSTGRES_PASSWORD: ${RUNBOOKS_DB_PASSWORD:-ops_agent}
     ports:
-      - "5433:5432"
+      - "127.0.0.1:${RUNBOOKS_DB_PORT:-5433}:5432"
     volumes:
       - runbooks-data:/var/lib/postgresql/data
     healthcheck:
@@ -18,5 +110,45 @@ services:
       timeout: 3s
       retries: 10
 
+  agent-api:
+    build:
+      context: .
+      args:
+        WITH_RETRIEVAL: ${WITH_RETRIEVAL:-0}
+    profiles: [payflow, scenarios, seeded]
+    depends_on:
+      payflow:
+        condition: service_healthy
+        required: false
+      payflow-scenarios:
+        condition: service_healthy
+        required: false
+      payflow-seeded:
+        condition: service_healthy
+        required: false
+      runbooks-db:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Inside the stack these win over .env, which is written for running on the host.
+      PAYFLOW_BASE_URL: http://payflow:8080
+      RUNBOOK_DATABASE_URL: postgresql://ops_agent:${RUNBOOKS_DB_PASSWORD:-ops_agent}@runbooks-db:5432/ops_agent
+      TRACE_DIR: /app/traces
+      OPS_AGENT_API_HOST: 0.0.0.0
+      OPS_AGENT_API_PORT: "8000"
+    ports:
+      - "127.0.0.1:${OPS_AGENT_API_PORT:-8000}:8000"
+    volumes:
+      - agent-traces:/app/traces
+      # Keeps the downloaded embedding model between restarts (WITH_RETRIEVAL=1).
+      - agent-model-cache:/app/model-cache
+
 volumes:
+  payflow-data:
+  payflow-dev-data:
+  payflow-seeded-data:
   runbooks-data:
+  agent-traces:
+  agent-model-cache:

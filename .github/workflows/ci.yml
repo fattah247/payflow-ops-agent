@@ -91,3 +91,32 @@ jobs:
 
       - name: pgvector store test
         run: uv run pytest -q tests/retrieval/test_store.py
+
+  image:
+    name: Docker image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Build only: nothing is pushed and no secrets are used.
+      - name: Build
+        run: docker build --tag payflow-ops-agent:ci .
+
+      - name: Runs as a non-root user
+        run: |
+          docker run --rm payflow-ops-agent:ci --version
+          test "$(docker run --rm --entrypoint id payflow-ops-agent:ci -u)" = "10001"
+
+      # The default command is `serve`; its help must load, so a missing command fails the build.
+      - name: Default command exists
+        run: docker run --rm payflow-ops-agent:ci serve --help
+
+      - name: Compose file is valid
+        run: |
+          docker compose config --quiet
+          docker compose --profile payflow config --quiet
+          docker compose --profile scenarios config --quiet
+          docker compose --profile seeded config --quiet
