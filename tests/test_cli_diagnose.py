@@ -171,3 +171,51 @@ def test_missing_anthropic_credentials_exit_2(
     monkeypatch.delenv("ANTHROPIC_AUTH_TOKEN", raising=False)
     assert cli.main(["diagnose", PAYMENT]) == cli.EXIT_USAGE
     assert "no Anthropic credentials" in capsys.readouterr().err
+
+
+@pytest.fixture
+def real_setup(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Path:
+    """Settings good enough to build the real agent; nothing is called before the check."""
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("ANTHROPIC_MODEL", "claude-opus-5-5")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key-never-sent")
+    monkeypatch.setenv("PAYFLOW_API_KEY", "test-key-never-sent")
+    return tmp_path
+
+
+def test_trace_dir_that_is_a_file_exits_2(
+    real_setup: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    blocker = real_setup / "traces"
+    blocker.write_text("not a folder")
+    monkeypatch.setenv("TRACE_DIR", str(blocker))
+    assert cli.main(["diagnose", PAYMENT]) == cli.EXIT_USAGE
+    err = capsys.readouterr().err
+    assert f"cannot write traces to {blocker}" in err
+    assert "Traceback" not in err
+
+
+def test_unwritable_trace_dir_exits_2(
+    real_setup: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    locked = real_setup / "locked"
+    locked.mkdir()
+    locked.chmod(0o500)
+    monkeypatch.setenv("TRACE_DIR", str(locked))
+    try:
+        assert cli.main(["diagnose", PAYMENT]) == cli.EXIT_USAGE
+    finally:
+        locked.chmod(0o700)
+    assert "cannot write traces" in capsys.readouterr().err
+    assert list(locked.iterdir()) == []
+
+
+def test_an_os_error_during_the_run_exits_2(
+    real_setup: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    def disk_full(self: Agent, transaction_id: str, task: str | None = None) -> None:
+        raise OSError(28, "No space left on device")
+
+    monkeypatch.setattr(Agent, "diagnose", disk_full)
+    assert cli.main(["diagnose", PAYMENT]) == cli.EXIT_USAGE
+    assert "the run could not write its trace" in capsys.readouterr().err
