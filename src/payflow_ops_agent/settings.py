@@ -6,6 +6,9 @@ from pydantic import Field, HttpUrl, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
+API_KEY_MIN_LENGTH = 16
+
+
 class MissingSettingError(RuntimeError):
     """A setting the requested command needs is not set."""
 
@@ -28,6 +31,13 @@ class Settings(BaseSettings):
     agent_max_output_tokens: int = Field(default=16_000, gt=0)
     trace_dir: Path = Path("traces")
 
+    # `ops-agent serve`: it won't start without a key, and it listens on this machine only.
+    # Checked in require_ops_agent_api_key: a field constraint would echo the key in its error.
+    ops_agent_api_key: SecretStr | None = None
+    ops_agent_api_allow_proposals: bool = False
+    ops_agent_api_host: str = "127.0.0.1"
+    ops_agent_api_port: int = Field(default=8000, ge=1, le=65535)
+
     # Runbook retrieval: PayFlow's docs at a pinned commit, embedded locally, stored in the
     # agent's own pgvector database.
     payflow_docs_dir: Path | None = None
@@ -49,6 +59,17 @@ class Settings(BaseSettings):
         if self.payflow_api_key is None:
             raise MissingSettingError("PAYFLOW_API_KEY is not set (see .env.example)")
         return self.payflow_api_key
+
+    def require_ops_agent_api_key(self) -> SecretStr:
+        if self.ops_agent_api_key is None:
+            raise MissingSettingError(
+                "OPS_AGENT_API_KEY is not set (see .env.example); the API won't start without it"
+            )
+        if len(self.ops_agent_api_key.get_secret_value()) < API_KEY_MIN_LENGTH:
+            raise MissingSettingError(
+                f"OPS_AGENT_API_KEY is shorter than {API_KEY_MIN_LENGTH} characters"
+            )
+        return self.ops_agent_api_key
 
     def require_model(self) -> str:
         # The model is never hardcoded: it comes only from ANTHROPIC_MODEL.

@@ -2,6 +2,7 @@
 
 import argparse
 import importlib.util
+import ipaddress
 import json
 import sys
 import tempfile
@@ -15,6 +16,7 @@ import anthropic
 
 from payflow_ops_agent import __version__
 from payflow_ops_agent.agent import Agent, AnthropicModel, Limits, RunResult
+from payflow_ops_agent.api.app import create_app, run_server
 from payflow_ops_agent.diagnosis import Classification
 from payflow_ops_agent.evals.golden import GoldenSet, load_golden
 from payflow_ops_agent.evals.report import write_results
@@ -100,6 +102,15 @@ def build_parser() -> argparse.ArgumentParser:
         "--commit", help="The PayFlow commit to index (default PAYFLOW_DOCS_COMMIT)."
     )
     index.set_defaults(handler=_index_runbooks)
+
+    serve = commands.add_parser(
+        "serve",
+        help="Serve POST /diagnoses over HTTP, on 127.0.0.1 unless told otherwise.",
+        description="Needs OPS_AGENT_API_KEY. Exit status: 0 when stopped, 2 setup error.",
+    )
+    serve.add_argument("--host", help="Address to listen on (default OPS_AGENT_API_HOST).")
+    serve.add_argument("--port", type=int, help="Port (default OPS_AGENT_API_PORT, 8000).")
+    serve.set_defaults(handler=_serve)
 
     trace = commands.add_parser("trace", help="Read run traces.")
     trace_commands = trace.add_subparsers(dest="trace_command", metavar="command", required=True)
@@ -316,6 +327,54 @@ def _index_runbooks(args: argparse.Namespace) -> int:
         f" {report.commit[:12]}"
     )
     return 0
+
+
+def _serve(args: argparse.Namespace) -> int:
+    try:
+        settings = Settings()
+        api_key = settings.require_ops_agent_api_key()
+        agents = {False: build_agent(settings, allow_proposals=False)}
+        if settings.ops_agent_api_allow_proposals:
+            agents[True] = build_agent(settings, allow_proposals=True)
+    except (MissingSettingError, ValueError) as exc:
+        return _usage_error(str(exc))
+    except anthropic.AnthropicError as exc:
+        return _usage_error(f"no Anthropic credentials ({exc}); set ANTHROPIC_API_KEY")
+    problem = _trace_dir_problem(settings.trace_dir)
+    if problem:
+        return _usage_error(problem)
+    host = args.host or settings.ops_agent_api_host
+    port = settings.ops_agent_api_port if args.port is None else args.port
+    if not 1 <= port <= 65535:
+        return _usage_error(f"--port {port} is not a port")
+    if not _is_loopback(host):
+        print(
+            f"ops-agent serve: listening on {host}, not just this machine; anyone who can reach"
+            " it and has the key can run paid diagnoses.",
+            file=sys.stderr,
+        )
+    if settings.ops_agent_api_allow_proposals:
+        print(
+            "ops-agent serve: requests may ask for proposals; any reversal still needs a"
+            " different operator's approval in PayFlow.",
+            file=sys.stderr,
+        )
+    app = create_app(
+        agents.__getitem__,
+        api_key=api_key,
+        allow_proposals=settings.ops_agent_api_allow_proposals,
+    )
+    run_server(app, host, port)
+    return 0
+
+
+def _is_loopback(host: str) -> bool:
+    if host == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
 
 
 def _trace_show(args: argparse.Namespace) -> int:
