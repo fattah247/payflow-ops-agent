@@ -60,9 +60,17 @@ def test_replaces_a_commit_and_searches_by_cosine() -> None:
         indexes = connection.execute(
             "SELECT indexdef FROM pg_indexes WHERE tablename = 'runbook_chunks'"
         ).fetchall()
+        found = store.search("test-", embedder.embed(["Poll the provider."])[0], k=1)
         connection.execute(
             "DELETE FROM runbook_chunks WHERE commit IN ('test-commit', 'other-commit')"
         )
     assert nearest is not None
     assert nearest[0] == "# 022 Status Sweeper › ## Decision"
+    [(path, heading, _, commit, score)] = found
+    assert (path, heading, commit) == (
+        "docs/adr/022.md",
+        "# 022 Status Sweeper › ## Decision",
+        "test-commit",
+    )
+    assert 0 < score <= 1
     assert any("hnsw" in row[0] and "vector_cosine_ops" in row[0] for row in indexes)

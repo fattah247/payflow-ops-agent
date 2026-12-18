@@ -87,6 +87,23 @@ class RunbookStore:
                     )
         return len(chunks)
 
+    def search(
+        self, commit_prefix: str, vector: Sequence[float], k: int
+    ) -> list[tuple[str, str, str, str, float]]:
+        """The k chunks nearest to `vector` by cosine, from the commit `commit_prefix` names.
+
+        Returns (path, heading_path, text, commit, score) with score = 1 - cosine distance.
+        """
+        literal = vector_literal(vector)
+        with _connect(self._dsn) as connection:
+            rows = connection.execute(
+                "SELECT path, heading_path, text, commit, 1 - (embedding <=> %s::vector)"
+                " FROM runbook_chunks WHERE starts_with(commit, %s)"
+                " ORDER BY embedding <=> %s::vector LIMIT %s",
+                (literal, commit_prefix, literal, k),
+            ).fetchall()
+        return [(str(r[0]), str(r[1]), str(r[2]), str(r[3]), float(r[4])) for r in rows]
+
     def count(self, commit: str) -> int:
         with _connect(self._dsn) as connection:
             self.ensure_schema(connection)
