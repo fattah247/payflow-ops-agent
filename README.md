@@ -6,6 +6,28 @@ Work in progress. The build plan is in phases: read path first, then gated propo
 
 - What PayFlow serves today, and what it doesn't: [docs/payflow-gaps.md](docs/payflow-gaps.md)
 
+## Usage
+
+Put PayFlow's address, the agent's PayFlow key and the model in `.env` (see `.env.example`), then:
+
+```bash
+uv run ops-agent diagnose <payment-intent-id> --task "it looks stuck"
+```
+
+It prints the classification, a summary, each piece of evidence with the tool call it came from,
+and the recommended action. `--json` prints the same as JSON. The exit status is 0 for a
+diagnosis, 1 when the agent hands the payment to a person (`needs_human_review`), and 2 for a
+setup error. `--allow-proposals` is accepted and recorded; this version has no write tools.
+
+Every run writes a trace to `traces/<run-id>.jsonl`: each model call and tool call with its
+latency, tokens and estimated cost. To read one:
+
+```bash
+uv run ops-agent trace show traces/<run-id>.jsonl
+```
+
+A run stops at 8 tool calls, a token budget and a cost budget (`AGENT_MAX_*` in `.env.example`).
+
 ## Development
 
 Python 3.12 and [uv](https://docs.astral.sh/uv/).
