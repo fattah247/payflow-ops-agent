@@ -1,11 +1,13 @@
 """The `ops-agent` command line."""
 
 import argparse
+import importlib.util
 import json
 import sys
 import tempfile
 from collections.abc import Sequence
 from pathlib import Path
+from typing import Any
 from uuid import UUID
 
 import anthropic
@@ -21,11 +23,14 @@ from payflow_ops_agent.retrieval.embedder import (
     SentenceTransformerEmbedder,
 )
 from payflow_ops_agent.retrieval.indexer import index_runbooks
+from payflow_ops_agent.retrieval.search import RunbookSearcher
 from payflow_ops_agent.retrieval.store import RunbookStore, StoreUnavailableError
 from payflow_ops_agent.settings import MissingSettingError, Settings
+from payflow_ops_agent.tools.base import Tool
 from payflow_ops_agent.tools.payflow_api import PayFlowApi
 from payflow_ops_agent.tools.read_tools import READ_TOOLS
 from payflow_ops_agent.tools.registry import ToolBox
+from payflow_ops_agent.tools.runbook_tool import search_runbooks_tool
 from payflow_ops_agent.tracing import read_trace, render_trace
 from payflow_ops_agent.tracing.show import printable
 
@@ -95,11 +100,27 @@ def build_agent(settings: Settings, *, allow_proposals: bool) -> Agent:
     return Agent(
         AnthropicModel.from_settings(settings),
         model_name,
-        ToolBox(PayFlowApi(client), READ_TOOLS),
+        ToolBox(PayFlowApi(client), [*READ_TOOLS, *runbook_tools(settings)]),
         Limits.from_settings(settings),
         settings.trace_dir,
         allow_proposals=allow_proposals,
     )
+
+
+def runbook_tools(settings: Settings) -> list[Tool[Any, Any]]:
+    """search_runbooks, when a runbook database is set and the retrieval extra is installed."""
+    if settings.runbook_database_url is None or not retrieval_installed():
+        return []
+    searcher = RunbookSearcher(
+        build_embedder(settings),
+        RunbookStore(settings.require_runbook_database_url()),
+        settings.payflow_docs_commit,
+    )
+    return [search_runbooks_tool(searcher)]
+
+
+def retrieval_installed() -> bool:
+    return importlib.util.find_spec("sentence_transformers") is not None
 
 
 def _diagnose(args: argparse.Namespace) -> int:
