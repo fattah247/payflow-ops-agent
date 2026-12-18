@@ -3,7 +3,7 @@
     "method": "GET",
     "path": "/api/reconciliation/breaks",
     "query": {
-      "batchId": "898bfeef-8774-47aa-8224-b39406ec8dda"
+      "batchId": "7ff73d38-19f5-4e3f-8063-bd6e241d9e76"
     },
     "caller": "operator",
     "headers": {},
@@ -13,7 +13,7 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "c32b4170-2152-4931-ae48-af8f36fa8735"
+      "x-request-id": "96931943-c936-4e69-bd92-68b5a9b06341"
     },
     "body": []
   }

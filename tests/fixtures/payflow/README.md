@@ -5,7 +5,7 @@ is hand-written: `scripts/record_payflow_fixtures.py` produced every file in one
 
 - **PayFlow commit:** `9213724` (branch `dev-feature/2026/reliability-hardening`), built from a
   clean export of that commit with `docker compose up -d --build`, on an empty database.
-- **Recorded:** 2026-12-18 08:52 UTC (`index.json` has the exact time and every id).
+- **Recorded:** 2026-12-18 09:02 UTC (`index.json` has the exact time and every id).
 - **Caller:** the operator key (`ops-ana`) unless a fixture's `request.caller` says otherwise.
   Fixtures never hold a key or a signing secret; the recorder refuses to save one that would.
 
@@ -21,7 +21,8 @@ One file per call: `<scenario>/<name>.json`.
 ```
 
 Response headers kept: `content-type`, `link`, `x-next-after`, `idempotent-replayed`, `location`,
-`x-request-id`. Ids are PayFlow's own and agree across files: a scenario's `case_file.json`, its
+`x-request-id`. Numbers are written exactly as PayFlow sent them (`250000.00`, not `250000.0`), so
+parse amounts as decimals (for example `json.loads(text, parse_float=Decimal)`). Ids are PayFlow's own and agree across files: a scenario's `case_file.json`, its
 `outbox_command_0.json`, its `events_by_payment.json` and `index.json` all name the same payment.
 
 ## Scenarios

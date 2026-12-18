@@ -3,7 +3,7 @@
     "method": "GET",
     "path": "/api/ledger/journals",
     "query": {
-      "reference": "898bfeef-8774-47aa-8224-b39406ec8dda"
+      "reference": "7ff73d38-19f5-4e3f-8063-bd6e241d9e76"
     },
     "caller": "operator",
     "headers": {},
@@ -13,70 +13,70 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "ada2b49b-2745-4f79-8a5c-47f7ab7db2cd"
+      "x-request-id": "aaaeba10-7e16-4f97-aa30-6e9fc9939b78"
     },
     "body": [
       {
-        "id": "25c8d9a7-eca4-41ab-94d7-63ebaa083ed9",
+        "id": "b5a94bf4-98f0-4e5a-a414-c84ae7517d1d",
         "type": "PAYOUT",
-        "reference": "898bfeef-8774-47aa-8224-b39406ec8dda",
+        "reference": "7ff73d38-19f5-4e3f-8063-bd6e241d9e76",
         "paymentIntentId": null,
         "currency": "IDR",
         "description": "Settlement batch committed to a payout to the merchant.",
-        "requestId": "3200cfd0-9277-40cf-aaed-7024579c5c67",
-        "createdAt": "2026-12-18T08:52:32.573298Z",
+        "requestId": "f19f1ebd-84be-4684-a61b-e07d2b102118",
+        "createdAt": "2026-12-18T09:02:37.008904Z",
         "postings": [
           {
-            "account": "merchant_payable:fx-reconciled-20261218155227",
-            "amount": 250000.0
+            "account": "merchant_payable:fx-reconciled-20261218160232",
+            "amount": 250000.00
           },
           {
-            "account": "payouts_due:fx-reconciled-20261218155227",
-            "amount": -250000.0
+            "account": "payouts_due:fx-reconciled-20261218160232",
+            "amount": -250000.00
           }
         ]
       },
       {
-        "id": "f37133fb-5006-4f9d-aa32-a053914349b1",
+        "id": "429010da-819d-4989-905e-ee4e2196d9de",
         "type": "PAYOUT_IN_TRANSIT",
-        "reference": "898bfeef-8774-47aa-8224-b39406ec8dda",
+        "reference": "7ff73d38-19f5-4e3f-8063-bd6e241d9e76",
         "paymentIntentId": null,
         "currency": "IDR",
         "description": "Provider accepted the payout; in transit to the settlement account.",
-        "requestId": "71f6054d-d383-4ef2-a3bd-255bc3f6418f",
-        "createdAt": "2026-12-18T08:52:32.821532Z",
+        "requestId": "0371e2ac-2970-4c40-8134-2c88a5bee5df",
+        "createdAt": "2026-12-18T09:02:37.071210Z",
         "postings": [
           {
             "account": "payouts_in_transit",
-            "amount": 250000.0
+            "amount": 250000.00
           },
           {
             "account": "provider_receivable",
-            "amount": -250000.0
+            "amount": -250000.00
           }
         ]
       },
       {
-        "id": "ef92d77c-bb17-4fb5-b92f-43bff7944ced",
+        "id": "fb308df6-7aa3-4523-9306-5cf727603348",
         "type": "PAYOUT_LANDED",
-        "reference": "898bfeef-8774-47aa-8224-b39406ec8dda",
+        "reference": "7ff73d38-19f5-4e3f-8063-bd6e241d9e76",
         "paymentIntentId": null,
         "currency": "IDR",
         "description": "Bank credit matched the payout: net to cash, fees as their own lines.",
-        "requestId": "79e074a5-dee1-40c1-a8b4-1b683f14b3d8",
-        "createdAt": "2026-12-18T08:52:34.386664Z",
+        "requestId": "ede24fb9-08a6-4fca-9f84-cd1641fb20de",
+        "createdAt": "2026-12-18T09:02:37.869355Z",
         "postings": [
           {
             "account": "bank_cash",
-            "amount": 249250.0
+            "amount": 249250.00
           },
           {
             "account": "provider_fees",
-            "amount": 750.0
+            "amount": 750.00
           },
           {
             "account": "payouts_in_transit",
-            "amount": -250000.0
+            "amount": -250000.00
           }
         ]
       }

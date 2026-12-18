@@ -3,7 +3,7 @@
     "method": "GET",
     "path": "/api/ledger/journals",
     "query": {
-      "reference": "86a03b56-6bc7-432c-823d-06a042edbcc9"
+      "reference": "73a3141b-6ba8-4e6e-bb15-a05c4b10172b"
     },
     "caller": "operator",
     "headers": {},
@@ -13,46 +13,46 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "1a4fdfcf-9aeb-45ea-bd82-8d1851425ca4"
+      "x-request-id": "1e76ce0d-1028-4820-8c29-4366ae57f203"
     },
     "body": [
       {
-        "id": "b18c31f0-6aed-4181-9470-65c81e87019b",
+        "id": "abcfb138-fea9-4bb6-8885-6229129e7a57",
         "type": "PAYOUT",
-        "reference": "86a03b56-6bc7-432c-823d-06a042edbcc9",
+        "reference": "73a3141b-6ba8-4e6e-bb15-a05c4b10172b",
         "paymentIntentId": null,
         "currency": "IDR",
         "description": "Settlement batch committed to a payout to the merchant.",
-        "requestId": "849930ca-34f3-4f1b-8cc0-0bacf8df08fc",
-        "createdAt": "2026-12-18T08:52:35.500558Z",
+        "requestId": "bbcd40f0-944d-40f0-a6e9-04b960024d0c",
+        "createdAt": "2026-12-18T09:02:38.556890Z",
         "postings": [
           {
-            "account": "merchant_payable:fx-review-20261218155227",
-            "amount": 90000.0
+            "account": "merchant_payable:fx-review-20261218160232",
+            "amount": 90000.00
           },
           {
-            "account": "payouts_due:fx-review-20261218155227",
-            "amount": -90000.0
+            "account": "payouts_due:fx-review-20261218160232",
+            "amount": -90000.00
           }
         ]
       },
       {
-        "id": "6ed50f12-9346-46c6-b713-efa8553fe879",
+        "id": "5f27dd48-30b3-4e57-abc3-10bd73352fa6",
         "type": "PAYOUT_IN_TRANSIT",
-        "reference": "86a03b56-6bc7-432c-823d-06a042edbcc9",
+        "reference": "73a3141b-6ba8-4e6e-bb15-a05c4b10172b",
         "paymentIntentId": null,
         "currency": "IDR",
         "description": "Provider accepted the payout; in transit to the settlement account.",
-        "requestId": "8d44a101-a4a0-4f62-98be-6da2d74fde49",
-        "createdAt": "2026-12-18T08:52:35.889703Z",
+        "requestId": "b1dbfd68-fc14-4460-8db1-1ca0f1d16f3f",
+        "createdAt": "2026-12-18T09:02:38.602630Z",
         "postings": [
           {
             "account": "payouts_in_transit",
-            "amount": 90000.0
+            "amount": 90000.00
           },
           {
             "account": "provider_receivable",
-            "amount": -90000.0
+            "amount": -90000.00
           }
         ]
       }

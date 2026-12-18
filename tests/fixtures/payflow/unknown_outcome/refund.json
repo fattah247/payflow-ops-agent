@@ -1,7 +1,7 @@
 {
   "request": {
     "method": "GET",
-    "path": "/api/refunds/75acc416-4b53-4f50-9389-c25b373f5b7b",
+    "path": "/api/refunds/64e5c702-88a0-41a8-88a3-43ee0d2155e2",
     "query": {},
     "caller": "operator",
     "headers": {},
@@ -11,23 +11,23 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "79078a27-e5a9-408e-ad43-0699aaa547a2"
+      "x-request-id": "da4760b6-d4e6-4e2b-8bc6-6a5d2765fe64"
     },
     "body": {
-      "id": "75acc416-4b53-4f50-9389-c25b373f5b7b",
-      "paymentIntentId": "32d3dd39-32cc-4177-a58d-09a7f25d955a",
-      "amount": 40000.0,
+      "id": "64e5c702-88a0-41a8-88a3-43ee0d2155e2",
+      "paymentIntentId": "6b65fe24-81a1-4386-bca9-7e5bd1b81ad3",
+      "amount": 40000.00,
       "currency": "IDR",
       "reason": "Customer returned one item",
       "status": "REQUESTED",
-      "idempotencyKey": "refund-20261218155227",
-      "requestFingerprint": "ac884d774b3cbd45381a62baf7aa829c38b22240b23a600f3b2c1538a93c9b50",
-      "requestedBy": "merchant:fx-unknown-20261218155227",
+      "idempotencyKey": "refund-20261218160232",
+      "requestFingerprint": "4f869fe6d794a0010768cba63c5b3bb838332e3d558d6db48628d47f4d3a54b7",
+      "requestedBy": "merchant:fx-unknown-20261218160232",
       "providerRefundId": null,
       "failureReason": null,
       "completedAt": null,
-      "createdAt": "2026-12-18T08:53:02.403330Z",
-      "updatedAt": "2026-12-18T08:53:02.403330Z"
+      "createdAt": "2026-12-18T09:03:08.561480Z",
+      "updatedAt": "2026-12-18T09:03:08.561480Z"
     }
   }
 }

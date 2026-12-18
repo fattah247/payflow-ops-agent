@@ -1,11 +1,11 @@
 {
   "request": {
     "method": "POST",
-    "path": "/api/review-cases/6d229402-7c69-4d44-a644-f67f42875e5a/resolve",
+    "path": "/api/review-cases/4029a9e2-c427-4c32-8e38-4210966ea5b1/resolve",
     "query": {},
     "caller": "operator",
     "headers": {
-      "Idempotency-Key": "propose-a6c6edba-58b4-46e7-90a5-6f5dfb446ac4"
+      "Idempotency-Key": "propose-5deb37ef-9e69-47d7-afdd-bffe2c9a3d5c"
     },
     "body": {
       "action": "REQUIRE_REVERSAL",
@@ -16,16 +16,16 @@
     "status": 404,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "e27ae7a7-3bdc-4253-a9c1-d6d8afcea082"
+      "x-request-id": "0b0631d0-23e9-4bdf-9814-4fe64ae1e543"
     },
     "body": {
-      "timestamp": "2026-12-18T08:53:16.341827836Z",
+      "timestamp": "2026-12-18T09:03:22.841699173Z",
       "status": 404,
       "error": "Not Found",
       "code": "REVIEW_CASE_NOT_FOUND",
-      "message": "Review case not found: 6d229402-7c69-4d44-a644-f67f42875e5a",
+      "message": "Review case not found: 4029a9e2-c427-4c32-8e38-4210966ea5b1",
       "retryable": false,
-      "requestId": "e27ae7a7-3bdc-4253-a9c1-d6d8afcea082"
+      "requestId": "0b0631d0-23e9-4bdf-9814-4fe64ae1e543"
     }
   }
 }

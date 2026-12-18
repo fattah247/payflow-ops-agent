@@ -11,10 +11,10 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "41060e3d-3617-41ae-98a4-e71e0dd4f900"
+      "x-request-id": "eabab778-21b5-41f5-9038-18b47e9c1525"
     },
     "body": {
-      "checkedAt": "2026-12-18T08:53:16.409338836Z",
+      "checkedAt": "2026-12-18T09:03:22.884688589Z",
       "journalsChecked": 16,
       "merchantBalancesChecked": 5,
       "violations": [],
