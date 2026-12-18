@@ -1,0 +1,61 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/ledger/journals",
+    "query": {
+      "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291"
+    },
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "67e79baa-d545-4f12-bcfe-586f0c3d8ee2"
+    },
+    "body": [
+      {
+        "id": "8343b24c-37a2-49ed-a8f7-1ac8e38d0a7b",
+        "type": "CAPTURE",
+        "reference": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+        "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+        "currency": "IDR",
+        "description": "Payment captured by the provider.",
+        "requestId": "874be035-fa3f-46db-9644-7d3582fb14e9",
+        "createdAt": "2026-12-18T09:41:00.048380Z",
+        "postings": [
+          {
+            "account": "provider_receivable",
+            "amount": 75000.00
+          },
+          {
+            "account": "merchant_payable:scn-duplicate-retry",
+            "amount": -75000.00
+          }
+        ]
+      },
+      {
+        "id": "52df64c3-c7d4-4cf5-9d10-320002c202ab",
+        "type": "REFUND",
+        "reference": "8ecb431e-62e5-4ed9-ac21-3540ceb2b015",
+        "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+        "currency": "IDR",
+        "description": "Refund confirmed by the provider.",
+        "requestId": null,
+        "createdAt": "2026-12-18T09:41:00.102587Z",
+        "postings": [
+          {
+            "account": "merchant_payable:scn-duplicate-retry",
+            "amount": 25000.00
+          },
+          {
+            "account": "provider_receivable",
+            "amount": -25000.00
+          }
+        ]
+      }
+    ]
+  }
+}

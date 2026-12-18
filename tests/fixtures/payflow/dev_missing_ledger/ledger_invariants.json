@@ -1,0 +1,33 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/ledger/invariants",
+    "query": {},
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "49c1bfad-2787-464f-b4f4-56eafcdac51d"
+    },
+    "body": {
+      "checkedAt": "2026-12-18T09:41:03.758468178Z",
+      "journalsChecked": 12,
+      "merchantBalancesChecked": 7,
+      "violations": [
+        {
+          "kind": "MERCHANT_BALANCE_MISMATCH",
+          "merchantId": "scn-missing-ledger",
+          "currency": "IDR",
+          "expected": 64000.0000,
+          "actual": 0,
+          "detail": "Ledger says 0 is owed to scn-missing-ledger in IDR, but payments, refunds, reversals and payouts imply 64000.0000."
+        }
+      ],
+      "healthy": false
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/operations/summary",
+    "query": {},
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "19ec7304-715f-4b1b-b299-15f4247f9216"
+    },
+    "body": {
+      "generatedAt": "2026-12-18T09:41:03.777860303Z",
+      "paymentsByState": {
+        "CREATED": 0,
+        "REQUIRES_CONFIRMATION": 0,
+        "BLOCKED": 0,
+        "PENDING": 0,
+        "AUTHORIZED": 0,
+        "SUCCESS": 4,
+        "FAILED": 0,
+        "EXPIRED": 0,
+        "SETTLED": 1,
+        "RECONCILED": 1,
+        "REFUNDED": 0,
+        "REVERSAL_REQUIRED": 0,
+        "REVERSED": 0,
+        "CANCELLED": 0,
+        "MANUAL_REVIEW": 1
+      },
+      "stuckPayments": 0,
+      "reviewQueue": {
+        "unresolved": 1,
+        "awaitingApproval": 0,
+        "unresolvedByReason": {
+          "INVALID_STATE_TRANSITION": 1
+        },
+        "paymentsOnHold": 1,
+        "oldestOpenedAt": "2026-12-18T09:41:00.150301Z"
+      },
+      "refunds": {
+        "awaitingReview": 0,
+        "inProgress": 1,
+        "failed": 0
+      },
+      "providerCalls": {
+        "pending": 1,
+        "needsReview": 0,
+        "failed": 0,
+        "oldestPendingSince": "2026-12-18T07:41:00.372369Z"
+      },
+      "awaitingSettlement": [
+        {
+          "merchantId": "scn-duplicate-retry",
+          "currency": "IDR",
+          "paymentCount": 1,
+          "captureAmount": 75000.00,
+          "deductionAmount": 25000.00,
+          "netAmount": 50000.00
+        },
+        {
+          "merchantId": "scn-failing-webhook",
+          "currency": "IDR",
+          "paymentCount": 1,
+          "captureAmount": 52000.00,
+          "deductionAmount": 0.00,
+          "netAmount": 52000.00
+        },
+        {
+          "merchantId": "scn-missing-ledger",
+          "currency": "IDR",
+          "paymentCount": 1,
+          "captureAmount": 64000.00,
+          "deductionAmount": 0.00,
+          "netAmount": 64000.00
+        },
+        {
+          "merchantId": "scn-stuck-outbox",
+          "currency": "IDR",
+          "paymentCount": 1,
+          "captureAmount": 88000.00,
+          "deductionAmount": 0.00,
+          "netAmount": 88000.00
+        }
+      ],
+      "ledger": {
+        "checkedAt": "2026-12-18T09:41:03.758468178Z",
+        "journalsChecked": 12,
+        "merchantBalancesChecked": 7,
+        "violations": [
+          {
+            "kind": "MERCHANT_BALANCE_MISMATCH",
+            "merchantId": "scn-missing-ledger",
+            "currency": "IDR",
+            "expected": 64000.0000,
+            "actual": 0,
+            "detail": "Ledger says 0 is owed to scn-missing-ledger in IDR, but payments, refunds, reversals and payouts imply 64000.0000."
+          }
+        ],
+        "healthy": false
+      },
+      "moneyAtRisk": {
+        "asOf": "2026-12-18T09:41:03.800720012Z",
+        "items": [
+          {
+            "kind": "PENDING_BEYOND_SLA",
+            "description": "Payments waiting for the provider's confirmation longer than the 10 s SLO",
+            "count": 0,
+            "amount": {},
+            "perMinute": null
+          },
+          {
+            "kind": "ABANDONED",
+            "description": "Checkouts abandoned in the last 15 minutes",
+            "count": 0,
+            "amount": {},
+            "perMinute": {}
+          },
+          {
+            "kind": "DUPLICATE_CHARGES",
+            "description": "Extra charges for a merchant reference already charged",
+            "count": 0,
+            "amount": {},
+            "perMinute": null
+          },
+          {
+            "kind": "HELD_FOR_REVIEW",
+            "description": "Payments held for manual review",
+            "count": 1,
+            "amount": {
+              "IDR": 98000.00
+            },
+            "perMinute": null
+          },
+          {
+            "kind": "BREAKS_OPEN_UNDER_1_DAY",
+            "description": "Open reconciliation breaks, under a day old",
+            "count": 1,
+            "amount": {
+              "IDR": 119640.00
+            },
+            "perMinute": null
+          },
+          {
+            "kind": "BREAKS_OPEN_1_TO_3_DAYS",
+            "description": "Open reconciliation breaks, one to three days old",
+            "count": 0,
+            "amount": {},
+            "perMinute": null
+          },
+          {
+            "kind": "BREAKS_OPEN_OVER_3_DAYS",
+            "description": "Open reconciliation breaks, over three days old",
+            "count": 0,
+            "amount": {},
+            "perMinute": null
+          },
+          {
+            "kind": "AWAITING_CONFIRMATION",
+            "description": "Payments waiting for a device-risk step-up confirmation",
+            "count": 0,
+            "amount": {},
+            "perMinute": null
+          },
+          {
+            "kind": "BLOCKED_TODAY",
+            "description": "Payments blocked by device risk today",
+            "count": 0,
+            "amount": {},
+            "perMinute": null
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/outbox",
+    "query": {
+      "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291"
+    },
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "f54871bf-1866-4dd2-8479-a70af8512a52"
+    },
+    "body": [
+      {
+        "id": "01acda0b-8285-49c8-9c87-daceede61319",
+        "version": 3,
+        "commandType": "REFUND",
+        "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+        "settlementBatchId": null,
+        "referenceId": "8ecb431e-62e5-4ed9-ac21-3540ceb2b015",
+        "idempotencyKey": "refund-8ecb431e-62e5-4ed9-ac21-3540ceb2b015",
+        "status": "SUCCEEDED",
+        "attempts": 1,
+        "nextAttemptAt": "2026-12-18T09:41:00.065260Z",
+        "leaseOwner": null,
+        "leaseUntil": null,
+        "lastError": null,
+        "providerReference": "6838798a-45ec-4694-9305-13ba2a06b763",
+        "dispatchedAt": "2026-12-18T09:41:00.079525Z",
+        "providerTransactionId": "sim_tx_c0fcb9c133424094",
+        "createdAt": "2026-12-18T09:41:00.065260Z",
+        "updatedAt": "2026-12-18T09:41:00.099017Z"
+      }
+    ]
+  }
+}

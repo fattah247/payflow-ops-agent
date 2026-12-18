@@ -13,16 +13,16 @@
     "status": 400,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "97acaba7-c6f1-4ac7-a90d-8245807b5de5"
+      "x-request-id": "5671ce26-9b78-4de7-809f-d1c8dfb00501"
     },
     "body": {
-      "timestamp": "2026-12-18T09:09:19.746511004Z",
+      "timestamp": "2026-12-18T09:42:12.146285043Z",
       "status": 400,
       "error": "Bad Request",
       "code": "VALIDATION_FAILED",
       "message": "status has an invalid value",
       "retryable": false,
-      "requestId": "97acaba7-c6f1-4ac7-a90d-8245807b5de5"
+      "requestId": "5671ce26-9b78-4de7-809f-d1c8dfb00501"
     }
   }
 }

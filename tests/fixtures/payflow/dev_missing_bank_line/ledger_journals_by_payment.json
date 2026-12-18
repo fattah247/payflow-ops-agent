@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/ledger/journals",
+    "query": {
+      "paymentIntentId": "4cbe8b6f-7797-42e9-b575-8abaad9f1917"
+    },
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "9100a181-2ebc-48d9-a252-e3450f6bf8c7"
+    },
+    "body": [
+      {
+        "id": "dd2480c5-b4c6-41ae-8e7e-0bc755c439ea",
+        "type": "CAPTURE",
+        "reference": "4cbe8b6f-7797-42e9-b575-8abaad9f1917",
+        "paymentIntentId": "4cbe8b6f-7797-42e9-b575-8abaad9f1917",
+        "currency": "IDR",
+        "description": "Payment captured by the provider.",
+        "requestId": "c2b8b46b-b5ab-4fb8-a23a-bd53d4207562",
+        "createdAt": "2026-12-18T09:40:59.525079Z",
+        "postings": [
+          {
+            "account": "provider_receivable",
+            "amount": 120000.00
+          },
+          {
+            "account": "merchant_payable:scn-missing-bank-line",
+            "amount": -120000.00
+          }
+        ]
+      }
+    ]
+  }
+}

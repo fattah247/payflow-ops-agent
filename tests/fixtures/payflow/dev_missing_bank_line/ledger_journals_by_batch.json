@@ -1,0 +1,61 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/ledger/journals",
+    "query": {
+      "reference": "a8dc7ef8-2833-48f5-bd1c-3bed767b1fa1"
+    },
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "e93bde84-db3b-45d4-a016-bc5967421ce8"
+    },
+    "body": [
+      {
+        "id": "8b2af47c-c619-4ba3-8f0c-5059103d20e2",
+        "type": "PAYOUT",
+        "reference": "a8dc7ef8-2833-48f5-bd1c-3bed767b1fa1",
+        "paymentIntentId": null,
+        "currency": "IDR",
+        "description": "Settlement batch committed to a payout to the merchant.",
+        "requestId": null,
+        "createdAt": "2026-12-18T09:40:59.769708Z",
+        "postings": [
+          {
+            "account": "merchant_payable:scn-missing-bank-line",
+            "amount": 120000.00
+          },
+          {
+            "account": "payouts_due:scn-missing-bank-line",
+            "amount": -120000.00
+          }
+        ]
+      },
+      {
+        "id": "506ff7bf-4b88-42e9-93eb-a1c03348f8cb",
+        "type": "PAYOUT_IN_TRANSIT",
+        "reference": "a8dc7ef8-2833-48f5-bd1c-3bed767b1fa1",
+        "paymentIntentId": null,
+        "currency": "IDR",
+        "description": "Provider accepted the payout; in transit to the settlement account.",
+        "requestId": null,
+        "createdAt": "2026-12-18T09:40:59.803032Z",
+        "postings": [
+          {
+            "account": "payouts_in_transit",
+            "amount": 120000.00
+          },
+          {
+            "account": "provider_receivable",
+            "amount": -120000.00
+          }
+        ]
+      }
+    ]
+  }
+}

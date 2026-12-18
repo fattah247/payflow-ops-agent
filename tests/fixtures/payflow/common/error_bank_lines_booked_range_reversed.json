@@ -1,0 +1,29 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/bank/lines",
+    "query": {
+      "bookedFrom": "2026-12-20",
+      "bookedTo": "2026-12-19"
+    },
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "6ad93dcf-4b96-45b4-af76-540440d1da77"
+    },
+    "body": {
+      "timestamp": "2026-12-18T09:42:12.156941626Z",
+      "status": 400,
+      "error": "Bad Request",
+      "code": "VALIDATION_FAILED",
+      "message": "bookedFrom must not be after bookedTo.",
+      "retryable": false,
+      "requestId": "6ad93dcf-4b96-45b4-af76-540440d1da77"
+    }
+  }
+}
