@@ -85,6 +85,7 @@ class TraceRecorder:
         latency_ms: float,
         usage: Usage,
         request_id: str | None = None,
+        max_tokens: int | None = None,
     ) -> ModelCall:
         cost = estimate_cost(model, usage)
         self.model_calls += 1
@@ -100,6 +101,7 @@ class TraceRecorder:
             usage=usage,
             cost_usd=cost,
             request_id=request_id,
+            max_tokens=max_tokens,
         )
         self._write(event)
         return event

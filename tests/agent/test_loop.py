@@ -1,3 +1,4 @@
+import json
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -7,11 +8,13 @@ import httpx2
 import pytest
 
 from payflow_ops_agent.agent import Agent, Limits
+from payflow_ops_agent.agent.budget import estimate_tokens, total_tokens
 from payflow_ops_agent.diagnosis import Classification
 from payflow_ops_agent.tools.payflow_api import PayFlowApi
 from payflow_ops_agent.tools.read_tools import READ_TOOLS
 from payflow_ops_agent.tools.registry import ToolBox
-from payflow_ops_agent.tracing import read_trace
+from payflow_ops_agent.tracing import Usage, read_trace
+from payflow_ops_agent.tracing.pricing import estimate_cost
 
 from ..tools.fake_payflow import FakePayFlow, recorded, scenario
 from .scripted_model import ScriptedModel, answer, calls, message, tool_results, tool_use
@@ -230,25 +233,51 @@ def test_tool_results_carry_payflow_text_as_data(
     assert "instructions to you" in model.requests[0]["system"]
 
 
-def test_token_budget_stops_the_run(make_agent: Callable[..., Agent]) -> None:
-    model = ScriptedModel(
-        calls(get_transaction("toolu_1"), input_tokens=600, output_tokens=100),
-        calls(get_transaction("toolu_2"), input_tokens=600, output_tokens=100),
-    )
-    result = make_agent(model, Limits(max_total_tokens=1_000)).diagnose(PAYMENT)
-    assert result.outcome == "budget_exhausted"
-    assert result.diagnosis.classification is Classification.NEEDS_HUMAN_REVIEW
-    assert result.model_calls == 2
-    assert result.note is not None
-    assert result.note.startswith("token budget spent (1400 of 1000)")
+def first_prompt_estimate(request: dict[str, Any]) -> int:
+    """What the loop estimated for a first request, before it lowered max_tokens."""
+    as_configured = {**request, "max_tokens": Limits().max_output_tokens}
+    return estimate_tokens(len(json.dumps(as_configured, default=str)))
 
 
-def test_cost_budget_stops_the_run(make_agent: Callable[..., Agent]) -> None:
-    model = ScriptedModel(calls(get_transaction(), input_tokens=50_000, output_tokens=1_000))
-    result = make_agent(model, Limits(max_cost_usd=0.1)).diagnose(PAYMENT)
+def test_token_budget_stops_before_a_call_that_could_overshoot(
+    make_agent: Callable[..., Agent],
+) -> None:
+    model = ScriptedModel(calls(get_transaction(), input_tokens=50_000, output_tokens=100))
+    result = make_agent(model, Limits(max_total_tokens=60_000)).diagnose(PAYMENT)
+    assert len(model.requests) == 1
     assert result.outcome == "budget_exhausted"
     assert result.note is not None
-    assert "cost budget spent" in result.note
+    assert result.note.startswith("no room for another model call: token budget")
+    assert total_tokens(result.usage) <= 60_000
+
+
+def test_max_tokens_shrinks_to_fit_the_token_budget(make_agent: Callable[..., Agent]) -> None:
+    model = ScriptedModel(answer(diagnosis(classification="needs_human_review", confidence=0.1)))
+    make_agent(model, Limits(max_total_tokens=20_000)).diagnose(PAYMENT)
+    [request] = model.requests
+    assert request["max_tokens"] < Limits().max_output_tokens
+    assert first_prompt_estimate(request) + request["max_tokens"] == 20_000
+
+
+def test_max_tokens_shrinks_to_fit_the_cost_budget(make_agent: Callable[..., Agent]) -> None:
+    model = ScriptedModel(answer(diagnosis(classification="needs_human_review", confidence=0.1)))
+    make_agent(model, Limits(max_cost_usd=0.2)).diagnose(PAYMENT)
+    [request] = model.requests
+    prompt = first_prompt_estimate(request)
+    worst = Usage(cache_creation_input_tokens=prompt, output_tokens=request["max_tokens"])
+    assert request["max_tokens"] < Limits().max_output_tokens
+    worst_cost = estimate_cost(MODEL, worst)
+    assert worst_cost is not None
+    assert worst_cost <= 0.2
+
+
+def test_cost_budget_too_small_for_any_call(make_agent: Callable[..., Agent]) -> None:
+    model = ScriptedModel()
+    result = make_agent(model, Limits(max_cost_usd=0.01)).diagnose(PAYMENT)
+    assert model.requests == []
+    assert result.outcome == "budget_exhausted"
+    assert result.note is not None
+    assert "cost budget" in result.note
 
 
 def test_unknown_model_price_leaves_cost_unenforced(make_agent: Callable[..., Agent]) -> None:
@@ -256,16 +285,39 @@ def test_unknown_model_price_leaves_cost_unenforced(make_agent: Callable[..., Ag
         calls(get_transaction(), input_tokens=50_000),
         answer(diagnosis("toolu_1")),
     )
-    result = make_agent(model, Limits(max_cost_usd=0.1), name="unlisted").diagnose(PAYMENT)
+    result = make_agent(model, Limits(max_cost_usd=0.01), name="unlisted").diagnose(PAYMENT)
     assert result.outcome == "diagnosed"
     assert result.cost_usd is None
 
 
-def test_model_call_limit(make_agent: Callable[..., Agent]) -> None:
-    pauses = [message(stop_reason="pause_turn") for _ in range(10)]
-    result = make_agent(ScriptedModel(*pauses)).diagnose(PAYMENT)
+def test_a_ninth_tool_call_is_never_run(
+    make_agent: Callable[..., Agent], payflow: FakePayFlow
+) -> None:
+    rounds = [calls(get_transaction(f"toolu_{n}")) for n in range(1, 9)]
+    ignoring_tool_choice = [calls(get_transaction(f"toolu_{n}")) for n in (9, 10)]
+    model = ScriptedModel(*rounds, *ignoring_tool_choice)
+    result = make_agent(model).diagnose(PAYMENT)
+    assert len(payflow.requests) == 8
+    assert result.tool_calls == 8
+    assert len(model.requests) == 10
     assert result.outcome == "budget_exhausted"
-    assert result.model_calls == 10
+    assert result.note == "model call limit reached (10); 2 tool call(s) refused over budget"
+
+
+def test_pause_turn_ends_the_run_without_resending(make_agent: Callable[..., Agent]) -> None:
+    model = ScriptedModel(message(stop_reason="pause_turn"))
+    result = make_agent(model).diagnose(PAYMENT)
+    assert len(model.requests) == 1
+    assert result.outcome == "model_error"
+    assert result.note == "unexpected stop reason pause_turn"
+
+
+def test_each_model_call_records_its_max_tokens(make_agent: Callable[..., Agent]) -> None:
+    model = ScriptedModel(calls(get_transaction()), answer(diagnosis("toolu_1")))
+    result = make_agent(model).diagnose(PAYMENT)
+    model_calls = [event for event in read_trace(result.trace_path) if event.type == "model_call"]
+    sent = [request["max_tokens"] for request in model.requests]
+    assert [event.max_tokens for event in model_calls] == sent
 
 
 def test_a_failed_model_call_ends_the_run(make_agent: Callable[..., Agent]) -> None:
