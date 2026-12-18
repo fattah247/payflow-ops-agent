@@ -17,6 +17,7 @@ that would contain a key or a signing secret is refused.
 from __future__ import annotations
 
 import datetime as dt
+import decimal
 import json
 import os
 import re
@@ -64,10 +65,20 @@ KEYS = {
 
 
 class Response:
-    def __init__(self, status: int, headers: dict[str, str], body: Any) -> None:
+    def __init__(self, status: int, headers: dict[str, str], body: Any, text: str) -> None:
         self.status = status
         self.headers = headers
         self.body = body
+        self.text = text
+
+    def exact_body(self) -> Any:
+        """The body with every number exactly as PayFlow wrote it (250000.00 stays 250000.00)."""
+        if not self.text:
+            return None
+        try:
+            return json.loads(self.text, parse_float=decimal.Decimal)
+        except json.JSONDecodeError:
+            return self.text
 
 
 def call(
@@ -107,7 +118,21 @@ def call(
         for name in KEPT_HEADERS
         if response_headers.get(name) is not None
     }
-    return Response(status, kept, parsed)
+    return Response(status, kept, parsed, text)
+
+
+def to_json(value: Any, level: int = 0) -> str:
+    """Indented JSON that writes decimals as their literal, so amounts keep PayFlow's scale."""
+    inner, outer = "  " * (level + 1), "  " * level
+    if isinstance(value, dict) and value:
+        items = [f"{inner}{json.dumps(k)}: {to_json(v, level + 1)}" for k, v in value.items()]
+        return "{\n" + ",\n".join(items) + f"\n{outer}}}"
+    if isinstance(value, list) and value:
+        items = [f"{inner}{to_json(v, level + 1)}" for v in value]
+        return "[\n" + ",\n".join(items) + f"\n{outer}]"
+    if isinstance(value, decimal.Decimal):
+        return str(value)
+    return json.dumps(value)
 
 
 def record(
@@ -133,9 +158,13 @@ def record(
             "headers": headers or {},
             "body": body,
         },
-        "response": {"status": response.status, "headers": response.headers, "body": response.body},
+        "response": {
+            "status": response.status,
+            "headers": response.headers,
+            "body": response.exact_body(),
+        },
     }
-    text = json.dumps(fixture, indent=2, sort_keys=False) + "\n"
+    text = to_json(fixture) + "\n"
     if SECRET_PATTERN.search(text):
         raise SystemExit(f"refusing to save {scenario}/{name}: it contains a key or secret")
     target = OUT / scenario / f"{name}.json"
