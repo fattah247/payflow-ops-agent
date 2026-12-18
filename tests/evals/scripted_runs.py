@@ -3,12 +3,16 @@
 These are test data for the eval runner, never results: the model's answers are written here.
 """
 
+import atexit
 import json
+import shutil
+import tempfile
 from pathlib import Path
 from typing import Any
 
 import httpx
 import pytest
+import yaml
 
 from payflow_ops_agent.evals.cassette import Cassette
 from payflow_ops_agent.evals.golden import GoldenSet, load_golden
@@ -22,7 +26,21 @@ from ..retrieval.fakes import FakeEmbedder, MemoryStore
 from ..tools.fake_payflow import RECORDED, recorded, scenario
 
 REPO = Path(__file__).parent.parent.parent
-GOLDEN = REPO / "evals" / "golden.yaml"
+REAL_GOLDEN = REPO / "evals" / "golden.yaml"
+
+
+def _dev_world_golden() -> Path:
+    """The golden set's dev world only: scripted runs replay PayFlow's dev-scenario recordings."""
+    data = yaml.safe_load(REAL_GOLDEN.read_text(encoding="utf-8"))
+    data["scenarios"] = [entry for entry in data["scenarios"] if entry["world"] == "dev"]
+    folder = Path(tempfile.mkdtemp(prefix="golden-dev-world-"))
+    atexit.register(shutil.rmtree, folder, ignore_errors=True)
+    path = folder / "golden.yaml"
+    path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    return path
+
+
+GOLDEN = _dev_world_golden()
 
 # For each golden scenario: the fixture folder, and the tool the scripted model reads after the
 # case file (None: the case file is enough).

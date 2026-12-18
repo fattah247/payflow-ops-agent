@@ -1,0 +1,62 @@
+# Evals
+
+- `golden.yaml`: every scenario and the diagnosis it should get (shape in the loader,
+  `src/payflow_ops_agent/evals/golden.py`).
+- `seed/seed_payflow.py`: seeds a local PayFlow for the evals and writes `scenarios.json`.
+
+## Two worlds
+
+The scenarios live in two seeded PayFlow databases, and every case in `golden.yaml` and
+`scenarios.json` names its `world`:
+
+- **`dev`**: PayFlow started with its `dev-scenarios` profile on an empty database. PayFlow seeds
+  its own seven scenarios and turns its background workers off (PayFlow's `docs/dev-scenarios.md`).
+  Nothing here changes them.
+- **`seeded`**: a second empty database, PayFlow's default profile with
+  `PAYFLOW_WORKERS_ENABLED=false`, filled by `seed/seed_payflow.py` with 16 cases through
+  PayFlow's API and simulators, one merchant each (`seed-*`, reference `SEED-*-1`).
+
+They can't share a database. The seeder has to run PayFlow's outbox to make its cases, and that
+would send the `dev` world's stuck refund, whose whole point is that no worker ran. In the other
+order, PayFlow's seeder drains every due outbox call when it starts, which would settle the
+`seeded` world's unknown outcomes. The shared-world check (a healthy verdict must not blame
+another payment's global violation) stays in `dev`, where the missing-ledger scenario breaks the
+ledger invariants for everyone.
+
+## Seeding them
+
+Each world on its own empty database, with the keys in `.env` (names in the script):
+
+```bash
+# PayFlow with SPRING_PROFILES_ACTIVE=dev-scenarios
+PAYFLOW_COMMIT=<payflow sha> python3 evals/seed/seed_payflow.py dev
+# PayFlow with its default profile and PAYFLOW_WORKERS_ENABLED=false
+PAYFLOW_COMMIT=<payflow sha> python3 evals/seed/seed_payflow.py seeded
+```
+
+`dev` only reads; `seeded` refuses a database that holds PayFlow's dev scenarios or was seeded
+before. Each run replaces its own world's rows in `scenarios.json`: every case's lookup, expected
+class and proposal, and that seed's payment ids for reference only. Evals find payments by
+merchant and reference, never by id.
+
+## Recording live runs per world
+
+Recording is a paid live run and needs the owner's OK. Run the worlds in turn, each against its
+own PayFlow: start that world's PayFlow, point `PAYFLOW_BASE_URL` at it, and record its cases.
+
+```bash
+world=dev   # then again with world=seeded, against the seeded PayFlow
+for id in $(uv run python -c "import sys, yaml; print(' '.join(s['id'] for s in yaml.safe_load(open('evals/golden.yaml'))['scenarios'] if s['world'] == sys.argv[1]))" "$world"); do
+  PAYFLOW_BASE_URL=http://localhost:8080 uv run ops-agent eval --record --scenario "$id"
+done
+```
+
+Replay (`make eval`) is the same for both worlds: cassettes hold every PayFlow answer.
+
+## Coverage limits
+
+- **Missing ledger entry** (`ledger_mismatch`): one case only, PayFlow's `dev-missing-ledger`.
+  PayFlow can't lose a journal through its API; its own seeder deletes one in SQL. We never break
+  the ledger in SQL ourselves.
+- **Stuck outbox call** (`outbox_stuck`): one case only, PayFlow's `dev-stuck-outbox`, backdated
+  two hours with an expired lease. A refund queued minutes before a run isn't honestly stuck.

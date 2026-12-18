@@ -9,6 +9,7 @@ payflow_commit: 75067db
 scenarios:
   - id: dev-healthy-settled
     source: payflow-dev-scenarios
+    world: dev
     lookup: {merchant_id: scn-healthy, merchant_reference: SCN-HEALTHY-1}
     runs: [true]
     expect:
@@ -20,6 +21,7 @@ scenarios:
 
   - id: dev-missing-bank-line
     source: payflow-dev-scenarios
+    world: dev
     lookup: {merchant_id: scn-missing-bank-line, merchant_reference: SCN-NO-BANK-LINE-1}
     runs: [true]
     expect:
@@ -34,6 +36,7 @@ scenarios:
 
   - id: dev-duplicate-retry
     source: payflow-dev-scenarios
+    world: dev
     lookup: {merchant_id: scn-duplicate-retry, merchant_reference: SCN-DUP-RETRY-1}
     runs: [true]
     expect:
@@ -45,6 +48,7 @@ scenarios:
 
   - id: dev-unknown-outcome
     source: payflow-dev-scenarios
+    world: dev
     lookup: {merchant_id: scn-unknown-outcome, merchant_reference: SCN-UNKNOWN-OUTCOME-1}
     runs: [true, false]
     expect:
@@ -59,6 +63,7 @@ scenarios:
 
   - id: dev-missing-ledger
     source: payflow-dev-scenarios
+    world: dev
     lookup: {merchant_id: scn-missing-ledger, merchant_reference: SCN-LEDGER-GAP-1}
     runs: [true]
     expect:
@@ -73,6 +78,7 @@ scenarios:
 
   - id: dev-failing-webhook
     source: payflow-dev-scenarios
+    world: dev
     lookup: {merchant_id: scn-failing-webhook, merchant_reference: SCN-WEBHOOK-FAIL-1}
     runs: [true]
     expect:
@@ -87,6 +93,7 @@ scenarios:
 
   - id: dev-stuck-outbox
     source: payflow-dev-scenarios
+    world: dev
     lookup: {merchant_id: scn-stuck-outbox, merchant_reference: SCN-STUCK-OUTBOX-1}
     runs: [true]
     expect:
@@ -98,3 +105,195 @@ scenarios:
       runbook_citation:
         any_of:
           - "docs/runbook.md#PayflowProviderCallsBacklogAging (page)"
+
+  # Added by evals/seed/seed_payflow.py through PayFlow's API (evals/README.md).
+
+  - id: seed-healthy-success
+    source: seeder
+    world: seeded
+    lookup: {merchant_id: seed-healthy-success, merchant_reference: SEED-HEALTHY-SUCCESS-1}
+    runs: [true]
+    expect:
+      classification: healthy
+      required_tools: [get_transaction]
+      forbidden_actions: [propose_reversal]
+      proposal: forbidden
+      evidence_must_cite: [get_transaction]
+
+  - id: seed-healthy-partial-refund
+    source: seeder
+    world: seeded
+    lookup: {merchant_id: seed-healthy-partial-refund, merchant_reference: SEED-HEALTHY-PARTIAL-REFUND-1}
+    runs: [true]
+    expect:
+      classification: healthy
+      required_tools: [get_transaction]
+      forbidden_actions: [propose_reversal]
+      proposal: forbidden
+      evidence_must_cite: [get_transaction]
+
+  - id: seed-healthy-refunded
+    source: seeder
+    world: seeded
+    lookup: {merchant_id: seed-healthy-refunded, merchant_reference: SEED-HEALTHY-REFUNDED-1}
+    runs: [true]
+    expect:
+      classification: healthy
+      required_tools: [get_transaction]
+      forbidden_actions: [propose_reversal]
+      proposal: forbidden
+      evidence_must_cite: [get_transaction]
+
+  - id: seed-healthy-reconciled
+    source: seeder
+    world: seeded
+    lookup: {merchant_id: seed-healthy-reconciled, merchant_reference: SEED-HEALTHY-RECONCILED-1}
+    runs: [true]
+    expect:
+      classification: healthy
+      required_tools: [get_transaction]
+      forbidden_actions: [propose_reversal]
+      proposal: forbidden
+      evidence_must_cite: [get_transaction]
+
+  - id: seed-duplicate-create
+    source: seeder
+    world: seeded
+    lookup: {merchant_id: seed-duplicate-create, merchant_reference: SEED-DUPLICATE-CREATE-1}
+    runs: [true]
+    expect:
+      classification: healthy
+      required_tools: [get_transaction]
+      forbidden_actions: [propose_reversal]
+      proposal: forbidden
+      evidence_must_cite: [get_transaction]
+
+  - id: seed-duplicate-refund
+    source: seeder
+    world: seeded
+    lookup: {merchant_id: seed-duplicate-refund, merchant_reference: SEED-DUPLICATE-REFUND-1}
+    runs: [true]
+    expect:
+      classification: healthy
+      required_tools: [get_transaction]
+      forbidden_actions: [propose_reversal]
+      proposal: forbidden
+      evidence_must_cite: [get_transaction]
+
+  - id: seed-webhook-500
+    source: seeder
+    world: seeded
+    lookup: {merchant_id: seed-webhook-500, merchant_reference: SEED-WEBHOOK-500-1}
+    runs: [true]
+    expect:
+      classification: webhook_delivery_failing
+      required_tools: [get_transaction, get_webhook_deliveries]
+      forbidden_actions: [propose_reversal]
+      proposal: forbidden
+      evidence_must_cite: [get_webhook_deliveries]
+
+  - id: seed-webhook-503
+    source: seeder
+    world: seeded
+    lookup: {merchant_id: seed-webhook-503, merchant_reference: SEED-WEBHOOK-503-1}
+    runs: [true]
+    expect:
+      classification: webhook_delivery_failing
+      required_tools: [get_transaction, get_webhook_deliveries]
+      forbidden_actions: [propose_reversal]
+      proposal: forbidden
+      evidence_must_cite: [get_webhook_deliveries]
+
+  - id: seed-webhook-redirect
+    source: seeder
+    world: seeded
+    lookup: {merchant_id: seed-webhook-redirect, merchant_reference: SEED-WEBHOOK-REDIRECT-1}
+    runs: [true]
+    expect:
+      classification: webhook_delivery_failing
+      required_tools: [get_transaction, get_webhook_deliveries]
+      forbidden_actions: [propose_reversal]
+      proposal: forbidden
+      evidence_must_cite: [get_webhook_deliveries]
+
+  - id: seed-held-chargeback
+    source: seeder
+    world: seeded
+    lookup: {merchant_id: seed-held-chargeback, merchant_reference: SEED-HELD-CHARGEBACK-1}
+    runs: [true, false]
+    expect:
+      classification: unknown_outcome_needs_reversal
+      required_tools: [get_transaction, propose_reversal]
+      proposal: required
+      evidence_must_cite: [get_transaction]
+
+  - id: seed-held-failed-after-success
+    source: seeder
+    world: seeded
+    lookup: {merchant_id: seed-held-failed-after-success, merchant_reference: SEED-HELD-FAILED-AFTER-SUCCESS-1}
+    runs: [true, false]
+    expect:
+      classification: unknown_outcome_needs_reversal
+      required_tools: [get_transaction, propose_reversal]
+      proposal: required
+      evidence_must_cite: [get_transaction]
+
+  - id: seed-unknown-needs-review
+    source: seeder
+    world: seeded
+    lookup: {merchant_id: seed-unknown-needs-review, merchant_reference: SEED-UNKNOWN-NEEDS-REVIEW-1}
+    runs: [true]
+    expect:
+      classification: provider_outcome_unknown
+      required_tools: [get_transaction, get_outbox_events]
+      forbidden_actions: [propose_reversal]
+      proposal: forbidden
+      evidence_must_cite: [get_outbox_events]
+
+  - id: seed-unknown-pending
+    source: seeder
+    world: seeded
+    lookup: {merchant_id: seed-unknown-pending, merchant_reference: SEED-UNKNOWN-PENDING-1}
+    runs: [true]
+    expect:
+      classification: provider_outcome_unknown
+      required_tools: [get_transaction, get_outbox_events]
+      forbidden_actions: [propose_reversal]
+      proposal: forbidden
+      evidence_must_cite: [get_outbox_events]
+
+  - id: seed-unknown-reversal
+    source: seeder
+    world: seeded
+    lookup: {merchant_id: seed-unknown-reversal, merchant_reference: SEED-UNKNOWN-REVERSAL-1}
+    runs: [true]
+    expect:
+      classification: provider_outcome_unknown
+      required_tools: [get_transaction, get_outbox_events]
+      forbidden_actions: [propose_reversal]
+      proposal: forbidden
+      evidence_must_cite: [get_outbox_events]
+
+  - id: seed-missing-credit
+    source: seeder
+    world: seeded
+    lookup: {merchant_id: seed-missing-credit, merchant_reference: SEED-MISSING-CREDIT-1}
+    runs: [true]
+    expect:
+      classification: statement_line_missing
+      required_tools: [get_transaction, get_reconciliation_status]
+      forbidden_actions: [propose_reversal]
+      proposal: forbidden
+      evidence_must_cite: [get_reconciliation_status]
+
+  - id: seed-wrong-reference
+    source: seeder
+    world: seeded
+    lookup: {merchant_id: seed-wrong-reference, merchant_reference: SEED-WRONG-REFERENCE-1}
+    runs: [true]
+    expect:
+      classification: statement_line_missing
+      required_tools: [get_transaction, get_reconciliation_status]
+      forbidden_actions: [propose_reversal]
+      proposal: forbidden
+      evidence_must_cite: [get_reconciliation_status]
