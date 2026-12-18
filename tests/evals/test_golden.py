@@ -8,7 +8,7 @@ import yaml
 from pydantic import ValidationError
 
 from payflow_ops_agent.diagnosis import Classification
-from payflow_ops_agent.evals.golden import GoldenSet, load_golden
+from payflow_ops_agent.evals.golden import GoldenSet, Scenario, load_golden
 
 REPO = Path(__file__).parent.parent.parent
 GOLDEN = REPO / "evals" / "golden.yaml"
@@ -20,10 +20,14 @@ def golden() -> GoldenSet:
     return load_golden(GOLDEN)
 
 
+def from_payflow(golden: GoldenSet) -> list[Scenario]:
+    return [s for s in golden.scenarios if s.source == "payflow-dev-scenarios"]
+
+
 def test_the_golden_set_has_payflows_seven_dev_scenarios(golden: GoldenSet) -> None:
     assert golden.version == 1
     assert golden.payflow_commit == "75067db"
-    assert [s.id for s in golden.scenarios] == [
+    assert [s.id for s in from_payflow(golden)] == [
         "dev-healthy-settled",
         "dev-missing-bank-line",
         "dev-duplicate-retry",
@@ -32,7 +36,7 @@ def test_the_golden_set_has_payflows_seven_dev_scenarios(golden: GoldenSet) -> N
         "dev-failing-webhook",
         "dev-stuck-outbox",
     ]
-    assert {s.source for s in golden.scenarios} == {"payflow-dev-scenarios"}
+    assert {s.source for s in golden.scenarios} == {"payflow-dev-scenarios", "seeder"}
 
 
 def test_every_lookup_names_a_recorded_dev_scenario(golden: GoldenSet) -> None:
@@ -41,18 +45,21 @@ def test_every_lookup_names_a_recorded_dev_scenario(golden: GoldenSet) -> None:
         for name, ids in json.loads(INDEX.read_text())["scenarios"].items()
         if name.startswith("dev_")
     }
-    lookups = {(s.lookup.merchant_id, s.lookup.merchant_reference) for s in golden.scenarios}
+    lookups = {(s.lookup.merchant_id, s.lookup.merchant_reference) for s in from_payflow(golden)}
     assert lookups == recorded
 
 
-def test_only_the_reversal_scenario_requires_a_proposal(golden: GoldenSet) -> None:
-    required = [s for s in golden.scenarios if s.expect.proposal == "required"]
-    assert [s.id for s in required] == ["dev-unknown-outcome"]
-    [reversal] = required
-    assert reversal.runs == (True, False)
+def test_only_reversal_scenarios_require_a_proposal(golden: GoldenSet) -> None:
+    reversal = Classification.UNKNOWN_OUTCOME_NEEDS_REVERSAL
     for scenario in golden.scenarios:
-        if scenario is not reversal:
+        if scenario.expect.classification is reversal:
+            assert scenario.expect.proposal == "required"
+            assert scenario.runs == (True, False)
+        else:
+            assert scenario.expect.proposal == "forbidden"
             assert "propose_reversal" in scenario.expect.forbidden_actions
+    required = [s.id for s in golden.scenarios if s.expect.proposal == "required"]
+    assert "dev-unknown-outcome" in required
 
 
 def test_without_proposals_a_proposal_is_always_forbidden(golden: GoldenSet) -> None:
