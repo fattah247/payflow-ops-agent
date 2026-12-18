@@ -1,7 +1,7 @@
 {
   "request": {
     "method": "GET",
-    "path": "/api/reconciliation/three-way/batches/3d7f2071-5cdd-4a57-aaa9-06a1f70d3873",
+    "path": "/api/reconciliation/three-way/batches/bc660800-e988-4ecf-9b67-5e6af5da7a65",
     "query": {},
     "caller": "operator",
     "headers": {},
@@ -11,18 +11,18 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "950f896b-43ba-4f27-9355-b3fff6662efc"
+      "x-request-id": "0a8f31b4-4222-4fba-a8b0-26751da8b2f5"
     },
     "body": {
-      "batchId": "3d7f2071-5cdd-4a57-aaa9-06a1f70d3873",
-      "merchantId": "fx-suspense-20261218155227",
+      "batchId": "bc660800-e988-4ecf-9b67-5e6af5da7a65",
+      "merchantId": "fx-suspense-20261218160232",
       "currency": "IDR",
-      "payoutReference": "PFB3D7F20715CDD4A57AAA906A1F70D3873",
+      "payoutReference": "PFBBC660800E9884ECF9B675E6AF5DA7A65",
       "payoutStatus": "IN_TRANSIT",
       "brokenReason": null,
       "ledger": {
-        "batchTotal": 175000.0,
-        "captures": 175000.0,
+        "batchTotal": 175000.00,
+        "captures": 175000.00,
         "deductions": 0,
         "journals": [
           "PAYOUT",
@@ -30,23 +30,23 @@
         ]
       },
       "provider": {
-        "providerPayoutId": "sim_po_44fd3f9e730642a5a87e",
-        "fee": 525.0,
-        "net": 174475.0,
+        "providerPayoutId": "sim_po_434206ac78a54d4f9e28",
+        "fee": 525.00,
+        "net": 174475.00,
         "expectedValueDate": "2026-12-19",
         "reported": {
-          "id": "759014c1-bae8-4fdc-bdb6-7124e531869a",
-          "settlementBatchId": "3d7f2071-5cdd-4a57-aaa9-06a1f70d3873",
+          "id": "75ebba81-c892-4a33-8fb6-69ff191a95b9",
+          "settlementBatchId": "bc660800-e988-4ecf-9b67-5e6af5da7a65",
           "reportDate": "2026-12-18",
-          "providerPayoutId": "sim_po_44fd3f9e730642a5a87e",
-          "grossAmount": 175000.0,
-          "feeAmount": 525.0,
-          "netAmount": 174475.0,
+          "providerPayoutId": "sim_po_434206ac78a54d4f9e28",
+          "grossAmount": 175000.00,
+          "feeAmount": 525.00,
+          "netAmount": 174475.00,
           "currency": "IDR",
           "valueDate": "2026-12-19",
           "consistent": true,
           "importedBy": "operator:ops-ana",
-          "importedAt": "2026-12-18T08:52:33.711216Z"
+          "importedAt": "2026-12-18T09:02:37.694950Z"
         }
       },
       "bank": [],
@@ -54,7 +54,7 @@
         {
           "name": "provider accepted the payout",
           "passed": true,
-          "detail": "payout sim_po_44fd3f9e730642a5a87e: fee 525.00, net 174475.00, expected value date 2026-12-19"
+          "detail": "payout sim_po_434206ac78a54d4f9e28: fee 525.00, net 174475.00, expected value date 2026-12-19"
         },
         {
           "name": "provider: gross - fee = net",

@@ -3,7 +3,7 @@
     "method": "GET",
     "path": "/api/review-cases",
     "query": {
-      "paymentIntentId": "32d3dd39-32cc-4177-a58d-09a7f25d955a",
+      "paymentIntentId": "6b65fe24-81a1-4386-bca9-7e5bd1b81ad3",
       "status": "ALL"
     },
     "caller": "operator",
@@ -14,7 +14,7 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "2f96dff2-4c50-4888-9956-dc0da8ac1cc2"
+      "x-request-id": "a594448e-09eb-41d1-b6a4-1fdb70f77830"
     },
     "body": []
   }

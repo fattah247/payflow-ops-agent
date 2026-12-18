@@ -1,7 +1,7 @@
 {
   "request": {
     "method": "GET",
-    "path": "/api/review-cases/474270ff-4d61-4a7c-ad7c-900ca8ba8faa",
+    "path": "/api/review-cases/57302b8d-f9fd-4ac0-9375-e3ddc342360e",
     "query": {},
     "caller": "operator",
     "headers": {},
@@ -11,20 +11,20 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "ef539596-e40b-4a36-9dba-ca0ee98c9c18"
+      "x-request-id": "e7c9e1e4-6257-474d-981e-7d128ba62ab1"
     },
     "body": {
-      "id": "474270ff-4d61-4a7c-ad7c-900ca8ba8faa",
+      "id": "57302b8d-f9fd-4ac0-9375-e3ddc342360e",
       "reason": "INVALID_STATE_TRANSITION",
       "status": "OPEN",
       "referenceType": "PAYMENT_INTENT",
-      "referenceId": "fc54d906-a15a-4adc-b8de-640aec257a3e",
-      "paymentIntentId": "fc54d906-a15a-4adc-b8de-640aec257a3e",
+      "referenceId": "23a3f66b-de00-4ebb-a5f2-a1e4970a1fb2",
+      "paymentIntentId": "23a3f66b-de00-4ebb-a5f2-a1e4970a1fb2",
       "paymentState": "MANUAL_REVIEW",
       "details": "Provider status REVERSAL_REQUIRED contradicts the payment: Only an authorized or successful payment can require reversal. Current state: SETTLED Payment held in MANUAL_REVIEW.",
       "createdBy": "provider",
-      "createdAt": "2026-12-18T08:52:36.819536Z",
-      "dueAt": "2026-12-18T12:52:36.819536Z",
+      "createdAt": "2026-12-18T09:02:39.160832Z",
+      "dueAt": "2026-12-18T13:02:39.160832Z",
       "overdue": false,
       "allowedActions": [
         "RELEASE_PAYMENT",
