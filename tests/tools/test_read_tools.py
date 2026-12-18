@@ -272,7 +272,8 @@ class TestFindStatementLines:
 
         net = search(amount=str(provider["net"]), booked_from=line["bookingDate"])
         assert net.fell_back_to_suspense
-        assert net.matching == 1
+        assert net.found_as == "matching"
+        assert net.found == 1
         assert net.lines[0].id == line["id"]
         assert net.amount_match == f"exactly {provider['net']}"
         assert net.searched_by == [
@@ -283,10 +284,23 @@ class TestFindStatementLines:
         assert payflow.sent_recorded_query(suspense)
 
         gross = str(provider["net"] + provider["fee"])
-        assert search(amount=gross).matching == 0
+        assert search(amount=gross).found == 0
         within_fee = search(amount=gross, amount_tolerance=str(provider["fee"]))
-        assert within_fee.matching == 1
+        assert within_fee.found == 1
         assert within_fee.amount_match == f"{gross} within {provider['fee']}"
+
+    def test_fallback_without_an_amount_lists_candidates(
+        self, payflow: FakePayFlow, toolbox: ToolBox
+    ) -> None:
+        by_reference = recorded("unmatched_bank_line", "bank_lines_by_end_to_end_id")
+        payflow.replay(by_reference)
+        payflow.replay(recorded("unmatched_bank_line", "bank_lines_suspense"))
+        reference = by_reference["request"]["query"]["endToEndId"]
+        view = ok(toolbox.run("find_statement_lines", {"reference": reference}))
+        assert view.fell_back_to_suspense
+        assert view.found_as == "candidates"
+        assert view.found == 1
+        assert view.summary().startswith("1 candidate line(s) of 1 scanned")
 
     def test_no_fallback_for_another_status(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
         envelope = recorded("unmatched_bank_line", "bank_lines_by_end_to_end_id")
@@ -310,10 +324,10 @@ class TestFindStatementLines:
         }
         view = ok(toolbox.run("find_statement_lines", arguments))
         assert payflow.sent_recorded_query(envelope)
-        assert view.matching == 1
+        assert view.found == 1
         assert "filtered by the agent" in view.searched_by[0]
         later = {**arguments, "booked_from": "2027-01-01", "booked_to": "2027-01-31"}
-        assert ok(toolbox.run("find_statement_lines", later)).matching == 0
+        assert ok(toolbox.run("find_statement_lines", later)).found == 0
 
     def test_incomplete_search_does_not_prove_absence(
         self, payflow: FakePayFlow, make_api: Callable[..., PayFlowApi]
@@ -378,6 +392,52 @@ class TestGetReconciliationStatus:
         view = ok(toolbox.run("get_reconciliation_status", arguments))
         assert payflow.paths() == [case]
         assert view.summary().endswith("no settlement batch")
+
+    def test_open_unmatched_credit_breaks_name_their_bank_line(
+        self, payflow: FakePayFlow, toolbox: ToolBox
+    ) -> None:
+        envelope = recorded("unmatched_bank_line", "breaks_open")
+        payflow.replay(envelope)
+        arguments = {"break_category": "UNMATCHED_CREDIT", "break_status": "OPEN"}
+        view = ok(toolbox.run("get_reconciliation_status", arguments))
+        assert payflow.sent_recorded_query(envelope)
+        assert payflow.params("/api/reconciliation/breaks")[0]["category"] == "UNMATCHED_CREDIT"
+        assert view.breaks is not None
+        suspense_lines = scenario("unmatched_bank_line")["suspenseLineIds"]
+        assert [item.bank_line_id for item in view.breaks] == suspense_lines
+        assert view.breaks[0].allowed_actions == ["ASSIGN_TO_BATCH"]
+        assert view.summary() == "1 break(s), 1 pointing at a bank line"
+
+    def test_batch_breaks_carry_their_bank_line(
+        self, payflow: FakePayFlow, toolbox: ToolBox
+    ) -> None:
+        envelope = recorded("unmatched_bank_line", "three_way_batch")
+        body = envelope["response"]["body"]
+        body["breaks"] = [
+            {**recorded("unmatched_bank_line", "breaks_open")["response"]["body"][0], "open": True}
+        ]
+        payflow.replay(envelope, body=body)
+        batch = scenario("unmatched_bank_line")["batchId"]
+        view = ok(toolbox.run("get_reconciliation_status", {"batch_id": batch}))
+        assert (
+            view.batches[0].breaks[0].bank_line_id
+            == scenario("unmatched_bank_line")["suspenseLineIds"][0]
+        )
+
+    @pytest.mark.parametrize(
+        "arguments",
+        [
+            {"transaction_id": SOME_ID, "break_category": "UNMATCHED_CREDIT"},
+            {"batch_id": SOME_ID, "break_status": "OPEN"},
+            {"break_status": "OPEN"},
+            {"break_category": "NOT_A_CATEGORY"},
+        ],
+    )
+    def test_rejects_mixed_or_bad_break_filters(
+        self, toolbox: ToolBox, arguments: dict[str, Any]
+    ) -> None:
+        outcome = toolbox.run("get_reconciliation_status", arguments)
+        assert error_kind(outcome) == "invalid_arguments"
 
     @pytest.mark.parametrize("arguments", [{}, {"transaction_id": SOME_ID, "batch_id": SOME_ID}])
     def test_needs_exactly_one_subject(self, toolbox: ToolBox, arguments: dict[str, Any]) -> None:

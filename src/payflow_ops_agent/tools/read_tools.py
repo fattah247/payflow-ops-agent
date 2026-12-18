@@ -17,6 +17,7 @@ from payflow_ops_agent.tools.payflow_models import (
     AuditEvent,
     BankLine,
     BatchCertainty,
+    Break,
     CertaintyStage,
     InvariantReport,
     Journal,
@@ -36,6 +37,7 @@ MAX_MERCHANT_EVENTS = 20
 MAX_WEBHOOK_ATTEMPTS = 30
 MAX_STATEMENT_LINES = 50
 MAX_BATCHES = 3
+MAX_BREAKS = 30
 MAX_VIOLATIONS = 20
 
 
@@ -293,14 +295,17 @@ class StatementSearch(ToolOutput):
     searched_by: list[str]
     fell_back_to_suspense: bool
     amount_match: str | None
+    # "candidates" when only the SUSPENSE fallback ran with no amount: lines to check, not matches.
+    found_as: Literal["matching", "candidates"]
     lines: list[BankLine]
-    matching: int
+    found: int
     lines_scanned: int
     complete: bool
 
     def summary(self) -> str:
         scope = "all lines read" if self.complete else "page cap reached, absence not proven"
-        text = f"{self.matching} matching line(s) of {self.lines_scanned} scanned ({scope})"
+        label = "matching" if self.found_as == "matching" else "candidate"
+        text = f"{self.found} {label} line(s) of {self.lines_scanned} scanned ({scope})"
         if self.fell_back_to_suspense:
             text += "; reference not found, searched SUSPENSE lines"
         return text
@@ -327,31 +332,64 @@ def find_statement_lines(api: PayFlowApi, args: StatementSearchInput) -> Stateme
         searched_by=searched_by,
         fell_back_to_suspense=fell_back,
         amount_match=args.amount_match(),
+        found_as="candidates" if fell_back and args.amount is None else "matching",
         lines=found[:MAX_STATEMENT_LINES],
-        matching=len(found),
+        found=len(found),
         lines_scanned=scanned,
         complete=complete,
     )
 
 
+BreakCategory = Literal[
+    "MISSING_CREDIT",
+    "PROVIDER_REFUSED_PAYOUT",
+    "RETURNED_PAYOUT",
+    "UNMATCHED_CREDIT",
+    "UNMATCHED_DEBIT",
+    "DUPLICATE_CREDIT",
+    "AMOUNT_MISMATCH",
+    "LATE_CREDIT",
+    "PROVIDER_PAYOUT_MISMATCH",
+    "MISSING_FROM_PROVIDER_REPORT",
+    "UNKNOWN_PROVIDER_PAYOUT",
+    "STATEMENT_CONFLICT",
+]
+
+
 class ReconciliationInput(ToolInput):
     transaction_id: UUID | None = Field(default=None, description="A payment intent id.")
     batch_id: UUID | None = Field(default=None, description="A settlement batch id.")
+    break_category: BreakCategory | None = Field(
+        default=None,
+        description="List reconciliation breaks of this category instead, e.g. UNMATCHED_CREDIT"
+        " for a bank credit nobody could match; each break names its bank_line_id.",
+    )
+    break_status: Literal["OPEN", "RESOLVED"] | None = Field(
+        default=None, description="With break_category: only breaks in this status."
+    )
 
     @model_validator(mode="after")
     def _exactly_one_subject(self) -> Self:
-        if (self.transaction_id is None) == (self.batch_id is None):
-            raise ValueError("give exactly one of transaction_id and batch_id")
+        subjects = [self.transaction_id, self.batch_id, self.break_category]
+        if sum(subject is not None for subject in subjects) != 1:
+            raise ValueError("give exactly one of transaction_id, batch_id and break_category")
+        if self.break_status is not None and self.break_category is None:
+            raise ValueError("break_status goes with break_category")
         return self
 
 
 class ReconciliationView(ToolOutput):
     certainty: list[CertaintyStage] | None = None
-    settlement_batch_ids: list[str]
-    batches: list[BatchCertainty]
+    settlement_batch_ids: list[str] = Field(default_factory=list)
+    batches: list[BatchCertainty] = Field(default_factory=list)
     omitted_batches: int = 0
+    breaks: list[Break] | None = None
+    breaks_complete: bool = True
+    omitted_breaks: int = 0
 
     def summary(self) -> str:
+        if self.breaks is not None:
+            return self._breaks_summary(self.breaks)
         parts = []
         if self.certainty is not None:
             unknown = [stage.stage for stage in self.certainty if not stage.known]
@@ -367,8 +405,21 @@ class ReconciliationView(ToolOutput):
             )
         return "; ".join(parts)
 
+    def _breaks_summary(self, breaks: list[Break]) -> str:
+        total = len(breaks) + self.omitted_breaks
+        with_line = sum(item.bank_line_id is not None for item in breaks)
+        text = f"{total} break(s), {with_line} pointing at a bank line"
+        return text if self.breaks_complete else text + " (page cap reached, more exist)"
+
 
 def get_reconciliation_status(api: PayFlowApi, args: ReconciliationInput) -> ReconciliationView:
+    if args.break_category is not None:
+        rows = api.breaks(category=args.break_category, status=args.break_status)
+        return ReconciliationView(
+            breaks=rows.items[:MAX_BREAKS],
+            breaks_complete=rows.complete,
+            omitted_breaks=max(0, len(rows.items) - MAX_BREAKS),
+        )
     if args.batch_id is not None:
         batch_id = str(args.batch_id)
         return ReconciliationView(
@@ -422,16 +473,20 @@ READ_TOOLS: tuple[Tool[Any, Any], ...] = (
         "find_statement_lines",
         "Search imported bank statement lines by end-to-end reference (a payout reference) and/or"
         " amount, currency and booking date range. When nothing carries the reference, it also"
-        " searches SUSPENSE lines, where a credit with a wrong reference waits; give an amount or"
-        " dates to narrow that. `complete` false means not every line was read, so a missing line"
-        " is not proven missing.",
+        " searches SUSPENSE lines, where a credit with a wrong reference waits; without an amount"
+        " those come back as candidates, not matches. An open UNMATCHED_CREDIT break"
+        " (get_reconciliation_status with break_category) points straight at such a line by"
+        " bank_line_id. `complete` false means not every line was read, so a missing line is not"
+        " proven missing.",
         StatementSearchInput,
         find_statement_lines,
     ),
     Tool(
         "get_reconciliation_status",
         "Read three-way reconciliation (ledger, provider, bank) for a payment's settlement"
-        " batches, or for one batch: payout status, each check, and reconciliation breaks.",
+        " batches, or for one batch: payout status, each check, and its breaks. Or list"
+        " reconciliation breaks by category (and status) across all batches: an open"
+        " UNMATCHED_CREDIT break is a bank credit nobody matched, and names its bank_line_id.",
         ReconciliationInput,
         get_reconciliation_status,
     ),

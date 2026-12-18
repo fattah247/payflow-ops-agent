@@ -18,6 +18,7 @@ from payflow_ops_agent.payflow_client import (
 from payflow_ops_agent.tools.payflow_models import (
     BankLine,
     BatchCertainty,
+    Break,
     CaseFile,
     InvariantReport,
     Journal,
@@ -92,6 +93,10 @@ class PayFlowApi:
     ) -> Rows[BankLine]:
         params = {"endToEndId": end_to_end_id, "status": match_status}
         return self._many(BankLine, api_path("bank", "lines"), params)
+
+    def breaks(self, *, category: str | None, status: str | None) -> Rows[Break]:
+        params = {"category": category, "status": status}
+        return self._many(Break, api_path("reconciliation", "breaks"), params)
 
     def batch_certainty(self, batch_id: str) -> BatchCertainty:
         path = api_path("reconciliation", "three-way", "batches", batch_id)
