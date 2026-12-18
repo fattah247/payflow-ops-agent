@@ -1,5 +1,6 @@
 """The agent loop: Claude calls read tools under the run's limits, then answers with a Diagnosis."""
 
+import json
 import time
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
@@ -10,6 +11,7 @@ import anthropic
 from anthropic.types import Message
 from pydantic import JsonValue
 
+from payflow_ops_agent.agent.budget import estimate_tokens, output_allowance, total_tokens
 from payflow_ops_agent.agent.limits import Limits
 from payflow_ops_agent.agent.model import Model
 from payflow_ops_agent.agent.prompt import (
@@ -30,6 +32,8 @@ from payflow_ops_agent.diagnosis import (
 from payflow_ops_agent.tools.registry import ToolBox, ToolOutcome
 from payflow_ops_agent.tracing import TraceRecorder, Usage
 from payflow_ops_agent.tracing.recorder import Clock, utc_now
+
+ANSWER_STOP_REASONS = frozenset({"end_turn", "max_tokens", "stop_sequence"})
 
 # Errors that come from PayFlow are evidence ("this payment does not exist"); errors the run
 # made itself (a tool it may not use, bad arguments) are not.
@@ -107,6 +111,9 @@ class _Run:
         self.refused_calls = 0
         self.evidence_ids: set[str] = set()
         self.started = agent.timer()
+        # Prompt size of the last call as measured, and text added since, for budget estimates.
+        self.measured_prompt: int | None = None
+        self.unmeasured_chars = 0
 
     def execute(self, task: str | None) -> RunResult:
         self.messages.append({"role": "user", "content": task_message(self.transaction_id, task)})
@@ -116,6 +123,8 @@ class _Run:
                 return self.give_up("budget_exhausted", problem)
             try:
                 message = self.call_model(allow_tools=self.tool_calls < self.limits.max_tool_calls)
+            except BudgetSpentError as exc:
+                return self.give_up("budget_exhausted", str(exc))
             except anthropic.AnthropicError as exc:
                 return self.give_up("model_error", f"the model call failed: {exc}")
             if message.stop_reason == "refusal":
@@ -123,9 +132,11 @@ class _Run:
             if message.stop_reason == "tool_use":
                 self.messages.append({"role": "user", "content": self.run_tools(message)})
                 continue
-            if message.stop_reason == "pause_turn":
-                continue
-            return self.settle(_text(message))
+            if message.stop_reason in ANSWER_STOP_REASONS:
+                return self.settle(_text(message))
+            # pause_turn only comes with server tools, which this agent doesn't use; resending
+            # would end the request on an assistant turn, so the run stops instead.
+            return self.give_up("model_error", f"unexpected stop reason {message.stop_reason}")
 
     def call_model(self, *, allow_tools: bool) -> Message:
         request: dict[str, Any] = {
@@ -143,18 +154,38 @@ class _Run:
             request["output_config"]["effort"] = self.agent.effort
         if not allow_tools:
             request["tool_choice"] = {"type": "none"}
+        allowance = output_allowance(
+            model=self.agent.model_name,
+            limits=self.limits,
+            used=self.trace.usage,
+            cost_so_far=self.trace.cost_usd,
+            prompt_estimate=self.estimate_prompt(request),
+        )
+        if not allowance.enough:
+            raise BudgetSpentError(f"no room for another model call: {allowance.limited_by}")
+        request["max_tokens"] = allowance.max_tokens
         started = self.agent.timer()
         message = self.agent.model.create(request)
+        usage = _usage(message)
+        self.measured_prompt = total_tokens(usage)
+        self.unmeasured_chars = 0
         self.trace.model_call(
             step=self.trace.model_calls + 1,
             model=self.agent.model_name,
             stop_reason=message.stop_reason,
             latency_ms=(self.agent.timer() - started) * 1000,
-            usage=_usage(message),
+            usage=usage,
             request_id=getattr(message, "_request_id", None),
+            max_tokens=allowance.max_tokens,
         )
         self.messages.append({"role": "assistant", "content": message.content})
         return message
+
+    def estimate_prompt(self, request: dict[str, Any]) -> int:
+        """An upper estimate of the next prompt: the last prompt and answer, plus what was added."""
+        if self.measured_prompt is None:
+            return estimate_tokens(len(json.dumps(request, default=str)))
+        return self.measured_prompt + estimate_tokens(self.unmeasured_chars)
 
     def run_tools(self, message: Message) -> list[dict[str, Any]]:
         results = []
@@ -165,10 +196,11 @@ class _Run:
                 self.refused_calls += 1
                 text = over_budget_text(block.id, self.limits.max_tool_calls)
                 results.append(_tool_result(block.id, text, is_error=True))
-                continue
-            outcome = self.run_tool(block.id, block.name, block.input)
-            text = tool_result_text(block.id, outcome)
-            results.append(_tool_result(block.id, text, is_error=not outcome.ok))
+            else:
+                outcome = self.run_tool(block.id, block.name, block.input)
+                text = tool_result_text(block.id, outcome)
+                results.append(_tool_result(block.id, text, is_error=not outcome.ok))
+            self.unmeasured_chars += len(text)
         return results
 
     def run_tool(self, tool_call_id: str, name: str, arguments: object) -> ToolOutcome:
@@ -211,9 +243,10 @@ class _Run:
         if self.budget_problem():
             return None
         self.messages.append({"role": "user", "content": feedback})
+        self.unmeasured_chars += len(feedback)
         try:
             message = self.call_model(allow_tools=False)
-        except anthropic.AnthropicError:
+        except (BudgetSpentError, anthropic.AnthropicError):
             return None
         return None if message.stop_reason == "refusal" else _text(message)
 
@@ -254,6 +287,10 @@ class _Run:
             trace_path=self.trace.path,
             note=note,
         )
+
+
+class BudgetSpentError(Exception):
+    """Not enough token or cost budget left for the next model call's worst case."""
 
 
 def _text(message: Message) -> str:
