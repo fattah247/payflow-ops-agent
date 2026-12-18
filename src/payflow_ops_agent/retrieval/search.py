@@ -22,6 +22,15 @@ class Passage:
     score: float
 
 
+class Searcher(Protocol):
+    """What search_runbooks needs: the commit it searches, and the search itself."""
+
+    @property
+    def commit(self) -> str: ...
+
+    def search(self, query: str, k: int) -> list[Passage]: ...
+
+
 class RunbookSearcher:
     def __init__(self, embedder: Embedder, store: SearchStore, commit: str) -> None:
         self.embedder = embedder

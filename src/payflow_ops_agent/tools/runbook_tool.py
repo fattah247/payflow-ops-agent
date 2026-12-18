@@ -3,7 +3,7 @@
 from pydantic import Field
 
 from payflow_ops_agent.retrieval.embedder import RetrievalNotInstalledError
-from payflow_ops_agent.retrieval.search import RunbookSearcher
+from payflow_ops_agent.retrieval.search import Searcher
 from payflow_ops_agent.retrieval.store import StoreUnavailableError
 from payflow_ops_agent.tools.base import Tool, ToolInput, ToolOutput, ToolUnavailableError
 from payflow_ops_agent.tools.payflow_api import PayFlowApi
@@ -45,7 +45,7 @@ class RunbookResults(ToolOutput):
         return f"{len(self.passages)} passage(s) at PayFlow {self.commit}; top: {top.summary()}"
 
 
-def search_runbooks_tool(searcher: RunbookSearcher) -> Tool[SearchInput, RunbookResults]:
+def search_runbooks_tool(searcher: Searcher) -> Tool[SearchInput, RunbookResults]:
     def handler(api: PayFlowApi, args: SearchInput) -> RunbookResults:
         try:
             passages = searcher.search(args.query, args.k)

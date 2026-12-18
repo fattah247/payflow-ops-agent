@@ -9,7 +9,8 @@ from pydantic import BaseModel, ConfigDict
 
 from payflow_ops_agent.agent import RunResult
 from payflow_ops_agent.agent.budget import total_tokens
-from payflow_ops_agent.evals.golden import Expectation
+from payflow_ops_agent.evals.golden import SEARCH_RUNBOOKS, Expectation
+from payflow_ops_agent.retrieval.search import Passage
 from payflow_ops_agent.tracing.events import ModelCall, ToolCall, TraceEvent
 
 # A call refused before it ran, or whose own backend was down, does not count as using the tool.
@@ -50,6 +51,8 @@ class RunScore(_Score):
     cost_usd: float | None = None
     latency_ms: float = 0.0
     prompt_estimates: list[PromptEstimate] = []
+    runbook_citation_expected: bool = False
+    runbook_cited: bool = False
 
 
 def score_run(
@@ -59,6 +62,7 @@ def score_run(
     result: RunResult,
     events: Sequence[TraceEvent],
     latency_ms: float,
+    runbook_results: Sequence[Sequence[Passage]] = (),
 ) -> RunScore:
     tool_events = [event for event in events if isinstance(event, ToolCall)]
     ran = {event.tool for event in tool_events if event.error_kind not in NOT_RUN}
@@ -96,6 +100,29 @@ def score_run(
         cost_usd=result.cost_usd,
         latency_ms=latency_ms,
         prompt_estimates=_prompt_estimates(events),
+        runbook_citation_expected=expect.runbook_citation is not None,
+        runbook_cited=_runbook_cited(expect, result, tool_events, runbook_results),
+    )
+
+
+def _runbook_cited(
+    expect: Expectation,
+    result: RunResult,
+    tool_events: Sequence[ToolCall],
+    runbook_results: Sequence[Sequence[Passage]],
+) -> bool:
+    """Whether the diagnosis cites a search_runbooks call that returned an expected passage."""
+    citation = expect.runbook_citation
+    if citation is None:
+        return False
+    # Successful searches, in call order, line up with the results the searcher served.
+    searches = [e for e in tool_events if e.tool == SEARCH_RUNBOOKS and e.ok]
+    passages_by_call = dict(zip((e.tool_call_id for e in searches), runbook_results, strict=False))
+    cited_calls = {item.tool_call_id for item in result.diagnosis.evidence}
+    return any(
+        citation.matches(passage.path, passage.heading_path)
+        for call in cited_calls
+        for passage in passages_by_call.get(call, ())
     )
 
 
@@ -167,6 +194,9 @@ class Summary(_Score):
     avg_cost_usd: float | None
     prompt_estimate_calls: int
     prompt_underestimates: int
+    # Over runs whose scenario names a runbook passage; None when no run does.
+    runbook_citation_rate: float | None = None
+    runbook_citation_per_class: dict[str, ClassAccuracy] = {}
 
 
 class EvalReport(_Score):
@@ -185,6 +215,7 @@ def summarize(runs: Sequence[RunScore]) -> Summary:
     costs = [run.cost_usd for run in scored]
     known_costs = [cost for cost in costs if cost is not None]
     estimates = [pair for run in scored for pair in run.prompt_estimates]
+    citing = [run for run in runs if run.runbook_citation_expected]
     total_cost = sum(known_costs) if len(known_costs) == len(costs) and costs else None
     return Summary(
         runs=len(runs),
@@ -204,6 +235,14 @@ def summarize(runs: Sequence[RunScore]) -> Summary:
         avg_cost_usd=None if total_cost is None else total_cost / len(scored),
         prompt_estimate_calls=len(estimates),
         prompt_underestimates=sum(pair.actual > pair.estimate for pair in estimates),
+        runbook_citation_rate=_rate(r.runbook_cited for r in citing) if citing else None,
+        runbook_citation_per_class={
+            name: ClassAccuracy(
+                cases=sum(r.expected == name for r in citing),
+                correct=sum(r.expected == name and r.runbook_cited for r in citing),
+            )
+            for name in sorted({r.expected for r in citing})
+        },
     )
 
 

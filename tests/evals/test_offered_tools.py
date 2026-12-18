@@ -18,6 +18,7 @@ from payflow_ops_agent.settings import Settings
 from payflow_ops_agent.tools.payflow_api import PayFlowApi
 from payflow_ops_agent.tools.read_tools import READ_TOOLS
 from payflow_ops_agent.tools.registry import ToolBox
+from payflow_ops_agent.tools.runbook_tool import search_runbooks_tool
 
 from ..tools.fake_payflow import scenario
 from .scripted_runs import (
@@ -25,6 +26,7 @@ from .scripted_runs import (
     RecordedPayFlow,
     load_cassette,
     record_test_cassettes,
+    runbook_searcher,
     scripted_model,
 )
 
@@ -46,7 +48,10 @@ def test_replay_fails_loudly_without_search_runbooks(
     cassettes = tmp_path / "recordings"
     golden = record_test_cassettes(monkeypatch, cassettes, tmp_path / "rec")
     run = planned_runs(golden)[0]
-    score = replay_run(needing_search(run), load_cassette(cassettes, run), tmp_path / "replay")
+    recorded_without_search = load_cassette(cassettes, run).model_copy(
+        update={"runbook_commit": None, "runbook_searches": []}
+    )
+    score = replay_run(needing_search(run), recorded_without_search, tmp_path / "replay")
     assert score.status == "replay_error"
     assert score.error == "this run doesn't offer search_runbooks, which it needs"
 
@@ -75,7 +80,7 @@ def test_recording_refuses_before_any_call(monkeypatch: pytest.MonkeyPatch, tmp_
 def test_propose_reversal_counts_as_offered_only_when_allowed(api: PayFlowApi) -> None:
     golden = load_golden(GOLDEN)
     [on, off] = [r for r in planned_runs(golden) if r.scenario.id == "dev-unknown-outcome"]
-    tools = ToolBox(api, READ_TOOLS)
+    tools = ToolBox(api, [*READ_TOOLS, search_runbooks_tool(runbook_searcher())])
     check_offered(on.scenario.expectation_for(True), tools, allow_proposals=True)
     check_offered(off.scenario.expectation_for(False), tools, allow_proposals=False)
     with pytest.raises(ToolNotOfferedError, match="propose_reversal"):

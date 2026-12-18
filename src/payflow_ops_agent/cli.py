@@ -1,7 +1,6 @@
 """The `ops-agent` command line."""
 
 import argparse
-import importlib.util
 import json
 import sys
 import tempfile
@@ -33,7 +32,8 @@ from payflow_ops_agent.retrieval.embedder import (
     SentenceTransformerEmbedder,
 )
 from payflow_ops_agent.retrieval.indexer import index_runbooks
-from payflow_ops_agent.retrieval.search import RunbookSearcher
+from payflow_ops_agent.retrieval.setup import retrieval_installed as setup_retrieval_installed
+from payflow_ops_agent.retrieval.setup import searcher_from_settings
 from payflow_ops_agent.retrieval.store import RunbookStore, StoreUnavailableError
 from payflow_ops_agent.settings import MissingSettingError, Settings
 from payflow_ops_agent.tools.base import Tool
@@ -135,18 +135,14 @@ def build_agent(settings: Settings, *, allow_proposals: bool) -> Agent:
 
 def runbook_tools(settings: Settings) -> list[Tool[Any, Any]]:
     """search_runbooks, when a runbook database is set and the retrieval extra is installed."""
-    if settings.runbook_database_url is None or not retrieval_installed():
-        return []
-    searcher = RunbookSearcher(
-        build_embedder(settings),
-        RunbookStore(settings.require_runbook_database_url()),
-        settings.payflow_docs_commit,
+    searcher = searcher_from_settings(
+        settings, embedder=build_embedder, installed=lambda: retrieval_installed()
     )
-    return [search_runbooks_tool(searcher)]
+    return [] if searcher is None else [search_runbooks_tool(searcher)]
 
 
 def retrieval_installed() -> bool:
-    return importlib.util.find_spec("sentence_transformers") is not None
+    return setup_retrieval_installed()
 
 
 def _diagnose(args: argparse.Namespace) -> int:
