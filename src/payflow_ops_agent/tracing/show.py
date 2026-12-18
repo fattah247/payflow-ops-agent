@@ -8,6 +8,8 @@ from payflow_ops_agent.tracing.events import (
     ModelCall,
     RunFinished,
     RunStarted,
+    SessionFinished,
+    SessionStarted,
     ToolCall,
     TraceEvent,
     Usage,
@@ -67,6 +69,17 @@ def _line(event: TraceEvent) -> str:
                 f"finished {event.outcome} · {event.tool_calls} tool calls"
                 f" · {event.model_calls} model calls · {_tokens(event.usage)}"
                 f" · {_cost(event.cost_usd)} · {_ms(event.latency_ms)}{note}"
+            )
+        case SessionStarted():
+            proposals = "on" if event.allow_proposals else "off"
+            return (
+                f"mcp session {event.run_id} · proposals {proposals}"
+                f" · limit {event.max_tool_calls} tool calls · tools: {', '.join(event.tools)}"
+            )
+        case SessionFinished():
+            over = f" ({event.over_limit} over the limit, not run)" if event.over_limit else ""
+            return (
+                f"session finished · {event.tool_calls} tool calls{over} · {_ms(event.latency_ms)}"
             )
 
 

@@ -13,9 +13,12 @@ import pytest
 from payflow_ops_agent.evals.cassette import Cassette
 from payflow_ops_agent.evals.golden import GoldenSet, load_golden
 from payflow_ops_agent.evals.runner import PlannedRun, planned_runs, record_run
+from payflow_ops_agent.retrieval.chunker import chunk_markdown
+from payflow_ops_agent.retrieval.search import RunbookSearcher, Searcher
 from payflow_ops_agent.settings import Settings
 
 from ..agent.scripted_model import ScriptedModel, answer, calls, tool_use
+from ..retrieval.fakes import FakeEmbedder, MemoryStore
 from ..tools.fake_payflow import RECORDED, recorded, scenario
 
 REPO = Path(__file__).parent.parent.parent
@@ -33,6 +36,26 @@ SCRIPT: dict[str, tuple[str, str | None]] = {
     "dev-stuck-outbox": ("dev_stuck_outbox", "get_outbox_events"),
 }
 ACCEPTED = recorded("agent", "reversal_request_accepted")["response"]["body"]
+
+# Test-only runbook sections under PayFlow's real runbook headings (75067db), so the scripted
+# model's searches return passages the golden set's runbook_citation entries can match.
+RUNBOOK_HEADINGS = (
+    "PayflowLedgerInvariantViolated (page)",
+    "PayflowProviderCallsBacklogAging (page)",
+    "PayflowReconciliationBreaksOverdue (page)",
+    "PayflowReviewQueueAging (ticket)",
+    "PayflowApprovalWaiting (ticket)",
+    "PayflowMerchantWebhooksFailing (ticket)",
+)
+DOCS_COMMIT = "75067dbc4dc1000000000000000000000000test"
+
+
+def runbook_searcher(headings: tuple[str, ...] = RUNBOOK_HEADINGS) -> RunbookSearcher:
+    markdown = "# Runbook\n\n" + "".join(f"## {h}\n\nDo. Test step for {h}.\n\n" for h in headings)
+    chunks = chunk_markdown(markdown, path="docs/runbook.md", commit=DOCS_COMMIT)
+    embedder, store = FakeEmbedder(), MemoryStore()
+    store.replace_commit(DOCS_COMMIT, chunks, embedder.embed([c.embedding_input() for c in chunks]))
+    return RunbookSearcher(embedder, store, DOCS_COMMIT[:7])
 
 
 class RecordedPayFlow:
@@ -74,6 +97,10 @@ def scripted_model(
     if second is not None:
         steps.append(calls(tool_use("toolu_2", second, transaction_id=payment)))
         cited = ["toolu_2"]
+    if expect.runbook_citation is not None:
+        query = expect.runbook_citation.any_of[0].partition("#")[2]
+        steps.append(calls(tool_use("toolu_4", "search_runbooks", query=query, k=8)))
+        cited.append("toolu_4")
     proposal_id = None
     if expect.proposal == "required":
         reason = "The provider contradicted the capture; reverse the payment."
@@ -103,6 +130,7 @@ def record_test_cassettes(
     trace_dir: Path,
     *,
     wrong: dict[str, str] | None = None,
+    searcher: Searcher | None = None,
 ) -> GoldenSet:
     """Record every planned run of the golden set; `wrong` maps a scenario to a bad class."""
     monkeypatch.setenv("ANTHROPIC_MODEL", "claude-opus-5-5")
@@ -114,7 +142,16 @@ def record_test_cassettes(
         payment: str = scenario(folder)["paymentIntentId"]
         model = scripted_model(run, payment, classification=(wrong or {}).get(run.scenario.id))
         transport = httpx.MockTransport(RecordedPayFlow(folder, payment))
-        record_run(run, golden, settings, cassettes, trace_dir, model=model, transport=transport)
+        record_run(
+            run,
+            golden,
+            settings,
+            cassettes,
+            trace_dir,
+            model=model,
+            transport=transport,
+            searcher=searcher or runbook_searcher(),
+        )
     return golden
 
 

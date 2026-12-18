@@ -82,6 +82,10 @@ class ToolBox:
     def definitions(self) -> list[dict[str, Any]]:
         return [tool.definition() for tool in self._tools.values()]
 
+    def writes(self, name: str) -> bool:
+        tool = self._tools.get(name)
+        return tool is not None and tool.writes
+
     def run(self, name: str, arguments: Mapping[str, object]) -> ToolOutcome:
         tool = self._tools.get(name)
         if tool is None:

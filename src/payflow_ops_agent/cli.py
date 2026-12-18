@@ -1,7 +1,6 @@
 """The `ops-agent` command line."""
 
 import argparse
-import importlib.util
 import ipaddress
 import json
 import sys
@@ -27,6 +26,8 @@ from payflow_ops_agent.evals.runner import (
     record_run,
     replay_all,
 )
+from payflow_ops_agent.mcp.server import serve_stdio
+from payflow_ops_agent.mcp.session import McpSession, new_session_id, session_toolbox
 from payflow_ops_agent.payflow_client import PayFlowClient
 from payflow_ops_agent.retrieval.corpus import CorpusError
 from payflow_ops_agent.retrieval.embedder import (
@@ -35,7 +36,8 @@ from payflow_ops_agent.retrieval.embedder import (
     SentenceTransformerEmbedder,
 )
 from payflow_ops_agent.retrieval.indexer import index_runbooks
-from payflow_ops_agent.retrieval.search import RunbookSearcher
+from payflow_ops_agent.retrieval.setup import retrieval_installed as setup_retrieval_installed
+from payflow_ops_agent.retrieval.setup import searcher_from_settings
 from payflow_ops_agent.retrieval.store import RunbookStore, StoreUnavailableError
 from payflow_ops_agent.settings import MissingSettingError, Settings
 from payflow_ops_agent.tools.base import Tool
@@ -43,7 +45,7 @@ from payflow_ops_agent.tools.payflow_api import PayFlowApi
 from payflow_ops_agent.tools.read_tools import READ_TOOLS
 from payflow_ops_agent.tools.registry import ToolBox
 from payflow_ops_agent.tools.runbook_tool import search_runbooks_tool
-from payflow_ops_agent.tracing import read_trace, render_trace
+from payflow_ops_agent.tracing import TraceRecorder, read_trace, render_trace
 from payflow_ops_agent.tracing.show import printable
 
 EXIT_DIAGNOSED = 0
@@ -112,6 +114,24 @@ def build_parser() -> argparse.ArgumentParser:
     serve.add_argument("--port", type=int, help="Port (default OPS_AGENT_API_PORT, 8000).")
     serve.set_defaults(handler=_serve)
 
+    mcp = commands.add_parser(
+        "mcp",
+        help="Serve the agent's tools to an MCP client, such as Claude Desktop, over stdio.",
+        description="Exit status: 0 when the client disconnects, 2 setup error.",
+    )
+    mcp.add_argument(
+        "--allow-proposals",
+        action="store_true",
+        help="Also list propose_reversal, at most once per payment per session. A different"
+        " operator still approves or rejects each proposal in PayFlow; nothing moves money.",
+    )
+    mcp.add_argument(
+        "--max-tool-calls",
+        type=int,
+        help="Tool calls one session may make (default MCP_MAX_TOOL_CALLS, 50).",
+    )
+    mcp.set_defaults(handler=_mcp)
+
     trace = commands.add_parser("trace", help="Read run traces.")
     trace_commands = trace.add_subparsers(dest="trace_command", metavar="command", required=True)
     show = trace_commands.add_parser("show", help="Print a trace file for a person to read.")
@@ -146,18 +166,14 @@ def build_agent(settings: Settings, *, allow_proposals: bool) -> Agent:
 
 def runbook_tools(settings: Settings) -> list[Tool[Any, Any]]:
     """search_runbooks, when a runbook database is set and the retrieval extra is installed."""
-    if settings.runbook_database_url is None or not retrieval_installed():
-        return []
-    searcher = RunbookSearcher(
-        build_embedder(settings),
-        RunbookStore(settings.require_runbook_database_url()),
-        settings.payflow_docs_commit,
+    searcher = searcher_from_settings(
+        settings, embedder=build_embedder, installed=lambda: retrieval_installed()
     )
-    return [search_runbooks_tool(searcher)]
+    return [] if searcher is None else [search_runbooks_tool(searcher)]
 
 
 def retrieval_installed() -> bool:
-    return importlib.util.find_spec("sentence_transformers") is not None
+    return setup_retrieval_installed()
 
 
 def _diagnose(args: argparse.Namespace) -> int:
@@ -375,6 +391,38 @@ def _is_loopback(host: str) -> bool:
         return ipaddress.ip_address(host).is_loopback
     except ValueError:
         return False
+
+
+def _mcp(args: argparse.Namespace) -> int:
+    try:
+        settings = Settings()
+        api = PayFlowApi(PayFlowClient.from_settings(settings))
+        read_tools = [*READ_TOOLS, *runbook_tools(settings)]
+    except (MissingSettingError, ValueError) as exc:
+        return _usage_error(str(exc))
+    limit = settings.mcp_max_tool_calls if args.max_tool_calls is None else args.max_tool_calls
+    if limit < 1:
+        return _usage_error("--max-tool-calls must be at least 1")
+    trace_dir = settings.trace_dir / "mcp"
+    problem = _trace_dir_problem(trace_dir)
+    if problem:
+        return _usage_error(problem)
+    session_id = new_session_id()
+    toolbox = session_toolbox(api, session_id, read_tools, allow_proposals=args.allow_proposals)
+    # stdout carries the MCP protocol: everything for people goes to stderr.
+    if args.allow_proposals:
+        print(
+            "ops-agent mcp: proposals allowed; the client's model may ask PayFlow for a reversal,"
+            " which still needs a different operator's approval in PayFlow.",
+            file=sys.stderr,
+        )
+    with (
+        TraceRecorder(trace_dir, run_id=session_id) as trace,
+        McpSession(toolbox, trace, max_tool_calls=limit) as session,
+    ):
+        print(f"ops-agent mcp: session {session_id}, trace {trace.path}", file=sys.stderr)
+        serve_stdio(session)
+    return 0
 
 
 def _trace_show(args: argparse.Namespace) -> int:

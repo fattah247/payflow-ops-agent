@@ -37,6 +37,9 @@ class Settings(BaseSettings):
     ops_agent_api_host: str = "127.0.0.1"
     ops_agent_api_port: int = Field(default=8000, ge=1, le=65535)
 
+    # `ops-agent mcp`: the client's model drives the session, so it gets its own call limit.
+    mcp_max_tool_calls: int = Field(default=50, ge=1, le=1000)
+
     # Runbook retrieval: PayFlow's docs at a pinned commit, embedded locally, stored in the
     # agent's own pgvector database.
     payflow_docs_dir: Path | None = None

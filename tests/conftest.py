@@ -26,6 +26,7 @@ def clean_environment(monkeypatch: pytest.MonkeyPatch) -> None:
                 "TRACE_DIR",
                 "RUNBOOK_",
                 "EMBEDDING_",
+                "MCP_",
                 "OPS_AGENT_",
             )
         ):
