@@ -70,9 +70,13 @@ docker compose --profile payflow up -d --build
 ```
 
 `--profile scenarios` starts PayFlow with its `dev-scenarios` profile instead, which seeds the
-seven ops-agent scenarios into a fresh database (`docker compose down -v` empties it). Every
-host port binds to 127.0.0.1 and can be changed in `.env`. The agent image runs as a non-root
-user and leaves out the `retrieval` extra unless built with `WITH_RETRIEVAL=1`.
+seven ops-agent scenarios into a fresh database: the evals' `dev` world. `--profile seeded`
+starts the `seeded` world, PayFlow's default profile with its background workers off, for
+`evals/seed/seed_payflow.py` to fill ([evals/README.md](evals/README.md)). Each profile has its
+own database volume and they share host ports, so run one at a time. `docker compose down`
+keeps the data; `down -v` deletes every world's database and the runbook index. Every host port
+binds to 127.0.0.1 and can be changed in `.env`. The agent image runs as a non-root user and
+leaves out the `retrieval` extra unless built with `WITH_RETRIEVAL=1`.
 
 ## Guardrails
 

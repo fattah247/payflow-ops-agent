@@ -25,14 +25,26 @@ ledger invariants for everyone.
 
 ## Seeding them
 
-Each world on its own empty database, with the keys in `.env` (names in the script):
+Each world on its own empty database, with the keys in `.env` (names in the script). The
+repository's compose file starts both, each with its own database volume, on the same host ports,
+so one at a time:
 
 ```bash
-# PayFlow with SPRING_PROFILES_ACTIVE=dev-scenarios
+# dev: PayFlow with SPRING_PROFILES_ACTIVE=dev-scenarios
+docker compose --profile scenarios up -d --build --wait
 PAYFLOW_COMMIT=<payflow sha> python3 evals/seed/seed_payflow.py dev
-# PayFlow with its default profile and PAYFLOW_WORKERS_ENABLED=false
+docker compose --profile scenarios down
+
+# seeded: PayFlow's default profile with PAYFLOW_WORKERS_ENABLED=false
+docker compose --profile seeded up -d --build --wait
 PAYFLOW_COMMIT=<payflow sha> python3 evals/seed/seed_payflow.py seeded
+docker compose --profile seeded down
 ```
+
+`down` keeps each world's data for recording later. To start one world again from an empty
+database, remove only its volume: `docker volume rm payflow-ops-stack_payflow-dev-data` or
+`payflow-ops-stack_payflow-seeded-data`. `down -v` removes every world's database and the
+runbook index, whatever `--profile` says.
 
 `dev` only reads; `seeded` refuses a database that holds PayFlow's dev scenarios or was seeded
 before. Each run replaces its own world's rows in `scenarios.json`: every case's lookup, expected
@@ -42,7 +54,8 @@ merchant and reference, never by id.
 ## Recording live runs per world
 
 Recording is a paid live run and needs the owner's OK. Run the worlds in turn, each against its
-own PayFlow: start that world's PayFlow, point `PAYFLOW_BASE_URL` at it, and record its cases.
+own PayFlow: start that world's PayFlow (`--profile scenarios` for `dev`, `--profile seeded`
+for `seeded`), point `PAYFLOW_BASE_URL` at it, and record its cases.
 
 ```bash
 world=dev   # then again with world=seeded, against the seeded PayFlow
