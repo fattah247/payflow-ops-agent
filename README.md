@@ -31,6 +31,24 @@ latency, tokens and estimated cost. To read one:
 uv run ops-agent trace show traces/<run-id>.jsonl
 ```
 
+## HTTP API
+
+`ops-agent serve` runs the same diagnosis behind `POST /diagnoses`. It won't start without
+`OPS_AGENT_API_KEY` (at least 16 characters), and it listens on 127.0.0.1:8000 unless
+`OPS_AGENT_API_HOST` and `OPS_AGENT_API_PORT` say otherwise.
+
+```bash
+curl -s localhost:8000/diagnoses -H "X-API-Key: $OPS_AGENT_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"transaction_id": "<payment-intent-id>", "task": "it looks stuck"}'
+```
+
+The response holds the diagnosis, a `trace_id` (the run's file in `traces/`) and the run's
+outcome, tool and model calls, tokens and cost. A wrong or missing key gets 401, and a request
+that isn't a payment id gets 422. `"allow_proposals": true` works only when the server runs with
+`OPS_AGENT_API_ALLOW_PROPOSALS=true`; otherwise it gets 403. Each request is one run with the same
+per-run limits as the CLI. `GET /healthz` needs no key.
+
 ## MCP server
 
 `ops-agent mcp` serves the same tools to an MCP client such as Claude Desktop over stdio. It
