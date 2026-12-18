@@ -1,0 +1,24 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/ledger/invariants",
+    "query": {},
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "7409525d-62ac-4b2a-ae9a-176792e13fb6"
+    },
+    "body": {
+      "checkedAt": "2026-12-18T09:09:19.525464504Z",
+      "journalsChecked": 19,
+      "merchantBalancesChecked": 5,
+      "violations": [],
+      "healthy": true
+    }
+  }
+}

@@ -14,23 +14,23 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "link": "<http://localhost:8080/api/review-cases?status=UNRESOLVED&limit=1&after=MTc5NzU4NDU1OS4xNjA4MzIwMDAuNTczMDJiOGQtZjlmZC00YWMwLTkzNzUtZTNkZGMzNDIzNjBl>; rel=\"next\"",
-      "x-next-after": "MTc5NzU4NDU1OS4xNjA4MzIwMDAuNTczMDJiOGQtZjlmZC00YWMwLTkzNzUtZTNkZGMzNDIzNjBl",
-      "x-request-id": "4c65bafd-3aca-45d2-9120-6c4243218ccd"
+      "link": "<http://localhost:8080/api/review-cases?status=UNRESOLVED&limit=1&after=MTc5NzU4NDkxMS45MDEzODAwMDAuZmFiOGJmOGEtMWE5Ny00YTUxLTgxMWYtMGFhNDQ2OGIwMzFk>; rel=\"next\"",
+      "x-next-after": "MTc5NzU4NDkxMS45MDEzODAwMDAuZmFiOGJmOGEtMWE5Ny00YTUxLTgxMWYtMGFhNDQ2OGIwMzFk",
+      "x-request-id": "9df38d5d-2e12-4413-af78-5d1ba8f4c0a6"
     },
     "body": [
       {
-        "id": "57302b8d-f9fd-4ac0-9375-e3ddc342360e",
+        "id": "fab8bf8a-1a97-4a51-811f-0aa4468b031d",
         "reason": "INVALID_STATE_TRANSITION",
         "status": "OPEN",
         "referenceType": "PAYMENT_INTENT",
-        "referenceId": "23a3f66b-de00-4ebb-a5f2-a1e4970a1fb2",
-        "paymentIntentId": "23a3f66b-de00-4ebb-a5f2-a1e4970a1fb2",
+        "referenceId": "1ab44e2d-01ce-42e6-b1da-5dd7550bdc28",
+        "paymentIntentId": "1ab44e2d-01ce-42e6-b1da-5dd7550bdc28",
         "paymentState": "MANUAL_REVIEW",
         "details": "Provider status REVERSAL_REQUIRED contradicts the payment: Only an authorized or successful payment can require reversal. Current state: SETTLED Payment held in MANUAL_REVIEW.",
         "createdBy": "provider",
-        "createdAt": "2026-12-18T09:02:39.160832Z",
-        "dueAt": "2026-12-18T13:02:39.160832Z",
+        "createdAt": "2026-12-18T09:08:31.901380Z",
+        "dueAt": "2026-12-18T13:08:31.901380Z",
         "overdue": false,
         "allowedActions": [
           "RELEASE_PAYMENT",

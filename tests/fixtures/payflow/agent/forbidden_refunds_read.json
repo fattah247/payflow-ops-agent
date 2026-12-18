@@ -1,0 +1,26 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/refunds/payment-intents/9f5c7af2-a5fb-412c-93f4-de9b4d8e9c22",
+    "query": {},
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "de0a853f-ab5c-446e-876d-423362ca8ad1"
+    },
+    "body": {
+      "timestamp": "2026-12-18T09:09:19.594752921Z",
+      "status": 403,
+      "error": "Forbidden",
+      "code": "FORBIDDEN",
+      "message": "This API key may not call this endpoint.",
+      "retryable": false,
+      "requestId": "de0a853f-ab5c-446e-876d-423362ca8ad1"
+    }
+  }
+}

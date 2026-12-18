@@ -1,0 +1,47 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/payment-intents/9f5c7af2-a5fb-412c-93f4-de9b4d8e9c22/reversal-requests",
+    "query": {},
+    "caller": "agent",
+    "headers": {
+      "Idempotency-Key": "agent-reversal-6536a12a-1497-4326-adca-790fafdc457b"
+    },
+    "body": {
+      "note": "Chargeback after payout; the provider asks for the money back."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "content-type": "application/json",
+      "idempotent-replayed": "true",
+      "x-request-id": "ca0e3c22-1793-4210-b212-1d7093c68fe8"
+    },
+    "body": {
+      "id": "6cebf05d-3b9a-4483-ac47-dad46cb10121",
+      "reason": "INVALID_STATE_TRANSITION",
+      "status": "AWAITING_APPROVAL",
+      "referenceType": "PAYMENT_INTENT",
+      "referenceId": "9f5c7af2-a5fb-412c-93f4-de9b4d8e9c22",
+      "paymentIntentId": "9f5c7af2-a5fb-412c-93f4-de9b4d8e9c22",
+      "paymentState": "MANUAL_REVIEW",
+      "details": "Provider status REVERSAL_REQUIRED contradicts the payment: Only an authorized or successful payment can require reversal. Current state: SETTLED Payment held in MANUAL_REVIEW.",
+      "createdBy": "provider",
+      "createdAt": "2026-12-18T09:08:35.583771Z",
+      "dueAt": "2026-12-18T10:09:19.617327754Z",
+      "overdue": false,
+      "allowedActions": [],
+      "approvalRequiredFor": [],
+      "proposedAction": "REQUIRE_REVERSAL",
+      "proposedBy": "agent:ops-agent",
+      "proposedAt": "2026-12-18T09:09:19.617327754Z",
+      "proposalNote": "Chargeback after payout; the provider asks for the money back.",
+      "resolvedBy": null,
+      "approvedBy": null,
+      "resolvedAt": null,
+      "resolutionAction": null,
+      "resolutionNote": null
+    }
+  }
+}

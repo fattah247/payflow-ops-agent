@@ -1,7 +1,7 @@
 {
   "request": {
     "method": "POST",
-    "path": "/api/review-cases/aec0d63e-dbe5-46c8-9ed4-3356c9d55711/approve",
+    "path": "/api/review-cases/c7b19d70-f579-48f6-b732-db9bb5d695ea/approve",
     "query": {},
     "caller": "operator",
     "headers": {},
@@ -13,16 +13,16 @@
     "status": 403,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "7b2680d9-70c2-4994-96f3-9badf7c89d9c"
+      "x-request-id": "ea19091e-78ab-4128-85ce-9f53c3466e62"
     },
     "body": {
-      "timestamp": "2026-12-18T09:03:22.753561964Z",
+      "timestamp": "2026-12-18T09:09:19.439291004Z",
       "status": 403,
       "error": "Forbidden",
       "code": "FOUR_EYES_REQUIRED",
       "message": "A different operator must approve REQUIRE_REVERSAL proposed by operator:ops-ana.",
       "retryable": false,
-      "requestId": "7b2680d9-70c2-4994-96f3-9badf7c89d9c"
+      "requestId": "ea19091e-78ab-4128-85ce-9f53c3466e62"
     }
   }
 }

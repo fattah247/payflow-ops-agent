@@ -1,11 +1,11 @@
 {
   "request": {
     "method": "POST",
-    "path": "/api/review-cases/aec0d63e-dbe5-46c8-9ed4-3356c9d55711/resolve",
+    "path": "/api/review-cases/c7b19d70-f579-48f6-b732-db9bb5d695ea/resolve",
     "query": {},
     "caller": "operator",
     "headers": {
-      "Idempotency-Key": "propose-3c069458-f6e5-4417-ba2a-9008b76720c0"
+      "Idempotency-Key": "propose-b7e4d092-0992-40dd-a68f-9525ab31b7f7"
     },
     "body": {
       "action": "REQUIRE_REVERSAL",
@@ -16,16 +16,16 @@
     "status": 422,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "f79693a7-478b-432e-ad19-3773fe024ced"
+      "x-request-id": "d13dd265-91a7-4a33-8da9-6839780427b9"
     },
     "body": {
-      "timestamp": "2026-12-18T09:03:22.704460006Z",
+      "timestamp": "2026-12-18T09:09:19.426646671Z",
       "status": 422,
       "error": "Unprocessable Entity",
       "code": "RESOLUTION_ACTION_NOT_APPLICABLE",
       "message": "REQUIRE_REVERSAL proposed by operator:ops-ana is awaiting approval. Approve it or reject the proposal first.",
       "retryable": false,
-      "requestId": "f79693a7-478b-432e-ad19-3773fe024ced"
+      "requestId": "d13dd265-91a7-4a33-8da9-6839780427b9"
     }
   }
 }

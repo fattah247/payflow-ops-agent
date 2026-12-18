@@ -1,0 +1,30 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/payment-intents/9f5c7af2-a5fb-412c-93f4-de9b4d8e9c22/reversal-requests",
+    "query": {},
+    "caller": "agent",
+    "headers": {
+      "Idempotency-Key": "agent-reversal-8cf1037a-dc71-4620-b938-ad368759e273"
+    },
+    "body": {
+      "note": "Chargeback after payout; the provider asks for the money back."
+    }
+  },
+  "response": {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "1644b29c-07ef-4af7-9a37-4114c781f4eb"
+    },
+    "body": {
+      "timestamp": "2026-12-18T09:09:19.635570254Z",
+      "status": 409,
+      "error": "Conflict",
+      "code": "REVERSAL_ALREADY_PROPOSED",
+      "message": "A reversal of payment 9f5c7af2-a5fb-412c-93f4-de9b4d8e9c22 was already proposed by agent:ops-agent on review case 6cebf05d-3b9a-4483-ac47-dad46cb10121; an operator approves or rejects it.",
+      "retryable": false,
+      "requestId": "1644b29c-07ef-4af7-9a37-4114c781f4eb"
+    }
+  }
+}

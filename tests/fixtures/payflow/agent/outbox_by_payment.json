@@ -1,0 +1,20 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/outbox",
+    "query": {
+      "paymentIntentId": "9f5c7af2-a5fb-412c-93f4-de9b4d8e9c22"
+    },
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "56b6bafb-a604-4cf3-a1ad-8ef16c394d43"
+    },
+    "body": []
+  }
+}

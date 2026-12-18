@@ -13,25 +13,25 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "6ff1078a-0ac0-4d64-98f3-10b0e1c47c8b"
+      "x-request-id": "532ed9e7-e8ec-42b1-9493-6e61c8b90200"
     },
     "body": [
       {
-        "id": "78f37165-13e7-4093-b657-0a1d6a0b83b6",
+        "id": "6dcd734a-a21f-4af7-80d2-f19a044c2a3b",
         "category": "UNMATCHED_CREDIT",
         "owner": "TREASURY",
         "status": "OPEN",
-        "subjectKey": "line:b6ab8110-8e2e-4090-bbc0-ad9448133071",
+        "subjectKey": "line:ed35282a-1354-4a69-8280-013521258476",
         "settlementBatchId": null,
-        "bankLineId": "b6ab8110-8e2e-4090-bbc0-ad9448133071",
+        "bankLineId": "ed35282a-1354-4a69-8280-013521258476",
         "statementId": "STMT-IDR-20261219-2",
         "currency": "IDR",
         "amount": 174475.00,
         "suspenseAmount": 174475.00,
-        "detail": "Credit of 174475.00 IDR carries reference PFB2FDF542B925842D4B0A274C47A532B5E, which matches no payout. Bank line BNK9E48B0B9F5814CD3B13A in statement STMT-IDR-20261219-2.",
-        "openedAt": "2026-12-18T09:02:37.857669Z",
-        "dueAt": "2026-12-20T09:02:37.857669Z",
-        "ageSeconds": 44,
+        "detail": "Credit of 174475.00 IDR carries reference PFB64FE38D9E3684703A98FFAAC52775F6E, which matches no payout. Bank line BNK46A0DBF3E7AE421EB3AA in statement STMT-IDR-20261219-2.",
+        "openedAt": "2026-12-18T09:08:30.534304Z",
+        "dueAt": "2026-12-20T09:08:30.534304Z",
+        "ageSeconds": 48,
         "overdue": false,
         "resolvedAt": null,
         "resolvedBy": null,
