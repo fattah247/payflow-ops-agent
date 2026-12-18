@@ -38,6 +38,8 @@ class RunStarted(_Event):
     model: str
     allow_proposals: bool
     limits: dict[str, float]
+    # How the model was asked: max_tokens, thinking, effort. None means the model's default.
+    request: dict[str, JsonValue] = {}
 
 
 class ModelCall(_Event):

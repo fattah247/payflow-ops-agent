@@ -63,7 +63,13 @@ class TraceRecorder:
             self._file = None
 
     def run_started(
-        self, *, transaction_id: str, model: str, allow_proposals: bool, limits: Mapping[str, float]
+        self,
+        *,
+        transaction_id: str,
+        model: str,
+        allow_proposals: bool,
+        limits: Mapping[str, float],
+        request: Mapping[str, JsonValue] | None = None,
     ) -> None:
         self._write(
             RunStarted(
@@ -73,6 +79,7 @@ class TraceRecorder:
                 model=model,
                 allow_proposals=allow_proposals,
                 limits=dict(limits),
+                request=dict(request or {}),
             )
         )
 
