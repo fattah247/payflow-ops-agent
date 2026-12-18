@@ -46,3 +46,15 @@ def test_system_prompt_names_pending_with_error_as_unknown_outcome() -> None:
     prompt = system_prompt(8)
     assert "still PENDING with a lastError" in prompt
     assert "needsAction can be false" in prompt
+
+
+def test_system_prompt_separates_the_two_unknown_outcome_classes() -> None:
+    prompt = system_prompt(8)
+    unknown = prompt[
+        prompt.index("- provider_outcome_unknown:") : prompt.index("- unknown_outcome")
+    ]
+    assert "is not held" in unknown
+    assert "RETRY_PROVIDER_CALL" in unknown
+    assert "never a reversal" in unknown
+    reversal = prompt[prompt.index("- unknown_outcome_needs_reversal:") : prompt.index("- ledger")]
+    assert "held (MANUAL_REVIEW)" in reversal

@@ -15,6 +15,7 @@ REASON_MAX_LENGTH = 500
 class Classification(StrEnum):
     OUTBOX_STUCK = "outbox_stuck"
     WEBHOOK_DELIVERY_FAILING = "webhook_delivery_failing"
+    PROVIDER_OUTCOME_UNKNOWN = "provider_outcome_unknown"
     UNKNOWN_OUTCOME_NEEDS_REVERSAL = "unknown_outcome_needs_reversal"
     LEDGER_MISMATCH = "ledger_mismatch"
     STATEMENT_LINE_MISSING = "statement_line_missing"
