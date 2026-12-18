@@ -40,3 +40,9 @@ def test_limits_from_settings(monkeypatch: pytest.MonkeyPatch) -> None:
     limits = Limits.from_settings(Settings(_env_file=None))
     assert limits.max_tool_calls == 4
     assert limits.max_cost_usd == 0.25
+
+
+def test_system_prompt_names_pending_with_error_as_unknown_outcome() -> None:
+    prompt = system_prompt(8)
+    assert "still PENDING with a lastError" in prompt
+    assert "needsAction can be false" in prompt
