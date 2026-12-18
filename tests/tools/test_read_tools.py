@@ -94,20 +94,18 @@ class TestGetTransaction:
         assert error_kind(outcome) == "not_found"
         assert "PAYMENT_INTENT_NOT_FOUND" in outcome.summary()
 
-    def test_unexpected_shape_is_a_payflow_error(
-        self, payflow: FakePayFlow, toolbox: ToolBox
-    ) -> None:
+    def test_unexpected_shape_is_unavailable(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
         payflow.replay(recorded("open_review_case", "case_file"), body={"payment": {}})
         outcome = toolbox.run("get_transaction", {"transaction_id": payment("open_review_case")})
-        assert error_kind(outcome) == "payflow_error"
+        assert error_kind(outcome) == "unavailable"
         assert "unexpected response shape at payment" in outcome.summary()
 
-    def test_a_body_that_is_not_json_is_a_payflow_error(
+    def test_a_body_that_is_not_json_is_unavailable(
         self, payflow: FakePayFlow, toolbox: ToolBox
     ) -> None:
         payflow.replay(recorded("open_review_case", "case_file"), body="<html>")
         outcome = toolbox.run("get_transaction", {"transaction_id": payment("open_review_case")})
-        assert error_kind(outcome) == "payflow_error"
+        assert error_kind(outcome) == "unavailable"
 
 
 class TestGetLedgerEntries:
