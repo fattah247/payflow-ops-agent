@@ -254,12 +254,34 @@ class BatchBreak(PayFlowModel):
     category: str
     owner: str
     status: str
+    bank_line_id: str | None = None
+    statement_id: str | None = None
     amount: Decimal | None = None
     suspense_amount: Decimal | None = None
     detail: str
     opened_at: datetime
     due_at: datetime | None = None
     open: bool
+
+
+class Break(PayFlowModel):
+    """One reconciliation break as /api/reconciliation/breaks lists it."""
+
+    id: str
+    category: str
+    owner: str
+    status: str
+    settlement_batch_id: str | None = None
+    bank_line_id: str | None = None
+    statement_id: str | None = None
+    currency: str | None = None
+    amount: Decimal | None = None
+    suspense_amount: Decimal | None = None
+    detail: str
+    opened_at: datetime
+    due_at: datetime | None = None
+    overdue: bool = False
+    allowed_actions: list[str] = []
 
 
 class BatchCertainty(PayFlowModel):
