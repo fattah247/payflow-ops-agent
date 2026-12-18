@@ -23,6 +23,14 @@ from payflow_ops_agent.evals.runner import (
     replay_all,
 )
 from payflow_ops_agent.payflow_client import PayFlowClient
+from payflow_ops_agent.retrieval.corpus import CorpusError
+from payflow_ops_agent.retrieval.embedder import (
+    Embedder,
+    RetrievalNotInstalledError,
+    SentenceTransformerEmbedder,
+)
+from payflow_ops_agent.retrieval.indexer import index_runbooks
+from payflow_ops_agent.retrieval.store import RunbookStore, StoreUnavailableError
 from payflow_ops_agent.settings import MissingSettingError, Settings
 from payflow_ops_agent.tools.payflow_api import PayFlowApi
 from payflow_ops_agent.tools.read_tools import READ_TOOLS
@@ -73,6 +81,19 @@ def build_parser() -> argparse.ArgumentParser:
     )
     evaluate.add_argument("--scenario", help="With --record: only this scenario id.")
     evaluate.set_defaults(handler=_eval)
+
+    index = commands.add_parser(
+        "index-runbooks",
+        help="Index PayFlow's ADRs and runbooks at the pinned commit for search_runbooks.",
+        description="Exit status: 0 indexed, 2 setup error.",
+    )
+    index.add_argument(
+        "--docs-dir", type=Path, help="A PayFlow checkout (default PAYFLOW_DOCS_DIR)."
+    )
+    index.add_argument(
+        "--commit", help="The PayFlow commit to index (default PAYFLOW_DOCS_COMMIT)."
+    )
+    index.set_defaults(handler=_index_runbooks)
 
     trace = commands.add_parser("trace", help="Read run traces.")
     trace_commands = trace.add_subparsers(dest="trace_command", metavar="command", required=True)
@@ -247,6 +268,32 @@ def _record(
     except (MissingSettingError, LookupError) as exc:
         return _usage_error(str(exc))
     return EXIT_DIAGNOSED
+
+
+def build_embedder(settings: Settings) -> Embedder:
+    return SentenceTransformerEmbedder(settings.embedding_model)
+
+
+def _index_runbooks(args: argparse.Namespace) -> int:
+    settings = Settings()
+    try:
+        docs_dir = args.docs_dir or settings.require_docs_dir()
+        store = RunbookStore(settings.require_runbook_database_url())
+        report = index_runbooks(
+            docs_dir, args.commit or settings.payflow_docs_commit, build_embedder(settings), store
+        )
+    except (
+        MissingSettingError,
+        CorpusError,
+        RetrievalNotInstalledError,
+        StoreUnavailableError,
+    ) as exc:
+        return _usage_error(str(exc))
+    print(
+        f"indexed {report.chunks} chunks from {report.documents} documents at PayFlow"
+        f" {report.commit[:12]}"
+    )
+    return 0
 
 
 def _trace_show(args: argparse.Namespace) -> int:

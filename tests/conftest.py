@@ -18,7 +18,9 @@ from .tools.fake_payflow import NOW, FakePayFlow
 def clean_environment(monkeypatch: pytest.MonkeyPatch) -> None:
     """Tests never see the developer's PayFlow, Anthropic or agent settings."""
     for name in list(os.environ):
-        if name.startswith(("PAYFLOW_", "ANTHROPIC_", "AGENT_", "TRACE_DIR")):
+        if name.startswith(
+            ("PAYFLOW_", "ANTHROPIC_", "AGENT_", "TRACE_DIR", "RUNBOOK_", "EMBEDDING_")
+        ):
             monkeypatch.delenv(name)
 
 

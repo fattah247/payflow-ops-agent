@@ -70,6 +70,22 @@ and cost. It never calls the API, so CI can run it.
 Recording runs is a paid live run against a seeded PayFlow (`ops-agent eval --record`) and is
 done only with the owner's OK. No runs are recorded yet, so there are no results to show.
 
+## Runbook index
+
+The agent can search PayFlow's ADRs and operational docs (the runbook, failure scenarios,
+dev scenarios and others). They're read through git at the pinned PayFlow commit, split at
+their `##` and `###` headings, embedded on CPU with a local sentence-transformers model, and
+stored in this repo's own PostgreSQL with pgvector (never PayFlow's database).
+
+```bash
+uv sync --extra retrieval
+docker compose up -d runbooks-db
+uv run ops-agent index-runbooks
+```
+
+Settings: `PAYFLOW_DOCS_DIR`, `PAYFLOW_DOCS_COMMIT`, `RUNBOOK_DATABASE_URL` and
+`EMBEDDING_MODEL` in `.env.example`. Re-indexing a commit replaces its rows in one transaction.
+
 ## Development
 
 Python 3.12 and [uv](https://docs.astral.sh/uv/).
