@@ -31,8 +31,18 @@ class FakePayFlow:
         self.routes: dict[str, list[httpx.Response]] = {}
         self.requests: list[httpx.Request] = []
 
-    def on(self, path: str, body: Any, *, status: int = 200, next_after: str | None = None) -> None:
+    def on(
+        self,
+        path: str,
+        body: Any,
+        *,
+        status: int = 200,
+        next_after: str | None = None,
+        replayed: bool = False,
+    ) -> None:
         headers = {"X-Next-After": next_after} if next_after else {}
+        if replayed:
+            headers["Idempotent-Replayed"] = "true"
         if isinstance(body, str):
             headers["Content-Type"] = "application/json"
             response = httpx.Response(status, content=body.encode(), headers=headers)
@@ -49,6 +59,7 @@ class FakePayFlow:
             response["body"] if body is None else body,
             status=response["status"],
             next_after=response["headers"].get("x-next-after"),
+            replayed=response["headers"].get("idempotent-replayed") == "true",
         )
         return path
 

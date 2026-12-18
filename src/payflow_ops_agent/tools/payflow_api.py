@@ -23,6 +23,7 @@ from payflow_ops_agent.tools.payflow_models import (
     Journal,
     MerchantEvent,
     OutboxCommand,
+    ReviewCase,
     WebhookAttempt,
 )
 
@@ -32,6 +33,13 @@ DEFAULT_MAX_PAGES = 5
 
 class PayFlowGapError(Exception):
     """PAYFLOW GAP: the agent needs data PayFlow has no endpoint for (docs/payflow-gaps.md)."""
+
+
+@dataclass(frozen=True)
+class Proposal:
+    case: ReviewCase
+    status: int
+    replayed: bool
 
 
 @dataclass(frozen=True)
@@ -93,6 +101,19 @@ class PayFlowApi:
         params = {"endToEndId": end_to_end_id, "status": match_status}
         return self._many(BankLine, api_path("bank", "lines"), params)
 
+    def request_reversal(
+        self, payment_intent_id: str, *, note: str, idempotency_key: str
+    ) -> Proposal:
+        """The agent's one write: a maker proposal on the held payment's review case.
+
+        PayFlow answers 202 with the case AWAITING_APPROVAL, or replays that answer for the same
+        key; a different operator approves or rejects it. Nothing moves money here.
+        """
+        path = api_path("payment-intents", payment_intent_id, "reversal-requests")
+        response = self._client.post(path, {"note": note}, idempotency_key=idempotency_key)
+        case = _parse(TypeAdapter(ReviewCase), response, path, method="POST")
+        return Proposal(case=case, status=response.status, replayed=response.replayed)
+
     def batch_certainty(self, batch_id: str) -> BatchCertainty:
         path = api_path("reconciliation", "three-way", "batches", batch_id)
         return self._one(BatchCertainty, path)
@@ -114,10 +135,16 @@ class PayFlowApi:
         return Rows(items=items, complete=last is None or last.next_after is None)
 
 
-def _parse[T](adapter: TypeAdapter[T], response: PayFlowResponse, path: str) -> T:
+def _parse[T](
+    adapter: TypeAdapter[T], response: PayFlowResponse, path: str, *, method: str = "GET"
+) -> T:
     def protocol_error(message: str) -> PayFlowProtocolError:
         return PayFlowProtocolError(
-            message, method="GET", path=path, status=response.status, request_id=response.request_id
+            message,
+            method=method,
+            path=path,
+            status=response.status,
+            request_id=response.request_id,
         )
 
     # json with Decimal keeps amounts exact; pydantic's own JSON parser goes through float.
