@@ -51,6 +51,7 @@ class ModelCall(_Event):
     usage: Usage
     cost_usd: float | None
     request_id: str | None = None
+    max_tokens: int | None = None
 
 
 class ToolCall(_Event):
