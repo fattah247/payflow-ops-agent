@@ -1,12 +1,28 @@
 """The `ops-agent` command line."""
 
 import argparse
+import json
 import sys
 from collections.abc import Sequence
 from pathlib import Path
+from uuid import UUID
+
+import anthropic
 
 from payflow_ops_agent import __version__
+from payflow_ops_agent.agent import Agent, AnthropicModel, Limits, RunResult
+from payflow_ops_agent.diagnosis import Classification
+from payflow_ops_agent.payflow_client import PayFlowClient
+from payflow_ops_agent.settings import MissingSettingError, Settings
+from payflow_ops_agent.tools.payflow_api import PayFlowApi
+from payflow_ops_agent.tools.read_tools import READ_TOOLS
+from payflow_ops_agent.tools.registry import ToolBox
 from payflow_ops_agent.tracing import read_trace, render_trace
+from payflow_ops_agent.tracing.show import printable
+
+EXIT_DIAGNOSED = 0
+EXIT_NEEDS_HUMAN = 1
+EXIT_USAGE = 2
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -15,6 +31,21 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     commands = parser.add_subparsers(dest="command", metavar="command")
+
+    diagnose = commands.add_parser(
+        "diagnose",
+        help="Investigate one payment and print an evidence-backed diagnosis.",
+        description="Exit status: 0 diagnosed, 1 needs human review, 2 usage or setup error.",
+    )
+    diagnose.add_argument("transaction_id", help="The PayFlow payment intent id (a UUID).")
+    diagnose.add_argument(
+        "--allow-proposals",
+        action="store_true",
+        help="Allow write tools. Recorded in the trace; this version has no write tools yet.",
+    )
+    diagnose.add_argument("--task", help='What looks wrong, e.g. "it looks stuck".')
+    diagnose.add_argument("--json", action="store_true", help="Print the result as JSON.")
+    diagnose.set_defaults(handler=_diagnose)
 
     trace = commands.add_parser("trace", help="Read run traces.")
     trace_commands = trace.add_subparsers(dest="trace_command", metavar="command", required=True)
@@ -35,15 +66,90 @@ def main(argv: Sequence[str] | None = None) -> int:
     return result
 
 
+def build_agent(settings: Settings, *, allow_proposals: bool) -> Agent:
+    model_name = settings.require_model()
+    client = PayFlowClient.from_settings(settings)
+    return Agent(
+        AnthropicModel.from_settings(settings),
+        model_name,
+        ToolBox(PayFlowApi(client), READ_TOOLS),
+        Limits.from_settings(settings),
+        settings.trace_dir,
+        allow_proposals=allow_proposals,
+    )
+
+
+def _diagnose(args: argparse.Namespace) -> int:
+    try:
+        transaction_id = str(UUID(args.transaction_id))
+    except ValueError:
+        return _usage_error(f"{args.transaction_id!r} is not a payment intent id (a UUID)")
+    try:
+        agent = build_agent(Settings(), allow_proposals=args.allow_proposals)
+    except (MissingSettingError, ValueError) as exc:
+        return _usage_error(str(exc))
+    except anthropic.AnthropicError as exc:
+        return _usage_error(f"no Anthropic credentials ({exc}); set ANTHROPIC_API_KEY")
+    if args.allow_proposals:
+        print(
+            "ops-agent: --allow-proposals noted; this version has no write tools.", file=sys.stderr
+        )
+    result = agent.diagnose(transaction_id, args.task)
+    print(_as_json(result) if args.json else _as_text(result))
+    if result.diagnosis.classification is Classification.NEEDS_HUMAN_REVIEW:
+        return EXIT_NEEDS_HUMAN
+    return EXIT_DIAGNOSED
+
+
+def _as_text(result: RunResult) -> str:
+    diagnosis = result.diagnosis
+    lines = [
+        f"Diagnosis: {diagnosis.classification.value} (confidence {diagnosis.confidence:.2f})",
+        f"Payment: {diagnosis.transaction_id}",
+        f"Summary: {diagnosis.summary}",
+        "Evidence:" if diagnosis.evidence else "Evidence: none",
+        *(f"  - [{item.tool_call_id}] {item.finding}" for item in diagnosis.evidence),
+        f"Recommended action: {diagnosis.recommended_action}",
+    ]
+    cost = "cost unknown" if result.cost_usd is None else f"${result.cost_usd:.4f}"
+    run = (
+        f"Run: {result.outcome} · {result.tool_calls} tool calls · {result.model_calls} model calls"
+        f" · {cost} · trace {result.trace_path}"
+    )
+    lines.append(run + (f" · {result.note}" if result.note else ""))
+    return "\n".join(printable(line) for line in lines)
+
+
+def _as_json(result: RunResult) -> str:
+    body = {
+        "diagnosis": result.diagnosis.model_dump(mode="json"),
+        "run": {
+            "run_id": result.run_id,
+            "outcome": result.outcome,
+            "attempts": result.attempts,
+            "tool_calls": result.tool_calls,
+            "model_calls": result.model_calls,
+            "usage": result.usage.model_dump(),
+            "cost_usd": result.cost_usd,
+            "trace": str(result.trace_path),
+            "note": result.note,
+        },
+    }
+    return json.dumps(body, indent=2)
+
+
+def _usage_error(message: str) -> int:
+    print(f"ops-agent: {message}", file=sys.stderr)
+    return EXIT_USAGE
+
+
 def _trace_show(args: argparse.Namespace) -> int:
     path: Path = args.file
     try:
         events = read_trace(path)
     except OSError as exc:
-        print(f"ops-agent: cannot read {path}: {exc.strerror}", file=sys.stderr)
-        return 2
+        return _usage_error(f"cannot read {path}: {exc.strerror}")
     except ValueError as exc:
-        print(f"ops-agent: {exc}", file=sys.stderr)
-        return 2
+        return _usage_error(str(exc))
     print(render_trace(events))
     return 0
