@@ -1,0 +1,65 @@
+{
+  "batchId": "b7a1c2d3-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+  "merchantId": "merchant-a",
+  "currency": "IDR",
+  "payoutReference": "PAYOUT-b7a1c2d3-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+  "payoutStatus": "SENT",
+  "brokenReason": null,
+  "ledger": {
+    "batchTotal": 150000.00,
+    "captures": 150000.00,
+    "deductions": 0,
+    "journals": [
+      "PAYOUT",
+      "PAYOUT_IN_TRANSIT"
+    ]
+  },
+  "provider": {
+    "providerPayoutId": "po_1",
+    "fee": 450.00,
+    "net": 149550.00,
+    "expectedValueDate": "2026-12-18",
+    "reported": null
+  },
+  "bank": [],
+  "checks": [
+    {
+      "name": "provider accepted the payout",
+      "passed": true,
+      "detail": "payout po_1: fee 450.00, net 149550.00"
+    },
+    {
+      "name": "bank credit carries the payout reference",
+      "passed": false,
+      "detail": "no credit with PAYOUT-b7a1c2d3-4e5f-4a6b-8c7d-9e0f1a2b3c4d"
+    },
+    {
+      "name": "provider report agrees with the ledger",
+      "passed": null,
+      "detail": "not reported yet"
+    }
+  ],
+  "breaks": [
+    {
+      "id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+      "category": "MISSING_CREDIT",
+      "owner": "TREASURY",
+      "status": "OPEN",
+      "subjectKey": "batch:b7a1c2d3-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+      "settlementBatchId": "b7a1c2d3-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+      "bankLineId": null,
+      "statementId": null,
+      "currency": "IDR",
+      "amount": 149550.00,
+      "suspenseAmount": 0.00,
+      "detail": "expected credit not on the statement",
+      "openedAt": "2026-12-18T00:30:00Z",
+      "dueAt": "2026-12-19T00:30:00Z",
+      "resolvedAt": null,
+      "resolvedBy": null,
+      "resolution": null,
+      "resolutionNote": null,
+      "open": true
+    }
+  ]
+}

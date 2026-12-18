@@ -1,0 +1,22 @@
+[
+  {
+    "id": "0b1c2d3e-4f5a-4b6c-8d7e-8f9a0b1c2d3e",
+    "version": 6,
+    "commandType": "REVERSAL",
+    "paymentIntentId": "6f1c2d3e-0a4b-4c5d-8e9f-0123456789ab",
+    "settlementBatchId": null,
+    "referenceId": "6f1c2d3e-0a4b-4c5d-8e9f-0123456789ab",
+    "idempotencyKey": "reversal-6f1c2d3e-0a4b-4c5d-8e9f-0123456789ab",
+    "status": "NEEDS_REVIEW",
+    "attempts": 5,
+    "nextAttemptAt": "2026-12-18T01:00:00Z",
+    "leaseOwner": null,
+    "leaseUntil": null,
+    "lastError": "No response from provider: read timed out",
+    "providerReference": null,
+    "dispatchedAt": "2026-12-18T00:10:00Z",
+    "providerTransactionId": "ptx_1",
+    "createdAt": "2026-12-18T00:00:00Z",
+    "updatedAt": "2026-12-18T01:00:00Z"
+  }
+]

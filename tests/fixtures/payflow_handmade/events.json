@@ -1,0 +1,68 @@
+[
+  {
+    "id": "77777777-7777-4777-8777-777777777771",
+    "type": "payment.created",
+    "merchantId": "merchant-a",
+    "paymentIntentId": "6f1c2d3e-0a4b-4c5d-8e9f-0123456789ab",
+    "refundId": null,
+    "sequence": 1,
+    "state": "CREATED",
+    "status": "DELIVERED",
+    "attempts": 1,
+    "lastStatusCode": 200,
+    "lastError": null,
+    "nextAttemptAt": null,
+    "deliveredAt": "2026-12-17T03:14:11Z",
+    "createdAt": "2026-12-17T03:14:10Z",
+    "payload": {
+      "id": "77777777-7777-4777-8777-777777777771",
+      "type": "payment.created",
+      "createdAt": "2026-12-17T03:14:10Z",
+      "merchantId": "merchant-a",
+      "sequence": 1,
+      "data": {
+        "paymentIntentId": "6f1c2d3e-0a4b-4c5d-8e9f-0123456789ab",
+        "merchantReference": "order-123",
+        "state": "CREATED",
+        "previousState": null,
+        "amount": "150000.00",
+        "currency": "IDR",
+        "refundedAmount": "0.00",
+        "reversedAmount": "0.00"
+      }
+    }
+  },
+  {
+    "id": "77777777-7777-4777-8777-777777777772",
+    "type": "payment.updated",
+    "merchantId": "merchant-a",
+    "paymentIntentId": "6f1c2d3e-0a4b-4c5d-8e9f-0123456789ab",
+    "refundId": null,
+    "sequence": 2,
+    "state": "SUCCESS",
+    "status": "PENDING",
+    "attempts": 3,
+    "lastStatusCode": 503,
+    "lastError": "HTTP 503 from shop",
+    "nextAttemptAt": "2026-12-18T02:10:00Z",
+    "deliveredAt": null,
+    "createdAt": "2026-12-17T03:14:21Z",
+    "payload": {
+      "id": "77777777-7777-4777-8777-777777777772",
+      "type": "payment.updated",
+      "createdAt": "2026-12-17T03:14:21Z",
+      "merchantId": "merchant-a",
+      "sequence": 2,
+      "data": {
+        "paymentIntentId": "6f1c2d3e-0a4b-4c5d-8e9f-0123456789ab",
+        "merchantReference": "order-123",
+        "state": "SUCCESS",
+        "previousState": null,
+        "amount": "150000.00",
+        "currency": "IDR",
+        "refundedAmount": "0.00",
+        "reversedAmount": "0.00"
+      }
+    }
+  }
+]

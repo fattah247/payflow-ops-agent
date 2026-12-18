@@ -1,0 +1,22 @@
+[
+  {
+    "id": "11111111-1111-4111-8111-111111111111",
+    "type": "CAPTURE",
+    "reference": "6f1c2d3e-0a4b-4c5d-8e9f-0123456789ab",
+    "paymentIntentId": "6f1c2d3e-0a4b-4c5d-8e9f-0123456789ab",
+    "currency": "IDR",
+    "description": "capture",
+    "requestId": "req-1",
+    "createdAt": "2026-12-17T03:14:20.5Z",
+    "postings": [
+      {
+        "account": "provider_receivable",
+        "amount": 150000.00
+      },
+      {
+        "account": "merchant_payable:merchant-a",
+        "amount": -150000.00
+      }
+    ]
+  }
+]
