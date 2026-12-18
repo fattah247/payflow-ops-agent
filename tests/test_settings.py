@@ -20,16 +20,16 @@ def test_reads_environment(monkeypatch: pytest.MonkeyPatch) -> None:
     settings = load(
         monkeypatch,
         PAYFLOW_BASE_URL="http://payflow:9090",
-        PAYFLOW_OPERATOR_KEY="key-1",
+        PAYFLOW_API_KEY="key-1",
         ANTHROPIC_MODEL="model-from-env",
     )
     assert str(settings.payflow_base_url) == "http://payflow:9090/"
-    assert settings.require_operator_key().get_secret_value() == "key-1"
+    assert settings.require_api_key().get_secret_value() == "key-1"
     assert settings.require_model() == "model-from-env"
 
 
 def test_secrets_are_not_printed(monkeypatch: pytest.MonkeyPatch) -> None:
-    settings = load(monkeypatch, PAYFLOW_OPERATOR_KEY="key-1", ANTHROPIC_API_KEY="sk-1")
+    settings = load(monkeypatch, PAYFLOW_API_KEY="key-1", ANTHROPIC_API_KEY="sk-1")
     assert "key-1" not in repr(settings)
     assert "sk-1" not in repr(settings)
 
@@ -39,9 +39,9 @@ def test_missing_model_is_a_clear_error(monkeypatch: pytest.MonkeyPatch) -> None
         load(monkeypatch).require_model()
 
 
-def test_missing_operator_key_is_a_clear_error(monkeypatch: pytest.MonkeyPatch) -> None:
-    with pytest.raises(MissingSettingError, match="PAYFLOW_OPERATOR_KEY"):
-        load(monkeypatch).require_operator_key()
+def test_missing_api_key_is_a_clear_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    with pytest.raises(MissingSettingError, match="PAYFLOW_API_KEY"):
+        load(monkeypatch).require_api_key()
 
 
 def test_rejects_a_zero_timeout(monkeypatch: pytest.MonkeyPatch) -> None:

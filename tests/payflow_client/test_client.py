@@ -62,7 +62,7 @@ def sleeps() -> list[float]:
     return []
 
 
-def test_get_sends_operator_key_and_request_id(sleeps: list[float]) -> None:
+def test_get_sends_api_key_and_request_id(sleeps: list[float]) -> None:
     recorder = Recorder(httpx.Response(200, json={"id": "pi_1"}))
     with make_client(recorder, sleeps) as client:
         response = client.get("/api/payment-intents/pi_1", {"limit": 10, "after": None})
@@ -249,10 +249,16 @@ def test_api_path_encodes_each_segment() -> None:
 
 def test_from_settings_uses_base_url_and_key(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("PAYFLOW_BASE_URL", "http://payflow.test:8080")
-    monkeypatch.setenv("PAYFLOW_OPERATOR_KEY", "from-env")
+    monkeypatch.setenv("PAYFLOW_API_KEY", "from-env")
     recorder = Recorder(httpx.Response(200, json={}))
     settings = Settings(_env_file=None)
     with PayFlowClient.from_settings(settings, transport=httpx.MockTransport(recorder)) as client:
         client.get("/api/events")
     assert str(recorder.requests[0].url) == "http://payflow.test:8080/api/events"
     assert recorder.requests[0].headers["Authorization"] == "Bearer from-env"
+
+
+def test_response_keeps_the_raw_body(sleeps: list[float]) -> None:
+    recorder = Recorder(httpx.Response(200, content=b'{"amount": 150000.00}'))
+    with make_client(recorder, sleeps) as client:
+        assert client.get("/api/x").raw == b'{"amount": 150000.00}'

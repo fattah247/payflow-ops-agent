@@ -1,4 +1,4 @@
-"""HTTP access to PayFlow Reliability's operator API."""
+"""HTTP access to PayFlow Reliability's API."""
 
 from payflow_ops_agent.payflow_client.client import (
     Params,
