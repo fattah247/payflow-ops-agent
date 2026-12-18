@@ -110,8 +110,13 @@ jobs:
           docker run --rm payflow-ops-agent:ci --version
           test "$(docker run --rm --entrypoint id payflow-ops-agent:ci -u)" = "10001"
 
+      # The default command is `serve`; its help must load, so a missing command fails the build.
+      - name: Default command exists
+        run: docker run --rm payflow-ops-agent:ci serve --help
+
       - name: Compose file is valid
         run: |
           docker compose config --quiet
           docker compose --profile payflow config --quiet
           docker compose --profile scenarios config --quiet
+          docker compose --profile seeded config --quiet
