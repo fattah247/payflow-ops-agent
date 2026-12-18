@@ -29,18 +29,18 @@ REPO = Path(__file__).parent.parent.parent
 REAL_GOLDEN = REPO / "evals" / "golden.yaml"
 
 
-def _payflow_golden() -> Path:
-    """PayFlow's own scenarios only: the scripted runs replay its dev-scenario recordings."""
+def _dev_world_golden() -> Path:
+    """The golden set's dev world only: scripted runs replay PayFlow's dev-scenario recordings."""
     data = yaml.safe_load(REAL_GOLDEN.read_text(encoding="utf-8"))
-    data["scenarios"] = [s for s in data["scenarios"] if s["source"] == "payflow-dev-scenarios"]
-    folder = Path(tempfile.mkdtemp(prefix="golden-payflow-"))
+    data["scenarios"] = [entry for entry in data["scenarios"] if entry["world"] == "dev"]
+    folder = Path(tempfile.mkdtemp(prefix="golden-dev-world-"))
     atexit.register(shutil.rmtree, folder, ignore_errors=True)
     path = folder / "golden.yaml"
     path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
     return path
 
 
-GOLDEN = _payflow_golden()
+GOLDEN = _dev_world_golden()
 
 # For each golden scenario: the fixture folder, and the tool the scripted model reads after the
 # case file (None: the case file is enough).
