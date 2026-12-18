@@ -5,6 +5,7 @@ An AI operations agent for [PayFlow Reliability](https://github.com/fattah247/pa
 Work in progress. The build plan is in phases: read path first, then gated proposals with evals and CI, then runbook retrieval, then the MCP server and HTTP API.
 
 - What PayFlow serves today, and what it doesn't: [docs/payflow-gaps.md](docs/payflow-gaps.md)
+- Why it's built this way: [propose only](docs/adr/001-propose-only.md), [a hard step and cost budget](docs/adr/002-step-and-cost-budget.md), [diagnoses that cite their evidence](docs/adr/003-evidence-cited-diagnoses.md)
 
 ## Usage
 
