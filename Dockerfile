@@ -28,6 +28,7 @@ ENV PATH=/app/.venv/bin:$PATH \
     PYTHONUNBUFFERED=1 \
     HF_HOME=/app/model-cache \
     TRACE_DIR=/app/traces \
+    OPS_AGENT_IN_CONTAINER=true \
     OPS_AGENT_API_HOST=0.0.0.0 \
     OPS_AGENT_API_PORT=8000
 USER ops
