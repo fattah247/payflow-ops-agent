@@ -48,6 +48,7 @@ select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF", "N", "C4", "PT", "RET"]
 [tool.ruff.lint.per-file-ignores]
 # Heading paths use the "›" separator on purpose.
 "tests/retrieval/*" = ["RUF001"]
+"tests/evals/test_runbook_citation.py" = ["RUF001"]
 
 [tool.mypy]
 python_version = "3.12"

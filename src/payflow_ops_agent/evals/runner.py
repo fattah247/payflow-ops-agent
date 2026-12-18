@@ -15,8 +15,10 @@ from payflow_ops_agent.evals.cassette import (
     Cassette,
     CassetteMismatchError,
     RecordingModel,
+    RecordingSearcher,
     RecordingTransport,
     ReplayModel,
+    ReplaySearcher,
     ReplayTransport,
     cassette_name,
 )
@@ -29,10 +31,13 @@ from payflow_ops_agent.evals.scoring import (
     summarize,
 )
 from payflow_ops_agent.payflow_client import PayFlowClient, RetryPolicy
+from payflow_ops_agent.retrieval.search import Searcher
+from payflow_ops_agent.retrieval.setup import searcher_from_settings
 from payflow_ops_agent.settings import Settings
 from payflow_ops_agent.tools.payflow_api import PayFlowApi
 from payflow_ops_agent.tools.read_tools import READ_TOOLS
 from payflow_ops_agent.tools.registry import ToolBox
+from payflow_ops_agent.tools.runbook_tool import search_runbooks_tool
 from payflow_ops_agent.tracing import read_trace
 
 REPLAY_BASE_URL = "http://payflow.replay"
@@ -103,7 +108,13 @@ def replay_run(run: PlannedRun, cassette: Cassette, trace_dir: Path) -> RunScore
                 merchant_id=run.scenario.lookup.merchant_id,
                 merchant_reference=run.scenario.lookup.merchant_reference,
             )
-            tools = ToolBox(api, READ_TOOLS)
+            searcher = (
+                ReplaySearcher(cassette.runbook_commit, cassette.runbook_searches)
+                if cassette.runbook_commit is not None
+                else None
+            )
+            offered = [] if searcher is None else [search_runbooks_tool(searcher)]
+            tools = ToolBox(api, [*READ_TOOLS, *offered])
             check_offered(expect, tools, run.allow_proposals)
             agent = Agent(
                 ReplayModel(cassette.model_exchanges),
@@ -120,7 +131,13 @@ def replay_run(run: PlannedRun, cassette: Cassette, trace_dir: Path) -> RunScore
         return replay_error(run.scenario.id, run.allow_proposals, expect, str(exc))
     events = read_trace(result.trace_path)
     return score_run(
-        run.scenario.id, run.allow_proposals, expect, result, events, cassette.run_latency_ms
+        run.scenario.id,
+        run.allow_proposals,
+        expect,
+        result,
+        events,
+        cassette.run_latency_ms,
+        runbook_results=[] if searcher is None else searcher.served,
     )
 
 
@@ -133,12 +150,16 @@ def record_run(
     *,
     model: Model | None = None,
     transport: httpx.BaseTransport | None = None,
+    searcher: Searcher | None = None,
     clock: Callable[[], float] = time.perf_counter,
 ) -> Cassette:
     """One run against live PayFlow and the Anthropic API, saved as a cassette; it costs money.
 
-    `model` and `transport` replace the live ones; tests use them to record from fakes.
+    `model`, `transport` and `searcher` replace the live ones; tests use them to record from
+    fakes. search_runbooks is offered when retrieval is set up, and its results are recorded.
     """
+    live_searcher = searcher or searcher_from_settings(settings)
+    searches = None if live_searcher is None else RecordingSearcher(live_searcher)
     recording = RecordingTransport(transport or httpx.HTTPTransport())
     recorder = RecordingModel(model or AnthropicModel.from_settings(settings))
     limits = Limits.from_settings(settings)
@@ -149,7 +170,8 @@ def record_run(
             merchant_id=run.scenario.lookup.merchant_id,
             merchant_reference=run.scenario.lookup.merchant_reference,
         )
-        tools = ToolBox(api, READ_TOOLS)
+        offered = [] if searches is None else [search_runbooks_tool(searches)]
+        tools = ToolBox(api, [*READ_TOOLS, *offered])
         check_offered(run.scenario.expectation_for(run.allow_proposals), tools, run.allow_proposals)
         agent = Agent(
             recorder,
@@ -178,6 +200,8 @@ def record_run(
         run_latency_ms=latency_ms,
         model_exchanges=recorder.exchanges,
         http_exchanges=recording.exchanges,
+        runbook_commit=None if searches is None else searches.commit,
+        runbook_searches=[] if searches is None else searches.searches,
     )
     cassette.save(cassettes / run.cassette)
     return cassette

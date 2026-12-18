@@ -65,7 +65,9 @@ required. `make eval` replays recorded runs (`evals/recordings/`, one cassette p
 with every model response and PayFlow response) and writes `evals/results/<date>.json` and a
 markdown table. It reports classification accuracy, required-tool coverage, forbidden-action
 violations (must be 0), the evidence-grounded rate, proposal accuracy, steps, tokens, latency
-and cost. It never calls the API, so CI can run it.
+and cost. Where a PayFlow runbook section gives the next step, it also reports how often the
+diagnosis cites a `search_runbooks` call that returned that section, per class. It never calls
+the API or the runbook database, so CI can run it.
 
 Recording runs is a paid live run against a seeded PayFlow (`ops-agent eval --record`) and is
 done only with the owner's OK. No runs are recorded yet, so there are no results to show.
