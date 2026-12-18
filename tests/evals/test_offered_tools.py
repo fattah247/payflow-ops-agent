@@ -79,7 +79,10 @@ def test_recording_refuses_before_any_call(monkeypatch: pytest.MonkeyPatch, tmp_
 
 def test_propose_reversal_counts_as_offered_only_when_allowed(api: PayFlowApi) -> None:
     golden = load_golden(GOLDEN)
-    [on, off] = [r for r in planned_runs(golden) if r.scenario.id == "dev-unknown-outcome"]
+    runs = {
+        r.allow_proposals: r for r in planned_runs(golden) if r.scenario.id == "dev-unknown-outcome"
+    }
+    on, off = runs[True], runs[False]
     tools = ToolBox(api, [*READ_TOOLS, search_runbooks_tool(runbook_searcher())])
     check_offered(on.scenario.expectation_for(True), tools, allow_proposals=True)
     check_offered(off.scenario.expectation_for(False), tools, allow_proposals=False)
