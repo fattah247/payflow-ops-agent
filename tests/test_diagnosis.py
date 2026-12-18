@@ -207,4 +207,4 @@ def test_needs_human_review_never_fails_on_long_input() -> None:
 
 
 def test_every_classification_has_a_guide() -> None:
-    assert list(CLASSIFICATION_GUIDE) == list(Classification)
+    assert set(CLASSIFICATION_GUIDE) == set(Classification)
