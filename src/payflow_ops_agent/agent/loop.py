@@ -23,13 +23,16 @@ from payflow_ops_agent.agent.prompt import (
 )
 from payflow_ops_agent.diagnosis import (
     Diagnosis,
+    PossibleProposal,
     RawAnswer,
     RunFacts,
     SettledDiagnosis,
     needs_human_review,
     settle_diagnosis,
+    with_possible_proposal,
 )
 from payflow_ops_agent.tools.registry import ToolBox, ToolOutcome
+from payflow_ops_agent.tools.write_tools import ProposalResult, propose_reversal_tool
 from payflow_ops_agent.tracing import TraceRecorder, Usage
 from payflow_ops_agent.tracing.recorder import Clock, utc_now
 
@@ -52,6 +55,7 @@ class RunResult:
     cost_usd: float | None
     trace_path: Path
     note: str | None = None
+    possible_proposal: PossibleProposal | None = None
 
 
 class Agent:
@@ -97,12 +101,21 @@ class Agent:
                 limits=self.limits.for_trace(),
                 request=self.request_settings(),
             )
-            return _Run(self, trace, transaction_id).execute(task)
+            tools = self.tools
+            if self.allow_proposals:
+                proposal_tool = propose_reversal_tool(trace.run_id)
+                tools = tools.with_tools([proposal_tool], allow_writes=True)
+            return _Run(self, trace, transaction_id, tools).execute(task)
 
 
 class _Run:
-    def __init__(self, agent: Agent, trace: TraceRecorder, transaction_id: str) -> None:
+    def __init__(
+        self, agent: Agent, trace: TraceRecorder, transaction_id: str, tools: ToolBox
+    ) -> None:
         self.agent = agent
+        self.tools = tools
+        self.proposal_ids: set[str] = set()
+        self.possible_proposals: dict[str, str] = {}
         self.limits = agent.limits
         self.trace = trace
         self.transaction_id = transaction_id
@@ -142,9 +155,9 @@ class _Run:
         request: dict[str, Any] = {
             "model": self.agent.model_name,
             "max_tokens": self.limits.max_output_tokens,
-            "system": system_prompt(self.limits.max_tool_calls),
+            "system": system_prompt(self.limits.max_tool_calls, proposals=self.tools.allows_writes),
             "messages": self.messages,
-            "tools": self.agent.tools.definitions(),
+            "tools": self.tools.definitions(),
             "output_config": {"format": {"type": "json_schema", "schema": answer_schema()}},
             "cache_control": {"type": "ephemeral"},
         }
@@ -206,8 +219,11 @@ class _Run:
     def run_tool(self, tool_call_id: str, name: str, arguments: object) -> ToolOutcome:
         args = arguments if isinstance(arguments, dict) else {}
         started = self.agent.timer()
-        outcome = self.agent.tools.run(name, args)
+        outcome = self.tools.run(name, args)
         self.tool_calls += 1
+        output = outcome.output
+        if isinstance(output, ProposalResult) and output.case_id:
+            self.track_proposal(output)
         if outcome.ok or (outcome.error and outcome.error.kind in EVIDENCE_ERROR_KINDS):
             self.evidence_ids.add(tool_call_id)
         self.trace.tool_call(
@@ -221,6 +237,20 @@ class _Run:
             latency_ms=(self.agent.timer() - started) * 1000,
         )
         return outcome
+
+    def track_proposal(self, result: ProposalResult) -> None:
+        assert result.case_id is not None
+        if result.status == "proposed":
+            self.proposal_ids.add(result.case_id)
+            self.possible_proposals.pop(result.case_id, None)
+        elif result.status == "outcome_unknown":
+            self.possible_proposals[result.case_id] = result.idempotency_key
+
+    def possible_proposal(self) -> PossibleProposal | None:
+        if not self.possible_proposals:
+            return None
+        case_id = min(self.possible_proposals)
+        return PossibleProposal(case_id, self.possible_proposals[case_id])
 
     def budget_problem(self) -> str | None:
         usage = self.trace.usage
@@ -251,14 +281,18 @@ class _Run:
         return None if message.stop_reason == "refusal" else _text(message)
 
     def settle(self, first_answer: str) -> RunResult:
-        facts = RunFacts(self.transaction_id, frozenset(self.evidence_ids))
+        facts = RunFacts(
+            self.transaction_id, frozenset(self.evidence_ids), frozenset(self.proposal_ids)
+        )
         settled = settle_diagnosis(first_answer, facts, self.ask_again)
         if settled.fell_back:
             return self.finish(settled, "fell_back", settled.diagnosis.summary)
         return self.finish(settled, "diagnosed", None)
 
     def give_up(self, outcome: str, reason: str) -> RunResult:
-        settled = SettledDiagnosis(needs_human_review(self.transaction_id, reason), attempts=0)
+        proposal = min(self.proposal_ids) if self.proposal_ids else None
+        fallback = needs_human_review(self.transaction_id, reason, proposal_id=proposal)
+        settled = SettledDiagnosis(fallback, attempts=0)
         return self.finish(settled, outcome, reason)
 
     def finish(self, settled: SettledDiagnosis, outcome: str, note: str | None) -> RunResult:
@@ -266,6 +300,11 @@ class _Run:
             refused = f"{self.refused_calls} tool call(s) refused over budget"
             note = f"{note}; {refused}" if note else refused
         diagnosis = settled.diagnosis
+        possible = self.possible_proposal()
+        if possible is not None:
+            # Never hidden: whatever the model answered, the reader learns a proposal may exist.
+            diagnosis = with_possible_proposal(diagnosis, possible)
+            note = f"{note}; {possible.notice()}" if note else possible.notice()
         self.trace.diagnosis(
             classification=diagnosis.classification.value,
             confidence=diagnosis.confidence,
@@ -286,6 +325,7 @@ class _Run:
             cost_usd=self.trace.cost_usd,
             trace_path=self.trace.path,
             note=note,
+            possible_proposal=possible,
         )
 
 

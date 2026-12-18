@@ -28,17 +28,31 @@ class FakePayFlow:
     """Answers GETs by path from queued responses; the last response for a path repeats."""
 
     def __init__(self) -> None:
-        self.routes: dict[str, list[httpx.Response]] = {}
+        self.routes: dict[str, list[httpx.Response | Exception]] = {}
         self.requests: list[httpx.Request] = []
 
-    def on(self, path: str, body: Any, *, status: int = 200, next_after: str | None = None) -> None:
+    def on(
+        self,
+        path: str,
+        body: Any,
+        *,
+        status: int = 200,
+        next_after: str | None = None,
+        replayed: bool = False,
+    ) -> None:
         headers = {"X-Next-After": next_after} if next_after else {}
+        if replayed:
+            headers["Idempotent-Replayed"] = "true"
         if isinstance(body, str):
             headers["Content-Type"] = "application/json"
             response = httpx.Response(status, content=body.encode(), headers=headers)
         else:
             response = httpx.Response(status, json=body, headers=headers)
         self.routes.setdefault(path, []).append(response)
+
+    def fail(self, path: str, error: Exception) -> None:
+        """Answer the next request to `path` by raising `error` (e.g. a timeout)."""
+        self.routes.setdefault(path, []).append(error)
 
     def replay(self, envelope: dict[str, Any], *, body: Any = None) -> str:
         """Serve a recorded response at its recorded path (optionally with an edited body)."""
@@ -49,6 +63,7 @@ class FakePayFlow:
             response["body"] if body is None else body,
             status=response["status"],
             next_after=response["headers"].get("x-next-after"),
+            replayed=response["headers"].get("idempotent-replayed") == "true",
         )
         return path
 
@@ -57,7 +72,10 @@ class FakePayFlow:
         queue = self.routes.get(request.url.path)
         if not queue:
             return httpx.Response(404, json={"status": 404, "code": "ROUTE_NOT_FOUND"})
-        return queue.pop(0) if len(queue) > 1 else queue[0]
+        answer = queue.pop(0) if len(queue) > 1 else queue[0]
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
 
     def paths(self) -> list[str]:
         return [request.url.path for request in self.requests]

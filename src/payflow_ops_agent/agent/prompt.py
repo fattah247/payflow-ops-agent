@@ -28,7 +28,15 @@ Classifications, each with what to recommend:
 Your answer is a JSON diagnosis. Every evidence item names the id of a tool call you made in
 this run (the `tool_call_id` in its result) and the finding that result shows. Cite only calls
 you made; a diagnosis citing anything else is rejected. transaction_id is the payment you were
-asked about. Leave proposal_id null. Set confidence between 0 and 1."""
+asked about. {proposals} Set confidence between 0 and 1."""
+
+NO_PROPOSALS = "This run cannot propose anything: leave proposal_id null."
+PROPOSALS = (
+    "This run may propose a reversal with propose_reversal, and only when the diagnosis is"
+    " unknown_outcome_needs_reversal. It records a maker proposal that a different operator"
+    " approves or rejects in PayFlow; it never moves money. If it returns status proposed, set"
+    " proposal_id to its case_id; otherwise leave proposal_id null."
+)
 
 
 UNSUPPORTED_SCHEMA_KEYS = frozenset(
@@ -48,9 +56,11 @@ UNSUPPORTED_SCHEMA_KEYS = frozenset(
 )
 
 
-def system_prompt(max_tool_calls: int) -> str:
+def system_prompt(max_tool_calls: int, *, proposals: bool = False) -> str:
     return SYSTEM_PROMPT.format(
-        max_tool_calls=max_tool_calls, classifications=classification_text()
+        max_tool_calls=max_tool_calls,
+        classifications=classification_text(),
+        proposals=PROPOSALS if proposals else NO_PROPOSALS,
     )
 
 

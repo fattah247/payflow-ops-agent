@@ -17,7 +17,11 @@ uv run ops-agent diagnose <payment-intent-id> --task "it looks stuck"
 It prints the classification, a summary, each piece of evidence with the tool call it came from,
 and the recommended action. `--json` prints the same as JSON. The exit status is 0 for a
 diagnosis, 1 when the agent hands the payment to a person (`needs_human_review`), and 2 for a
-setup error. `--allow-proposals` is accepted and recorded; this version has no write tools.
+setup error.
+
+`--allow-proposals` gives the agent one write: `propose_reversal`, which asks PayFlow to record a
+reversal proposal on the held payment's review case. A different operator approves or rejects it in
+PayFlow; the agent never moves money.
 
 Every run writes a trace to `traces/<run-id>.jsonl`: each model call and tool call with its
 latency, tokens and estimated cost. To read one:

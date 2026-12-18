@@ -118,8 +118,10 @@ class ReviewCase(PayFlowModel):
     due_at: datetime | None = None
     overdue: bool = False
     allowed_actions: list[str] = []
+    payment_state: str | None = None
     proposed_action: str | None = None
     proposed_by: str | None = None
+    proposal_note: str | None = None
     resolution_action: str | None = None
 
 
