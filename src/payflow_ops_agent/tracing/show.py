@@ -22,10 +22,11 @@ _CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f]")
 
 
 def render_trace(events: Iterable[TraceEvent]) -> str:
-    return "\n".join(_printable(_line(event)) for event in events)
+    return "\n".join(printable(_line(event)) for event in events)
 
 
-def _printable(text: str) -> str:
+def printable(text: str) -> str:
+    """Text safe to print to a terminal: escapes removed, control characters made spaces."""
     return _CONTROL.sub(" ", _ANSI_ESCAPE.sub("", text))
 
 
@@ -34,9 +35,14 @@ def _line(event: TraceEvent) -> str:
         case RunStarted():
             proposals = "on" if event.allow_proposals else "off"
             limits = ", ".join(f"{k} {_number(v)}" for k, v in event.limits.items())
+            request = ", ".join(
+                f"{k} {'default' if v is None else v}" for k, v in event.request.items()
+            )
             return (
                 f"run {event.run_id} · transaction {event.transaction_id} · model {event.model}"
-                f" · proposals {proposals}" + (f" · limits: {limits}" if limits else "")
+                f" · proposals {proposals}"
+                + (f" · limits: {limits}" if limits else "")
+                + (f" · request: {request}" if request else "")
             )
         case ModelCall():
             return (
