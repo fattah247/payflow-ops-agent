@@ -405,8 +405,9 @@ READ_TOOLS: tuple[Tool[Any, Any], ...] = (
     Tool(
         "get_outbox_events",
         "Read a payment's provider calls from PayFlow's outbox (refunds and reversals): status,"
-        " attempts, next attempt time and last error. Shows calls that are stuck or whose"
-        " outcome is unknown (NEEDS_REVIEW).",
+        " attempts, next attempt time and last error. A call still PENDING with a lastError and"
+        " several attempts has an unknown outcome and is being retried; NEEDS_REVIEW means the"
+        " retries ran out and a person must decide.",
         TransactionInput,
         get_outbox_events,
     ),
