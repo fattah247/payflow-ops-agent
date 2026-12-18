@@ -380,8 +380,8 @@ def test_unknown_outcome_on_a_payment_that_is_not_held(
                 "toolu_2",
                 transaction_id=unknown,
                 classification="provider_outcome_unknown",
-                recommended_action="Let the status sweeper resolve the refund, or have an"
-                " operator use RETRY_PROVIDER_CALL.",
+                recommended_action="Wait for the outbox worker; it looks the refund up and"
+                " resends under the same key.",
             )
         ),
     )

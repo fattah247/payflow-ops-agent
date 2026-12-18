@@ -4,6 +4,7 @@ from typing import Any
 import pytest
 
 from payflow_ops_agent.diagnosis import (
+    CLASSIFICATION_GUIDE,
     Classification,
     DiagnosisRejectedError,
     RawAnswer,
@@ -203,3 +204,7 @@ def test_needs_human_review_never_fails_on_long_input() -> None:
     diagnosis = needs_human_review("p" * 3000, "r" * 5000)
     assert len(diagnosis.summary) <= 2000
     assert len(diagnosis.transaction_id) == 200
+
+
+def test_every_classification_has_a_guide() -> None:
+    assert list(CLASSIFICATION_GUIDE) == list(Classification)

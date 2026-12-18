@@ -23,6 +23,66 @@ class Classification(StrEnum):
     NEEDS_HUMAN_REVIEW = "needs_human_review"
 
 
+@dataclass(frozen=True)
+class ClassGuide:
+    meaning: str
+    action: str
+
+
+# What each class means in PayFlow and what to recommend, from PayFlow's docs/dev-scenarios.md
+# (75067db) as settled in the Orchestrator's decisions. The system prompt is rendered from this.
+CLASSIFICATION_GUIDE: dict[Classification, ClassGuide] = {
+    Classification.HEALTHY: ClassGuide(
+        "Nothing is wrong. A duplicate retry with the same idempotency key is healthy too: one"
+        " payment, one refund, one provider call, with *_REPLAYED events in the timeline means"
+        " idempotency worked, not that the customer was charged twice.",
+        "None.",
+    ),
+    Classification.UNKNOWN_OUTCOME_NEEDS_REVERSAL: ClassGuide(
+        "The payment is held in MANUAL_REVIEW after the provider contradicted a capture (for"
+        " example FAILED after SUCCESS), and its open review case's allowedActions include"
+        " REQUIRE_REVERSAL.",
+        "A reversal, which a different operator approves in PayFlow. This is the only class"
+        " where a reversal is right.",
+    ),
+    Classification.PROVIDER_OUTCOME_UNKNOWN: ClassGuide(
+        "A provider call (refund, reversal, payout) has no definite outcome. Either it is still"
+        " PENDING with a lastError while the outbox worker looks its idempotency key up at the"
+        " provider and resends under it (the case file's needsAction can be false then, so read"
+        " the provider calls), or it is NEEDS_REVIEW with an open PROVIDER_OUTCOME_UNKNOWN"
+        " review case.",
+        "While PENDING: wait for the outbox worker; no action. When NEEDS_REVIEW: an operator's"
+        " RETRY_PROVIDER_CALL on that case, safe under the same key. Never a reversal.",
+    ),
+    Classification.OUTBOX_STUCK: ClassGuide(
+        "A provider call stays PENDING with no worker progress: an expired lease, a nextAttemptAt"
+        " long past, often no dispatchedAt.",
+        "An operator runs the outbox (POST /api/outbox/run); the idempotency key makes a resend"
+        " safe.",
+    ),
+    Classification.WEBHOOK_DELIVERY_FAILING: ClassGuide(
+        "The shop's endpoint fails every webhook delivery attempt; the payment itself is fine.",
+        "Tell the shop; once its endpoint is fixed, redeliver the events.",
+    ),
+    Classification.LEDGER_MISMATCH: ClassGuide(
+        "Journals are missing or unbalanced, or the ledger invariants report a mismatch for this"
+        " payment's merchant (for example a captured payment with no CAPTURE journal).",
+        "A person posts a correction. Never a retry, refund or reversal.",
+    ),
+    Classification.STATEMENT_LINE_MISSING: ClassGuide(
+        "The provider paid out but the bank has no credit carrying the payout reference (a"
+        " MISSING_CREDIT break). A credit booked under a wrong reference (an UNMATCHED_CREDIT"
+        " break) is the same class; its line is found by amount and date. If a search reports"
+        " complete=false, the line is not proven missing.",
+        "Treasury takes it up with the bank.",
+    ),
+    Classification.NEEDS_HUMAN_REVIEW: ClassGuide(
+        "The evidence conflicts or is not enough to decide.",
+        "A person investigates the case file.",
+    ),
+}
+
+
 class Evidence(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 

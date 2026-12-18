@@ -4,6 +4,7 @@ import pytest
 
 from payflow_ops_agent.agent import Limits
 from payflow_ops_agent.agent.prompt import _strip, answer_schema, system_prompt
+from payflow_ops_agent.diagnosis import Classification
 from payflow_ops_agent.settings import Settings
 
 
@@ -48,13 +49,43 @@ def test_system_prompt_names_pending_with_error_as_unknown_outcome() -> None:
     assert "needsAction can be false" in prompt
 
 
-def test_system_prompt_separates_the_two_unknown_outcome_classes() -> None:
+def section(prompt: str, name: str) -> str:
+    start = prompt.index(f"- {name}:")
+    end = prompt.find("\n- ", start + 1)
+    return prompt[start : end if end != -1 else len(prompt)]
+
+
+def test_every_classification_is_defined_with_an_action() -> None:
     prompt = system_prompt(8)
-    unknown = prompt[
-        prompt.index("- provider_outcome_unknown:") : prompt.index("- unknown_outcome")
-    ]
-    assert "is not held" in unknown
-    assert "RETRY_PROVIDER_CALL" in unknown
-    assert "never a reversal" in unknown
-    reversal = prompt[prompt.index("- unknown_outcome_needs_reversal:") : prompt.index("- ledger")]
-    assert "held (MANUAL_REVIEW)" in reversal
+    for classification in Classification:
+        assert "Recommend:" in section(prompt, classification.value)
+
+
+def test_provider_outcome_unknown_covers_both_shapes_and_never_reverses() -> None:
+    text = section(system_prompt(8), "provider_outcome_unknown")
+    assert "PENDING with a lastError while the outbox worker" in text
+    assert "While PENDING: wait for the outbox worker; no action." in text
+    assert "NEEDS_REVIEW with an open PROVIDER_OUTCOME_UNKNOWN" in text
+    assert "When NEEDS_REVIEW: an operator's RETRY_PROVIDER_CALL" in text
+    assert "Never a reversal." in text
+    assert "sweeper" not in system_prompt(8)
+
+
+def test_only_a_held_case_allowing_require_reversal_means_a_reversal() -> None:
+    prompt = system_prompt(8)
+    text = section(prompt, "unknown_outcome_needs_reversal")
+    assert "held in MANUAL_REVIEW" in text
+    assert "allowedActions include" in text
+    assert "REQUIRE_REVERSAL" in text
+    others = [c for c in Classification if c is not Classification.UNKNOWN_OUTCOME_NEEDS_REVERSAL]
+    for classification in others:
+        assert "reversal is right" not in section(prompt, classification.value)
+
+
+def test_outbox_stuck_and_statement_line_missing_follow_payflow() -> None:
+    prompt = system_prompt(8)
+    assert "POST /api/outbox/run" in section(prompt, "outbox_stuck")
+    missing = section(prompt, "statement_line_missing")
+    assert "MISSING_CREDIT" in missing
+    assert "UNMATCHED_CREDIT" in missing
+    assert "*_REPLAYED" in section(prompt, "healthy")
