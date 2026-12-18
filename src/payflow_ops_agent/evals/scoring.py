@@ -14,7 +14,9 @@ from payflow_ops_agent.retrieval.search import Passage
 from payflow_ops_agent.tracing.events import ModelCall, ToolCall, TraceEvent
 
 # A call refused before it ran, or whose own backend was down, does not count as using the tool.
-NOT_RUN = frozenset({"not_allowed", "invalid_arguments", "over_budget", "unavailable"})
+NOT_RUN = frozenset(
+    {"not_allowed", "invalid_arguments", "over_budget", "unavailable", "auth_error"}
+)
 
 
 class _Score(BaseModel):

@@ -6,13 +6,36 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, JsonValue, ValidationError
 
-from payflow_ops_agent.payflow_client import PayFlowError, PayFlowNotFoundError
+from payflow_ops_agent.payflow_client import (
+    PayFlowAuthError,
+    PayFlowConnectionError,
+    PayFlowError,
+    PayFlowNotFoundError,
+    PayFlowProtocolError,
+    PayFlowServerError,
+    PayFlowTimeoutError,
+)
 from payflow_ops_agent.tools.base import Tool, ToolOutput, ToolUnavailableError
 from payflow_ops_agent.tools.payflow_api import PayFlowApi, PayFlowGapError
 
 ErrorKind = Literal[
-    "not_allowed", "invalid_arguments", "not_found", "payflow_error", "payflow_gap", "unavailable"
+    "not_allowed",
+    "invalid_arguments",
+    "not_found",
+    "payflow_error",
+    "payflow_gap",
+    "unavailable",
+    "auth_error",
 ]
+
+# PayFlow answered nothing usable: no connection, no answer in time, a 5xx after retries, or a
+# 2xx body that isn't what the call expects. None of these says anything about the payment.
+_UNREADABLE = (
+    PayFlowConnectionError,
+    PayFlowTimeoutError,
+    PayFlowServerError,
+    PayFlowProtocolError,
+)
 
 
 class ToolError(BaseModel):
@@ -100,6 +123,11 @@ class ToolBox:
             return _failed(name, "payflow_gap", str(exc))
         except ToolUnavailableError as exc:
             return _failed(name, "unavailable", str(exc))
+        except _UNREADABLE as exc:
+            return _failed(name, "unavailable", str(exc))
+        except PayFlowAuthError as exc:
+            # The AGENT key may make every allowlisted call, so a 401 or 403 is misconfiguration.
+            return _failed(name, "auth_error", f"{exc} (check PAYFLOW_API_KEY)")
         except PayFlowNotFoundError as exc:
             return _failed(name, "not_found", str(exc))
         except PayFlowError as exc:
