@@ -23,11 +23,13 @@ from payflow_ops_agent.agent.prompt import (
 )
 from payflow_ops_agent.diagnosis import (
     Diagnosis,
+    PossibleProposal,
     RawAnswer,
     RunFacts,
     SettledDiagnosis,
     needs_human_review,
     settle_diagnosis,
+    with_possible_proposal,
 )
 from payflow_ops_agent.tools.registry import ToolBox, ToolOutcome
 from payflow_ops_agent.tools.write_tools import ProposalResult, propose_reversal_tool
@@ -53,6 +55,7 @@ class RunResult:
     cost_usd: float | None
     trace_path: Path
     note: str | None = None
+    possible_proposal: PossibleProposal | None = None
 
 
 class Agent:
@@ -112,6 +115,7 @@ class _Run:
         self.agent = agent
         self.tools = tools
         self.proposal_ids: set[str] = set()
+        self.possible_proposals: dict[str, str] = {}
         self.limits = agent.limits
         self.trace = trace
         self.transaction_id = transaction_id
@@ -218,8 +222,8 @@ class _Run:
         outcome = self.tools.run(name, args)
         self.tool_calls += 1
         output = outcome.output
-        if isinstance(output, ProposalResult) and output.status == "proposed" and output.case_id:
-            self.proposal_ids.add(output.case_id)
+        if isinstance(output, ProposalResult) and output.case_id:
+            self.track_proposal(output)
         if outcome.ok or (outcome.error and outcome.error.kind in EVIDENCE_ERROR_KINDS):
             self.evidence_ids.add(tool_call_id)
         self.trace.tool_call(
@@ -233,6 +237,20 @@ class _Run:
             latency_ms=(self.agent.timer() - started) * 1000,
         )
         return outcome
+
+    def track_proposal(self, result: ProposalResult) -> None:
+        assert result.case_id is not None
+        if result.status == "proposed":
+            self.proposal_ids.add(result.case_id)
+            self.possible_proposals.pop(result.case_id, None)
+        elif result.status == "outcome_unknown":
+            self.possible_proposals[result.case_id] = result.idempotency_key
+
+    def possible_proposal(self) -> PossibleProposal | None:
+        if not self.possible_proposals:
+            return None
+        case_id = min(self.possible_proposals)
+        return PossibleProposal(case_id, self.possible_proposals[case_id])
 
     def budget_problem(self) -> str | None:
         usage = self.trace.usage
@@ -282,6 +300,11 @@ class _Run:
             refused = f"{self.refused_calls} tool call(s) refused over budget"
             note = f"{note}; {refused}" if note else refused
         diagnosis = settled.diagnosis
+        possible = self.possible_proposal()
+        if possible is not None:
+            # Never hidden: whatever the model answered, the reader learns a proposal may exist.
+            diagnosis = with_possible_proposal(diagnosis, possible)
+            note = f"{note}; {possible.notice()}" if note else possible.notice()
         self.trace.diagnosis(
             classification=diagnosis.classification.value,
             confidence=diagnosis.confidence,
@@ -302,6 +325,7 @@ class _Run:
             cost_usd=self.trace.cost_usd,
             trace_path=self.trace.path,
             note=note,
+            possible_proposal=possible,
         )
 
 

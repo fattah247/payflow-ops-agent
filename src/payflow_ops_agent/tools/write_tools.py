@@ -90,21 +90,23 @@ def propose_reversal(api: PayFlowApi, args: ProposeInput, run_id: str) -> Propos
             message=f"no OPEN review case allows REQUIRE_REVERSAL (payment is"
             f" {case_file.payment.state}); nothing was proposed",
         )
-    return _post(api, payment, args.reason, key)
+    return _post(api, payment, args.reason, key, eligible)
 
 
-def _post(api: PayFlowApi, payment: str, reason: str, key: str) -> ProposalResult:
+def _post(api: PayFlowApi, payment: str, reason: str, key: str, case: ReviewCase) -> ProposalResult:
     for attempt in (1, 2):
         try:
             proposal = api.request_reversal(payment, note=reason, idempotency_key=key)
         except PayFlowTimeoutError:
             if attempt == 2:
-                return ProposalResult(
-                    status="outcome_unknown",
+                return _from_case(
+                    "outcome_unknown",
+                    case,
+                    key,
                     posted=True,
-                    idempotency_key=key,
-                    message="PayFlow did not answer twice; whether the proposal was recorded is"
-                    " unknown. Retrying with the same key is safe.",
+                    message=f"PayFlow did not answer twice: a reversal proposal may have been"
+                    f" recorded on review case {case.id} under key {key}. Check that case in"
+                    " PayFlow before proposing again; retrying with the same key is safe.",
                 )
             continue
         except PayFlowClientError as exc:

@@ -128,6 +128,10 @@ def test_two_timeouts_leave_the_outcome_unknown(payflow: FakePayFlow, writes: To
     result = propose(writes)
     assert len(posts(payflow)) == 2
     assert result.status == "outcome_unknown"
+    open_case = recorded("agent", "case_file")["response"]["body"]["reviewCases"][0]["id"]
+    assert result.case_id == open_case
+    assert f"may have been recorded on review case {open_case} under key {KEY}" in result.message
+    assert "Check that case in PayFlow before proposing again" in result.message
     assert "same key is safe" in result.message
 
 

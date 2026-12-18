@@ -3,6 +3,7 @@
 from pathlib import Path
 from typing import Any
 
+import httpx
 import pytest
 
 from payflow_ops_agent.agent import Agent, Limits
@@ -122,3 +123,55 @@ def test_a_run_that_stops_early_still_shows_the_proposal(agent_for: Any) -> None
     result = agent_for(model, allow_proposals=True).diagnose(HELD)
     assert result.outcome == "refused"
     assert result.diagnosis.proposal_id == CASE
+
+
+def timed_out_twice(payflow: FakePayFlow) -> None:
+    payflow.routes.pop(f"/api/payment-intents/{HELD}/reversal-requests", None)
+    payflow.fail(f"/api/payment-intents/{HELD}/reversal-requests", httpx.ReadTimeout("slow"))
+    payflow.fail(f"/api/payment-intents/{HELD}/reversal-requests", httpx.ReadTimeout("slow"))
+
+
+def test_a_proposal_that_may_exist_is_stated_whatever_the_model_says(
+    agent_for: Any, payflow: FakePayFlow
+) -> None:
+    timed_out_twice(payflow)
+    silent = diagnosis("toolu_1", "toolu_2", proposal_id=None, classification="needs_human_review")
+    model = ScriptedModel(*look_then_propose(), answer(silent))
+    result = agent_for(model, allow_proposals=True).diagnose(HELD)
+    possible = result.possible_proposal
+    assert possible is not None
+    assert possible.idempotency_key == f"ops-agent-{result.run_id}-reversal-{HELD}"
+    assert result.outcome == "diagnosed"
+    assert result.diagnosis.proposal_id is None
+    assert possible.notice() in result.diagnosis.summary
+    assert result.diagnosis.recommended_action.startswith(
+        f"Check review case {possible.case_id} in PayFlow before proposing again."
+    )
+    finished = read_trace(result.trace_path)[-1]
+    assert finished.type == "run_finished"
+    assert finished.note is not None
+    assert possible.idempotency_key in finished.note
+
+
+def test_a_possible_proposal_survives_an_early_stop(agent_for: Any, payflow: FakePayFlow) -> None:
+    timed_out_twice(payflow)
+    model = ScriptedModel(*look_then_propose(), message(stop_reason="refusal"))
+    result = agent_for(model, allow_proposals=True).diagnose(HELD)
+    assert result.outcome == "refused"
+    assert result.possible_proposal is not None
+    assert "may have been recorded" in result.diagnosis.summary
+
+
+def test_a_later_answer_settles_a_possible_proposal(agent_for: Any, payflow: FakePayFlow) -> None:
+    timed_out_twice(payflow)
+    replayed = recorded("agent", "reversal_request_replayed")
+    assert replayed["request"]["path"] == f"/api/payment-intents/{HELD}/reversal-requests"
+    payflow.replay(replayed)
+    again = calls(tool_use("toolu_3", "propose_reversal", transaction_id=HELD, reason=REASON))
+    model = ScriptedModel(
+        *look_then_propose(), again, answer(diagnosis("toolu_1", "toolu_2", "toolu_3"))
+    )
+    result = agent_for(model, allow_proposals=True).diagnose(HELD)
+    assert result.possible_proposal is None
+    assert result.diagnosis.proposal_id == CASE
+    assert "may have been recorded" not in result.diagnosis.summary

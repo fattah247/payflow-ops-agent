@@ -6,7 +6,7 @@ import pytest
 
 from payflow_ops_agent import cli
 from payflow_ops_agent.agent import Agent, Limits, RunResult
-from payflow_ops_agent.diagnosis import Diagnosis
+from payflow_ops_agent.diagnosis import Diagnosis, PossibleProposal
 from payflow_ops_agent.settings import Settings
 from payflow_ops_agent.tools.payflow_api import PayFlowApi
 from payflow_ops_agent.tools.read_tools import READ_TOOLS
@@ -192,3 +192,76 @@ def test_a_proposal_is_printed(tmp_path: Path) -> None:
         "Proposal: reversal proposed on review case case-1, awaiting a different operator's"
         " approval in PayFlow"
     ) in text
+
+
+def test_a_possible_proposal_is_printed(tmp_path: Path) -> None:
+    review = diagnosis(classification="needs_human_review", evidence=[], confidence=0.1)
+    possible = PossibleProposal("case-9", "ops-agent-r-reversal-p")
+    result = RunResult(
+        run_id="r",
+        diagnosis=Diagnosis.model_validate(review),
+        outcome="diagnosed",
+        attempts=1,
+        tool_calls=2,
+        model_calls=3,
+        usage=Usage(),
+        cost_usd=None,
+        trace_path=tmp_path / "r.jsonl",
+        possible_proposal=possible,
+    )
+    assert (
+        "Proposal: may have been recorded on review case case-9 (key ops-agent-r-reversal-p);"
+        " check the case in PayFlow before proposing again"
+    ) in cli._as_text(result)
+    assert json.loads(cli._as_json(result))["run"]["possible_proposal"] == {
+        "case_id": "case-9",
+        "idempotency_key": "ops-agent-r-reversal-p",
+    }
+
+
+@pytest.fixture
+def real_setup(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Path:
+    """Settings good enough to build the real agent; nothing is called before the check."""
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("ANTHROPIC_MODEL", "claude-opus-5-5")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key-never-sent")
+    monkeypatch.setenv("PAYFLOW_API_KEY", "test-key-never-sent")
+    return tmp_path
+
+
+def test_trace_dir_that_is_a_file_exits_2(
+    real_setup: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    blocker = real_setup / "traces"
+    blocker.write_text("not a folder")
+    monkeypatch.setenv("TRACE_DIR", str(blocker))
+    assert cli.main(["diagnose", PAYMENT]) == cli.EXIT_USAGE
+    err = capsys.readouterr().err
+    assert f"cannot write traces to {blocker}" in err
+    assert "Traceback" not in err
+
+
+def test_unwritable_trace_dir_exits_2(
+    real_setup: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    locked = real_setup / "locked"
+    locked.mkdir()
+    locked.chmod(0o500)
+    monkeypatch.setenv("TRACE_DIR", str(locked))
+    try:
+        assert cli.main(["diagnose", PAYMENT]) == cli.EXIT_USAGE
+    finally:
+        locked.chmod(0o700)
+    assert "cannot write traces" in capsys.readouterr().err
+    assert list(locked.iterdir()) == []
+
+
+def test_an_os_error_during_the_run_exits_2(
+    real_setup: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    def disk_full(self: Agent, transaction_id: str, task: str | None = None) -> None:
+        raise OSError(28, "No space left on device")
+
+    monkeypatch.setattr(Agent, "diagnose", disk_full)
+    assert cli.main(["diagnose", PAYMENT]) == cli.EXIT_USAGE
+    assert "the run could not write its trace" in capsys.readouterr().err

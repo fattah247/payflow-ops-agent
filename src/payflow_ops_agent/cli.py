@@ -3,6 +3,7 @@
 import argparse
 import json
 import sys
+import tempfile
 from collections.abc import Sequence
 from pathlib import Path
 from uuid import UUID
@@ -91,17 +92,34 @@ def _diagnose(args: argparse.Namespace) -> int:
         return _usage_error(str(exc))
     except anthropic.AnthropicError as exc:
         return _usage_error(f"no Anthropic credentials ({exc}); set ANTHROPIC_API_KEY")
+    problem = _trace_dir_problem(agent.trace_dir)
+    if problem:
+        return _usage_error(problem)
     if args.allow_proposals:
         print(
             "ops-agent: proposals allowed; any reversal still needs a different operator's"
             " approval in PayFlow.",
             file=sys.stderr,
         )
-    result = agent.diagnose(transaction_id, args.task)
+    try:
+        result = agent.diagnose(transaction_id, args.task)
+    except OSError as exc:
+        return _usage_error(f"the run could not write its trace: {exc}")
     print(_as_json(result) if args.json else _as_text(result))
     if result.diagnosis.classification is Classification.NEEDS_HUMAN_REVIEW:
         return EXIT_NEEDS_HUMAN
     return EXIT_DIAGNOSED
+
+
+def _trace_dir_problem(trace_dir: Path) -> str | None:
+    """Why a run could not write its trace there, found before any model or PayFlow call."""
+    try:
+        trace_dir.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=trace_dir, prefix=".write-check-"):
+            pass
+    except OSError as exc:
+        return f"cannot write traces to {trace_dir} ({exc.strerror or exc}); set TRACE_DIR"
+    return None
 
 
 def _as_text(result: RunResult) -> str:
@@ -114,6 +132,12 @@ def _as_text(result: RunResult) -> str:
         *(f"  - [{item.tool_call_id}] {item.finding}" for item in diagnosis.evidence),
         f"Recommended action: {diagnosis.recommended_action}",
     ]
+    if result.possible_proposal:
+        possible = result.possible_proposal
+        lines.append(
+            f"Proposal: may have been recorded on review case {possible.case_id} (key"
+            f" {possible.idempotency_key}); check the case in PayFlow before proposing again"
+        )
     if diagnosis.proposal_id:
         lines.append(
             f"Proposal: reversal proposed on review case {diagnosis.proposal_id}, awaiting a"
@@ -141,6 +165,9 @@ def _as_json(result: RunResult) -> str:
             "cost_usd": result.cost_usd,
             "trace": str(result.trace_path),
             "note": result.note,
+            "possible_proposal": (
+                None if result.possible_proposal is None else vars(result.possible_proposal)
+            ),
         },
     }
     return json.dumps(body, indent=2)
