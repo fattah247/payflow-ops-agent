@@ -52,6 +52,8 @@ class ModelCall(_Event):
     cost_usd: float | None
     request_id: str | None = None
     max_tokens: int | None = None
+    # The loop's estimate of this call's prompt, kept so evals can compare it with real usage.
+    prompt_estimate: int | None = None
 
 
 class ToolCall(_Event):
