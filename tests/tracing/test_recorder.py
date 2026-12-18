@@ -155,3 +155,30 @@ def test_render_strips_terminal_escapes(tmp_path: Path) -> None:
     assert "\x1b" not in line
     assert "\x07" not in line
     assert line.endswith("error: red second line ")
+
+
+def test_mcp_session_trace_reads_back_and_renders(tmp_path: Path) -> None:
+    clock = ticking_clock()
+    with TraceRecorder(tmp_path, run_id="mcp-1", clock=lambda: next(clock)) as trace:
+        trace.session_started(
+            allow_proposals=False, max_tool_calls=50, tools=["get_transaction", "get_outbox_events"]
+        )
+        trace.tool_call(
+            step=1,
+            tool_call_id="mcp-1-call-1",
+            tool="get_transaction",
+            arguments={"transaction_id": "tx-1"},
+            ok=True,
+            summary="payment CAPTURED; needs action: no",
+            error_kind=None,
+            latency_ms=40,
+        )
+        trace.session_finished(over_limit=2, latency_ms=61_000)
+    events = read_trace(trace.path)
+    assert [event.type for event in events] == ["session_started", "tool_call", "session_finished"]
+    lines = render_trace(events).splitlines()
+    assert lines[0] == (
+        "mcp session mcp-1 · proposals off · limit 50 tool calls"
+        " · tools: get_transaction, get_outbox_events"
+    )
+    assert lines[2] == "session finished · 1 tool calls (2 over the limit, not run) · 61.0s"
