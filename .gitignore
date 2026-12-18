@@ -1,0 +1,26 @@
+# Local only
+CLAUDE.md
+docs/ops/
+.env
+.env.*
+!.env.example
+traces/
+evals/results/live-*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+*.egg-info/
+.coverage
+htmlcov/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
