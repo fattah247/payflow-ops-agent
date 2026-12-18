@@ -12,8 +12,8 @@ from payflow_ops_agent.agent.budget import total_tokens
 from payflow_ops_agent.evals.golden import Expectation
 from payflow_ops_agent.tracing.events import ModelCall, ToolCall, TraceEvent
 
-# A call refused before it ran (unknown name, bad arguments) does not count as using the tool.
-NOT_RUN = frozenset({"not_allowed", "invalid_arguments", "over_budget"})
+# A call refused before it ran, or whose own backend was down, does not count as using the tool.
+NOT_RUN = frozenset({"not_allowed", "invalid_arguments", "over_budget", "unavailable"})
 
 
 class _Score(BaseModel):

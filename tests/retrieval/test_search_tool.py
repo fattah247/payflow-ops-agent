@@ -134,3 +134,38 @@ def test_build_agent_adds_search_only_when_retrieval_is_ready(
     [tool] = cli.runbook_tools(Settings(_env_file=None))
     assert tool.name == "search_runbooks"
     assert not tool.writes
+
+
+def test_an_unavailable_search_can_never_be_cited(api: PayFlowApi, tmp_path: Path) -> None:
+    from payflow_ops_agent.agent.loop import EVIDENCE_ERROR_KINDS
+    from payflow_ops_agent.evals.scoring import NOT_RUN
+
+    assert "unavailable" not in EVIDENCE_ERROR_KINDS
+    assert "unavailable" in NOT_RUN
+
+    class Down:
+        def search(self, *args: Any) -> list[tuple[str, str, str, str, float]]:
+            raise StoreUnavailableError("database down")
+
+    payment = "00000000-0000-4000-8000-000000000001"
+    cites_it = {
+        "transaction_id": payment,
+        "classification": "needs_human_review",
+        "summary": "The runbook says to wait.",
+        "evidence": [{"tool_call_id": "toolu_1", "finding": "runbook passage"}],
+        "recommended_action": "Wait.",
+        "confidence": 0.3,
+    }
+    model = ScriptedModel(
+        calls(tool_use("toolu_1", "search_runbooks", query="provider outcome unknown")),
+        answer(cites_it),
+        answer(cites_it),
+    )
+    tools = ToolBox(api, [search_runbooks_tool(RunbookSearcher(FakeEmbedder(), Down(), PIN))])
+    result = Agent(model, "claude-opus-5-5", tools, Limits(), tmp_path).diagnose(payment)
+    [block] = tool_results(model.requests[1])
+    assert block["content"]["result"]["error"]["kind"] == "unavailable"
+    assert (
+        "'toolu_1' is not a tool call of this run" in model.requests[2]["messages"][-1]["content"]
+    )
+    assert result.outcome == "fell_back"

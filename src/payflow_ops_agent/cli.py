@@ -19,6 +19,7 @@ from payflow_ops_agent.diagnosis import Classification
 from payflow_ops_agent.evals.golden import GoldenSet, load_golden
 from payflow_ops_agent.evals.report import write_results
 from payflow_ops_agent.evals.runner import (
+    ToolNotOfferedError,
     missing_cassettes,
     planned_runs,
     record_run,
@@ -286,7 +287,7 @@ def _record(
         for run in runs:
             record_run(run, golden, settings, cassettes, trace_dir)
             print(f"recorded {cassettes / run.cassette}")
-    except (MissingSettingError, LookupError) as exc:
+    except (MissingSettingError, LookupError, ToolNotOfferedError) as exc:
         return _usage_error(str(exc))
     return EXIT_DIAGNOSED
 
