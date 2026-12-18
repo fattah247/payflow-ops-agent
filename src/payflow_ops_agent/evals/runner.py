@@ -66,7 +66,9 @@ class PlannedRun:
 
 
 def planned_runs(golden: GoldenSet) -> list[PlannedRun]:
-    return [PlannedRun(s, allow) for s in golden.scenarios for allow in s.runs]
+    """Each scenario's runs, proposals off first: a proposal leaves PayFlow AWAITING_APPROVAL,
+    and a read-only run recorded after it would see a state the scenario was never seeded with."""
+    return [PlannedRun(s, allow) for s in golden.scenarios for allow in sorted(s.runs)]
 
 
 def missing_cassettes(golden: GoldenSet, cassettes: Path) -> list[str]:
