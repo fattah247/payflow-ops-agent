@@ -1,4 +1,4 @@
-.PHONY: install test lint format typecheck check
+.PHONY: install test lint format typecheck check eval
 
 install:
 	uv sync
@@ -18,3 +18,7 @@ typecheck:
 	uv run mypy src tests
 
 check: lint typecheck test
+
+# Replays recorded runs (evals/recordings); never calls the paid API.
+eval:
+	uv run ops-agent eval
