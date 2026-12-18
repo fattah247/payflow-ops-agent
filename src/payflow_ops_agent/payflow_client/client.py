@@ -45,6 +45,7 @@ class PayFlowResponse:
     request_id: str
     next_after: str | None
     replayed: bool
+    raw: bytes = b""
 
 
 class PayFlowClient:
@@ -207,6 +208,7 @@ def _parse_success(
         request_id=response.headers.get("X-Request-Id", request_id),
         next_after=response.headers.get("X-Next-After"),
         replayed=response.headers.get("Idempotent-Replayed") == "true",
+        raw=response.content,
     )
 
 

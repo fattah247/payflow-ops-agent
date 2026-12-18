@@ -256,3 +256,9 @@ def test_from_settings_uses_base_url_and_key(monkeypatch: pytest.MonkeyPatch) ->
         client.get("/api/events")
     assert str(recorder.requests[0].url) == "http://payflow.test:8080/api/events"
     assert recorder.requests[0].headers["Authorization"] == "Bearer from-env"
+
+
+def test_response_keeps_the_raw_body(sleeps: list[float]) -> None:
+    recorder = Recorder(httpx.Response(200, content=b'{"amount": 150000.00}'))
+    with make_client(recorder, sleeps) as client:
+        assert client.get("/api/x").raw == b'{"amount": 150000.00}'
