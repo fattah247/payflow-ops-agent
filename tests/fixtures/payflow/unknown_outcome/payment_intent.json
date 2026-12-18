@@ -1,7 +1,7 @@
 {
   "request": {
     "method": "GET",
-    "path": "/api/payment-intents/32d3dd39-32cc-4177-a58d-09a7f25d955a",
+    "path": "/api/payment-intents/98bede0b-ce87-4013-aaf4-482b8529e11d",
     "query": {},
     "caller": "operator",
     "headers": {},
@@ -11,26 +11,26 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "dcc2385b-f5eb-4914-8c56-2cb0b35bde22"
+      "x-request-id": "e4bb61b3-dd1c-490f-a3ee-5420d88d3f1b"
     },
     "body": {
-      "id": "32d3dd39-32cc-4177-a58d-09a7f25d955a",
-      "merchantId": "fx-unknown-20261218155227",
-      "merchantReference": "FX-UNKNOWN-20261218155227",
-      "amount": 125000.0,
+      "id": "98bede0b-ce87-4013-aaf4-482b8529e11d",
+      "merchantId": "fx-unknown-20261218160826",
+      "merchantReference": "FX-UNKNOWN-20261218160826",
+      "amount": 125000.00,
       "currency": "IDR",
       "state": "SUCCESS",
       "stateBeforeReview": null,
-      "capturedAt": "2026-12-18T08:53:01.548221Z",
-      "refundedAmount": 0.0,
-      "reversedAmount": 0.0,
-      "startedAt": "2026-12-18T08:53:01.503424Z",
+      "capturedAt": "2026-12-18T09:09:06.020083Z",
+      "refundedAmount": 0.00,
+      "reversedAmount": 0.00,
+      "startedAt": "2026-12-18T09:09:05.985646Z",
       "cancellationReason": null,
       "riskAction": "PHYSICAL_GOODS",
       "requiredConfirmation": null,
       "confirmedAt": null,
-      "createdAt": "2026-12-18T08:53:01.477547Z",
-      "updatedAt": "2026-12-18T08:53:01.548226Z"
+      "createdAt": "2026-12-18T09:09:05.958187Z",
+      "updatedAt": "2026-12-18T09:09:06.020086Z"
     }
   }
 }

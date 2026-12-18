@@ -1,0 +1,28 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/review-cases/6cebf05d-3b9a-4483-ac47-dad46cb10121/approve",
+    "query": {},
+    "caller": "agent",
+    "headers": {},
+    "body": {
+      "note": "agent may never approve"
+    }
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "184a5e34-88c6-459a-9a1b-9cca633f0c7c"
+    },
+    "body": {
+      "timestamp": "2026-12-18T09:09:19.660375129Z",
+      "status": 403,
+      "error": "Forbidden",
+      "code": "FORBIDDEN",
+      "message": "This API key may not call this endpoint.",
+      "retryable": false,
+      "requestId": "184a5e34-88c6-459a-9a1b-9cca633f0c7c"
+    }
+  }
+}

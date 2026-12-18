@@ -1,0 +1,30 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/payment-intents/fd909423-5d61-41bb-ad6c-948cfff36f7f/reversal-requests",
+    "query": {},
+    "caller": "agent",
+    "headers": {
+      "Idempotency-Key": "agent-reversal-f079f098-b31a-4e59-bf6d-dcf80c999d10"
+    },
+    "body": {
+      "note": "Chargeback after payout; the provider asks for the money back."
+    }
+  },
+  "response": {
+    "status": 422,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "973d46d0-df10-452e-a5b2-75c49ab73a67"
+    },
+    "body": {
+      "timestamp": "2026-12-18T09:09:19.647209796Z",
+      "status": 422,
+      "error": "Unprocessable Entity",
+      "code": "REVERSAL_NOT_APPLICABLE",
+      "message": "Payment fd909423-5d61-41bb-ad6c-948cfff36f7f is RECONCILED, not held for review. A reversal is decided on a held payment's review case; nothing was proposed.",
+      "retryable": false,
+      "requestId": "973d46d0-df10-452e-a5b2-75c49ab73a67"
+    }
+  }
+}

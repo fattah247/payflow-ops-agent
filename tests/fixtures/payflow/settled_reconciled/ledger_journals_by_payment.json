@@ -3,7 +3,7 @@
     "method": "GET",
     "path": "/api/ledger/journals",
     "query": {
-      "paymentIntentId": "7a033d9e-b7bf-4d76-98d7-fc1efb6d4434"
+      "paymentIntentId": "fd909423-5d61-41bb-ad6c-948cfff36f7f"
     },
     "caller": "operator",
     "headers": {},
@@ -13,26 +13,26 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "0c21c079-83a9-4e8b-b09e-519a84ee9493"
+      "x-request-id": "aa9fd965-148a-4d7a-b8e9-c2a320a7d651"
     },
     "body": [
       {
-        "id": "2146fe16-86d7-43e3-8e6e-e4cffa59b749",
+        "id": "26c151ce-547c-4462-8a30-a90facf03a25",
         "type": "CAPTURE",
-        "reference": "7a033d9e-b7bf-4d76-98d7-fc1efb6d4434",
-        "paymentIntentId": "7a033d9e-b7bf-4d76-98d7-fc1efb6d4434",
+        "reference": "fd909423-5d61-41bb-ad6c-948cfff36f7f",
+        "paymentIntentId": "fd909423-5d61-41bb-ad6c-948cfff36f7f",
         "currency": "IDR",
         "description": "Payment captured by the provider.",
-        "requestId": "0ac1183f-a4b6-4c6f-b51b-069aa8da66a0",
-        "createdAt": "2026-12-18T08:52:31.730705Z",
+        "requestId": "4c0ab1fc-2ff6-41d0-a633-b8d877c786b8",
+        "createdAt": "2026-12-18T09:08:29.044641Z",
         "postings": [
           {
             "account": "provider_receivable",
-            "amount": 250000.0
+            "amount": 250000.00
           },
           {
-            "account": "merchant_payable:fx-reconciled-20261218155227",
-            "amount": -250000.0
+            "account": "merchant_payable:fx-reconciled-20261218160826",
+            "amount": -250000.00
           }
         ]
       }

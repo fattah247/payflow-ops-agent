@@ -1,8 +1,9 @@
 """Record real PayFlow Reliability responses as JSON fixtures for the agent's recorded tests.
 
 Run against a local PayFlow on an empty database (see its README) with these in `.env`:
-PAYFLOW_BASE_URL, PAYFLOW_OPERATOR_KEY, PAYFLOW_CHECKER_KEY, PAYFLOW_PROVIDER_SIM_KEY and
-PAYFLOW_BANK_SIM_KEY (PayFlow's local demo values, listed in its README and scripts/lib/http.sh).
+PAYFLOW_BASE_URL, PAYFLOW_OPERATOR_KEY, PAYFLOW_CHECKER_KEY, PAYFLOW_PROVIDER_SIM_KEY,
+PAYFLOW_BANK_SIM_KEY and PAYFLOW_AGENT_KEY (PayFlow's local demo values, in its README,
+scripts/lib/http.sh and application.yml).
 
     uv run python scripts/record_payflow_fixtures.py   # or plain python3: stdlib only
 
@@ -17,6 +18,7 @@ that would contain a key or a signing secret is refused.
 from __future__ import annotations
 
 import datetime as dt
+import decimal
 import json
 import os
 import re
@@ -38,7 +40,7 @@ KEPT_HEADERS = (
     "location",
     "x-request-id",
 )
-SECRET_PATTERN = re.compile(r"pf_[om]_|whsec_|sim_local_|bank_local_")
+SECRET_PATTERN = re.compile(r"pf_[oma]_|whsec_|sim_local_|bank_local_")
 
 
 def load_env() -> dict[str, str]:
@@ -59,15 +61,26 @@ KEYS = {
     "checker": ENV["PAYFLOW_CHECKER_KEY"],
     "provider": ENV["PAYFLOW_PROVIDER_SIM_KEY"],
     "bank": ENV["PAYFLOW_BANK_SIM_KEY"],
+    "agent": ENV["PAYFLOW_AGENT_KEY"],
     "anonymous": "",
 }
 
 
 class Response:
-    def __init__(self, status: int, headers: dict[str, str], body: Any) -> None:
+    def __init__(self, status: int, headers: dict[str, str], body: Any, text: str) -> None:
         self.status = status
         self.headers = headers
         self.body = body
+        self.text = text
+
+    def exact_body(self) -> Any:
+        """The body with every number exactly as PayFlow wrote it (250000.00 stays 250000.00)."""
+        if not self.text:
+            return None
+        try:
+            return json.loads(self.text, parse_float=decimal.Decimal)
+        except json.JSONDecodeError:
+            return self.text
 
 
 def call(
@@ -107,7 +120,21 @@ def call(
         for name in KEPT_HEADERS
         if response_headers.get(name) is not None
     }
-    return Response(status, kept, parsed)
+    return Response(status, kept, parsed, text)
+
+
+def to_json(value: Any, level: int = 0) -> str:
+    """Indented JSON that writes decimals as their literal, so amounts keep PayFlow's scale."""
+    inner, outer = "  " * (level + 1), "  " * level
+    if isinstance(value, dict) and value:
+        items = [f"{inner}{json.dumps(k)}: {to_json(v, level + 1)}" for k, v in value.items()]
+        return "{\n" + ",\n".join(items) + f"\n{outer}}}"
+    if isinstance(value, list) and value:
+        items = [f"{inner}{to_json(v, level + 1)}" for v in value]
+        return "[\n" + ",\n".join(items) + f"\n{outer}]"
+    if isinstance(value, decimal.Decimal):
+        return str(value)
+    return json.dumps(value)
 
 
 def record(
@@ -133,9 +160,13 @@ def record(
             "headers": headers or {},
             "body": body,
         },
-        "response": {"status": response.status, "headers": response.headers, "body": response.body},
+        "response": {
+            "status": response.status,
+            "headers": response.headers,
+            "body": response.exact_body(),
+        },
     }
-    text = json.dumps(fixture, indent=2, sort_keys=False) + "\n"
+    text = to_json(fixture) + "\n"
     if SECRET_PATTERN.search(text):
         raise SystemExit(f"refusing to save {scenario}/{name}: it contains a key or secret")
     target = OUT / scenario / f"{name}.json"
@@ -378,6 +409,107 @@ def record_batch_views(scenario: str, batch_id: str) -> dict[str, Any]:
     return dict(view)
 
 
+def record_agent(payment: str, not_held: str, batch_id: str, *, review_case_id: str) -> None:
+    """What the agent's own key (PayFlow's AGENT role, ADR 031) may read and propose."""
+    scenario = "agent"
+    for name, path, query in (
+        ("payment_intent", f"/api/payment-intents/{payment}", None),
+        ("case_file", f"/api/payment-intents/{payment}/case-file", None),
+        ("ledger_journals_by_payment", "/api/ledger/journals", {"paymentIntentId": payment}),
+        ("ledger_invariants", "/api/ledger/invariants", None),
+        ("outbox_by_payment", "/api/outbox", {"paymentIntentId": payment}),
+        ("events_by_payment", "/api/events", {"paymentIntentId": payment}),
+        ("webhook_attempts_by_payment", "/api/webhook-attempts", {"paymentIntentId": payment}),
+        ("bank_lines_suspense", "/api/bank/lines", {"status": "SUSPENSE"}),
+        ("bank_statements", "/api/bank/statements", {"limit": 1}),
+        ("breaks_open", "/api/reconciliation/breaks", {"status": "OPEN"}),
+        ("three_way_batch", f"/api/reconciliation/three-way/batches/{batch_id}", None),
+        ("review_cases_by_payment", "/api/review-cases", {"paymentIntentId": payment}),
+    ):
+        record(scenario, name, "GET", path, role="agent", query=query)
+    # Outside the allow-list, and the one thing the agent may never do: approve.
+    record(
+        scenario,
+        "forbidden_refunds_read",
+        "GET",
+        f"/api/refunds/payment-intents/{payment}",
+        role="agent",
+    )
+    record(
+        scenario,
+        "forbidden_resolve_case",
+        "POST",
+        f"/api/review-cases/{review_case_id}/resolve",
+        role="agent",
+        body={"action": "REQUIRE_REVERSAL", "note": "agent may not resolve"},
+        headers={"Idempotency-Key": f"agent-resolve-{uuid.uuid4()}"},
+    )
+    path = f"/api/payment-intents/{payment}/reversal-requests"
+    note = {"note": "Chargeback after payout; the provider asks for the money back."}
+    key = f"agent-reversal-{uuid.uuid4()}"
+    record(scenario, "reversal_request_missing_key", "POST", path, role="agent", body=note)
+    record(
+        scenario,
+        "reversal_request_accepted",
+        "POST",
+        path,
+        role="agent",
+        body=note,
+        headers={"Idempotency-Key": key},
+    )
+    record(
+        scenario,
+        "reversal_request_replayed",
+        "POST",
+        path,
+        role="agent",
+        body=note,
+        headers={"Idempotency-Key": key},
+    )
+    record(
+        scenario,
+        "reversal_request_already_proposed",
+        "POST",
+        path,
+        role="agent",
+        body=note,
+        headers={"Idempotency-Key": f"agent-reversal-{uuid.uuid4()}"},
+    )
+    record(
+        scenario,
+        "reversal_request_not_applicable",
+        "POST",
+        f"/api/payment-intents/{not_held}/reversal-requests",
+        role="agent",
+        body=note,
+        headers={"Idempotency-Key": f"agent-reversal-{uuid.uuid4()}"},
+    )
+    record(
+        scenario,
+        "reversal_request_unknown_payment",
+        "POST",
+        f"/api/payment-intents/{uuid.uuid4()}/reversal-requests",
+        role="agent",
+        body=note,
+        headers={"Idempotency-Key": f"agent-reversal-{uuid.uuid4()}"},
+    )
+    record(
+        scenario,
+        "forbidden_approve_own_proposal",
+        "POST",
+        f"/api/review-cases/{review_case_id}/approve",
+        role="agent",
+        body={"note": "agent may never approve"},
+    )
+    record(
+        scenario,
+        "case_file_after_proposal",
+        "GET",
+        f"/api/payment-intents/{payment}/case-file",
+        role="agent",
+    )
+
+
 def main() -> None:
     run = dt.datetime.now().strftime("%Y%m%d%H%M%S")
     print(f"PayFlow at {BASE}, run {run}")
@@ -441,6 +573,14 @@ def main() -> None:
         200,
     )
     wait_state(proposal_payment, "MANUAL_REVIEW")
+    agent_payment = paid(keys["open_review_case"], f"FX-AGENT-{run}", 45000)
+    quiet_outbox()
+    settle(merchants["open_review_case"])
+    expect(
+        call("POST", f"/provider-sim/v1/payments/{agent_payment}/chargeback", role="provider"),
+        200,
+    )
+    wait_state(agent_payment, "MANUAL_REVIEW")
 
     # 4. Failing merchant webhook: the shop answers 500 to every delivery.
     print("failing_webhook")
@@ -620,6 +760,18 @@ def main() -> None:
         "merchantId": merchants["open_review_case"],
         "paymentIntentId": proposal_payment,
         "reviewCaseId": case_id,
+    }
+
+    record_agent(
+        agent_payment,
+        reconciled_payment,
+        suspense_batch,
+        review_case_id=case_file(agent_payment)["attention"]["openReviewCaseIds"][0],
+    )
+    index["scenarios"]["agent"] = {
+        "merchantId": merchants["open_review_case"],
+        "paymentIntentId": agent_payment,
+        "notHeldPaymentIntentId": reconciled_payment,
     }
 
     # Shared reads, paging and errors.

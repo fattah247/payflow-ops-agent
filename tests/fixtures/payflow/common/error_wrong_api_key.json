@@ -1,7 +1,7 @@
 {
   "request": {
     "method": "GET",
-    "path": "/api/payment-intents/7a033d9e-b7bf-4d76-98d7-fc1efb6d4434",
+    "path": "/api/payment-intents/fd909423-5d61-41bb-ad6c-948cfff36f7f",
     "query": {},
     "caller": "wrong key",
     "headers": {},
@@ -11,16 +11,16 @@
     "status": 401,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "a27b3b0b-c8aa-412c-b62b-56252e0f2242"
+      "x-request-id": "cb2fe568-1a5e-4113-bbd0-545a688dc121"
     },
     "body": {
-      "timestamp": "2026-12-18T08:53:16.480986711Z",
+      "timestamp": "2026-12-18T09:09:19.727110421Z",
       "status": 401,
       "error": "Unauthorized",
       "code": "UNAUTHENTICATED",
       "message": "Send a valid API key as 'Authorization: Bearer <key>'.",
       "retryable": false,
-      "requestId": "a27b3b0b-c8aa-412c-b62b-56252e0f2242"
+      "requestId": "cb2fe568-1a5e-4113-bbd0-545a688dc121"
     }
   }
 }

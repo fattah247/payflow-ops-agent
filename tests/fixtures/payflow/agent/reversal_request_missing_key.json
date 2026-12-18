@@ -1,0 +1,28 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/payment-intents/9f5c7af2-a5fb-412c-93f4-de9b4d8e9c22/reversal-requests",
+    "query": {},
+    "caller": "agent",
+    "headers": {},
+    "body": {
+      "note": "Chargeback after payout; the provider asks for the money back."
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "4b69cfd6-f036-4195-a19c-8c6a7355def7"
+    },
+    "body": {
+      "timestamp": "2026-12-18T09:09:19.603478921Z",
+      "status": 400,
+      "error": "Bad Request",
+      "code": "VALIDATION_FAILED",
+      "message": "Idempotency-Key header is required",
+      "retryable": false,
+      "requestId": "4b69cfd6-f036-4195-a19c-8c6a7355def7"
+    }
+  }
+}

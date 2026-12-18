@@ -3,7 +3,7 @@
     "method": "GET",
     "path": "/api/webhook-attempts",
     "query": {
-      "eventId": "fa58292c-b4b7-4166-a420-fec913b1cdd1"
+      "eventId": "a729d2a0-40ca-4b45-a807-408faad6c8d9"
     },
     "caller": "operator",
     "headers": {},
@@ -13,36 +13,36 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "3e153331-f71d-4ff5-a124-64348622140a"
+      "x-request-id": "ddb1e9ca-258e-411b-bfcb-89c01fa75249"
     },
     "body": [
       {
-        "id": "6ddb471c-447b-4438-8e3a-08e3e6ddcc2d",
-        "eventId": "fa58292c-b4b7-4166-a420-fec913b1cdd1",
-        "merchantId": "fx-webhook-20261218155227",
-        "paymentIntentId": "b9988952-3dbf-4b52-987b-9a015885b887",
+        "id": "16993bd4-49e0-4394-a006-fdefb8f5b2bc",
+        "eventId": "a729d2a0-40ca-4b45-a807-408faad6c8d9",
+        "merchantId": "fx-webhook-20261218160826",
+        "paymentIntentId": "70fcc331-3342-4e5d-bed2-8584e23bd025",
         "attemptNumber": 1,
         "destination": "http://localhost:8080",
         "succeeded": false,
         "statusCode": 500,
         "error": "The endpoint answered HTTP 500.",
-        "durationMillis": 8,
+        "durationMillis": 5,
         "eventStatus": "PENDING",
-        "attemptedAt": "2026-12-18T08:52:40.143320Z"
+        "attemptedAt": "2026-12-18T09:08:37.156659Z"
       },
       {
-        "id": "62669ef2-f279-459f-b622-1100fc15dcae",
-        "eventId": "fa58292c-b4b7-4166-a420-fec913b1cdd1",
-        "merchantId": "fx-webhook-20261218155227",
-        "paymentIntentId": "b9988952-3dbf-4b52-987b-9a015885b887",
+        "id": "2d76ae88-3c58-45d8-b6e3-e0c1b8aa0478",
+        "eventId": "a729d2a0-40ca-4b45-a807-408faad6c8d9",
+        "merchantId": "fx-webhook-20261218160826",
+        "paymentIntentId": "70fcc331-3342-4e5d-bed2-8584e23bd025",
         "attemptNumber": 2,
         "destination": "http://localhost:8080",
         "succeeded": false,
         "statusCode": 500,
         "error": "The endpoint answered HTTP 500.",
-        "durationMillis": 10,
+        "durationMillis": 9,
         "eventStatus": "PENDING",
-        "attemptedAt": "2026-12-18T08:53:01.456762Z"
+        "attemptedAt": "2026-12-18T09:09:00.397730Z"
       }
     ]
   }

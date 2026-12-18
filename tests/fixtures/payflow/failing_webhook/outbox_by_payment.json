@@ -3,7 +3,7 @@
     "method": "GET",
     "path": "/api/outbox",
     "query": {
-      "paymentIntentId": "b9988952-3dbf-4b52-987b-9a015885b887"
+      "paymentIntentId": "70fcc331-3342-4e5d-bed2-8584e23bd025"
     },
     "caller": "operator",
     "headers": {},
@@ -13,7 +13,7 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "fb8f4e47-c8e7-4f29-8c81-214c0f422f98"
+      "x-request-id": "2f7953d9-77e0-47a5-8a32-1e30e2e23859"
     },
     "body": []
   }
