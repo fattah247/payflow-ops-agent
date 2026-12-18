@@ -81,6 +81,8 @@ def test_investigates_then_answers(make_agent: Callable[..., Agent], payflow: Fa
     assert first["output_config"]["format"]["type"] == "json_schema"
     assert "at most 8 tool calls" in first["system"]
     assert "tool_choice" not in first
+    assert "thinking" not in first
+    assert "effort" not in first["output_config"]
     [result_block] = tool_results(second)
     assert result_block["tool_use_id"] == "toolu_1"
     assert result_block["is_error"] is False
@@ -280,3 +282,30 @@ def test_a_failed_model_call_ends_the_run(make_agent: Callable[..., Agent]) -> N
 def test_a_refusal_ends_the_run(make_agent: Callable[..., Agent]) -> None:
     result = make_agent(ScriptedModel(message(stop_reason="refusal"))).diagnose(PAYMENT)
     assert result.outcome == "refused"
+
+
+def test_thinking_and_effort_are_sent_only_when_set(
+    payflow: FakePayFlow, api: PayFlowApi, tmp_path: Path
+) -> None:
+    payflow.replay(recorded("open_review_case", "case_file"))
+    model = ScriptedModel(answer(diagnosis(classification="needs_human_review", confidence=0.1)))
+    agent = Agent(
+        model,
+        MODEL,
+        ToolBox(api, READ_TOOLS),
+        Limits(),
+        tmp_path,
+        thinking={"type": "adaptive"},
+        effort="high",
+    )
+    result = agent.diagnose(PAYMENT)
+    [request] = model.requests
+    assert request["thinking"] == {"type": "adaptive"}
+    assert request["output_config"]["effort"] == "high"
+    started = read_trace(result.trace_path)[0]
+    assert started.type == "run_started"
+    assert started.request == {
+        "max_tokens": 16_000,
+        "thinking": {"type": "adaptive"},
+        "effort": "high",
+    }

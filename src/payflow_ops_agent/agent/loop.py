@@ -1,13 +1,14 @@
 """The agent loop: Claude calls read tools under the run's limits, then answers with a Diagnosis."""
 
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 import anthropic
 from anthropic.types import Message
+from pydantic import JsonValue
 
 from payflow_ops_agent.agent.limits import Limits
 from payflow_ops_agent.agent.model import Model
@@ -59,6 +60,8 @@ class Agent:
         trace_dir: Path,
         *,
         allow_proposals: bool = False,
+        thinking: Mapping[str, JsonValue] | None = None,
+        effort: str | None = None,
         timer: Callable[[], float] = time.perf_counter,
         clock: Clock = utc_now,
     ) -> None:
@@ -68,8 +71,18 @@ class Agent:
         self.limits = limits
         self.trace_dir = trace_dir
         self.allow_proposals = allow_proposals
+        self.thinking = dict(thinking) if thinking else None
+        self.effort = effort
         self.timer = timer
         self.clock = clock
+
+    def request_settings(self) -> dict[str, JsonValue]:
+        """What shapes every request besides the conversation; None means the model's default."""
+        return {
+            "max_tokens": self.limits.max_output_tokens,
+            "thinking": self.thinking,
+            "effort": self.effort,
+        }
 
     def diagnose(self, transaction_id: str, task: str | None = None) -> RunResult:
         with TraceRecorder(self.trace_dir, clock=self.clock) as trace:
@@ -78,6 +91,7 @@ class Agent:
                 model=self.model_name,
                 allow_proposals=self.allow_proposals,
                 limits=self.limits.for_trace(),
+                request=self.request_settings(),
             )
             return _Run(self, trace, transaction_id).execute(task)
 
@@ -102,7 +116,7 @@ class _Run:
                 return self.give_up("budget_exhausted", problem)
             try:
                 message = self.call_model(allow_tools=self.tool_calls < self.limits.max_tool_calls)
-            except anthropic.APIError as exc:
+            except anthropic.AnthropicError as exc:
                 return self.give_up("model_error", f"the model call failed: {exc}")
             if message.stop_reason == "refusal":
                 return self.give_up("refused", "the model declined to answer")
@@ -123,6 +137,10 @@ class _Run:
             "output_config": {"format": {"type": "json_schema", "schema": answer_schema()}},
             "cache_control": {"type": "ephemeral"},
         }
+        if self.agent.thinking is not None:
+            request["thinking"] = self.agent.thinking
+        if self.agent.effort is not None:
+            request["output_config"]["effort"] = self.agent.effort
         if not allow_tools:
             request["tool_choice"] = {"type": "none"}
         started = self.agent.timer()
@@ -195,7 +213,7 @@ class _Run:
         self.messages.append({"role": "user", "content": feedback})
         try:
             message = self.call_model(allow_tools=False)
-        except anthropic.APIError:
+        except anthropic.AnthropicError:
             return None
         return None if message.stop_reason == "refusal" else _text(message)
 
