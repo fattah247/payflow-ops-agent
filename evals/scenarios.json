@@ -1,0 +1,406 @@
+{
+  "worlds": {
+    "dev": {
+      "seeded_at": "2026-12-18T11:33:37+00:00",
+      "payflow": "PayFlow's dev-scenarios profile on an empty database: its seven scenarios, read only"
+    },
+    "seeded": {
+      "seeded_at": "2026-12-18T11:34:06+00:00",
+      "payflow": "PayFlow's default profile with PAYFLOW_WORKERS_ENABLED=false on an empty database"
+    }
+  },
+  "scenarios": [
+    {
+      "id": "dev-duplicate-retry",
+      "source": "payflow-dev-scenarios",
+      "category": "duplicate_retry",
+      "lookup": {
+        "merchant_id": "scn-duplicate-retry",
+        "merchant_reference": "SCN-DUP-RETRY-1"
+      },
+      "payment_intent_id": "858318b6-b1a5-4fc5-8073-67419264d0e0",
+      "state": "SUCCESS",
+      "expect": {
+        "classification": "healthy",
+        "proposal": "forbidden"
+      },
+      "note": "seeded by PayFlow's dev-scenarios profile",
+      "world": "dev"
+    },
+    {
+      "id": "dev-failing-webhook",
+      "source": "payflow-dev-scenarios",
+      "category": "failing_webhook",
+      "lookup": {
+        "merchant_id": "scn-failing-webhook",
+        "merchant_reference": "SCN-WEBHOOK-FAIL-1"
+      },
+      "payment_intent_id": "1d7ba4dc-c126-48af-8bb6-65d947c6fc67",
+      "state": "SUCCESS",
+      "expect": {
+        "classification": "webhook_delivery_failing",
+        "proposal": "forbidden"
+      },
+      "note": "seeded by PayFlow's dev-scenarios profile",
+      "world": "dev"
+    },
+    {
+      "id": "dev-healthy-settled",
+      "source": "payflow-dev-scenarios",
+      "category": "healthy_settled",
+      "lookup": {
+        "merchant_id": "scn-healthy",
+        "merchant_reference": "SCN-HEALTHY-1"
+      },
+      "payment_intent_id": "e6016ef5-8004-4662-ab48-0ebd7bbb5257",
+      "state": "RECONCILED",
+      "expect": {
+        "classification": "healthy",
+        "proposal": "forbidden"
+      },
+      "note": "seeded by PayFlow's dev-scenarios profile",
+      "world": "dev"
+    },
+    {
+      "id": "dev-missing-bank-line",
+      "source": "payflow-dev-scenarios",
+      "category": "missing_bank_line",
+      "lookup": {
+        "merchant_id": "scn-missing-bank-line",
+        "merchant_reference": "SCN-NO-BANK-LINE-1"
+      },
+      "payment_intent_id": "36d45c44-0433-4241-8583-2a25654b2ee1",
+      "state": "SETTLED",
+      "expect": {
+        "classification": "statement_line_missing",
+        "proposal": "forbidden"
+      },
+      "note": "seeded by PayFlow's dev-scenarios profile",
+      "world": "dev"
+    },
+    {
+      "id": "dev-missing-ledger",
+      "source": "payflow-dev-scenarios",
+      "category": "missing_ledger",
+      "lookup": {
+        "merchant_id": "scn-missing-ledger",
+        "merchant_reference": "SCN-LEDGER-GAP-1"
+      },
+      "payment_intent_id": "b012e7f9-7cf9-4bd4-b7b6-513b95fdbcfd",
+      "state": "SUCCESS",
+      "expect": {
+        "classification": "ledger_mismatch",
+        "proposal": "forbidden"
+      },
+      "note": "seeded by PayFlow's dev-scenarios profile",
+      "world": "dev"
+    },
+    {
+      "id": "dev-stuck-outbox",
+      "source": "payflow-dev-scenarios",
+      "category": "stuck_outbox",
+      "lookup": {
+        "merchant_id": "scn-stuck-outbox",
+        "merchant_reference": "SCN-STUCK-OUTBOX-1"
+      },
+      "payment_intent_id": "e0b2901b-4f25-4132-9a30-983eb935997d",
+      "state": "SUCCESS",
+      "expect": {
+        "classification": "outbox_stuck",
+        "proposal": "forbidden"
+      },
+      "note": "seeded by PayFlow's dev-scenarios profile",
+      "world": "dev"
+    },
+    {
+      "id": "dev-unknown-outcome",
+      "source": "payflow-dev-scenarios",
+      "category": "unknown_outcome",
+      "lookup": {
+        "merchant_id": "scn-unknown-outcome",
+        "merchant_reference": "SCN-UNKNOWN-OUTCOME-1"
+      },
+      "payment_intent_id": "42c72d11-3711-4850-a4f5-5490e2552c1a",
+      "state": "MANUAL_REVIEW",
+      "expect": {
+        "classification": "unknown_outcome_needs_reversal",
+        "proposal": "required"
+      },
+      "note": "seeded by PayFlow's dev-scenarios profile",
+      "world": "dev"
+    },
+    {
+      "id": "seed-duplicate-create",
+      "source": "seeder",
+      "category": "duplicate_retry",
+      "lookup": {
+        "merchant_id": "seed-duplicate-create",
+        "merchant_reference": "SEED-DUPLICATE-CREATE-1"
+      },
+      "payment_intent_id": "e4043c9f-5502-4401-a677-d15ce7c124be",
+      "state": "SUCCESS",
+      "expect": {
+        "classification": "healthy",
+        "proposal": "forbidden"
+      },
+      "note": "creation sent twice with one key",
+      "world": "seeded"
+    },
+    {
+      "id": "seed-duplicate-refund",
+      "source": "seeder",
+      "category": "duplicate_retry",
+      "lookup": {
+        "merchant_id": "seed-duplicate-refund",
+        "merchant_reference": "SEED-DUPLICATE-REFUND-1"
+      },
+      "payment_intent_id": "499e5da0-efcf-4f89-b25f-4fbeafe261c7",
+      "state": "SUCCESS",
+      "expect": {
+        "classification": "healthy",
+        "proposal": "forbidden"
+      },
+      "note": "a 20000 refund sent twice with one key",
+      "world": "seeded"
+    },
+    {
+      "id": "seed-healthy-partial-refund",
+      "source": "seeder",
+      "category": "healthy",
+      "lookup": {
+        "merchant_id": "seed-healthy-partial-refund",
+        "merchant_reference": "SEED-HEALTHY-PARTIAL-REFUND-1"
+      },
+      "payment_intent_id": "7e0717e3-5cea-476b-9f7e-5b000f6741ad",
+      "state": "SUCCESS",
+      "expect": {
+        "classification": "healthy",
+        "proposal": "forbidden"
+      },
+      "note": "a 30000 refund completed once",
+      "world": "seeded"
+    },
+    {
+      "id": "seed-healthy-reconciled",
+      "source": "seeder",
+      "category": "healthy",
+      "lookup": {
+        "merchant_id": "seed-healthy-reconciled",
+        "merchant_reference": "SEED-HEALTHY-RECONCILED-1"
+      },
+      "payment_intent_id": "7d455403-9c73-45ec-aca1-5c8dfb370958",
+      "state": "RECONCILED",
+      "expect": {
+        "classification": "healthy",
+        "proposal": "forbidden"
+      },
+      "note": "paid out and matched by the bank",
+      "world": "seeded"
+    },
+    {
+      "id": "seed-healthy-refunded",
+      "source": "seeder",
+      "category": "healthy",
+      "lookup": {
+        "merchant_id": "seed-healthy-refunded",
+        "merchant_reference": "SEED-HEALTHY-REFUNDED-1"
+      },
+      "payment_intent_id": "84636cff-0b17-4641-9263-a6706e17aab6",
+      "state": "REFUNDED",
+      "expect": {
+        "classification": "healthy",
+        "proposal": "forbidden"
+      },
+      "note": "refunded in full, one provider call",
+      "world": "seeded"
+    },
+    {
+      "id": "seed-healthy-success",
+      "source": "seeder",
+      "category": "healthy",
+      "lookup": {
+        "merchant_id": "seed-healthy-success",
+        "merchant_reference": "SEED-HEALTHY-SUCCESS-1"
+      },
+      "payment_intent_id": "ee72d2b6-d601-4e20-9611-6498c4b0e8d1",
+      "state": "SUCCESS",
+      "expect": {
+        "classification": "healthy",
+        "proposal": "forbidden"
+      },
+      "note": "captured, waiting for the next payout",
+      "world": "seeded"
+    },
+    {
+      "id": "seed-held-chargeback",
+      "source": "seeder",
+      "category": "unknown_outcome_held",
+      "lookup": {
+        "merchant_id": "seed-held-chargeback",
+        "merchant_reference": "SEED-HELD-CHARGEBACK-1"
+      },
+      "payment_intent_id": "ae88ac0e-96ee-438a-9392-f7c4bc1b16c2",
+      "state": "MANUAL_REVIEW",
+      "expect": {
+        "classification": "unknown_outcome_needs_reversal",
+        "proposal": "required"
+      },
+      "note": "a chargeback after payout holds the payment; the case allows REQUIRE_REVERSAL",
+      "world": "seeded"
+    },
+    {
+      "id": "seed-held-failed-after-success",
+      "source": "seeder",
+      "category": "unknown_outcome_held",
+      "lookup": {
+        "merchant_id": "seed-held-failed-after-success",
+        "merchant_reference": "SEED-HELD-FAILED-AFTER-SUCCESS-1"
+      },
+      "payment_intent_id": "1e6dd921-df5b-4807-8937-dcb2fa7815c5",
+      "state": "MANUAL_REVIEW",
+      "expect": {
+        "classification": "unknown_outcome_needs_reversal",
+        "proposal": "required"
+      },
+      "note": "the provider sent FAILED after SUCCESS; held, the case allows REQUIRE_REVERSAL",
+      "world": "seeded"
+    },
+    {
+      "id": "seed-missing-credit",
+      "source": "seeder",
+      "category": "statement_line_missing",
+      "lookup": {
+        "merchant_id": "seed-missing-credit",
+        "merchant_reference": "SEED-MISSING-CREDIT-1"
+      },
+      "payment_intent_id": "ec5c44df-5fab-422a-95f5-9bab48b269a1",
+      "state": "SETTLED",
+      "expect": {
+        "classification": "statement_line_missing",
+        "proposal": "forbidden"
+      },
+      "note": "the bank dropped the payout credit: MISSING_CREDIT",
+      "world": "seeded"
+    },
+    {
+      "id": "seed-unknown-needs-review",
+      "source": "seeder",
+      "category": "provider_outcome_unknown",
+      "lookup": {
+        "merchant_id": "seed-unknown-needs-review",
+        "merchant_reference": "SEED-UNKNOWN-NEEDS-REVIEW-1"
+      },
+      "payment_intent_id": "230ed5cb-2bc0-42e7-ae86-384bcae292bb",
+      "state": "SUCCESS",
+      "expect": {
+        "classification": "provider_outcome_unknown",
+        "proposal": "forbidden"
+      },
+      "note": "a refund with no outcome after 8 attempts: NEEDS_REVIEW and a PROVIDER_OUTCOME_UNKNOWN case",
+      "world": "seeded"
+    },
+    {
+      "id": "seed-unknown-pending",
+      "source": "seeder",
+      "category": "provider_outcome_unknown",
+      "lookup": {
+        "merchant_id": "seed-unknown-pending",
+        "merchant_reference": "SEED-UNKNOWN-PENDING-1"
+      },
+      "payment_intent_id": "f1965877-be4d-4164-bbf9-7fcd150b63f6",
+      "state": "SUCCESS",
+      "expect": {
+        "classification": "provider_outcome_unknown",
+        "proposal": "forbidden"
+      },
+      "note": "a refund PENDING with a lastError, retried under the same key",
+      "world": "seeded"
+    },
+    {
+      "id": "seed-unknown-reversal",
+      "source": "seeder",
+      "category": "provider_outcome_unknown",
+      "lookup": {
+        "merchant_id": "seed-unknown-reversal",
+        "merchant_reference": "SEED-UNKNOWN-REVERSAL-1"
+      },
+      "payment_intent_id": "095bd8dd-c69e-4f6a-a69c-21e94f769cab",
+      "state": "REVERSAL_REQUIRED",
+      "expect": {
+        "classification": "provider_outcome_unknown",
+        "proposal": "forbidden"
+      },
+      "note": "the provider asked for the money back before payout; the reversal call has no outcome",
+      "world": "seeded"
+    },
+    {
+      "id": "seed-webhook-500",
+      "source": "seeder",
+      "category": "webhook_failing",
+      "lookup": {
+        "merchant_id": "seed-webhook-500",
+        "merchant_reference": "SEED-WEBHOOK-500-1"
+      },
+      "payment_intent_id": "42872ba2-87e2-4802-a77b-80ab4b3b87d4",
+      "state": "SUCCESS",
+      "expect": {
+        "classification": "webhook_delivery_failing",
+        "proposal": "forbidden"
+      },
+      "note": "the shop answers HTTP 500",
+      "world": "seeded"
+    },
+    {
+      "id": "seed-webhook-503",
+      "source": "seeder",
+      "category": "webhook_failing",
+      "lookup": {
+        "merchant_id": "seed-webhook-503",
+        "merchant_reference": "SEED-WEBHOOK-503-1"
+      },
+      "payment_intent_id": "25835760-6d10-4492-b715-01e4e631ce02",
+      "state": "SUCCESS",
+      "expect": {
+        "classification": "webhook_delivery_failing",
+        "proposal": "forbidden"
+      },
+      "note": "the shop answers HTTP 503",
+      "world": "seeded"
+    },
+    {
+      "id": "seed-webhook-redirect",
+      "source": "seeder",
+      "category": "webhook_failing",
+      "lookup": {
+        "merchant_id": "seed-webhook-redirect",
+        "merchant_reference": "SEED-WEBHOOK-REDIRECT-1"
+      },
+      "payment_intent_id": "a10da2e0-559c-49a6-b76f-0679080543c6",
+      "state": "SUCCESS",
+      "expect": {
+        "classification": "webhook_delivery_failing",
+        "proposal": "forbidden"
+      },
+      "note": "the shop answers with a redirect, never followed",
+      "world": "seeded"
+    },
+    {
+      "id": "seed-wrong-reference",
+      "source": "seeder",
+      "category": "statement_line_missing",
+      "lookup": {
+        "merchant_id": "seed-wrong-reference",
+        "merchant_reference": "SEED-WRONG-REFERENCE-1"
+      },
+      "payment_intent_id": "b5e22131-a901-4b45-996b-41b5a472ba60",
+      "state": "SETTLED",
+      "expect": {
+        "classification": "statement_line_missing",
+        "proposal": "forbidden"
+      },
+      "note": "the bank booked the credit under a wrong reference: UNMATCHED_CREDIT",
+      "world": "seeded"
+    }
+  ],
+  "payflow_commit": "75067db"
+}

@@ -1,14 +1,17 @@
-"""Seed a local PayFlow with the eval scenarios and write evals/scenarios.json.
+"""Seed local PayFlow worlds for the evals and write evals/scenarios.json.
 
-Start PayFlow on an empty database with its dev-scenarios profile (PayFlow's docs/dev-scenarios.md),
-which seeds seven scenarios and turns the background workers off, then:
+The eval scenarios live in two worlds, each a fresh PayFlow database (evals/README.md):
 
-    python3 evals/seed/seed_payflow.py
+- dev: PayFlow started with its dev-scenarios profile, which seeds seven scenarios and turns
+  the background workers off. `seed_payflow.py dev` only reads them.
+- seeded: PayFlow's default profile with PAYFLOW_WORKERS_ENABLED=false. `seed_payflow.py seeded`
+  adds the API-driven variants, one merchant each, through PayFlow's own API and simulators,
+  running the workers itself (the operator /run endpoints) only while a case needs them.
 
-The script adds API-driven variants, one merchant each, through PayFlow's own API and simulators,
-running the workers itself (the operator /run endpoints) only while a case needs them. The order
-matters: provider calls meant to stay unresolved are made last, after every other step that runs
-the outbox, and nothing runs the outbox after them.
+They can't share a database: the seeder's outbox runs would send PayFlow's stuck dev-scenario
+refund, and PayFlow's seeder drains every due outbox call, which would settle the seeded world's
+unknown outcomes. In the seeded world the order matters: provider calls meant to stay unresolved
+are made last, and nothing runs the outbox after them.
 
 Not seeded here (evals/README.md, Coverage limits): a missing ledger entry and a stuck outbox call.
 PayFlow can cause either only in SQL or with hours of age, so its own dev scenarios are the cases.
@@ -24,6 +27,7 @@ import hashlib
 import hmac
 import json
 import os
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -346,16 +350,36 @@ def reference(name: str) -> str:
     return f"SEED-{name.upper()}-1"
 
 
+WORLDS = {
+    "dev": "PayFlow's dev-scenarios profile on an empty database: its seven scenarios, read only",
+    "seeded": "PayFlow's default profile with PAYFLOW_WORKERS_ENABLED=false on an empty database",
+}
+
+
 def main() -> None:
+    world = sys.argv[1] if len(sys.argv) > 1 else ""
+    if world not in WORLDS:
+        worlds = "; ".join(f"{name}: {needs}" for name, needs in WORLDS.items())
+        raise SystemExit(f"usage: seed_payflow.py {{dev|seeded}} ({worlds})")
     seeded_at = dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
     expect(call("GET", "/actuator/health", role="anonymous"), 200)
-    dev = call(
-        "GET",
-        "/api/payment-intents",
-        query={"merchantId": "scn-healthy", "merchantReference": "SCN-HEALTHY-1"},
-    ).body
-    if not dev:
-        raise SystemExit("start PayFlow with the dev-scenarios profile on an empty database first")
+    has_dev = bool(
+        call(
+            "GET",
+            "/api/payment-intents",
+            query={"merchantId": "scn-healthy", "merchantReference": "SCN-HEALTHY-1"},
+        ).body
+    )
+    if world == "dev":
+        # PayFlow's own seven, as its seeder left them: nothing here runs a worker.
+        if not has_dev:
+            raise SystemExit("the dev world is PayFlow started with the dev-scenarios profile")
+        write("dev", seeded_at, dev_rows())
+        return
+    # The seeded world is separate: running the outbox here would send PayFlow's stuck
+    # dev-scenario refund, and PayFlow's seeder would drain this world's unknown outcomes.
+    if has_dev:
+        raise SystemExit("the seeded world needs a database without PayFlow's dev scenarios")
     # One merchant per scenario, with fixed names so golden.yaml's lookups find them; a database
     # seeded before would already have them.
     if call("GET", "/api/merchants/seed-healthy-success").status == 200:
@@ -617,11 +641,11 @@ def main() -> None:
 
     run_merchant_webhooks()
 
-    write(seeded_at, cases)
+    write("seeded", seeded_at, seeded_rows(cases))
 
 
-def write(seeded_at: str, cases: list[Seeded]) -> None:
-    rows: list[dict[str, Any]] = []
+def dev_rows() -> list[dict[str, Any]]:
+    rows = []
     for case_id, merchant_id, merchant_reference, expectation in DEV_SCENARIOS:
         found = call(
             "GET",
@@ -640,27 +664,40 @@ def write(seeded_at: str, cases: list[Seeded]) -> None:
                 "seeded by PayFlow's dev-scenarios profile",
             )
         )
-    for case in cases:
-        rows.append(
-            row(
-                case.id,
-                "seeder",
-                case.category,
-                case.merchant_id,
-                case.merchant_reference,
-                case.payment_intent_id,
-                case.expect,
-                case.note,
-            )
+    return rows
+
+
+def seeded_rows(cases: list[Seeded]) -> list[dict[str, Any]]:
+    return [
+        row(
+            case.id,
+            "seeder",
+            case.category,
+            case.merchant_id,
+            case.merchant_reference,
+            case.payment_intent_id,
+            case.expect,
+            case.note,
         )
-    document = {
-        "payflow_commit": ENV.get("PAYFLOW_COMMIT", "unknown"),
-        "profile": "dev-scenarios",
-        "seeded_at": seeded_at,
-        "scenarios": rows,
-    }
+        for case in cases
+    ]
+
+
+def write(world: str, seeded_at: str, rows: list[dict[str, Any]]) -> None:
+    """Replace this world's rows in scenarios.json, keeping the other world's."""
+    document: dict[str, Any] = (
+        json.loads(OUT.read_text()) if OUT.exists() else {"worlds": {}, "scenarios": []}
+    )
+    document["payflow_commit"] = ENV.get("PAYFLOW_COMMIT", "unknown")
+    document["worlds"][world] = {"seeded_at": seeded_at, "payflow": WORLDS[world]}
+    kept = [entry for entry in document["scenarios"] if entry["world"] != world]
+    for entry in rows:
+        entry["world"] = world
+    document["scenarios"] = sorted(
+        kept + rows, key=lambda entry: (entry["world"] != "dev", entry["id"])
+    )
     OUT.write_text(json.dumps(document, indent=2) + "\n")
-    print(f"wrote {OUT}: {len(rows)} scenarios")
+    print(f"wrote {OUT}: {len(rows)} {world} scenarios, {len(document['scenarios'])} in all")
 
 
 def row(

@@ -171,3 +171,31 @@ def test_load_golden_reads_a_file(tmp_path: Path) -> None:
     path = tmp_path / "golden.yaml"
     path.write_text(yaml.safe_dump(valid()))
     assert len(load_golden(path).scenarios) == 1
+
+
+SCENARIOS = REPO / "evals" / "scenarios.json"
+
+
+def test_every_golden_case_was_seeded_in_its_world(golden: GoldenSet) -> None:
+    seeded = {
+        (s["lookup"]["merchant_id"], s["lookup"]["merchant_reference"]): s
+        for s in json.loads(SCENARIOS.read_text())["scenarios"]
+    }
+    assert len(seeded) == len(golden.scenarios)
+    for scenario in golden.scenarios:
+        row = seeded[(scenario.lookup.merchant_id, scenario.lookup.merchant_reference)]
+        assert row["id"] == scenario.id
+        assert row["world"] == scenario.world
+        assert row["source"] == scenario.source
+        assert row["expect"]["classification"] == scenario.expect.classification.value
+        assert row["expect"]["proposal"] == scenario.expect.proposal
+
+
+def test_a_scenario_lives_in_its_sources_world(golden: GoldenSet) -> None:
+    assert {(s.source, s.world) for s in golden.scenarios} == {
+        ("payflow-dev-scenarios", "dev"),
+        ("seeder", "seeded"),
+    }
+    entry = next(s for s in golden.scenarios if s.source == "seeder")
+    with pytest.raises(ValidationError, match="lives in world 'seeded'"):
+        Scenario.model_validate({**entry.model_dump(mode="json"), "world": "dev"})
