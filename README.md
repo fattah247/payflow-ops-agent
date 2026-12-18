@@ -31,6 +31,14 @@ latency, tokens and estimated cost. To read one:
 uv run ops-agent trace show traces/<run-id>.jsonl
 ```
 
+## MCP server
+
+`ops-agent mcp` serves the same tools to an MCP client such as Claude Desktop over stdio. It
+lists only the read tools unless started with `--allow-proposals`. A session makes at most 50
+tool calls (`MCP_MAX_TOOL_CALLS`), proposes at most once per payment, and is traced to
+`traces/mcp/<session-id>.jsonl`. Setup and the warning about proposals:
+[docs/claude-desktop.md](docs/claude-desktop.md).
+
 ## Guardrails
 
 The agent reads payments that may hold text written by anyone: a merchant reference, a review
