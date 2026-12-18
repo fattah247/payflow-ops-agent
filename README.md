@@ -6,4 +6,16 @@ Work in progress. The build plan is in phases: read path first, then gated propo
 
 - What PayFlow serves today, and what it doesn't: [docs/payflow-gaps.md](docs/payflow-gaps.md)
 
+## Development
+
+Python 3.12 and [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync
+cp .env.example .env
+make check
+```
+
+`make check` runs ruff, mypy (strict) and pytest.
+
 Licensed under MIT.
