@@ -3,7 +3,7 @@
 import json
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from decimal import Decimal
 
 from pydantic import BaseModel, TypeAdapter, ValidationError
@@ -89,9 +89,21 @@ class PayFlowApi:
         return self._many(WebhookAttempt, api_path("webhook-attempts"), params)
 
     def bank_lines(
-        self, *, end_to_end_id: str | None = None, match_status: str | None = None
+        self,
+        *,
+        end_to_end_id: str | None = None,
+        match_status: str | None = None,
+        amount: Decimal | None = None,
+        booked_from: date | None = None,
+        booked_to: date | None = None,
     ) -> Rows[BankLine]:
-        params = {"endToEndId": end_to_end_id, "status": match_status}
+        params = {
+            "endToEndId": end_to_end_id,
+            "status": match_status,
+            "amount": None if amount is None else str(amount),
+            "bookedFrom": None if booked_from is None else booked_from.isoformat(),
+            "bookedTo": None if booked_to is None else booked_to.isoformat(),
+        }
         return self._many(BankLine, api_path("bank", "lines"), params)
 
     def breaks(self, *, category: str | None, status: str | None) -> Rows[Break]:

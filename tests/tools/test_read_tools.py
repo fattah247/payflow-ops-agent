@@ -245,7 +245,7 @@ class TestFindStatementLines:
         assert isinstance(view, StatementSearch)
         assert payflow.sent_recorded_query(envelope)
         assert [line.match_status for line in view.lines] == ["MATCHED"]
-        assert view.searched_by == [f"PayFlow filter endToEndId={reference}"]
+        assert view.searched_by == [f"PayFlow filters endToEndId={reference}"]
         assert not view.fell_back_to_suspense
         assert view.amount_match is None
         assert view.summary() == "1 matching line(s) of 1 scanned (all lines read)"
@@ -263,6 +263,7 @@ class TestFindStatementLines:
 
         def search(**arguments: Any) -> StatementSearch:
             payflow.routes.clear()
+            payflow.requests.clear()
             payflow.replay(by_reference)
             payflow.replay(suspense)
             view: StatementSearch = ok(
@@ -276,18 +277,28 @@ class TestFindStatementLines:
         assert net.found == 1
         assert net.lines[0].id == line["id"]
         assert net.amount_match == f"exactly {provider['net']}"
+        booked = line["bookingDate"]
+        filters = f"amount={provider['net']}, bookedFrom={booked}"
         assert net.searched_by == [
-            f"PayFlow filter endToEndId={reference}",
-            "then SUSPENSE lines, amount and date filtered by the agent",
+            f"PayFlow filters endToEndId={reference}, {filters}",
+            f"then PayFlow filters status=SUSPENSE, {filters}",
         ]
         assert net.summary().endswith("reference not found, searched SUSPENSE lines")
         assert payflow.sent_recorded_query(suspense)
+        fallback_query = payflow.params("/api/bank/lines")[1]
+        assert fallback_query["amount"] == str(provider["net"])
+        assert fallback_query["bookedFrom"] == booked
 
         gross = str(provider["net"] + provider["fee"])
         assert search(amount=gross).found == 0
         within_fee = search(amount=gross, amount_tolerance=str(provider["fee"]))
         assert within_fee.found == 1
         assert within_fee.amount_match == f"{gross} within {provider['fee']}"
+        assert "amount" not in payflow.params("/api/bank/lines")[1]
+        assert within_fee.searched_by[1] == (
+            f"then PayFlow filters status=SUSPENSE; the agent checks amount {gross}"
+            f" within {provider['fee']}"
+        )
 
     def test_fallback_without_an_amount_lists_candidates(
         self, payflow: FakePayFlow, toolbox: ToolBox
@@ -311,7 +322,7 @@ class TestFindStatementLines:
         assert not view.fell_back_to_suspense
         assert len(payflow.requests) == 1
 
-    def test_by_amount_and_date_in_the_agent(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
+    def test_by_amount_and_date(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
         envelope = recorded("unmatched_bank_line", "bank_lines_suspense")
         payflow.replay(envelope)
         line = envelope["response"]["body"][0]
@@ -325,7 +336,10 @@ class TestFindStatementLines:
         view = ok(toolbox.run("find_statement_lines", arguments))
         assert payflow.sent_recorded_query(envelope)
         assert view.found == 1
-        assert "filtered by the agent" in view.searched_by[0]
+        [query] = payflow.params("/api/bank/lines")
+        assert query["amount"] == str(line["amount"])
+        assert query["bookedFrom"] == query["bookedTo"] == line["bookingDate"]
+        assert view.searched_by[0].endswith(f"; the agent checks currency={line['currency']}")
         later = {**arguments, "booked_from": "2027-01-01", "booked_to": "2027-01-31"}
         assert ok(toolbox.run("find_statement_lines", later)).found == 0
 

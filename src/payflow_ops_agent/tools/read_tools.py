@@ -10,7 +10,7 @@ from uuid import UUID
 from pydantic import Field, model_validator
 
 from payflow_ops_agent.tools.base import Tool, ToolInput, ToolOutput
-from payflow_ops_agent.tools.payflow_api import PayFlowApi
+from payflow_ops_agent.tools.payflow_api import PayFlowApi, Rows
 from payflow_ops_agent.tools.payflow_models import (
     Attention,
     AuditChain,
@@ -312,22 +312,18 @@ class StatementSearch(ToolOutput):
 
 
 def find_statement_lines(api: PayFlowApi, args: StatementSearchInput) -> StatementSearch:
-    rows = api.bank_lines(end_to_end_id=args.reference, match_status=args.match_status)
-    if args.reference is not None:
-        searched_by = [f"PayFlow filter endToEndId={args.reference}"]
-    else:
-        # PAYFLOW GAP 1: bank lines can't be filtered by amount or date, so they are filtered here.
-        searched_by = ["amount and date filtered by the agent over PayFlow's newest lines"]
+    rows = _search(api, args, reference=args.reference, match_status=args.match_status)
+    searched_by = [_describe(args, args.reference, args.match_status)]
     found = [line for line in rows.items if args.matches(line)]
     scanned, complete, fell_back = len(rows.items), rows.complete, False
     if not found and args.may_fall_back():
         # A credit booked under a wrong reference is never matched, so it waits in SUSPENSE.
-        suspense = api.bank_lines(match_status="SUSPENSE")
+        suspense = _search(api, args, reference=None, match_status="SUSPENSE")
         found = [line for line in suspense.items if args.matches(line)]
         scanned += len(suspense.items)
         complete = complete and suspense.complete
         fell_back = True
-        searched_by.append("then SUSPENSE lines, amount and date filtered by the agent")
+        searched_by.append("then " + _describe(args, None, "SUSPENSE"))
     return StatementSearch(
         searched_by=searched_by,
         fell_back_to_suspense=fell_back,
@@ -338,6 +334,37 @@ def find_statement_lines(api: PayFlowApi, args: StatementSearchInput) -> Stateme
         lines_scanned=scanned,
         complete=complete,
     )
+
+
+def _search(
+    api: PayFlowApi, args: StatementSearchInput, *, reference: str | None, match_status: str | None
+) -> Rows[BankLine]:
+    # PayFlow matches amounts exactly, so with a tolerance the amount is compared here instead.
+    exact = args.amount if args.amount_tolerance == 0 else None
+    return api.bank_lines(
+        end_to_end_id=reference,
+        match_status=match_status,
+        amount=exact,
+        booked_from=args.booked_from,
+        booked_to=args.booked_to,
+    )
+
+
+def _describe(args: StatementSearchInput, reference: str | None, match_status: str | None) -> str:
+    server = [
+        f"endToEndId={reference}" if reference else "",
+        f"status={match_status}" if match_status else "",
+        f"amount={args.amount}" if args.amount is not None and args.amount_tolerance == 0 else "",
+        f"bookedFrom={args.booked_from}" if args.booked_from else "",
+        f"bookedTo={args.booked_to}" if args.booked_to else "",
+    ]
+    local = [
+        f"amount {args.amount} within {args.amount_tolerance}" if args.amount_tolerance else "",
+        f"currency={args.currency}" if args.currency else "",
+    ]
+    text = "PayFlow filters " + (", ".join(part for part in server if part) or "none")
+    checked = ", ".join(part for part in local if part)
+    return text + (f"; the agent checks {checked}" if checked else "")
 
 
 BreakCategory = Literal[
@@ -474,10 +501,11 @@ READ_TOOLS: tuple[Tool[Any, Any], ...] = (
         "Search imported bank statement lines by end-to-end reference (a payout reference) and/or"
         " amount, currency and booking date range. When nothing carries the reference, it also"
         " searches SUSPENSE lines, where a credit with a wrong reference waits; without an amount"
-        " those come back as candidates, not matches. An open UNMATCHED_CREDIT break"
-        " (get_reconciliation_status with break_category) points straight at such a line by"
-        " bank_line_id. `complete` false means not every line was read, so a missing line is not"
-        " proven missing.",
+        " those come back as candidates, not matches. Breaks say where to look"
+        " (get_reconciliation_status with break_category): a MISSING_CREDIT break means the bank"
+        " never credited the payout, and an open UNMATCHED_CREDIT break names the wrong-reference"
+        " line by bank_line_id. `complete` false means not every line was read, so a missing line"
+        " is not proven missing.",
         StatementSearchInput,
         find_statement_lines,
     ),
