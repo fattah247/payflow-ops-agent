@@ -57,6 +57,19 @@ model is fooled.
   stops before a call that can't fit. Stop reasons the agent doesn't expect end the run.
   Settings: `AGENT_MAX_*` in `.env.example`.
 
+## Evals
+
+`evals/golden.yaml` lists PayFlow scenarios and the diagnosis each should get: classification,
+the tools the agent must use, actions it must not take, and whether a reversal proposal is
+required. `make eval` replays recorded runs (`evals/recordings/`, one cassette per scenario run
+with every model response and PayFlow response) and writes `evals/results/<date>.json` and a
+markdown table. It reports classification accuracy, required-tool coverage, forbidden-action
+violations (must be 0), the evidence-grounded rate, proposal accuracy, steps, tokens, latency
+and cost. It never calls the API, so CI can run it.
+
+Recording runs is a paid live run against a seeded PayFlow (`ops-agent eval --record`) and is
+done only with the owner's OK. No runs are recorded yet, so there are no results to show.
+
 ## Development
 
 Python 3.12 and [uv](https://docs.astral.sh/uv/).

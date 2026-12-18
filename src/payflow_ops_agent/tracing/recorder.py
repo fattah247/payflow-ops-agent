@@ -93,6 +93,7 @@ class TraceRecorder:
         usage: Usage,
         request_id: str | None = None,
         max_tokens: int | None = None,
+        prompt_estimate: int | None = None,
     ) -> ModelCall:
         cost = estimate_cost(model, usage)
         self.model_calls += 1
@@ -109,6 +110,7 @@ class TraceRecorder:
             cost_usd=cost,
             request_id=request_id,
             max_tokens=max_tokens,
+            prompt_estimate=prompt_estimate,
         )
         self._write(event)
         return event
