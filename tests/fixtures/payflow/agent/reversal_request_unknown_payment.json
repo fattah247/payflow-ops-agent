@@ -1,11 +1,11 @@
 {
   "request": {
     "method": "POST",
-    "path": "/api/payment-intents/b5b754cb-df1b-45d9-be97-f1eea16e7c10/reversal-requests",
+    "path": "/api/payment-intents/137eaa88-fec4-4946-a6f9-82a7050e50ee/reversal-requests",
     "query": {},
     "caller": "agent",
     "headers": {
-      "Idempotency-Key": "agent-reversal-a2100b69-824e-4e4e-b73c-f347797c05ce"
+      "Idempotency-Key": "agent-reversal-0abd0a4e-0e1d-456b-ad33-f07e92eefaae"
     },
     "body": {
       "note": "Chargeback after payout; the provider asks for the money back."
@@ -15,16 +15,16 @@
     "status": 404,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "7a85da42-7f3f-49af-90e1-95c6f048cdea"
+      "x-request-id": "735314ce-f435-49ed-986f-ddc21683188d"
     },
     "body": {
-      "timestamp": "2026-12-18T09:09:19.655769296Z",
+      "timestamp": "2026-12-18T09:42:12.070901168Z",
       "status": 404,
       "error": "Not Found",
       "code": "PAYMENT_INTENT_NOT_FOUND",
-      "message": "Payment intent not found: b5b754cb-df1b-45d9-be97-f1eea16e7c10",
+      "message": "Payment intent not found: 137eaa88-fec4-4946-a6f9-82a7050e50ee",
       "retryable": false,
-      "requestId": "7a85da42-7f3f-49af-90e1-95c6f048cdea"
+      "requestId": "735314ce-f435-49ed-986f-ddc21683188d"
     }
   }
 }

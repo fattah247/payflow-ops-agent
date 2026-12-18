@@ -1,0 +1,36 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/payment-intents/01fbe6df-34f4-4335-ba5a-36e81cff077a",
+    "query": {},
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "647d9d00-7d83-46b8-801d-894a1bd213ea"
+    },
+    "body": {
+      "id": "01fbe6df-34f4-4335-ba5a-36e81cff077a",
+      "merchantId": "scn-failing-webhook",
+      "merchantReference": "SCN-WEBHOOK-FAIL-1",
+      "amount": 52000.00,
+      "currency": "IDR",
+      "state": "SUCCESS",
+      "stateBeforeReview": null,
+      "capturedAt": "2026-12-18T09:41:00.231875Z",
+      "refundedAmount": 0.00,
+      "reversedAmount": 0.00,
+      "startedAt": "2026-12-18T09:41:00.219158Z",
+      "cancellationReason": null,
+      "riskAction": "PHYSICAL_GOODS",
+      "requiredConfirmation": null,
+      "confirmedAt": null,
+      "createdAt": "2026-12-18T09:41:00.212842Z",
+      "updatedAt": "2026-12-18T09:41:00.231877Z"
+    }
+  }
+}

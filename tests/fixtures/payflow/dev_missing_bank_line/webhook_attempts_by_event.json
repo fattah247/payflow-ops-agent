@@ -1,0 +1,20 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/webhook-attempts",
+    "query": {
+      "eventId": "801dbb09-8c93-41ec-b4a2-c41433983c1b"
+    },
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "af6fe40a-c503-47da-a35a-49295c253071"
+    },
+    "body": []
+  }
+}

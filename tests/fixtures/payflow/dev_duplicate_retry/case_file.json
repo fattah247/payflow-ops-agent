@@ -1,0 +1,373 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/payment-intents/86ce8ec2-2551-4511-ab6a-ad0214f45291/case-file",
+    "query": {},
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "79c19587-aab9-4e05-a418-a3b3644b2a92"
+    },
+    "body": {
+      "payment": {
+        "id": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+        "merchantId": "scn-duplicate-retry",
+        "merchantReference": "SCN-DUP-RETRY-1",
+        "amount": 75000.00,
+        "currency": "IDR",
+        "state": "SUCCESS",
+        "stateBeforeReview": null,
+        "capturedAt": "2026-12-18T09:41:00.044411Z",
+        "refundedAmount": 25000.00,
+        "reversedAmount": 0.00,
+        "startedAt": "2026-12-18T09:41:00.029704Z",
+        "cancellationReason": null,
+        "riskAction": "PHYSICAL_GOODS",
+        "requiredConfirmation": null,
+        "confirmedAt": null,
+        "createdAt": "2026-12-18T09:41:00.015912Z",
+        "updatedAt": "2026-12-18T09:41:00.101189Z"
+      },
+      "attention": {
+        "needsAction": false,
+        "waitingOn": "Next settlement batch for merchant scn-duplicate-retry in IDR.",
+        "openReviewCaseIds": []
+      },
+      "certainty": [
+        {
+          "stage": "AUTHORIZED",
+          "known": true,
+          "at": "2026-12-18T09:41:00.048813Z",
+          "evidence": "WEBHOOK event sim_evt_9aeb99c0dec244a58617 (SUCCESS)"
+        },
+        {
+          "stage": "CAPTURED",
+          "known": true,
+          "at": "2026-12-18T09:41:00.044411Z",
+          "evidence": "CAPTURE journal 8343b24c-37a2-49ed-a8f7-1ac8e38d0a7b"
+        },
+        {
+          "stage": "PAID_OUT_BY_PROVIDER",
+          "known": false,
+          "at": null,
+          "evidence": "not in a settlement batch yet"
+        },
+        {
+          "stage": "LANDED_IN_BANK",
+          "known": false,
+          "at": null,
+          "evidence": "no payout yet"
+        },
+        {
+          "stage": "RECONCILED",
+          "known": false,
+          "at": null,
+          "evidence": "provider report not matched yet"
+        }
+      ],
+      "riskDecision": {
+        "id": "bce62731-9510-4c50-9469-16f7c4907f62",
+        "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+        "merchantId": "scn-duplicate-retry",
+        "merchantReference": "SCN-DUP-RETRY-1",
+        "amount": 75000.00,
+        "currency": "IDR",
+        "riskAction": "PHYSICAL_GOODS",
+        "decision": "ALLOW",
+        "rule": "BELOW_THRESHOLDS",
+        "devicePoints": 0,
+        "amountPoints": 0,
+        "actionPoints": 0,
+        "missingEvidencePoints": 0,
+        "totalPoints": 0,
+        "severeSignal": false,
+        "deviceLevel": null,
+        "reportedLevel": null,
+        "evidencePresent": false,
+        "simulatedEvidence": false,
+        "signals": "",
+        "requiredConfirmation": "NONE",
+        "outcome": "ALLOWED",
+        "decidedAt": "2026-12-18T09:41:00.019914Z",
+        "outcomeAt": "2026-12-18T09:41:00.019914Z",
+        "label": null,
+        "labelSource": null,
+        "labelledAt": null
+      },
+      "providerTransactions": [
+        {
+          "id": "234f3947-3da5-4e37-9b5c-cd759bcb7652",
+          "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "merchantId": "scn-duplicate-retry",
+          "providerTransactionId": "sim_tx_c0fcb9c133424094",
+          "providerStatus": "SUCCESS",
+          "amount": 75000.00,
+          "currency": "IDR",
+          "settled": false,
+          "settledOn": null,
+          "createdAt": "2026-12-18T09:41:00.044436Z",
+          "updatedAt": "2026-12-18T09:41:00.044436Z"
+        }
+      ],
+      "providerEvents": [
+        {
+          "id": "83b1b01f-c467-44e4-9d88-4a1d6ec51f24",
+          "providerEventId": "sim_evt_9aeb99c0dec244a58617",
+          "providerTransactionId": "sim_tx_c0fcb9c133424094",
+          "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "status": "SUCCESS",
+          "amount": 75000.00,
+          "currency": "IDR",
+          "outcome": "APPLIED",
+          "source": "WEBHOOK",
+          "detail": "Provider status SUCCESS moved the payment from PENDING to SUCCESS.",
+          "reviewCaseId": null,
+          "receivedAt": "2026-12-18T09:41:00.048813Z"
+        }
+      ],
+      "providerCalls": [
+        {
+          "id": "01acda0b-8285-49c8-9c87-daceede61319",
+          "version": 3,
+          "commandType": "REFUND",
+          "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "settlementBatchId": null,
+          "referenceId": "8ecb431e-62e5-4ed9-ac21-3540ceb2b015",
+          "idempotencyKey": "refund-8ecb431e-62e5-4ed9-ac21-3540ceb2b015",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "nextAttemptAt": "2026-12-18T09:41:00.065260Z",
+          "leaseOwner": null,
+          "leaseUntil": null,
+          "lastError": null,
+          "providerReference": "6838798a-45ec-4694-9305-13ba2a06b763",
+          "dispatchedAt": "2026-12-18T09:41:00.079525Z",
+          "providerTransactionId": "sim_tx_c0fcb9c133424094",
+          "createdAt": "2026-12-18T09:41:00.065260Z",
+          "updatedAt": "2026-12-18T09:41:00.099017Z"
+        }
+      ],
+      "refunds": [
+        {
+          "id": "8ecb431e-62e5-4ed9-ac21-3540ceb2b015",
+          "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "amount": 25000.00,
+          "currency": "IDR",
+          "reason": "Customer returned one item",
+          "status": "COMPLETED",
+          "idempotencyKey": "scn-dup-refund-1",
+          "requestFingerprint": "5a8487f81f2bda2c9002eba0777aceda94404453f4171be7037d7ef9de517f2d",
+          "requestedBy": "merchant:scn-duplicate-retry",
+          "providerRefundId": "6838798a-45ec-4694-9305-13ba2a06b763",
+          "failureReason": null,
+          "completedAt": "2026-12-18T09:41:00.101168Z",
+          "createdAt": "2026-12-18T09:41:00.064476Z",
+          "updatedAt": "2026-12-18T09:41:00.101175Z"
+        }
+      ],
+      "settlementItems": [],
+      "ledger": [
+        {
+          "id": "8343b24c-37a2-49ed-a8f7-1ac8e38d0a7b",
+          "type": "CAPTURE",
+          "reference": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "currency": "IDR",
+          "description": "Payment captured by the provider.",
+          "requestId": "874be035-fa3f-46db-9644-7d3582fb14e9",
+          "createdAt": "2026-12-18T09:41:00.048380Z",
+          "postings": [
+            {
+              "account": "provider_receivable",
+              "amount": 75000.00
+            },
+            {
+              "account": "merchant_payable:scn-duplicate-retry",
+              "amount": -75000.00
+            }
+          ]
+        },
+        {
+          "id": "52df64c3-c7d4-4cf5-9d10-320002c202ab",
+          "type": "REFUND",
+          "reference": "8ecb431e-62e5-4ed9-ac21-3540ceb2b015",
+          "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "currency": "IDR",
+          "description": "Refund confirmed by the provider.",
+          "requestId": null,
+          "createdAt": "2026-12-18T09:41:00.102587Z",
+          "postings": [
+            {
+              "account": "merchant_payable:scn-duplicate-retry",
+              "amount": 25000.00
+            },
+            {
+              "account": "provider_receivable",
+              "amount": -25000.00
+            }
+          ]
+        }
+      ],
+      "reviewCases": [],
+      "auditChain": {
+        "chainKey": "payment:86ce8ec2-2551-4511-ab6a-ad0214f45291",
+        "events": 8,
+        "valid": true,
+        "firstBrokenSequence": null,
+        "problem": null,
+        "headHash": "cad66929d35bae3fca4e6b5cee0c9c7f3860e4d4a65de48c42cbd25e810f3bdb"
+      },
+      "timeline": [
+        {
+          "id": "b43dc56d-2835-4937-a424-23b5a7845571",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "eventType": "PAYMENT_INTENT_CREATED",
+          "previousState": null,
+          "newState": null,
+          "actor": "merchant:scn-duplicate-retry",
+          "reason": "Payment intent created for merchant reference SCN-DUP-RETRY-1",
+          "metadata": "idempotencyKey=scn-dup-create-1",
+          "requestId": null,
+          "createdAt": "2026-12-18T09:41:00.016885Z",
+          "chainKey": "payment:86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "sequenceNumber": 1,
+          "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "eventHash": "840a5e043fe739fa694994c9346382fdeff141eca73613ed9f9fce416fa9ef46"
+        },
+        {
+          "id": "9483f6bd-068d-488a-9549-61fdbbface95",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "eventType": "RISK_DECISION",
+          "previousState": null,
+          "newState": null,
+          "actor": "merchant:scn-duplicate-retry",
+          "reason": "Allowed: 0 risk points, below every threshold.",
+          "metadata": "decision=ALLOW,rule=BELOW_THRESHOLDS,points=0(device 0, amount 0, action 0),deviceLevel=null,reportedLevel=null,signals=,confirmation=NONE",
+          "requestId": null,
+          "createdAt": "2026-12-18T09:41:00.020150Z",
+          "chainKey": "payment:86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "sequenceNumber": 2,
+          "previousHash": "840a5e043fe739fa694994c9346382fdeff141eca73613ed9f9fce416fa9ef46",
+          "eventHash": "151e71b16806e035e454b9fa832caf4b9ce604fe5ea9db2515779b270d986ae9"
+        },
+        {
+          "id": "a800832e-ca01-4741-8038-3514508f1c55",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "eventType": "IDEMPOTENCY_REPLAYED",
+          "previousState": null,
+          "newState": null,
+          "actor": "merchant:scn-duplicate-retry",
+          "reason": "Existing payment intent returned for a repeated request.",
+          "metadata": "idempotencyKey=scn-dup-create-1",
+          "requestId": null,
+          "createdAt": "2026-12-18T09:41:00.026586Z",
+          "chainKey": "payment:86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "sequenceNumber": 3,
+          "previousHash": "151e71b16806e035e454b9fa832caf4b9ce604fe5ea9db2515779b270d986ae9",
+          "eventHash": "050c29d7c18e1964ddaf1092dfac97c11dca0bffff0536518ba4afa2df59b571"
+        },
+        {
+          "id": "c1ef9de3-e234-4518-8f9c-6436e0556c8f",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "eventType": "TRANSACTION_STATE_CHANGED",
+          "previousState": "CREATED",
+          "newState": "PENDING",
+          "actor": "merchant:scn-duplicate-retry",
+          "reason": "Payment execution started.",
+          "metadata": "merchantReference=SCN-DUP-RETRY-1",
+          "requestId": null,
+          "createdAt": "2026-12-18T09:41:00.029743Z",
+          "chainKey": "payment:86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "sequenceNumber": 4,
+          "previousHash": "050c29d7c18e1964ddaf1092dfac97c11dca0bffff0536518ba4afa2df59b571",
+          "eventHash": "0bf78f56ad04615ea9f55cee5347b179379ed39bc7c1e6c069b4f300b53d342d"
+        },
+        {
+          "id": "7d18ecb2-37db-45e6-9800-c479e630a9cb",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "eventType": "TRANSACTION_STATE_CHANGED",
+          "previousState": "PENDING",
+          "newState": "SUCCESS",
+          "actor": "provider",
+          "reason": "Provider captured the payment.",
+          "metadata": "providerEventId=sim_evt_9aeb99c0dec244a58617,providerTransactionId=sim_tx_c0fcb9c133424094,status=SUCCESS,source=WEBHOOK",
+          "requestId": "874be035-fa3f-46db-9644-7d3582fb14e9",
+          "createdAt": "2026-12-18T09:41:00.044698Z",
+          "chainKey": "payment:86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "sequenceNumber": 5,
+          "previousHash": "0bf78f56ad04615ea9f55cee5347b179379ed39bc7c1e6c069b4f300b53d342d",
+          "eventHash": "b86600dbf16e7c5180578c7ead0f9624b62577b383bd3c962f61260e511a1f84"
+        },
+        {
+          "id": "c8cd2905-5893-4b96-b7ae-1955856920a7",
+          "aggregateType": "REFUND_REQUEST",
+          "aggregateId": "8ecb431e-62e5-4ed9-ac21-3540ceb2b015",
+          "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "eventType": "REFUND_REQUESTED",
+          "previousState": null,
+          "newState": null,
+          "actor": "merchant:scn-duplicate-retry",
+          "reason": "Customer returned one item",
+          "metadata": "refundId=8ecb431e-62e5-4ed9-ac21-3540ceb2b015,amount=25000.00",
+          "requestId": null,
+          "createdAt": "2026-12-18T09:41:00.065574Z",
+          "chainKey": "payment:86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "sequenceNumber": 6,
+          "previousHash": "b86600dbf16e7c5180578c7ead0f9624b62577b383bd3c962f61260e511a1f84",
+          "eventHash": "fc83107be04fc1cd44155f55e444a8026312347068e6c5d91ed6a2ffb8fb8450"
+        },
+        {
+          "id": "17fa0c81-b591-4a18-868c-1a4513d785af",
+          "aggregateType": "REFUND_REQUEST",
+          "aggregateId": "8ecb431e-62e5-4ed9-ac21-3540ceb2b015",
+          "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "eventType": "REFUND_REQUEST_REPLAYED",
+          "previousState": null,
+          "newState": null,
+          "actor": "merchant:scn-duplicate-retry",
+          "reason": "Existing refund returned for a repeated request.",
+          "metadata": "status=REQUESTED",
+          "requestId": null,
+          "createdAt": "2026-12-18T09:41:00.074151Z",
+          "chainKey": "payment:86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "sequenceNumber": 7,
+          "previousHash": "fc83107be04fc1cd44155f55e444a8026312347068e6c5d91ed6a2ffb8fb8450",
+          "eventHash": "ad60bb4f22576e8d442b8ab9b27a87f6cc362a60ec7479a3e23b2a080a8afc05"
+        },
+        {
+          "id": "d940c37a-4080-4b0b-8228-372362c4be4e",
+          "aggregateType": "REFUND_REQUEST",
+          "aggregateId": "8ecb431e-62e5-4ed9-ac21-3540ceb2b015",
+          "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "eventType": "REFUND_COMPLETED",
+          "previousState": null,
+          "newState": null,
+          "actor": "system:outbox-worker",
+          "reason": "Provider confirmed the refund.",
+          "metadata": "refundId=8ecb431e-62e5-4ed9-ac21-3540ceb2b015,providerRefundId=6838798a-45ec-4694-9305-13ba2a06b763,amount=25000.00",
+          "requestId": null,
+          "createdAt": "2026-12-18T09:41:00.102967Z",
+          "chainKey": "payment:86ce8ec2-2551-4511-ab6a-ad0214f45291",
+          "sequenceNumber": 8,
+          "previousHash": "ad60bb4f22576e8d442b8ab9b27a87f6cc362a60ec7479a3e23b2a080a8afc05",
+          "eventHash": "cad66929d35bae3fca4e6b5cee0c9c7f3860e4d4a65de48c42cbd25e810f3bdb"
+        }
+      ]
+    }
+  }
+}

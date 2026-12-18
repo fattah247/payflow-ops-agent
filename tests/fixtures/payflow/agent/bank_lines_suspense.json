@@ -13,13 +13,13 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "b53c3390-b5b1-44ee-bd09-cb14be6b6090"
+      "x-request-id": "173f98ac-97b5-402c-87c1-e4f05daa5c8d"
     },
     "body": [
       {
-        "id": "ed35282a-1354-4a69-8280-013521258476",
+        "id": "4e60cc7b-eb1d-4c22-83fb-c43a3b597223",
         "statementId": "STMT-IDR-20261219-2",
-        "lineHash": "4c92c8f659e206860df4c7075da1dd81f59ee58b6d0c0c41eabb77127fd36ee6",
+        "lineHash": "ca6c447b9b2f93e99ae037d8eecdb3796ed8d2616b258ef60055e36e15fb4437",
         "accountId": "PAYFLOW-SETTLE-IDR",
         "currency": "IDR",
         "amount": 174475.00,
@@ -27,14 +27,14 @@
         "reversal": false,
         "bookingDate": "2026-12-19",
         "valueDate": "2026-12-19",
-        "accountServicerRef": "BNK46A0DBF3E7AE421EB3AA",
-        "endToEndId": "PFB64FE38D9E3684703A98FFAAC52775F6E",
-        "remittanceInfo": "PAYOUT PFB64FE38D9E3684703A98FFAAC52775F6E fx-suspense-20261218160826",
+        "accountServicerRef": "BNK74547F9683C64C819DC7",
+        "endToEndId": "PFBFB24B9DEB4DE4E49ABAFD9FAB24DCD51",
+        "remittanceInfo": "PAYOUT PFBFB24B9DEB4DE4E49ABAFD9FAB24DCD51 fx-suspense-20261218164125",
         "instructedAmount": null,
         "chargesAmount": null,
         "matchStatus": "SUSPENSE",
         "settlementBatchId": null,
-        "importedAt": "2026-12-18T09:08:30.517769Z",
+        "importedAt": "2026-12-18T09:41:29.051047Z",
         "credit": true
       }
     ]

@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/outbox",
+    "query": {
+      "paymentIntentId": "62e1754f-0f47-42a8-acba-440fb615ee0d"
+    },
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "e88a60e9-f185-4e4e-a9da-5d0ba39a26b9"
+    },
+    "body": [
+      {
+        "id": "b5da8e5c-70e5-4473-9d17-df2008dec74e",
+        "version": 0,
+        "commandType": "REFUND",
+        "paymentIntentId": "62e1754f-0f47-42a8-acba-440fb615ee0d",
+        "settlementBatchId": null,
+        "referenceId": "0e1351cf-9ce9-45fb-9112-ea5e484d9390",
+        "idempotencyKey": "refund-0e1351cf-9ce9-45fb-9112-ea5e484d9390",
+        "status": "PENDING",
+        "attempts": 0,
+        "nextAttemptAt": "2026-12-18T07:41:00.372369Z",
+        "leaseOwner": "worker-crashed",
+        "leaseUntil": "2026-12-18T07:41:30.372369Z",
+        "lastError": null,
+        "providerReference": null,
+        "dispatchedAt": null,
+        "providerTransactionId": null,
+        "createdAt": "2026-12-18T07:41:00.372369Z",
+        "updatedAt": "2026-12-18T09:41:00.366958Z"
+      }
+    ]
+  }
+}

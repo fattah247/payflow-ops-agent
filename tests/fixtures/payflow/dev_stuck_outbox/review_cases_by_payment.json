@@ -1,0 +1,21 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/review-cases",
+    "query": {
+      "paymentIntentId": "62e1754f-0f47-42a8-acba-440fb615ee0d",
+      "status": "ALL"
+    },
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "35722cde-abb3-4360-88b9-bdd33fbe11a5"
+    },
+    "body": []
+  }
+}

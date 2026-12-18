@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/payment-intents",
+    "query": {
+      "merchantId": "scn-stuck-outbox",
+      "merchantReference": "SCN-STUCK-OUTBOX-1"
+    },
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "01c7a9b1-7ecb-4094-a689-0dcb3f35510a"
+    },
+    "body": [
+      {
+        "id": "62e1754f-0f47-42a8-acba-440fb615ee0d",
+        "merchantId": "scn-stuck-outbox",
+        "merchantReference": "SCN-STUCK-OUTBOX-1",
+        "amount": 88000.00,
+        "currency": "IDR",
+        "state": "SUCCESS",
+        "stateBeforeReview": null,
+        "capturedAt": "2026-12-18T09:41:00.350508Z",
+        "refundedAmount": 0.00,
+        "reversedAmount": 0.00,
+        "startedAt": "2026-12-18T09:41:00.335926Z",
+        "cancellationReason": null,
+        "riskAction": "PHYSICAL_GOODS",
+        "requiredConfirmation": null,
+        "confirmedAt": null,
+        "createdAt": "2026-12-18T09:41:00.329396Z",
+        "updatedAt": "2026-12-18T09:41:00.350511Z"
+      }
+    ]
+  }
+}

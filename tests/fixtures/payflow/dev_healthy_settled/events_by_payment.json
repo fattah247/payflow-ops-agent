@@ -1,0 +1,186 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/events",
+    "query": {
+      "paymentIntentId": "f0704c32-12c4-4031-9267-cf8235d99909"
+    },
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "c1398b90-676e-4e51-9a6c-ced62d21508c"
+    },
+    "body": [
+      {
+        "id": "51a032b3-7fcf-46ed-9f1a-18fb00535b1b",
+        "type": "payment.created",
+        "merchantId": "scn-healthy",
+        "paymentIntentId": "f0704c32-12c4-4031-9267-cf8235d99909",
+        "refundId": null,
+        "sequence": 1,
+        "state": "CREATED",
+        "status": "SKIPPED",
+        "attempts": 0,
+        "lastStatusCode": null,
+        "lastError": null,
+        "nextAttemptAt": null,
+        "deliveredAt": null,
+        "createdAt": "2026-12-18T09:40:59.188978Z",
+        "payload": {
+          "id": "51a032b3-7fcf-46ed-9f1a-18fb00535b1b",
+          "type": "payment.created",
+          "createdAt": "2026-12-18T09:40:59.188977634Z",
+          "merchantId": "scn-healthy",
+          "sequence": 1,
+          "data": {
+            "paymentIntentId": "f0704c32-12c4-4031-9267-cf8235d99909",
+            "merchantReference": "SCN-HEALTHY-1",
+            "state": "CREATED",
+            "previousState": null,
+            "amount": "150000.00",
+            "currency": "IDR",
+            "refundedAmount": "0.00",
+            "reversedAmount": "0.00"
+          }
+        }
+      },
+      {
+        "id": "ea70390c-16b2-4b31-b419-15d3a3affbca",
+        "type": "payment.updated",
+        "merchantId": "scn-healthy",
+        "paymentIntentId": "f0704c32-12c4-4031-9267-cf8235d99909",
+        "refundId": null,
+        "sequence": 2,
+        "state": "PENDING",
+        "status": "SKIPPED",
+        "attempts": 0,
+        "lastStatusCode": null,
+        "lastError": null,
+        "nextAttemptAt": null,
+        "deliveredAt": null,
+        "createdAt": "2026-12-18T09:40:59.215883Z",
+        "payload": {
+          "id": "ea70390c-16b2-4b31-b419-15d3a3affbca",
+          "type": "payment.updated",
+          "createdAt": "2026-12-18T09:40:59.215883259Z",
+          "merchantId": "scn-healthy",
+          "sequence": 2,
+          "data": {
+            "paymentIntentId": "f0704c32-12c4-4031-9267-cf8235d99909",
+            "merchantReference": "SCN-HEALTHY-1",
+            "state": "PENDING",
+            "previousState": "CREATED",
+            "amount": "150000.00",
+            "currency": "IDR",
+            "refundedAmount": "0.00",
+            "reversedAmount": "0.00"
+          }
+        }
+      },
+      {
+        "id": "aa43ed15-fe74-4f4e-83e6-e8bb5a3b475a",
+        "type": "payment.updated",
+        "merchantId": "scn-healthy",
+        "paymentIntentId": "f0704c32-12c4-4031-9267-cf8235d99909",
+        "refundId": null,
+        "sequence": 3,
+        "state": "SUCCESS",
+        "status": "SKIPPED",
+        "attempts": 0,
+        "lastStatusCode": null,
+        "lastError": null,
+        "nextAttemptAt": null,
+        "deliveredAt": null,
+        "createdAt": "2026-12-18T09:40:59.429001Z",
+        "payload": {
+          "id": "aa43ed15-fe74-4f4e-83e6-e8bb5a3b475a",
+          "type": "payment.updated",
+          "createdAt": "2026-12-18T09:40:59.429001468Z",
+          "merchantId": "scn-healthy",
+          "sequence": 3,
+          "data": {
+            "paymentIntentId": "f0704c32-12c4-4031-9267-cf8235d99909",
+            "merchantReference": "SCN-HEALTHY-1",
+            "state": "SUCCESS",
+            "previousState": "PENDING",
+            "amount": "150000.00",
+            "currency": "IDR",
+            "refundedAmount": "0.00",
+            "reversedAmount": "0.00"
+          }
+        }
+      },
+      {
+        "id": "da18e074-80f0-450c-85f5-b2861a920f3b",
+        "type": "payment.updated",
+        "merchantId": "scn-healthy",
+        "paymentIntentId": "f0704c32-12c4-4031-9267-cf8235d99909",
+        "refundId": null,
+        "sequence": 4,
+        "state": "SETTLED",
+        "status": "SKIPPED",
+        "attempts": 0,
+        "lastStatusCode": null,
+        "lastError": null,
+        "nextAttemptAt": null,
+        "deliveredAt": null,
+        "createdAt": "2026-12-18T09:40:59.631334Z",
+        "payload": {
+          "id": "da18e074-80f0-450c-85f5-b2861a920f3b",
+          "type": "payment.updated",
+          "createdAt": "2026-12-18T09:40:59.631333801Z",
+          "merchantId": "scn-healthy",
+          "sequence": 4,
+          "data": {
+            "paymentIntentId": "f0704c32-12c4-4031-9267-cf8235d99909",
+            "merchantReference": "SCN-HEALTHY-1",
+            "state": "SETTLED",
+            "previousState": "SUCCESS",
+            "amount": "150000.00",
+            "currency": "IDR",
+            "refundedAmount": "0.00",
+            "reversedAmount": "0.00"
+          }
+        }
+      },
+      {
+        "id": "ecbb7acf-83eb-4eb0-ab1e-8c84e956cae6",
+        "type": "payment.updated",
+        "merchantId": "scn-healthy",
+        "paymentIntentId": "f0704c32-12c4-4031-9267-cf8235d99909",
+        "refundId": null,
+        "sequence": 5,
+        "state": "RECONCILED",
+        "status": "SKIPPED",
+        "attempts": 0,
+        "lastStatusCode": null,
+        "lastError": null,
+        "nextAttemptAt": null,
+        "deliveredAt": null,
+        "createdAt": "2026-12-18T09:40:59.980641Z",
+        "payload": {
+          "id": "ecbb7acf-83eb-4eb0-ab1e-8c84e956cae6",
+          "type": "payment.updated",
+          "createdAt": "2026-12-18T09:40:59.980640927Z",
+          "merchantId": "scn-healthy",
+          "sequence": 5,
+          "data": {
+            "paymentIntentId": "f0704c32-12c4-4031-9267-cf8235d99909",
+            "merchantReference": "SCN-HEALTHY-1",
+            "state": "RECONCILED",
+            "previousState": "SETTLED",
+            "amount": "150000.00",
+            "currency": "IDR",
+            "refundedAmount": "0.00",
+            "reversedAmount": "0.00"
+          }
+        }
+      }
+    ]
+  }
+}

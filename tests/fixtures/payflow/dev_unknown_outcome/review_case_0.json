@@ -1,0 +1,47 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/review-cases/2d30381a-0262-4430-9a42-7b76533bb3f6",
+    "query": {},
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "b19e2358-e917-463d-8466-15e85ed2327f"
+    },
+    "body": {
+      "id": "2d30381a-0262-4430-9a42-7b76533bb3f6",
+      "reason": "INVALID_STATE_TRANSITION",
+      "status": "OPEN",
+      "referenceType": "PAYMENT_INTENT",
+      "referenceId": "583b2096-ca37-4026-b692-8902715678df",
+      "paymentIntentId": "583b2096-ca37-4026-b692-8902715678df",
+      "paymentState": "MANUAL_REVIEW",
+      "details": "Provider status FAILED contradicts the payment: Only a pending or authorized payment can fail. Current state: SUCCESS Payment held in MANUAL_REVIEW.",
+      "createdBy": "provider",
+      "createdAt": "2026-12-18T09:41:00.150301Z",
+      "dueAt": "2026-12-18T13:41:00.150301Z",
+      "overdue": false,
+      "allowedActions": [
+        "RELEASE_PAYMENT",
+        "REQUIRE_REVERSAL"
+      ],
+      "approvalRequiredFor": [
+        "REQUIRE_REVERSAL"
+      ],
+      "proposedAction": null,
+      "proposedBy": null,
+      "proposedAt": null,
+      "proposalNote": null,
+      "resolvedBy": null,
+      "approvedBy": null,
+      "resolvedAt": null,
+      "resolutionAction": null,
+      "resolutionNote": null
+    }
+  }
+}
