@@ -246,7 +246,16 @@ class StatementSearchInput(ToolInput):
         description="The end-to-end id on the bank line, e.g. a batch payout reference.",
     )
     amount: Decimal | None = Field(
-        default=None, gt=0, description="The unsigned line amount, e.g. a payout's net amount."
+        default=None,
+        gt=0,
+        description="The unsigned line amount. For a payout credit use the batch's provider net"
+        " (get_reconciliation_status), not the batch total: the bank credits net of the fee.",
+    )
+    amount_tolerance: Decimal = Field(
+        default=Decimal(0),
+        ge=0,
+        description="Also accept lines whose amount differs from `amount` by at most this much,"
+        " e.g. the provider fee when only the gross amount is known.",
     )
     currency: str | None = Field(default=None, pattern="^[A-Z]{3}$")
     booked_from: date | None = Field(default=None, description="Earliest booking date, inclusive.")
@@ -263,15 +272,27 @@ class StatementSearchInput(ToolInput):
 
     def matches(self, line: BankLine) -> bool:
         return (
-            (self.amount is None or line.amount == self.amount)
+            (self.amount is None or abs(line.amount - self.amount) <= self.amount_tolerance)
             and (self.currency is None or line.currency == self.currency)
             and (self.booked_from is None or line.booking_date >= self.booked_from)
             and (self.booked_to is None or line.booking_date <= self.booked_to)
         )
 
+    def amount_match(self) -> str | None:
+        if self.amount is None:
+            return None
+        if self.amount_tolerance == 0:
+            return f"exactly {self.amount}"
+        return f"{self.amount} within {self.amount_tolerance}"
+
+    def may_fall_back(self) -> bool:
+        return self.reference is not None and self.match_status in (None, "SUSPENSE")
+
 
 class StatementSearch(ToolOutput):
-    searched_by: str
+    searched_by: list[str]
+    fell_back_to_suspense: bool
+    amount_match: str | None
     lines: list[BankLine]
     matching: int
     lines_scanned: int
@@ -279,23 +300,37 @@ class StatementSearch(ToolOutput):
 
     def summary(self) -> str:
         scope = "all lines read" if self.complete else "page cap reached, absence not proven"
-        return f"{self.matching} matching line(s) of {self.lines_scanned} scanned ({scope})"
+        text = f"{self.matching} matching line(s) of {self.lines_scanned} scanned ({scope})"
+        if self.fell_back_to_suspense:
+            text += "; reference not found, searched SUSPENSE lines"
+        return text
 
 
 def find_statement_lines(api: PayFlowApi, args: StatementSearchInput) -> StatementSearch:
     rows = api.bank_lines(end_to_end_id=args.reference, match_status=args.match_status)
     if args.reference is not None:
-        searched_by = f"PayFlow filter endToEndId={args.reference}"
+        searched_by = [f"PayFlow filter endToEndId={args.reference}"]
     else:
         # PAYFLOW GAP 1: bank lines can't be filtered by amount or date, so they are filtered here.
-        searched_by = "amount and date filtered by the agent over PayFlow's newest lines"
+        searched_by = ["amount and date filtered by the agent over PayFlow's newest lines"]
     found = [line for line in rows.items if args.matches(line)]
+    scanned, complete, fell_back = len(rows.items), rows.complete, False
+    if not found and args.may_fall_back():
+        # A credit booked under a wrong reference is never matched, so it waits in SUSPENSE.
+        suspense = api.bank_lines(match_status="SUSPENSE")
+        found = [line for line in suspense.items if args.matches(line)]
+        scanned += len(suspense.items)
+        complete = complete and suspense.complete
+        fell_back = True
+        searched_by.append("then SUSPENSE lines, amount and date filtered by the agent")
     return StatementSearch(
         searched_by=searched_by,
+        fell_back_to_suspense=fell_back,
+        amount_match=args.amount_match(),
         lines=found[:MAX_STATEMENT_LINES],
         matching=len(found),
-        lines_scanned=len(rows.items),
-        complete=rows.complete,
+        lines_scanned=scanned,
+        complete=complete,
     )
 
 
@@ -385,8 +420,10 @@ READ_TOOLS: tuple[Tool[Any, Any], ...] = (
     Tool(
         "find_statement_lines",
         "Search imported bank statement lines by end-to-end reference (a payout reference) and/or"
-        " amount, currency and booking date range. `complete` false means not every line was"
-        " read, so a missing line is not proven missing.",
+        " amount, currency and booking date range. When nothing carries the reference, it also"
+        " searches SUSPENSE lines, where a credit with a wrong reference waits; give an amount or"
+        " dates to narrow that. `complete` false means not every line was read, so a missing line"
+        " is not proven missing.",
         StatementSearchInput,
         find_statement_lines,
     ),

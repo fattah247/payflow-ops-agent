@@ -245,16 +245,57 @@ class TestFindStatementLines:
         assert isinstance(view, StatementSearch)
         assert payflow.sent_recorded_query(envelope)
         assert [line.match_status for line in view.lines] == ["MATCHED"]
-        assert view.searched_by == f"PayFlow filter endToEndId={reference}"
+        assert view.searched_by == [f"PayFlow filter endToEndId={reference}"]
+        assert not view.fell_back_to_suspense
+        assert view.amount_match is None
         assert view.summary() == "1 matching line(s) of 1 scanned (all lines read)"
 
-    def test_missing_reference(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
+    def test_wrong_reference_falls_back_to_suspense(
+        self, payflow: FakePayFlow, toolbox: ToolBox
+    ) -> None:
+        by_reference = recorded("unmatched_bank_line", "bank_lines_by_end_to_end_id")
+        suspense = recorded("unmatched_bank_line", "bank_lines_suspense")
+        provider = recorded("unmatched_bank_line", "three_way_batch")["response"]["body"][
+            "provider"
+        ]
+        line = suspense["response"]["body"][0]
+        reference = by_reference["request"]["query"]["endToEndId"]
+
+        def search(**arguments: Any) -> StatementSearch:
+            payflow.routes.clear()
+            payflow.replay(by_reference)
+            payflow.replay(suspense)
+            view: StatementSearch = ok(
+                toolbox.run("find_statement_lines", {"reference": reference, **arguments})
+            )
+            return view
+
+        net = search(amount=str(provider["net"]), booked_from=line["bookingDate"])
+        assert net.fell_back_to_suspense
+        assert net.matching == 1
+        assert net.lines[0].id == line["id"]
+        assert net.amount_match == f"exactly {provider['net']}"
+        assert net.searched_by == [
+            f"PayFlow filter endToEndId={reference}",
+            "then SUSPENSE lines, amount and date filtered by the agent",
+        ]
+        assert net.summary().endswith("reference not found, searched SUSPENSE lines")
+        assert payflow.sent_recorded_query(suspense)
+
+        gross = str(provider["net"] + provider["fee"])
+        assert search(amount=gross).matching == 0
+        within_fee = search(amount=gross, amount_tolerance=str(provider["fee"]))
+        assert within_fee.matching == 1
+        assert within_fee.amount_match == f"{gross} within {provider['fee']}"
+
+    def test_no_fallback_for_another_status(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
         envelope = recorded("unmatched_bank_line", "bank_lines_by_end_to_end_id")
         payflow.replay(envelope)
         reference = envelope["request"]["query"]["endToEndId"]
-        view = ok(toolbox.run("find_statement_lines", {"reference": reference}))
-        assert view.matching == 0
-        assert view.complete
+        arguments = {"reference": reference, "match_status": "MATCHED"}
+        view = ok(toolbox.run("find_statement_lines", arguments))
+        assert not view.fell_back_to_suspense
+        assert len(payflow.requests) == 1
 
     def test_by_amount_and_date_in_the_agent(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
         envelope = recorded("unmatched_bank_line", "bank_lines_suspense")
@@ -270,7 +311,7 @@ class TestFindStatementLines:
         view = ok(toolbox.run("find_statement_lines", arguments))
         assert payflow.sent_recorded_query(envelope)
         assert view.matching == 1
-        assert "filtered by the agent" in view.searched_by
+        assert "filtered by the agent" in view.searched_by[0]
         later = {**arguments, "booked_from": "2027-01-01", "booked_to": "2027-01-31"}
         assert ok(toolbox.run("find_statement_lines", later)).matching == 0
 
@@ -294,6 +335,7 @@ class TestFindStatementLines:
             {"amount": "5", "currency": "idr"},
             {"amount": "5", "booked_from": "2026-12-20", "booked_to": "2026-12-01"},
             {"reference": "x", "match_status": "UNMATCHED"},
+            {"amount": "5", "amount_tolerance": "-1"},
         ],
     )
     def test_rejects_bad_searches(self, toolbox: ToolBox, arguments: dict[str, Any]) -> None:
