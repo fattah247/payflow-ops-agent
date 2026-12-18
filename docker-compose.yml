@@ -2,7 +2,8 @@
 # Port 5433 on the host, so it can run next to a local PayFlow on 5432.
 services:
   runbooks-db:
-    image: pgvector/pgvector:pg16
+    # pgvector 0.8.7 on PostgreSQL 16 (2026-11-12), pinned by digest; never a floating tag.
+    image: pgvector/pgvector:0.8.7-pg16@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f
     environment:
       POSTGRES_DB: ops_agent
       POSTGRES_USER: ops_agent
