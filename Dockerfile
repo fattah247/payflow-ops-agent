@@ -22,9 +22,11 @@ RUN groupadd --system ops && useradd --system --gid ops --uid 10001 --home-dir /
 WORKDIR /app
 # The environment stays owned by root, so the running agent can't change its own code.
 COPY --from=build /app/.venv /app/.venv
-RUN mkdir /app/traces && chown ops:ops /app/traces
+# Traces and the embedding model cache (WITH_RETRIEVAL=1) are the only writable paths.
+RUN mkdir /app/traces /app/model-cache && chown ops:ops /app/traces /app/model-cache
 ENV PATH=/app/.venv/bin:$PATH \
     PYTHONUNBUFFERED=1 \
+    HF_HOME=/app/model-cache \
     TRACE_DIR=/app/traces \
     OPS_AGENT_API_HOST=0.0.0.0 \
     OPS_AGENT_API_PORT=8000

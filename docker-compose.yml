@@ -101,8 +101,11 @@ services:
       - "127.0.0.1:${OPS_AGENT_API_PORT:-8000}:8000"
     volumes:
       - agent-traces:/app/traces
+      # Keeps the downloaded embedding model between restarts (WITH_RETRIEVAL=1).
+      - agent-model-cache:/app/model-cache
 
 volumes:
   payflow-data:
   runbooks-data:
   agent-traces:
+  agent-model-cache:
