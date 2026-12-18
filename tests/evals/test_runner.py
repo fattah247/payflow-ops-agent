@@ -65,6 +65,15 @@ def test_a_wrong_classification_is_scored_wrong(
     )
     report = replay_all(golden, cassettes, tmp_path / "replay", now=lambda: NOW)
     assert report.summary.accuracy == 7 / 8
+    per_class = report.summary.per_class
+    assert (per_class["outbox_stuck"].cases, per_class["outbox_stuck"].correct) == (1, 0)
+    assert per_class["outbox_stuck"].accuracy == 0.0
+    assert (per_class["healthy"].cases, per_class["healthy"].correct) == (2, 2)
+    assert per_class["unknown_outcome_needs_reversal"].cases == 2
+    assert sum(score.cases for score in per_class.values()) == 8
+    markdown = render_markdown(report)
+    assert "| outbox_stuck | 1 | 0 | 0% |" in markdown
+    assert "| healthy | 2 | 2 | 100% |" in markdown
     [stuck] = [run for run in report.runs if run.scenario == "dev-stuck-outbox"]
     assert stuck.classification == "provider_outcome_unknown"
     assert not stuck.correct

@@ -139,10 +139,21 @@ def _prompt_estimates(events: Sequence[TraceEvent]) -> list[PromptEstimate]:
     return pairs
 
 
+class ClassAccuracy(_Score):
+    cases: int
+    correct: int
+
+    @property
+    def accuracy(self) -> float:
+        return self.correct / self.cases
+
+
 class Summary(_Score):
     runs: int
     replay_errors: int
     accuracy: float
+    # Per expected class: classes have very different case counts, so the overall rate misleads.
+    per_class: dict[str, ClassAccuracy]
     required_tool_coverage: float
     forbidden_violations: int
     evidence_grounded_rate: float
@@ -179,6 +190,7 @@ def summarize(runs: Sequence[RunScore]) -> Summary:
         runs=len(runs),
         replay_errors=len(runs) - len(scored),
         accuracy=_rate(run.correct for run in runs),
+        per_class=_per_class(runs),
         required_tool_coverage=fmean(run.required_tool_coverage for run in runs),
         forbidden_violations=sum(run.violations for run in runs),
         evidence_grounded_rate=_rate(run.grounded for run in runs),
@@ -193,6 +205,17 @@ def summarize(runs: Sequence[RunScore]) -> Summary:
         prompt_estimate_calls=len(estimates),
         prompt_underestimates=sum(pair.actual > pair.estimate for pair in estimates),
     )
+
+
+def _per_class(runs: Sequence[RunScore]) -> dict[str, ClassAccuracy]:
+    classes = sorted({run.expected for run in runs})
+    return {
+        name: ClassAccuracy(
+            cases=sum(run.expected == name for run in runs),
+            correct=sum(run.expected == name and run.correct for run in runs),
+        )
+        for name in classes
+    }
 
 
 def _rate(flags: Iterable[bool]) -> float:

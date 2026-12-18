@@ -28,6 +28,13 @@ def render_markdown(report: EvalReport) -> str:
         "|---|---|",
         *_summary_rows(report.summary),
         "",
+        "| Expected class | Cases | Correct | Accuracy |",
+        "|---|---|---|---|",
+        *(
+            f"| {name} | {score.cases} | {score.correct} | {score.accuracy:.0%} |"
+            for name, score in report.summary.per_class.items()
+        ),
+        "",
         "| Scenario | Proposals | Expected | Got | Correct | Tools | Violations | Grounded"
         " | Calls | Tokens | Cost |",
         "|---|---|---|---|---|---|---|---|---|---|---|",
