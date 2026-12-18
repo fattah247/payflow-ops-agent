@@ -3,7 +3,7 @@
     "method": "GET",
     "path": "/api/bank/lines",
     "query": {
-      "endToEndId": "PFBBC660800E9884ECF9B675E6AF5DA7A65"
+      "endToEndId": "PFBE9E844CC56C442AC8019994704293B83"
     },
     "caller": "operator",
     "headers": {},
@@ -13,7 +13,7 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "9bbe067d-f44d-4bae-a747-cf057e0cf4c4"
+      "x-request-id": "9c83f28a-b55a-462b-be3c-ae1effa8a018"
     },
     "body": []
   }

@@ -1,7 +1,7 @@
 {
   "request": {
     "method": "GET",
-    "path": "/api/reconciliation/three-way/batches/bc660800-e988-4ecf-9b67-5e6af5da7a65",
+    "path": "/api/reconciliation/three-way/batches/e9e844cc-56c4-42ac-8019-994704293b83",
     "query": {},
     "caller": "operator",
     "headers": {},
@@ -11,13 +11,13 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "0a8f31b4-4222-4fba-a8b0-26751da8b2f5"
+      "x-request-id": "2dcf1492-f21b-4ff0-ab2c-324c3a1d9d12"
     },
     "body": {
-      "batchId": "bc660800-e988-4ecf-9b67-5e6af5da7a65",
-      "merchantId": "fx-suspense-20261218160232",
+      "batchId": "e9e844cc-56c4-42ac-8019-994704293b83",
+      "merchantId": "fx-suspense-20261218160826",
       "currency": "IDR",
-      "payoutReference": "PFBBC660800E9884ECF9B675E6AF5DA7A65",
+      "payoutReference": "PFBE9E844CC56C442AC8019994704293B83",
       "payoutStatus": "IN_TRANSIT",
       "brokenReason": null,
       "ledger": {
@@ -30,15 +30,15 @@
         ]
       },
       "provider": {
-        "providerPayoutId": "sim_po_434206ac78a54d4f9e28",
+        "providerPayoutId": "sim_po_365b766ebe1742d9bb71",
         "fee": 525.00,
         "net": 174475.00,
         "expectedValueDate": "2026-12-19",
         "reported": {
-          "id": "75ebba81-c892-4a33-8fb6-69ff191a95b9",
-          "settlementBatchId": "bc660800-e988-4ecf-9b67-5e6af5da7a65",
+          "id": "c310df36-f3e0-41b2-8a38-9e835a1d198a",
+          "settlementBatchId": "e9e844cc-56c4-42ac-8019-994704293b83",
           "reportDate": "2026-12-18",
-          "providerPayoutId": "sim_po_434206ac78a54d4f9e28",
+          "providerPayoutId": "sim_po_365b766ebe1742d9bb71",
           "grossAmount": 175000.00,
           "feeAmount": 525.00,
           "netAmount": 174475.00,
@@ -46,7 +46,7 @@
           "valueDate": "2026-12-19",
           "consistent": true,
           "importedBy": "operator:ops-ana",
-          "importedAt": "2026-12-18T09:02:37.694950Z"
+          "importedAt": "2026-12-18T09:08:30.370694Z"
         }
       },
       "bank": [],
@@ -54,7 +54,7 @@
         {
           "name": "provider accepted the payout",
           "passed": true,
-          "detail": "payout sim_po_434206ac78a54d4f9e28: fee 525.00, net 174475.00, expected value date 2026-12-19"
+          "detail": "payout sim_po_365b766ebe1742d9bb71: fee 525.00, net 174475.00, expected value date 2026-12-19"
         },
         {
           "name": "provider: gross - fee = net",

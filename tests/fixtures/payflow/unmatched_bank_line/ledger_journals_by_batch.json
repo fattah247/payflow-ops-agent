@@ -3,7 +3,7 @@
     "method": "GET",
     "path": "/api/ledger/journals",
     "query": {
-      "reference": "bc660800-e988-4ecf-9b67-5e6af5da7a65"
+      "reference": "e9e844cc-56c4-42ac-8019-994704293b83"
     },
     "caller": "operator",
     "headers": {},
@@ -13,38 +13,38 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "31c83303-4923-45bb-a4e3-12c6c64ac2fc"
+      "x-request-id": "c4f5e7cb-24fa-4d91-b576-77390460530b"
     },
     "body": [
       {
-        "id": "6cfeece8-f273-4c96-8634-40b80c86b3ad",
+        "id": "15d1867e-38e7-4b1a-bdbb-c957e8103931",
         "type": "PAYOUT",
-        "reference": "bc660800-e988-4ecf-9b67-5e6af5da7a65",
+        "reference": "e9e844cc-56c4-42ac-8019-994704293b83",
         "paymentIntentId": null,
         "currency": "IDR",
         "description": "Settlement batch committed to a payout to the merchant.",
-        "requestId": "04cf6756-55cf-47ce-8d7a-7a8055b27280",
-        "createdAt": "2026-12-18T09:02:35.500836Z",
+        "requestId": "cdd0b028-1e8e-45b2-a7bd-80e6e1422eed",
+        "createdAt": "2026-12-18T09:08:28.269193Z",
         "postings": [
           {
-            "account": "merchant_payable:fx-suspense-20261218160232",
+            "account": "merchant_payable:fx-suspense-20261218160826",
             "amount": 175000.00
           },
           {
-            "account": "payouts_due:fx-suspense-20261218160232",
+            "account": "payouts_due:fx-suspense-20261218160826",
             "amount": -175000.00
           }
         ]
       },
       {
-        "id": "34be839f-6d64-449b-9506-977c3f6787d0",
+        "id": "22d9f894-d150-4e5d-af9f-a3032e19aaf4",
         "type": "PAYOUT_IN_TRANSIT",
-        "reference": "bc660800-e988-4ecf-9b67-5e6af5da7a65",
+        "reference": "e9e844cc-56c4-42ac-8019-994704293b83",
         "paymentIntentId": null,
         "currency": "IDR",
         "description": "Provider accepted the payout; in transit to the settlement account.",
-        "requestId": "d27de3e1-f6e6-40b5-bc56-1192a37a4ad5",
-        "createdAt": "2026-12-18T09:02:35.790923Z",
+        "requestId": "3967c81b-e7dd-4a25-8756-28af0457badb",
+        "createdAt": "2026-12-18T09:08:28.389165Z",
         "postings": [
           {
             "account": "payouts_in_transit",

@@ -1,0 +1,42 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/bank/lines",
+    "query": {
+      "status": "SUSPENSE"
+    },
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "b53c3390-b5b1-44ee-bd09-cb14be6b6090"
+    },
+    "body": [
+      {
+        "id": "ed35282a-1354-4a69-8280-013521258476",
+        "statementId": "STMT-IDR-20261219-2",
+        "lineHash": "4c92c8f659e206860df4c7075da1dd81f59ee58b6d0c0c41eabb77127fd36ee6",
+        "accountId": "PAYFLOW-SETTLE-IDR",
+        "currency": "IDR",
+        "amount": 174475.00,
+        "creditDebit": "CRDT",
+        "reversal": false,
+        "bookingDate": "2026-12-19",
+        "valueDate": "2026-12-19",
+        "accountServicerRef": "BNK46A0DBF3E7AE421EB3AA",
+        "endToEndId": "PFB64FE38D9E3684703A98FFAAC52775F6E",
+        "remittanceInfo": "PAYOUT PFB64FE38D9E3684703A98FFAAC52775F6E fx-suspense-20261218160826",
+        "instructedAmount": null,
+        "chargesAmount": null,
+        "matchStatus": "SUSPENSE",
+        "settlementBatchId": null,
+        "importedAt": "2026-12-18T09:08:30.517769Z",
+        "credit": true
+      }
+    ]
+  }
+}

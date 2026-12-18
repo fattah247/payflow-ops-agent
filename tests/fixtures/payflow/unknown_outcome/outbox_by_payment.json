@@ -3,7 +3,7 @@
     "method": "GET",
     "path": "/api/outbox",
     "query": {
-      "paymentIntentId": "6b65fe24-81a1-4386-bca9-7e5bd1b81ad3"
+      "paymentIntentId": "98bede0b-ce87-4013-aaf4-482b8529e11d"
     },
     "caller": "operator",
     "headers": {},
@@ -13,28 +13,28 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "1e18c253-e562-49ae-b5a6-d7be19cf031c"
+      "x-request-id": "602b0462-760a-49cb-9ff5-44a3ef93cd92"
     },
     "body": [
       {
-        "id": "14d48b88-7fa7-490f-ad17-4a7682f49637",
+        "id": "e248ad1f-8397-476f-b35b-2587786c176b",
         "version": 6,
         "commandType": "REFUND",
-        "paymentIntentId": "6b65fe24-81a1-4386-bca9-7e5bd1b81ad3",
+        "paymentIntentId": "98bede0b-ce87-4013-aaf4-482b8529e11d",
         "settlementBatchId": null,
-        "referenceId": "64e5c702-88a0-41a8-88a3-43ee0d2155e2",
-        "idempotencyKey": "refund-64e5c702-88a0-41a8-88a3-43ee0d2155e2",
+        "referenceId": "8072e313-fa5d-46c8-98e8-1f72605cce38",
+        "idempotencyKey": "refund-8072e313-fa5d-46c8-98e8-1f72605cce38",
         "status": "PENDING",
         "attempts": 2,
-        "nextAttemptAt": "2026-12-18T09:03:24.096670Z",
+        "nextAttemptAt": "2026-12-18T09:09:21.124862Z",
         "leaseOwner": null,
         "leaseUntil": null,
         "lastError": "No response from provider: I/O error on POST request for \"http://localhost:8080/provider-sim/v1/refunds\": Request cancelled",
         "providerReference": null,
-        "dispatchedAt": "2026-12-18T09:03:08.654147Z",
-        "providerTransactionId": "sim_tx_a0dbae7c49b348c9",
-        "createdAt": "2026-12-18T09:03:08.564706Z",
-        "updatedAt": "2026-12-18T09:03:20.507670Z"
+        "dispatchedAt": "2026-12-18T09:09:06.635668Z",
+        "providerTransactionId": "sim_tx_2571f76de4d84b2d",
+        "createdAt": "2026-12-18T09:09:06.619721Z",
+        "updatedAt": "2026-12-18T09:09:18.852862Z"
       }
     ]
   }

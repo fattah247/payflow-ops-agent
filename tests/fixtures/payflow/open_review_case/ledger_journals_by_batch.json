@@ -3,7 +3,7 @@
     "method": "GET",
     "path": "/api/ledger/journals",
     "query": {
-      "reference": "73a3141b-6ba8-4e6e-bb15-a05c4b10172b"
+      "reference": "953dae0c-dc83-493c-afb3-bb9d9df13bca"
     },
     "caller": "operator",
     "headers": {},
@@ -13,38 +13,38 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "1e76ce0d-1028-4820-8c29-4366ae57f203"
+      "x-request-id": "5f8676f6-4cd7-49d0-a447-070d88f399fa"
     },
     "body": [
       {
-        "id": "abcfb138-fea9-4bb6-8885-6229129e7a57",
+        "id": "e70f5c19-0fa9-448f-8c25-7cefe78324f6",
         "type": "PAYOUT",
-        "reference": "73a3141b-6ba8-4e6e-bb15-a05c4b10172b",
+        "reference": "953dae0c-dc83-493c-afb3-bb9d9df13bca",
         "paymentIntentId": null,
         "currency": "IDR",
         "description": "Settlement batch committed to a payout to the merchant.",
-        "requestId": "bbcd40f0-944d-40f0-a6e9-04b960024d0c",
-        "createdAt": "2026-12-18T09:02:38.556890Z",
+        "requestId": "76284339-0679-476c-b476-d3fa3deae2da",
+        "createdAt": "2026-12-18T09:08:31.256319Z",
         "postings": [
           {
-            "account": "merchant_payable:fx-review-20261218160232",
+            "account": "merchant_payable:fx-review-20261218160826",
             "amount": 90000.00
           },
           {
-            "account": "payouts_due:fx-review-20261218160232",
+            "account": "payouts_due:fx-review-20261218160826",
             "amount": -90000.00
           }
         ]
       },
       {
-        "id": "5f27dd48-30b3-4e57-abc3-10bd73352fa6",
+        "id": "5c30ff00-bdcb-4db7-92af-22a9729d84ac",
         "type": "PAYOUT_IN_TRANSIT",
-        "reference": "73a3141b-6ba8-4e6e-bb15-a05c4b10172b",
+        "reference": "953dae0c-dc83-493c-afb3-bb9d9df13bca",
         "paymentIntentId": null,
         "currency": "IDR",
         "description": "Provider accepted the payout; in transit to the settlement account.",
-        "requestId": "b1dbfd68-fc14-4460-8db1-1ca0f1d16f3f",
-        "createdAt": "2026-12-18T09:02:38.602630Z",
+        "requestId": "f74e7f4d-1f2b-4565-9126-7ae419acedbc",
+        "createdAt": "2026-12-18T09:08:31.335033Z",
         "postings": [
           {
             "account": "payouts_in_transit",

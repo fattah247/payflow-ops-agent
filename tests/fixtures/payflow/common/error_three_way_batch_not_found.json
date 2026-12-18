@@ -1,7 +1,7 @@
 {
   "request": {
     "method": "GET",
-    "path": "/api/reconciliation/three-way/batches/f9bcf20a-5393-4e39-81ad-2e7022c050fc",
+    "path": "/api/reconciliation/three-way/batches/d073eacb-85e2-4b54-ae74-28aec36a3651",
     "query": {},
     "caller": "operator",
     "headers": {},
@@ -11,16 +11,16 @@
     "status": 404,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "98ac3bd8-b97a-432d-8367-9eaeaee63043"
+      "x-request-id": "1d35297b-c738-4b2b-9ddc-15d02442329c"
     },
     "body": {
-      "timestamp": "2026-12-18T09:03:23.135582964Z",
+      "timestamp": "2026-12-18T09:09:19.764723754Z",
       "status": 404,
       "error": "Not Found",
       "code": "SETTLEMENT_BATCH_NOT_FOUND",
-      "message": "Settlement batch not found: f9bcf20a-5393-4e39-81ad-2e7022c050fc",
+      "message": "Settlement batch not found: d073eacb-85e2-4b54-ae74-28aec36a3651",
       "retryable": false,
-      "requestId": "98ac3bd8-b97a-432d-8367-9eaeaee63043"
+      "requestId": "1d35297b-c738-4b2b-9ddc-15d02442329c"
     }
   }
 }

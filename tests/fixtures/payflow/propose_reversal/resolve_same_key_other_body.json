@@ -1,11 +1,11 @@
 {
   "request": {
     "method": "POST",
-    "path": "/api/review-cases/aec0d63e-dbe5-46c8-9ed4-3356c9d55711/resolve",
+    "path": "/api/review-cases/c7b19d70-f579-48f6-b732-db9bb5d695ea/resolve",
     "query": {},
     "caller": "operator",
     "headers": {
-      "Idempotency-Key": "propose-e1d6cace-22ff-4230-974d-4d8fcb30d524"
+      "Idempotency-Key": "propose-12ab22e3-d2e8-47ac-a3f4-9fe5e71d8fb3"
     },
     "body": {
       "action": "REQUIRE_REVERSAL",
@@ -16,16 +16,16 @@
     "status": 422,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "cd67f233-e547-441c-816b-62ece482efbf"
+      "x-request-id": "fd191cd4-6e35-4611-8b8f-bde44dbe7e3f"
     },
     "body": {
-      "timestamp": "2026-12-18T09:03:22.655121797Z",
+      "timestamp": "2026-12-18T09:09:19.413232713Z",
       "status": 422,
       "error": "Unprocessable Entity",
       "code": "IDEMPOTENCY_KEY_REUSED",
-      "message": "Idempotency-Key propose-e1d6cace-22ff-4230-974d-4d8fcb30d524 was already used for a different request (POST /api/review-cases/aec0d63e-dbe5-46c8-9ed4-3356c9d55711/resolve).",
+      "message": "Idempotency-Key propose-12ab22e3-d2e8-47ac-a3f4-9fe5e71d8fb3 was already used for a different request (POST /api/review-cases/c7b19d70-f579-48f6-b732-db9bb5d695ea/resolve).",
       "retryable": false,
-      "requestId": "cd67f233-e547-441c-816b-62ece482efbf"
+      "requestId": "fd191cd4-6e35-4611-8b8f-bde44dbe7e3f"
     }
   }
 }

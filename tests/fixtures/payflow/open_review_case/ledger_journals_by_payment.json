@@ -3,7 +3,7 @@
     "method": "GET",
     "path": "/api/ledger/journals",
     "query": {
-      "paymentIntentId": "23a3f66b-de00-4ebb-a5f2-a1e4970a1fb2"
+      "paymentIntentId": "1ab44e2d-01ce-42e6-b1da-5dd7550bdc28"
     },
     "caller": "operator",
     "headers": {},
@@ -13,25 +13,25 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "1e922a8d-bc1f-4033-98e3-615bd9bfe401"
+      "x-request-id": "b6792f1f-5a99-4e9c-b8ac-7a33b669ee41"
     },
     "body": [
       {
-        "id": "7feac7e7-e8e1-4c84-8037-c9848093963d",
+        "id": "ebd58236-32cf-4078-84c6-abcdcf7df2ca",
         "type": "CAPTURE",
-        "reference": "23a3f66b-de00-4ebb-a5f2-a1e4970a1fb2",
-        "paymentIntentId": "23a3f66b-de00-4ebb-a5f2-a1e4970a1fb2",
+        "reference": "1ab44e2d-01ce-42e6-b1da-5dd7550bdc28",
+        "paymentIntentId": "1ab44e2d-01ce-42e6-b1da-5dd7550bdc28",
         "currency": "IDR",
         "description": "Payment captured by the provider.",
-        "requestId": "8fe0f5a8-325f-4fe7-963f-e7cc695179df",
-        "createdAt": "2026-12-18T09:02:37.983017Z",
+        "requestId": "e5cf7d26-ebef-4b45-9bf8-726775de834f",
+        "createdAt": "2026-12-18T09:08:30.689685Z",
         "postings": [
           {
             "account": "provider_receivable",
             "amount": 90000.00
           },
           {
-            "account": "merchant_payable:fx-review-20261218160232",
+            "account": "merchant_payable:fx-review-20261218160826",
             "amount": -90000.00
           }
         ]
