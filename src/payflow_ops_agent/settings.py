@@ -5,7 +5,6 @@ from pathlib import Path
 from pydantic import Field, HttpUrl, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-
 API_KEY_MIN_LENGTH = 16
 
 
