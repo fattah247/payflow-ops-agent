@@ -1,3 +1,5 @@
+"""The read tools against responses recorded from PayFlow 9213724 (tests/fixtures/payflow)."""
+
 import json
 from collections.abc import Callable
 from typing import Any
@@ -16,9 +18,9 @@ from payflow_ops_agent.tools.read_tools import (
 )
 from payflow_ops_agent.tools.registry import ToolBox, ToolOutcome
 
-from .fake_payflow import BATCH, NOW, PAYMENT, FakePayFlow, fixture, fixture_text
+from .fake_payflow import NOW, FakePayFlow, recorded, scenario
 
-CASE_FILE = f"/api/payment-intents/{PAYMENT}/case-file"
+SOME_ID = "00000000-0000-4000-8000-000000000001"
 
 
 def ok(outcome: ToolOutcome) -> Any:
@@ -30,6 +32,11 @@ def ok(outcome: ToolOutcome) -> Any:
 def error_kind(outcome: ToolOutcome) -> str:
     assert outcome.error is not None
     return outcome.error.kind
+
+
+def payment(name: str) -> str:
+    payment_id: str = scenario(name)["paymentIntentId"]
+    return payment_id
 
 
 def test_read_tools_are_unique_read_only_and_described() -> None:
@@ -49,174 +56,233 @@ def test_read_tools_are_unique_read_only_and_described() -> None:
 
 
 class TestGetTransaction:
-    def test_reads_the_case_file(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
-        payflow.on(CASE_FILE, fixture_text("case-file.json"))
-        view = ok(toolbox.run("get_transaction", {"transaction_id": PAYMENT}))
+    def test_held_payment(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
+        path = payflow.replay(recorded("open_review_case", "case_file"))
+        view = ok(toolbox.run("get_transaction", {"transaction_id": payment("open_review_case")}))
         assert isinstance(view, TransactionView)
-        assert payflow.paths() == [CASE_FILE]
+        assert payflow.paths() == [path]
         assert view.payment.state == "MANUAL_REVIEW"
-        assert view.attention.open_review_case_ids == ["c3d4e5f6-a7b8-4c9d-8e0f-1a2b3c4d5e6f"]
-        assert view.provider_calls_by_status == {"NEEDS_REVIEW": 1}
-        assert view.settlement_batch_ids == [BATCH]
+        assert (
+            view.attention.open_review_case_ids == scenario("open_review_case")["openReviewCaseIds"]
+        )
+        assert [case.reason for case in view.review_cases] == ["INVALID_STATE_TRANSITION"]
+        assert "REQUIRE_REVERSAL" in view.review_cases[0].allowed_actions
         assert view.ledger_journal_types == ["CAPTURE"]
-        assert view.review_cases[0].reason == "PROVIDER_OUTCOME_UNKNOWN"
+        assert len(view.settlement_batch_ids) == 1
         assert view.summary() == (
-            "payment MANUAL_REVIEW 150000.00 IDR; needs action: yes;"
+            f"payment MANUAL_REVIEW {view.payment.amount} IDR; needs action: yes;"
             " 1 open review case(s); certain up to PAID_OUT_BY_PROVIDER"
         )
 
     def test_keeps_only_the_newest_timeline_entries(
         self, payflow: FakePayFlow, toolbox: ToolBox
     ) -> None:
-        case = fixture("case-file.json")
-        entry = case["timeline"][-1]
-        case["timeline"] = [{**entry, "sequenceNumber": n} for n in range(1, 26)]
-        payflow.on(CASE_FILE, case)
-        view = ok(toolbox.run("get_transaction", {"transaction_id": PAYMENT}))
+        envelope = recorded("open_review_case", "case_file")
+        body = envelope["response"]["body"]
+        entry = body["timeline"][-1]
+        body["timeline"] = [{**entry, "sequenceNumber": n} for n in range(1, 26)]
+        payflow.replay(envelope, body=body)
+        view = ok(toolbox.run("get_transaction", {"transaction_id": payment("open_review_case")}))
         assert [event.sequence_number for event in view.timeline] == list(range(6, 26))
-        assert view.omitted == {"provider_events": 0, "timeline": 5}
+        assert view.omitted["timeline"] == 5
 
     def test_unknown_payment_is_not_found(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
-        payflow.on(CASE_FILE, fixture("not-found.json"), status=404)
-        outcome = toolbox.run("get_transaction", {"transaction_id": PAYMENT})
+        envelope = recorded("common", "error_case_file_not_found")
+        payflow.replay(envelope)
+        missing = envelope["request"]["path"].split("/")[3]
+        outcome = toolbox.run("get_transaction", {"transaction_id": missing})
         assert error_kind(outcome) == "not_found"
         assert "PAYMENT_INTENT_NOT_FOUND" in outcome.summary()
 
     def test_unexpected_shape_is_a_payflow_error(
         self, payflow: FakePayFlow, toolbox: ToolBox
     ) -> None:
-        payflow.on(CASE_FILE, {"payment": {"id": PAYMENT}})
-        outcome = toolbox.run("get_transaction", {"transaction_id": PAYMENT})
+        payflow.replay(recorded("open_review_case", "case_file"), body={"payment": {}})
+        outcome = toolbox.run("get_transaction", {"transaction_id": payment("open_review_case")})
         assert error_kind(outcome) == "payflow_error"
-        assert "unexpected response shape" in outcome.summary()
+        assert "unexpected response shape at payment" in outcome.summary()
+
+    def test_a_body_that_is_not_json_is_a_payflow_error(
+        self, payflow: FakePayFlow, toolbox: ToolBox
+    ) -> None:
+        payflow.replay(recorded("open_review_case", "case_file"), body="<html>")
+        outcome = toolbox.run("get_transaction", {"transaction_id": payment("open_review_case")})
+        assert error_kind(outcome) == "payflow_error"
 
 
 class TestGetLedgerEntries:
     def test_journals_for_a_payment(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
-        payflow.on("/api/ledger/journals", fixture_text("journals.json"))
-        view = ok(toolbox.run("get_ledger_entries", {"transaction_id": PAYMENT}))
+        envelope = recorded("settled_reconciled", "ledger_journals_by_payment")
+        payflow.replay(envelope)
+        view = ok(
+            toolbox.run("get_ledger_entries", {"transaction_id": payment("settled_reconciled")})
+        )
         assert isinstance(view, LedgerView)
-        assert payflow.params("/api/ledger/journals") == [{"paymentIntentId": PAYMENT}]
-        assert view.journals[0].balanced
+        assert payflow.sent_recorded_query(envelope)
+        assert [journal.type for journal in view.journals] == ["CAPTURE"]
         assert view.unbalanced_journal_ids == []
-        assert {k: str(v) for k, v in view.account_totals.items()} == {
-            "merchant_payable:merchant-a IDR": "-150000.00",
-            "provider_receivable IDR": "150000.00",
-        }
-        assert view.invariants is None
+        assert sum(view.account_totals.values()) == 0
         assert view.summary() == "1 journal(s), 0 unbalanced"
 
     def test_flags_an_unbalanced_journal(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
-        journals = fixture("journals.json")
-        journals[0]["postings"][1]["amount"] = -140000.00
-        payflow.on("/api/ledger/journals", journals)
-        view = ok(toolbox.run("get_ledger_entries", {"transaction_id": PAYMENT}))
+        envelope = recorded("settled_reconciled", "ledger_journals_by_payment")
+        journals = envelope["response"]["body"]
+        journals[0]["postings"][0]["amount"] += 1
+        payflow.replay(envelope, body=journals)
+        view = ok(
+            toolbox.run("get_ledger_entries", {"transaction_id": payment("settled_reconciled")})
+        )
         assert view.unbalanced_journal_ids == [journals[0]["id"]]
 
     def test_by_reference_with_invariants(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
-        payflow.on("/api/ledger/journals", [])
-        payflow.on("/api/ledger/invariants", fixture("invariants.json"))
-        view = ok(
-            toolbox.run("get_ledger_entries", {"reference": BATCH, "include_invariants": True})
-        )
-        assert payflow.params("/api/ledger/journals") == [{"reference": BATCH}]
+        journals = recorded("settled_reconciled", "ledger_journals_by_batch")
+        payflow.replay(journals)
+        payflow.replay(recorded("common", "ledger_invariants"))
+        batch = scenario("settled_reconciled")["batchId"]
+        arguments = {"reference": batch, "include_invariants": True}
+        view = ok(toolbox.run("get_ledger_entries", arguments))
+        assert payflow.sent_recorded_query(journals)
+        assert {journal.type for journal in view.journals} >= {"PAYOUT"}
         assert view.invariants is not None
-        assert view.invariants.violations[0].kind == "MERCHANT_BALANCE_MISMATCH"
-        assert view.summary() == "0 journal(s), 0 unbalanced; invariants violated (1 violation(s))"
+        assert view.invariants.healthy
+        assert view.summary().endswith("invariants healthy (0 violation(s))")
 
-    @pytest.mark.parametrize("arguments", [{}, {"transaction_id": PAYMENT, "reference": BATCH}])
+    def test_amounts_keep_their_exact_digits(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
+        journals = json.dumps(
+            recorded("settled_reconciled", "ledger_journals_by_payment")["response"]["body"]
+        )
+        first = json.loads(journals)[0]["postings"][0]["amount"]
+        payflow.on("/api/ledger/journals", journals.replace(f"{first}", "12345678901234567.89", 1))
+        outcome = toolbox.run(
+            "get_ledger_entries", {"transaction_id": payment("settled_reconciled")}
+        )
+        view = ok(outcome)
+        assert str(view.journals[0].postings[0].amount) == "12345678901234567.89"
+        assert '"12345678901234567.89"' in json.dumps(outcome.content())
+
+    @pytest.mark.parametrize("arguments", [{}, {"transaction_id": SOME_ID, "reference": "b-1"}])
     def test_needs_exactly_one_subject(self, toolbox: ToolBox, arguments: dict[str, Any]) -> None:
-        assert error_kind(toolbox.run("get_ledger_entries", arguments)) == "invalid_arguments"
+        outcome = toolbox.run("get_ledger_entries", arguments)
+        assert error_kind(outcome) == "invalid_arguments"
+        assert "exactly one" in outcome.summary()
 
 
 class TestGetOutboxEvents:
-    def test_reads_the_payments_provider_calls(
-        self, payflow: FakePayFlow, toolbox: ToolBox
-    ) -> None:
-        payflow.on("/api/outbox", fixture("outbox.json"))
-        view = ok(toolbox.run("get_outbox_events", {"transaction_id": PAYMENT}))
+    def test_unknown_outcome_refund(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
+        envelope = recorded("unknown_outcome", "outbox_by_payment")
+        payflow.replay(envelope)
+        view = ok(toolbox.run("get_outbox_events", {"transaction_id": payment("unknown_outcome")}))
         assert isinstance(view, OutboxView)
-        assert payflow.params("/api/outbox") == [{"limit": "100", "paymentIntentId": PAYMENT}]
+        assert payflow.sent_recorded_query(envelope)
         assert view.as_of == NOW
         assert view.complete
-        assert view.summary() == (
-            "1 provider call(s): 1 NEEDS_REVIEW; latest REVERSAL NEEDS_REVIEW after 5 attempt(s)"
-            " (No response from provider: read timed out)"
+        assert view.by_status == {"PENDING": 1}
+        assert view.summary().startswith(
+            "1 provider call(s): 1 PENDING; latest REFUND PENDING after 2 attempt(s)"
+            " (No response from provider"
         )
 
     def test_follows_pages_and_reports_an_incomplete_read(
         self, payflow: FakePayFlow, make_api: Callable[..., PayFlowApi]
     ) -> None:
-        call = fixture("outbox.json")[0]
+        call = recorded("unknown_outcome", "outbox_by_payment")["response"]["body"][0]
         payflow.on("/api/outbox", [call], next_after="c1")
         payflow.on("/api/outbox", [{**call, "status": "SUCCEEDED"}], next_after="c2")
         toolbox = ToolBox(make_api(max_pages=2), READ_TOOLS)
-        view = ok(toolbox.run("get_outbox_events", {"transaction_id": PAYMENT}))
-        assert view.by_status == {"NEEDS_REVIEW": 1, "SUCCEEDED": 1}
+        view = ok(toolbox.run("get_outbox_events", {"transaction_id": payment("unknown_outcome")}))
+        assert view.by_status == {"PENDING": 1, "SUCCEEDED": 1}
         assert not view.complete
         assert payflow.params("/api/outbox")[1]["after"] == "c1"
 
     def test_no_calls(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
-        payflow.on("/api/outbox", [])
-        view = ok(toolbox.run("get_outbox_events", {"transaction_id": PAYMENT}))
+        payflow.replay(recorded("settled_reconciled", "outbox_by_payment"))
+        view = ok(
+            toolbox.run("get_outbox_events", {"transaction_id": payment("settled_reconciled")})
+        )
         assert view.summary() == "no provider calls"
 
 
 class TestGetWebhookDeliveries:
-    def test_events_and_attempts(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
-        payflow.on("/api/events", fixture("events.json"))
-        payflow.on("/api/webhook-attempts", fixture("webhook-attempts.json"))
-        outcome = toolbox.run("get_webhook_deliveries", {"transaction_id": PAYMENT})
+    def test_failing_shop(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
+        events = recorded("failing_webhook", "events_by_payment")
+        attempts = recorded("failing_webhook", "webhook_attempts_by_payment")
+        payflow.replay(events)
+        payflow.replay(attempts)
+        outcome = toolbox.run(
+            "get_webhook_deliveries", {"transaction_id": payment("failing_webhook")}
+        )
         view = ok(outcome)
         assert isinstance(view, WebhookView)
-        assert view.events_by_status == {"DELIVERED": 1, "PENDING": 1}
-        assert view.failed_attempts == 3
-        assert view.complete
+        assert payflow.sent_recorded_query(events)
+        assert payflow.sent_recorded_query(attempts)
+        assert view.events_by_status == {"PENDING": 3}
+        assert view.failed_attempts == 6
         assert view.summary() == (
-            "2 event(s): 1 DELIVERED, 1 PENDING; 3 failed attempt(s),"
-            " last connect timed out at https://shop.example:8443"
+            "3 event(s): 3 PENDING; 6 failed attempt(s), last 500 at http://localhost:8080"
         )
         assert "payload" not in json.dumps(outcome.content())
 
+    def test_paged_attempts(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
+        payflow.replay(recorded("failing_webhook", "events_by_payment"))
+        page = recorded("common", "webhook_attempts_page")
+        payflow.replay(page)
+        payflow.on("/api/webhook-attempts", [])
+        view = ok(
+            toolbox.run("get_webhook_deliveries", {"transaction_id": payment("failing_webhook")})
+        )
+        cursor = page["response"]["headers"]["x-next-after"]
+        assert payflow.params("/api/webhook-attempts")[1]["after"] == cursor
+        assert len(view.attempts) == 2
+        assert view.complete
+
 
 class TestFindStatementLines:
-    def test_by_amount_filters_in_the_agent(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
-        payflow.on("/api/bank/lines", fixture("bank-lines.json"))
-        view = ok(toolbox.run("find_statement_lines", {"amount": "149550.00", "currency": "IDR"}))
+    def test_by_reference(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
+        envelope = recorded("settled_reconciled", "bank_lines_by_end_to_end_id")
+        payflow.replay(envelope)
+        reference = envelope["request"]["query"]["endToEndId"]
+        view = ok(toolbox.run("find_statement_lines", {"reference": reference}))
         assert isinstance(view, StatementSearch)
-        assert payflow.params("/api/bank/lines") == [{"limit": "100"}]
-        assert view.matching == 2
-        assert view.lines_scanned == 3
-        assert "filtered by the agent" in view.searched_by
-        assert view.summary() == "2 matching line(s) of 3 scanned (all lines read)"
+        assert payflow.sent_recorded_query(envelope)
+        assert [line.match_status for line in view.lines] == ["MATCHED"]
+        assert view.searched_by == f"PayFlow filter endToEndId={reference}"
+        assert view.summary() == "1 matching line(s) of 1 scanned (all lines read)"
 
-    def test_date_range_narrows(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
-        payflow.on("/api/bank/lines", fixture("bank-lines.json"))
-        args = {"amount": 149550, "booked_from": "2026-12-15", "booked_to": "2026-12-31"}
-        view = ok(toolbox.run("find_statement_lines", args))
-        assert [line.booking_date.isoformat() for line in view.lines] == ["2026-12-18"]
-
-    def test_by_reference_uses_payflows_filter(
-        self, payflow: FakePayFlow, toolbox: ToolBox
-    ) -> None:
-        payflow.on("/api/bank/lines", [])
-        args = {"reference": f"PAYOUT-{BATCH}", "match_status": "MATCHED"}
-        view = ok(toolbox.run("find_statement_lines", args))
-        assert payflow.params("/api/bank/lines") == [
-            {"limit": "100", "endToEndId": f"PAYOUT-{BATCH}", "status": "MATCHED"}
-        ]
+    def test_missing_reference(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
+        envelope = recorded("unmatched_bank_line", "bank_lines_by_end_to_end_id")
+        payflow.replay(envelope)
+        reference = envelope["request"]["query"]["endToEndId"]
+        view = ok(toolbox.run("find_statement_lines", {"reference": reference}))
         assert view.matching == 0
         assert view.complete
+
+    def test_by_amount_and_date_in_the_agent(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
+        envelope = recorded("unmatched_bank_line", "bank_lines_suspense")
+        payflow.replay(envelope)
+        line = envelope["response"]["body"][0]
+        arguments = {
+            "amount": str(line["amount"]),
+            "currency": line["currency"],
+            "booked_from": line["bookingDate"],
+            "booked_to": line["bookingDate"],
+            "match_status": "SUSPENSE",
+        }
+        view = ok(toolbox.run("find_statement_lines", arguments))
+        assert payflow.sent_recorded_query(envelope)
+        assert view.matching == 1
+        assert "filtered by the agent" in view.searched_by
+        later = {**arguments, "booked_from": "2027-01-01", "booked_to": "2027-01-31"}
+        assert ok(toolbox.run("find_statement_lines", later)).matching == 0
 
     def test_incomplete_search_does_not_prove_absence(
         self, payflow: FakePayFlow, make_api: Callable[..., PayFlowApi]
     ) -> None:
-        payflow.on("/api/bank/lines", fixture("bank-lines.json"), next_after="more")
+        lines = recorded("unmatched_bank_line", "bank_lines_by_statement")["response"]["body"]
+        payflow.on("/api/bank/lines", lines, next_after="more")
         toolbox = ToolBox(make_api(max_pages=1), READ_TOOLS)
         view = ok(toolbox.run("find_statement_lines", {"amount": "1.00"}))
-        assert (
-            view.summary()
-            == "0 matching line(s) of 3 scanned (page cap reached, absence not proven)"
+        assert view.summary() == (
+            f"0 matching line(s) of {len(lines)} scanned (page cap reached, absence not proven)"
         )
 
     @pytest.mark.parametrize(
@@ -235,50 +301,44 @@ class TestFindStatementLines:
 
 
 class TestGetReconciliationStatus:
-    BATCH_PATH = f"/api/reconciliation/three-way/batches/{BATCH}"
-
-    def test_for_a_payment(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
-        payflow.on(CASE_FILE, fixture("case-file.json"))
-        payflow.on(self.BATCH_PATH, fixture("batch-certainty.json"))
-        view = ok(toolbox.run("get_reconciliation_status", {"transaction_id": PAYMENT}))
+    def test_reconciled_payment(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
+        case = payflow.replay(recorded("settled_reconciled", "case_file"))
+        batch = payflow.replay(recorded("settled_reconciled", "three_way_batch"))
+        arguments = {"transaction_id": payment("settled_reconciled")}
+        view = ok(toolbox.run("get_reconciliation_status", arguments))
         assert isinstance(view, ReconciliationView)
-        assert payflow.paths() == [CASE_FILE, self.BATCH_PATH]
-        assert view.batches[0].payout_reference == f"PAYOUT-{BATCH}"
+        assert payflow.paths() == [case, batch]
+        assert view.batches[0].payout_status == "LANDED"
+        batch_id = scenario("settled_reconciled")["batchId"]
         assert view.summary() == (
-            "not yet certain: LANDED_IN_BANK, RECONCILED;"
-            f" batch {BATCH} SENT: 1 failed check(s), 1 open break(s)"
+            f"not yet certain: nothing; batch {batch_id} LANDED: 0 failed check(s), 0 open break(s)"
         )
 
+    def test_payout_not_landed(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
+        payflow.replay(recorded("unmatched_bank_line", "case_file"))
+        payflow.replay(recorded("unmatched_bank_line", "three_way_batch"))
+        arguments = {"transaction_id": payment("unmatched_bank_line")}
+        view = ok(toolbox.run("get_reconciliation_status", arguments))
+        assert view.summary().startswith("not yet certain: LANDED_IN_BANK, RECONCILED; batch")
+        assert view.batches[0].payout_status == "IN_TRANSIT"
+        assert [check.passed for check in view.batches[0].checks][-1] is None
+
     def test_for_a_batch(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
-        payflow.on(self.BATCH_PATH, fixture("batch-certainty.json"))
-        view = ok(toolbox.run("get_reconciliation_status", {"batch_id": BATCH}))
-        assert payflow.paths() == [self.BATCH_PATH]
+        batch = payflow.replay(recorded("settled_reconciled", "three_way_batch"))
+        batch_id = scenario("settled_reconciled")["batchId"]
+        view = ok(toolbox.run("get_reconciliation_status", {"batch_id": batch_id}))
+        assert payflow.paths() == [batch]
         assert view.certainty is None
 
     def test_payment_without_a_batch(self, payflow: FakePayFlow, toolbox: ToolBox) -> None:
-        case = fixture("case-file.json")
-        case["settlementItems"] = []
-        payflow.on(CASE_FILE, case)
-        view = ok(toolbox.run("get_reconciliation_status", {"transaction_id": PAYMENT}))
-        assert payflow.paths() == [CASE_FILE]
+        case = payflow.replay(recorded("failing_webhook", "case_file"))
+        arguments = {"transaction_id": payment("failing_webhook")}
+        view = ok(toolbox.run("get_reconciliation_status", arguments))
+        assert payflow.paths() == [case]
         assert view.summary().endswith("no settlement batch")
 
-    @pytest.mark.parametrize("arguments", [{}, {"transaction_id": PAYMENT, "batch_id": BATCH}])
+    @pytest.mark.parametrize("arguments", [{}, {"transaction_id": SOME_ID, "batch_id": SOME_ID}])
     def test_needs_exactly_one_subject(self, toolbox: ToolBox, arguments: dict[str, Any]) -> None:
         outcome = toolbox.run("get_reconciliation_status", arguments)
         assert error_kind(outcome) == "invalid_arguments"
-
-
-def test_amounts_keep_their_exact_digits(payflow: FakePayFlow, toolbox: ToolBox) -> None:
-    journals = fixture_text("journals.json").replace("150000.00", "12345678901234567.89")
-    payflow.on("/api/ledger/journals", journals)
-    outcome = toolbox.run("get_ledger_entries", {"transaction_id": PAYMENT})
-    view = ok(outcome)
-    assert str(view.journals[0].postings[0].amount) == "12345678901234567.89"
-    assert '"12345678901234567.89"' in json.dumps(outcome.content())
-
-
-def test_a_body_that_is_not_json_is_a_payflow_error(payflow: FakePayFlow, toolbox: ToolBox) -> None:
-    payflow.on(CASE_FILE, "<html>")
-    outcome = toolbox.run("get_transaction", {"transaction_id": PAYMENT})
-    assert error_kind(outcome) == "payflow_error"
+        assert "exactly one" in outcome.summary()

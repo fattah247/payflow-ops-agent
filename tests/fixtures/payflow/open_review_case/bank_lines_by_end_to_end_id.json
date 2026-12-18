@@ -1,0 +1,20 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/bank/lines",
+    "query": {
+      "endToEndId": "PFB86A03B566BC7432C823D06A042EDBCC9"
+    },
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "64647271-9a23-4d64-867a-7d375f12b947"
+    },
+    "body": []
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/payment-intents/7a033d9e-b7bf-4d76-98d7-fc1efb6d4434",
+    "query": {},
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "c56959b3-5f7e-4e79-817d-2d6045838831"
+    },
+    "body": {
+      "id": "7a033d9e-b7bf-4d76-98d7-fc1efb6d4434",
+      "merchantId": "fx-reconciled-20261218155227",
+      "merchantReference": "FX-RECONCILED-20261218155227",
+      "amount": 250000.0,
+      "currency": "IDR",
+      "state": "RECONCILED",
+      "stateBeforeReview": null,
+      "capturedAt": "2026-12-18T08:52:31.703259Z",
+      "refundedAmount": 0.0,
+      "reversedAmount": 0.0,
+      "startedAt": "2026-12-18T08:52:31.572524Z",
+      "cancellationReason": null,
+      "riskAction": "PHYSICAL_GOODS",
+      "requiredConfirmation": null,
+      "confirmedAt": null,
+      "createdAt": "2026-12-18T08:52:31.534521Z",
+      "updatedAt": "2026-12-18T08:52:34.425286Z"
+    }
+  }
+}

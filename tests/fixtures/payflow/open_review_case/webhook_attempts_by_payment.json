@@ -1,0 +1,91 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/webhook-attempts",
+    "query": {
+      "paymentIntentId": "fc54d906-a15a-4adc-b8de-640aec257a3e"
+    },
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "fa8c5027-8b61-498f-945e-c954e25e1908"
+    },
+    "body": [
+      {
+        "id": "0fec4968-3643-43e9-ac10-6ec6e29b70d4",
+        "eventId": "54dbf8b6-8bc0-4447-9a21-d4dd8f29e7bc",
+        "merchantId": "fx-review-20261218155227",
+        "paymentIntentId": "fc54d906-a15a-4adc-b8de-640aec257a3e",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": true,
+        "statusCode": 200,
+        "error": null,
+        "durationMillis": 5,
+        "eventStatus": "DELIVERED",
+        "attemptedAt": "2026-12-18T08:52:34.862026Z"
+      },
+      {
+        "id": "60c081f5-156f-43e4-9c07-9473e5023a2b",
+        "eventId": "31882e6e-28cd-4531-9dc2-f259d3c3ac6a",
+        "merchantId": "fx-review-20261218155227",
+        "paymentIntentId": "fc54d906-a15a-4adc-b8de-640aec257a3e",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": true,
+        "statusCode": 200,
+        "error": null,
+        "durationMillis": 6,
+        "eventStatus": "DELIVERED",
+        "attemptedAt": "2026-12-18T08:52:34.878228Z"
+      },
+      {
+        "id": "97625673-30a8-4006-9702-0ca08e54d514",
+        "eventId": "b54f9269-9120-446f-8dc6-db7c519a7658",
+        "merchantId": "fx-review-20261218155227",
+        "paymentIntentId": "fc54d906-a15a-4adc-b8de-640aec257a3e",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": true,
+        "statusCode": 200,
+        "error": null,
+        "durationMillis": 5,
+        "eventStatus": "DELIVERED",
+        "attemptedAt": "2026-12-18T08:52:34.897066Z"
+      },
+      {
+        "id": "281d3a3b-e385-4a69-ae21-8493a2e2bdaf",
+        "eventId": "77d08b81-7a22-4eeb-bc68-025095e6e7b5",
+        "merchantId": "fx-review-20261218155227",
+        "paymentIntentId": "fc54d906-a15a-4adc-b8de-640aec257a3e",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": true,
+        "statusCode": 200,
+        "error": null,
+        "durationMillis": 17,
+        "eventStatus": "DELIVERED",
+        "attemptedAt": "2026-12-18T08:52:35.944930Z"
+      },
+      {
+        "id": "b147e95c-a309-4390-b33f-e143e232afdb",
+        "eventId": "fd65fa3a-f0b7-4b96-88b0-af2c11f2a283",
+        "merchantId": "fx-review-20261218155227",
+        "paymentIntentId": "fc54d906-a15a-4adc-b8de-640aec257a3e",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": true,
+        "statusCode": 200,
+        "error": null,
+        "durationMillis": 8,
+        "eventStatus": "DELIVERED",
+        "attemptedAt": "2026-12-18T08:52:36.987623Z"
+      }
+    ]
+  }
+}

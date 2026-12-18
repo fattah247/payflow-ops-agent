@@ -1,4 +1,4 @@
-"""A fake PayFlow for tool tests, answering from the hand-made fixtures."""
+"""A fake PayFlow for tool tests, answering with responses recorded from a real PayFlow."""
 
 import json
 from datetime import UTC, datetime
@@ -7,20 +7,21 @@ from typing import Any
 
 import httpx
 
-FIXTURES = Path(__file__).parent.parent / "fixtures" / "payflow_handmade"
-PAYMENT = "6f1c2d3e-0a4b-4c5d-8e9f-0123456789ab"
-BATCH = "b7a1c2d3-4e5f-4a6b-8c7d-9e0f1a2b3c4d"
-NOW = datetime(2026, 12, 18, 2, 30, tzinfo=UTC)
+RECORDED = Path(__file__).parent.parent / "fixtures" / "payflow"
+NOW = datetime(2026, 12, 18, 9, 0, tzinfo=UTC)
 
 
-def fixture(name: str) -> Any:
-    """A fixture parsed for editing (numbers become floats, so 150000.00 is sent as 150000.0)."""
-    return json.loads((FIXTURES / name).read_text())
+def recorded(scenario: str, name: str) -> dict[str, Any]:
+    """One recorded call: {"request": {...}, "response": {"status", "headers", "body"}}."""
+    envelope: dict[str, Any] = json.loads((RECORDED / scenario / f"{name}.json").read_text())
+    return envelope
 
 
-def fixture_text(name: str) -> str:
-    """A fixture exactly as written, amounts and all."""
-    return (FIXTURES / name).read_text()
+def scenario(name: str) -> dict[str, Any]:
+    """The ids a recorded scenario was built with (from index.json)."""
+    index = json.loads((RECORDED / "index.json").read_text())
+    ids: dict[str, Any] = index["scenarios"][name]
+    return ids
 
 
 class FakePayFlow:
@@ -39,6 +40,18 @@ class FakePayFlow:
             response = httpx.Response(status, json=body, headers=headers)
         self.routes.setdefault(path, []).append(response)
 
+    def replay(self, envelope: dict[str, Any], *, body: Any = None) -> str:
+        """Serve a recorded response at its recorded path (optionally with an edited body)."""
+        path: str = envelope["request"]["path"]
+        response = envelope["response"]
+        self.on(
+            path,
+            response["body"] if body is None else body,
+            status=response["status"],
+            next_after=response["headers"].get("x-next-after"),
+        )
+        return path
+
     def __call__(self, request: httpx.Request) -> httpx.Response:
         self.requests.append(request)
         queue = self.routes.get(request.url.path)
@@ -51,3 +64,9 @@ class FakePayFlow:
 
     def params(self, path: str) -> list[dict[str, str]]:
         return [dict(r.url.params) for r in self.requests if r.url.path == path]
+
+    def sent_recorded_query(self, envelope: dict[str, Any]) -> bool:
+        """Whether some request carried every query parameter the recorded call had."""
+        wanted = {key: str(value) for key, value in envelope["request"]["query"].items()}
+        sent = self.params(envelope["request"]["path"])
+        return any(wanted.items() <= params.items() for params in sent)
