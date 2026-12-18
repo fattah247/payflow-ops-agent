@@ -1,0 +1,77 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/webhook-attempts",
+    "query": {
+      "paymentIntentId": "32d3dd39-32cc-4177-a58d-09a7f25d955a"
+    },
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "4ef86994-8d9f-42c2-a347-22e11376a514"
+    },
+    "body": [
+      {
+        "id": "d181fe08-30b6-492e-8e09-532d5528f95a",
+        "eventId": "f3deece0-e5dc-4d63-aede-55e9db177350",
+        "merchantId": "fx-unknown-20261218155227",
+        "paymentIntentId": "32d3dd39-32cc-4177-a58d-09a7f25d955a",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": true,
+        "statusCode": 200,
+        "error": null,
+        "durationMillis": 5,
+        "eventStatus": "DELIVERED",
+        "attemptedAt": "2026-12-18T08:53:02.479182Z"
+      },
+      {
+        "id": "10a5986e-e550-4e5d-9fd7-1e7965f75a70",
+        "eventId": "e973de4f-eb77-4e81-bd45-ba64a5488e3c",
+        "merchantId": "fx-unknown-20261218155227",
+        "paymentIntentId": "32d3dd39-32cc-4177-a58d-09a7f25d955a",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": true,
+        "statusCode": 200,
+        "error": null,
+        "durationMillis": 9,
+        "eventStatus": "DELIVERED",
+        "attemptedAt": "2026-12-18T08:53:02.509322Z"
+      },
+      {
+        "id": "e18919b1-08cd-4d86-a260-bea4d19d4df7",
+        "eventId": "2b16b197-98af-496c-9078-934268eb8f8d",
+        "merchantId": "fx-unknown-20261218155227",
+        "paymentIntentId": "32d3dd39-32cc-4177-a58d-09a7f25d955a",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": true,
+        "statusCode": 200,
+        "error": null,
+        "durationMillis": 5,
+        "eventStatus": "DELIVERED",
+        "attemptedAt": "2026-12-18T08:53:02.529325Z"
+      },
+      {
+        "id": "14431c8a-6248-45bb-a4c1-5553b3030555",
+        "eventId": "42e6a402-1d66-48eb-a46d-ce28451324fa",
+        "merchantId": "fx-unknown-20261218155227",
+        "paymentIntentId": "32d3dd39-32cc-4177-a58d-09a7f25d955a",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": true,
+        "statusCode": 200,
+        "error": null,
+        "durationMillis": 4,
+        "eventStatus": "DELIVERED",
+        "attemptedAt": "2026-12-18T08:53:02.543670Z"
+      }
+    ]
+  }
+}

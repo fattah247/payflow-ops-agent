@@ -1,0 +1,28 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/outbox",
+    "query": {
+      "limit": 1001
+    },
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "a2da9209-51a2-475a-979a-260fb5daabde"
+    },
+    "body": {
+      "timestamp": "2026-12-18T08:53:16.517916086Z",
+      "status": 400,
+      "error": "Bad Request",
+      "code": "VALIDATION_FAILED",
+      "message": "limit must be between 1 and 1000.",
+      "retryable": false,
+      "requestId": "a2da9209-51a2-475a-979a-260fb5daabde"
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/events",
+    "query": {
+      "paymentIntentId": "7a033d9e-b7bf-4d76-98d7-fc1efb6d4434"
+    },
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "52dac9aa-0ea0-43fc-8f81-da417d0ca6e4"
+    },
+    "body": [
+      {
+        "id": "f9f00d7d-7fa1-4a85-afb5-412f72f2d729",
+        "type": "payment.created",
+        "merchantId": "fx-reconciled-20261218155227",
+        "paymentIntentId": "7a033d9e-b7bf-4d76-98d7-fc1efb6d4434",
+        "refundId": null,
+        "sequence": 1,
+        "state": "CREATED",
+        "status": "DELIVERED",
+        "attempts": 1,
+        "lastStatusCode": 200,
+        "lastError": null,
+        "nextAttemptAt": null,
+        "deliveredAt": "2026-12-18T08:52:31.659067Z",
+        "createdAt": "2026-12-18T08:52:31.540990Z",
+        "payload": {
+          "id": "f9f00d7d-7fa1-4a85-afb5-412f72f2d729",
+          "type": "payment.created",
+          "createdAt": "2026-12-18T08:52:31.540990010Z",
+          "merchantId": "fx-reconciled-20261218155227",
+          "sequence": 1,
+          "data": {
+            "paymentIntentId": "7a033d9e-b7bf-4d76-98d7-fc1efb6d4434",
+            "merchantReference": "FX-RECONCILED-20261218155227",
+            "state": "CREATED",
+            "previousState": null,
+            "amount": "250000.00",
+            "currency": "IDR",
+            "refundedAmount": "0.00",
+            "reversedAmount": "0.00"
+          }
+        }
+      },
+      {
+        "id": "0a9bab2a-48e3-4986-b0d3-78d55a77e3bc",
+        "type": "payment.updated",
+        "merchantId": "fx-reconciled-20261218155227",
+        "paymentIntentId": "7a033d9e-b7bf-4d76-98d7-fc1efb6d4434",
+        "refundId": null,
+        "sequence": 2,
+        "state": "PENDING",
+        "status": "DELIVERED",
+        "attempts": 1,
+        "lastStatusCode": 200,
+        "lastError": null,
+        "nextAttemptAt": null,
+        "deliveredAt": "2026-12-18T08:52:31.721279Z",
+        "createdAt": "2026-12-18T08:52:31.577897Z",
+        "payload": {
+          "id": "0a9bab2a-48e3-4986-b0d3-78d55a77e3bc",
+          "type": "payment.updated",
+          "createdAt": "2026-12-18T08:52:31.577897052Z",
+          "merchantId": "fx-reconciled-20261218155227",
+          "sequence": 2,
+          "data": {
+            "paymentIntentId": "7a033d9e-b7bf-4d76-98d7-fc1efb6d4434",
+            "merchantReference": "FX-RECONCILED-20261218155227",
+            "state": "PENDING",
+            "previousState": "CREATED",
+            "amount": "250000.00",
+            "currency": "IDR",
+            "refundedAmount": "0.00",
+            "reversedAmount": "0.00"
+          }
+        }
+      },
+      {
+        "id": "08fb7348-7b16-425a-8b98-66b1ae933029",
+        "type": "payment.updated",
+        "merchantId": "fx-reconciled-20261218155227",
+        "paymentIntentId": "7a033d9e-b7bf-4d76-98d7-fc1efb6d4434",
+        "refundId": null,
+        "sequence": 3,
+        "state": "SUCCESS",
+        "status": "DELIVERED",
+        "attempts": 1,
+        "lastStatusCode": 200,
+        "lastError": null,
+        "nextAttemptAt": null,
+        "deliveredAt": "2026-12-18T08:52:32.760434Z",
+        "createdAt": "2026-12-18T08:52:31.713844Z",
+        "payload": {
+          "id": "08fb7348-7b16-425a-8b98-66b1ae933029",
+          "type": "payment.updated",
+          "createdAt": "2026-12-18T08:52:31.713844094Z",
+          "merchantId": "fx-reconciled-20261218155227",
+          "sequence": 3,
+          "data": {
+            "paymentIntentId": "7a033d9e-b7bf-4d76-98d7-fc1efb6d4434",
+            "merchantReference": "FX-RECONCILED-20261218155227",
+            "state": "SUCCESS",
+            "previousState": "PENDING",
+            "amount": "250000.00",
+            "currency": "IDR",
+            "refundedAmount": "0.00",
+            "reversedAmount": "0.00"
+          }
+        }
+      },
+      {
+        "id": "bbc55cb5-892d-4c4c-98fb-e17004ee29fc",
+        "type": "payment.updated",
+        "merchantId": "fx-reconciled-20261218155227",
+        "paymentIntentId": "7a033d9e-b7bf-4d76-98d7-fc1efb6d4434",
+        "refundId": null,
+        "sequence": 4,
+        "state": "SETTLED",
+        "status": "DELIVERED",
+        "attempts": 1,
+        "lastStatusCode": 200,
+        "lastError": null,
+        "nextAttemptAt": null,
+        "deliveredAt": "2026-12-18T08:52:32.784399Z",
+        "createdAt": "2026-12-18T08:52:32.548855Z",
+        "payload": {
+          "id": "bbc55cb5-892d-4c4c-98fb-e17004ee29fc",
+          "type": "payment.updated",
+          "createdAt": "2026-12-18T08:52:32.548854552Z",
+          "merchantId": "fx-reconciled-20261218155227",
+          "sequence": 4,
+          "data": {
+            "paymentIntentId": "7a033d9e-b7bf-4d76-98d7-fc1efb6d4434",
+            "merchantReference": "FX-RECONCILED-20261218155227",
+            "state": "SETTLED",
+            "previousState": "SUCCESS",
+            "amount": "250000.00",
+            "currency": "IDR",
+            "refundedAmount": "0.00",
+            "reversedAmount": "0.00"
+          }
+        }
+      },
+      {
+        "id": "5ba94ee9-2fe3-4977-9eee-ed9e77b643d2",
+        "type": "payment.updated",
+        "merchantId": "fx-reconciled-20261218155227",
+        "paymentIntentId": "7a033d9e-b7bf-4d76-98d7-fc1efb6d4434",
+        "refundId": null,
+        "sequence": 5,
+        "state": "RECONCILED",
+        "status": "DELIVERED",
+        "attempts": 1,
+        "lastStatusCode": 200,
+        "lastError": null,
+        "nextAttemptAt": null,
+        "deliveredAt": "2026-12-18T08:52:34.845048Z",
+        "createdAt": "2026-12-18T08:52:34.428464Z",
+        "payload": {
+          "id": "5ba94ee9-2fe3-4977-9eee-ed9e77b643d2",
+          "type": "payment.updated",
+          "createdAt": "2026-12-18T08:52:34.428463637Z",
+          "merchantId": "fx-reconciled-20261218155227",
+          "sequence": 5,
+          "data": {
+            "paymentIntentId": "7a033d9e-b7bf-4d76-98d7-fc1efb6d4434",
+            "merchantReference": "FX-RECONCILED-20261218155227",
+            "state": "RECONCILED",
+            "previousState": "SETTLED",
+            "amount": "250000.00",
+            "currency": "IDR",
+            "refundedAmount": "0.00",
+            "reversedAmount": "0.00"
+          }
+        }
+      }
+    ]
+  }
+}

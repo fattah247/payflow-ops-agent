@@ -1,0 +1,77 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/webhook-attempts",
+    "query": {
+      "paymentIntentId": "6c798337-5656-4812-ac5e-ce0c6f9193e6"
+    },
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "2589afdf-cafd-4470-9e18-ea717e070f0c"
+    },
+    "body": [
+      {
+        "id": "aff3c262-9e76-41d4-b8ad-bf6d99e82155",
+        "eventId": "51fd4b06-6a1e-491d-b70e-afb39eda8c7a",
+        "merchantId": "fx-suspense-20261218155227",
+        "paymentIntentId": "6c798337-5656-4812-ac5e-ce0c6f9193e6",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": true,
+        "statusCode": 200,
+        "error": null,
+        "durationMillis": 44,
+        "eventStatus": "DELIVERED",
+        "attemptedAt": "2026-12-18T08:52:29.404355Z"
+      },
+      {
+        "id": "521bc314-3c10-45c3-a724-1dbc2cc27ef3",
+        "eventId": "c71269aa-9208-4685-ae32-af196878c240",
+        "merchantId": "fx-suspense-20261218155227",
+        "paymentIntentId": "6c798337-5656-4812-ac5e-ce0c6f9193e6",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": true,
+        "statusCode": 200,
+        "error": null,
+        "durationMillis": 19,
+        "eventStatus": "DELIVERED",
+        "attemptedAt": "2026-12-18T08:52:29.469341Z"
+      },
+      {
+        "id": "ccda475f-3d63-4f03-8063-5555297a5e28",
+        "eventId": "68520eea-ac7e-4110-8fc2-979e173b1945",
+        "merchantId": "fx-suspense-20261218155227",
+        "paymentIntentId": "6c798337-5656-4812-ac5e-ce0c6f9193e6",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": true,
+        "statusCode": 200,
+        "error": null,
+        "durationMillis": 17,
+        "eventStatus": "DELIVERED",
+        "attemptedAt": "2026-12-18T08:52:29.532589Z"
+      },
+      {
+        "id": "b10c85d5-b7c2-4a12-ab5c-1da3df32062b",
+        "eventId": "957d66f8-646d-482d-9358-17154fbab94f",
+        "merchantId": "fx-suspense-20261218155227",
+        "paymentIntentId": "6c798337-5656-4812-ac5e-ce0c6f9193e6",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": true,
+        "statusCode": 200,
+        "error": null,
+        "durationMillis": 11,
+        "eventStatus": "DELIVERED",
+        "attemptedAt": "2026-12-18T08:52:30.595920Z"
+      }
+    ]
+  }
+}

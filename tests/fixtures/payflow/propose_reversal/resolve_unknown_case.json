@@ -1,0 +1,31 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/review-cases/6d229402-7c69-4d44-a644-f67f42875e5a/resolve",
+    "query": {},
+    "caller": "operator",
+    "headers": {
+      "Idempotency-Key": "propose-a6c6edba-58b4-46e7-90a5-6f5dfb446ac4"
+    },
+    "body": {
+      "action": "REQUIRE_REVERSAL",
+      "note": "Chargeback evidence is valid"
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "e27ae7a7-3bdc-4253-a9c1-d6d8afcea082"
+    },
+    "body": {
+      "timestamp": "2026-12-18T08:53:16.341827836Z",
+      "status": 404,
+      "error": "Not Found",
+      "code": "REVIEW_CASE_NOT_FOUND",
+      "message": "Review case not found: 6d229402-7c69-4d44-a644-f67f42875e5a",
+      "retryable": false,
+      "requestId": "e27ae7a7-3bdc-4253-a9c1-d6d8afcea082"
+    }
+  }
+}

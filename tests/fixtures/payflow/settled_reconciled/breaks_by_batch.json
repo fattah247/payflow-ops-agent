@@ -1,0 +1,20 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/reconciliation/breaks",
+    "query": {
+      "batchId": "898bfeef-8774-47aa-8224-b39406ec8dda"
+    },
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "c32b4170-2152-4931-ae48-af8f36fa8735"
+    },
+    "body": []
+  }
+}

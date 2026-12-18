@@ -1,0 +1,106 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/webhook-attempts",
+    "query": {
+      "merchantId": "fx-webhook-20261218155227",
+      "succeeded": "false"
+    },
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "482a0121-f1fe-4d69-8525-b396ed6b80d6"
+    },
+    "body": [
+      {
+        "id": "6ddb471c-447b-4438-8e3a-08e3e6ddcc2d",
+        "eventId": "fa58292c-b4b7-4166-a420-fec913b1cdd1",
+        "merchantId": "fx-webhook-20261218155227",
+        "paymentIntentId": "b9988952-3dbf-4b52-987b-9a015885b887",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": false,
+        "statusCode": 500,
+        "error": "The endpoint answered HTTP 500.",
+        "durationMillis": 8,
+        "eventStatus": "PENDING",
+        "attemptedAt": "2026-12-18T08:52:40.143320Z"
+      },
+      {
+        "id": "43f9027e-fe9a-4c33-b883-355fdb0048a7",
+        "eventId": "a89c6aec-3521-4b7f-a7c5-8aa111051e10",
+        "merchantId": "fx-webhook-20261218155227",
+        "paymentIntentId": "b9988952-3dbf-4b52-987b-9a015885b887",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": false,
+        "statusCode": 500,
+        "error": "The endpoint answered HTTP 500.",
+        "durationMillis": 5,
+        "eventStatus": "PENDING",
+        "attemptedAt": "2026-12-18T08:52:40.157177Z"
+      },
+      {
+        "id": "879d3ade-5735-412e-b6f8-be65d765386f",
+        "eventId": "aed09961-3d86-43e2-b1ba-e0960c6e4101",
+        "merchantId": "fx-webhook-20261218155227",
+        "paymentIntentId": "b9988952-3dbf-4b52-987b-9a015885b887",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": false,
+        "statusCode": 500,
+        "error": "The endpoint answered HTTP 500.",
+        "durationMillis": 6,
+        "eventStatus": "PENDING",
+        "attemptedAt": "2026-12-18T08:52:40.172735Z"
+      },
+      {
+        "id": "6065f0e9-c66b-4d9d-9fb9-6a70187556eb",
+        "eventId": "a89c6aec-3521-4b7f-a7c5-8aa111051e10",
+        "merchantId": "fx-webhook-20261218155227",
+        "paymentIntentId": "b9988952-3dbf-4b52-987b-9a015885b887",
+        "attemptNumber": 2,
+        "destination": "http://localhost:8080",
+        "succeeded": false,
+        "statusCode": 500,
+        "error": "The endpoint answered HTTP 500.",
+        "durationMillis": 16,
+        "eventStatus": "PENDING",
+        "attemptedAt": "2026-12-18T08:52:56.399878Z"
+      },
+      {
+        "id": "1d94e664-f540-488c-b8dd-b98a58addf34",
+        "eventId": "aed09961-3d86-43e2-b1ba-e0960c6e4101",
+        "merchantId": "fx-webhook-20261218155227",
+        "paymentIntentId": "b9988952-3dbf-4b52-987b-9a015885b887",
+        "attemptNumber": 2,
+        "destination": "http://localhost:8080",
+        "succeeded": false,
+        "statusCode": 500,
+        "error": "The endpoint answered HTTP 500.",
+        "durationMillis": 4,
+        "eventStatus": "PENDING",
+        "attemptedAt": "2026-12-18T08:52:58.430003Z"
+      },
+      {
+        "id": "62669ef2-f279-459f-b622-1100fc15dcae",
+        "eventId": "fa58292c-b4b7-4166-a420-fec913b1cdd1",
+        "merchantId": "fx-webhook-20261218155227",
+        "paymentIntentId": "b9988952-3dbf-4b52-987b-9a015885b887",
+        "attemptNumber": 2,
+        "destination": "http://localhost:8080",
+        "succeeded": false,
+        "statusCode": 500,
+        "error": "The endpoint answered HTTP 500.",
+        "durationMillis": 10,
+        "eventStatus": "PENDING",
+        "attemptedAt": "2026-12-18T08:53:01.456762Z"
+      }
+    ]
+  }
+}
