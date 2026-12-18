@@ -6,7 +6,7 @@ import pytest
 
 from payflow_ops_agent import cli
 from payflow_ops_agent.agent import Agent, Limits, RunResult
-from payflow_ops_agent.diagnosis import Diagnosis
+from payflow_ops_agent.diagnosis import Diagnosis, PossibleProposal
 from payflow_ops_agent.settings import Settings
 from payflow_ops_agent.tools.payflow_api import PayFlowApi
 from payflow_ops_agent.tools.read_tools import READ_TOOLS
@@ -192,3 +192,28 @@ def test_a_proposal_is_printed(tmp_path: Path) -> None:
         "Proposal: reversal proposed on review case case-1, awaiting a different operator's"
         " approval in PayFlow"
     ) in text
+
+
+def test_a_possible_proposal_is_printed(tmp_path: Path) -> None:
+    review = diagnosis(classification="needs_human_review", evidence=[], confidence=0.1)
+    possible = PossibleProposal("case-9", "ops-agent-r-reversal-p")
+    result = RunResult(
+        run_id="r",
+        diagnosis=Diagnosis.model_validate(review),
+        outcome="diagnosed",
+        attempts=1,
+        tool_calls=2,
+        model_calls=3,
+        usage=Usage(),
+        cost_usd=None,
+        trace_path=tmp_path / "r.jsonl",
+        possible_proposal=possible,
+    )
+    assert (
+        "Proposal: may have been recorded on review case case-9 (key ops-agent-r-reversal-p);"
+        " check the case in PayFlow before proposing again"
+    ) in cli._as_text(result)
+    assert json.loads(cli._as_json(result))["run"]["possible_proposal"] == {
+        "case_id": "case-9",
+        "idempotency_key": "ops-agent-r-reversal-p",
+    }

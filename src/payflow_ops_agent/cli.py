@@ -114,6 +114,12 @@ def _as_text(result: RunResult) -> str:
         *(f"  - [{item.tool_call_id}] {item.finding}" for item in diagnosis.evidence),
         f"Recommended action: {diagnosis.recommended_action}",
     ]
+    if result.possible_proposal:
+        possible = result.possible_proposal
+        lines.append(
+            f"Proposal: may have been recorded on review case {possible.case_id} (key"
+            f" {possible.idempotency_key}); check the case in PayFlow before proposing again"
+        )
     if diagnosis.proposal_id:
         lines.append(
             f"Proposal: reversal proposed on review case {diagnosis.proposal_id}, awaiting a"
@@ -141,6 +147,9 @@ def _as_json(result: RunResult) -> str:
             "cost_usd": result.cost_usd,
             "trace": str(result.trace_path),
             "note": result.note,
+            "possible_proposal": (
+                None if result.possible_proposal is None else vars(result.possible_proposal)
+            ),
         },
     }
     return json.dumps(body, indent=2)

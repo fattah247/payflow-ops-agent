@@ -10,6 +10,8 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_valida
 ID_MAX_LENGTH = 200
 QUOTE_MAX_LENGTH = 60
 REASON_MAX_LENGTH = 500
+SUMMARY_MAX_LENGTH = 2000
+ACTION_MAX_LENGTH = 1000
 
 
 class Classification(StrEnum):
@@ -103,9 +105,9 @@ class Diagnosis(BaseModel):
         min_length=1, max_length=ID_MAX_LENGTH, description="The payment that was investigated."
     )
     classification: Classification
-    summary: str = Field(min_length=1, max_length=2000)
+    summary: str = Field(min_length=1, max_length=SUMMARY_MAX_LENGTH)
     evidence: list[Evidence] = Field(default_factory=list, max_length=20)
-    recommended_action: str = Field(min_length=1, max_length=1000)
+    recommended_action: str = Field(min_length=1, max_length=ACTION_MAX_LENGTH)
     proposal_id: str | None = Field(
         default=None,
         max_length=ID_MAX_LENGTH,
@@ -215,6 +217,32 @@ def _clip(text: str, limit: int) -> str:
 def _quote(value: str) -> str:
     """A value from the model, quoted short enough to put in feedback and summaries."""
     return repr(_clip(value, QUOTE_MAX_LENGTH))
+
+
+@dataclass(frozen=True)
+class PossibleProposal:
+    """A proposal PayFlow may have recorded: it never answered, so the outcome is unknown."""
+
+    case_id: str
+    idempotency_key: str
+
+    def notice(self) -> str:
+        return (
+            f"A reversal proposal may have been recorded on review case {self.case_id} under"
+            f" idempotency key {self.idempotency_key}: PayFlow did not answer. Check that case in"
+            " PayFlow before proposing again."
+        )
+
+
+def with_possible_proposal(diagnosis: Diagnosis, possible: PossibleProposal) -> Diagnosis:
+    """The diagnosis with the possible proposal stated in it, whatever the model wrote."""
+    notice = possible.notice()
+    summary = f"{_clip(diagnosis.summary, SUMMARY_MAX_LENGTH - len(notice) - 1)} {notice}"
+    check = f"Check review case {possible.case_id} in PayFlow before proposing again."
+    action = f"{check} {diagnosis.recommended_action}"
+    return diagnosis.model_copy(
+        update={"summary": summary, "recommended_action": _clip(action, ACTION_MAX_LENGTH)}
+    )
 
 
 def needs_human_review(
