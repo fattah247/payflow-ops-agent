@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/ledger/journals",
+    "query": {
+      "paymentIntentId": "6c798337-5656-4812-ac5e-ce0c6f9193e6"
+    },
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "5c9ce366-53fd-49a2-b1f0-876fc1346189"
+    },
+    "body": [
+      {
+        "id": "4e981932-88b5-4bb5-97aa-48335b80f591",
+        "type": "CAPTURE",
+        "reference": "6c798337-5656-4812-ac5e-ce0c6f9193e6",
+        "paymentIntentId": "6c798337-5656-4812-ac5e-ce0c6f9193e6",
+        "currency": "IDR",
+        "description": "Payment captured by the provider.",
+        "requestId": "f215c4b3-6b87-4841-9402-633ea5f75253",
+        "createdAt": "2026-12-18T08:52:28.907834Z",
+        "postings": [
+          {
+            "account": "provider_receivable",
+            "amount": 175000.0
+          },
+          {
+            "account": "merchant_payable:fx-suspense-20261218155227",
+            "amount": -175000.0
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/reconciliation/three-way/batches/898bfeef-8774-47aa-8224-b39406ec8dda",
+    "query": {},
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "158ab7ca-feb0-409b-9b12-7beac12bbd8a"
+    },
+    "body": {
+      "batchId": "898bfeef-8774-47aa-8224-b39406ec8dda",
+      "merchantId": "fx-reconciled-20261218155227",
+      "currency": "IDR",
+      "payoutReference": "PFB898BFEEF877447AA8224B39406EC8DDA",
+      "payoutStatus": "LANDED",
+      "brokenReason": null,
+      "ledger": {
+        "batchTotal": 250000.0,
+        "captures": 250000.0,
+        "deductions": 0,
+        "journals": [
+          "PAYOUT",
+          "PAYOUT_IN_TRANSIT",
+          "PAYOUT_LANDED"
+        ]
+      },
+      "provider": {
+        "providerPayoutId": "sim_po_ffd04f642f584a2ba305",
+        "fee": 750.0,
+        "net": 249250.0,
+        "expectedValueDate": "2026-12-19",
+        "reported": {
+          "id": "b02595a9-6161-468e-bc49-0e85485d8d57",
+          "settlementBatchId": "898bfeef-8774-47aa-8224-b39406ec8dda",
+          "reportDate": "2026-12-18",
+          "providerPayoutId": "sim_po_ffd04f642f584a2ba305",
+          "grossAmount": 250000.0,
+          "feeAmount": 750.0,
+          "netAmount": 249250.0,
+          "currency": "IDR",
+          "valueDate": "2026-12-19",
+          "consistent": true,
+          "importedBy": "operator:ops-ana",
+          "importedAt": "2026-12-18T08:52:33.711216Z"
+        }
+      },
+      "bank": [
+        {
+          "statementId": "STMT-IDR-20261219-2",
+          "accountServicerRef": "BNK03B4CF72EFA340608631",
+          "endToEndId": "PFB898BFEEF877447AA8224B39406EC8DDA",
+          "received": 249250.0,
+          "charges": 0.0,
+          "valueDate": "2026-12-19",
+          "status": "MATCHED"
+        }
+      ],
+      "checks": [
+        {
+          "name": "provider accepted the payout",
+          "passed": true,
+          "detail": "payout sim_po_ffd04f642f584a2ba305: fee 750.00, net 249250.00, expected value date 2026-12-19"
+        },
+        {
+          "name": "provider: gross - fee = net",
+          "passed": true,
+          "detail": "250000.00 - 750.00 = 249250.00"
+        },
+        {
+          "name": "provider report agrees with the ledger",
+          "passed": true,
+          "detail": "reported gross 250000.00, fee 750.00, net 249250.00 on 2026-12-18"
+        },
+        {
+          "name": "bank credit carries the payout reference",
+          "passed": true,
+          "detail": "PFB898BFEEF877447AA8224B39406EC8DDA"
+        },
+        {
+          "name": "received + bank charges = provider net",
+          "passed": true,
+          "detail": "249250.00 + 0.00 = 249250.00"
+        },
+        {
+          "name": "value date within the window",
+          "passed": true,
+          "detail": "2026-12-19 (expected 2026-12-19, latest 2026-12-21)"
+        },
+        {
+          "name": "ledger: gross = received + provider fee + bank charges",
+          "passed": true,
+          "detail": "250000.00 = 249250.00 + 750.00 + 0.00"
+        }
+      ],
+      "breaks": []
+    }
+  }
+}

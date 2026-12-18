@@ -1,0 +1,36 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/payment-intents/6c798337-5656-4812-ac5e-ce0c6f9193e6",
+    "query": {},
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "d767528a-4ca6-4d4d-975e-42af2c205418"
+    },
+    "body": {
+      "id": "6c798337-5656-4812-ac5e-ce0c6f9193e6",
+      "merchantId": "fx-suspense-20261218155227",
+      "merchantReference": "FX-SUSPENSE-20261218155227",
+      "amount": 175000.0,
+      "currency": "IDR",
+      "state": "SETTLED",
+      "stateBeforeReview": null,
+      "capturedAt": "2026-12-18T08:52:28.879497Z",
+      "refundedAmount": 0.0,
+      "reversedAmount": 0.0,
+      "startedAt": "2026-12-18T08:52:28.679815Z",
+      "cancellationReason": null,
+      "riskAction": "PHYSICAL_GOODS",
+      "requiredConfirmation": null,
+      "confirmedAt": null,
+      "createdAt": "2026-12-18T08:52:28.585112Z",
+      "updatedAt": "2026-12-18T08:52:30.352368Z"
+    }
+  }
+}

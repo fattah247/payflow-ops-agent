@@ -1,0 +1,36 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/payment-intents/fc54d906-a15a-4adc-b8de-640aec257a3e",
+    "query": {},
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "f8f06180-8043-4691-8021-498c4c206a02"
+    },
+    "body": {
+      "id": "fc54d906-a15a-4adc-b8de-640aec257a3e",
+      "merchantId": "fx-review-20261218155227",
+      "merchantReference": "FX-REVIEW-20261218155227",
+      "amount": 90000.0,
+      "currency": "IDR",
+      "state": "MANUAL_REVIEW",
+      "stateBeforeReview": "SETTLED",
+      "capturedAt": "2026-12-18T08:52:34.662136Z",
+      "refundedAmount": 0.0,
+      "reversedAmount": 0.0,
+      "startedAt": "2026-12-18T08:52:34.557120Z",
+      "cancellationReason": null,
+      "riskAction": "PHYSICAL_GOODS",
+      "requiredConfirmation": null,
+      "confirmedAt": null,
+      "createdAt": "2026-12-18T08:52:34.522928Z",
+      "updatedAt": "2026-12-18T08:52:36.802833Z"
+    }
+  }
+}
