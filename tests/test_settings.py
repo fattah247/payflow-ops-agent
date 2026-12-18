@@ -4,8 +4,6 @@ from payflow_ops_agent.settings import MissingSettingError, Settings
 
 
 def load(monkeypatch: pytest.MonkeyPatch, **env: str) -> Settings:
-    for name in ("PAYFLOW_OPERATOR_KEY", "ANTHROPIC_MODEL", "ANTHROPIC_API_KEY"):
-        monkeypatch.delenv(name, raising=False)
     for name, value in env.items():
         monkeypatch.setenv(name, value)
     return Settings(_env_file=None)
