@@ -1,5 +1,6 @@
 import json
 import random
+
 import httpx
 import pytest
 from pydantic import SecretStr
