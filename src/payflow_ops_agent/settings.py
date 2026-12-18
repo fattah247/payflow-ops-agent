@@ -1,5 +1,7 @@
 """Runtime settings, read from the environment and an optional `.env` file."""
 
+from pathlib import Path
+
 from pydantic import Field, HttpUrl, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -18,6 +20,13 @@ class Settings(BaseSettings):
 
     anthropic_api_key: SecretStr | None = None
     anthropic_model: str | None = None
+
+    # Per-run guardrails. Eight tool calls is the ceiling, not just the default.
+    agent_max_tool_calls: int = Field(default=8, ge=1, le=8)
+    agent_max_total_tokens: int = Field(default=200_000, gt=0)
+    agent_max_cost_usd: float = Field(default=1.0, gt=0)
+    agent_max_output_tokens: int = Field(default=16_000, gt=0)
+    trace_dir: Path = Path("traces")
 
     def require_api_key(self) -> SecretStr:
         if self.payflow_api_key is None:

@@ -47,3 +47,16 @@ def test_missing_api_key_is_a_clear_error(monkeypatch: pytest.MonkeyPatch) -> No
 def test_rejects_a_zero_timeout(monkeypatch: pytest.MonkeyPatch) -> None:
     with pytest.raises(ValueError, match="greater than 0"):
         load(monkeypatch, PAYFLOW_TIMEOUT_SECONDS="0")
+
+
+def test_agent_limits_default_to_the_spec() -> None:
+    settings = Settings(_env_file=None)
+    assert settings.agent_max_tool_calls == 8
+    assert settings.agent_max_cost_usd == 1.0
+    assert str(settings.trace_dir) == "traces"
+
+
+def test_tool_call_limit_cannot_exceed_eight(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("AGENT_MAX_TOOL_CALLS", "9")
+    with pytest.raises(ValueError, match="less than or equal to 8"):
+        Settings(_env_file=None)
