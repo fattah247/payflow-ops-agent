@@ -52,8 +52,13 @@ class ToolBox:
         api: PayFlowApi,
         tools: Sequence[Tool[Any, Any]],
         allow: Collection[str] | None = None,
+        *,
+        allow_writes: bool = False,
     ) -> None:
         names = [tool.name for tool in tools]
+        writes = [tool.name for tool in tools if tool.writes]
+        if writes and not allow_writes:
+            raise ValueError(f"write tools need a run that allows them: {writes}")
         if len(set(names)) != len(names):
             raise ValueError(f"duplicate tool names: {names}")
         allowed = set(names) if allow is None else set(allow)
@@ -62,6 +67,11 @@ class ToolBox:
             raise ValueError(f"allowlist names unknown tools: {sorted(unknown)}")
         self._api = api
         self._tools = {tool.name: tool for tool in tools if tool.name in allowed}
+        self.allows_writes = allow_writes
+
+    def with_tools(self, extra: Sequence[Tool[Any, Any]], *, allow_writes: bool) -> "ToolBox":
+        """The same toolbox plus `extra`, e.g. a run's own write tool."""
+        return ToolBox(self._api, [*self._tools.values(), *extra], allow_writes=allow_writes)
 
     @property
     def names(self) -> list[str]:
