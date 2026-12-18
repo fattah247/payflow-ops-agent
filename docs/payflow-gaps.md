@@ -20,4 +20,4 @@ The agent has its own key with PayFlow's `AGENT` role (ADR 031 there), sent in t
 
 ## Gaps
 
-1. **Bank lines can't be searched by amount or date range.** `/api/bank/lines` filters by `endToEndId`, `statementId` and match status. `find_statement_lines(reference, amount, date range)` calls PayFlow with `endToEndId` when a reference is given; otherwise it pages `status=UNMATCHED` lines and filters amount and booking date in the client, a bounded number of pages. Wanted: `amount`, `bookedFrom` and `bookedTo` query parameters.
+1. **Bank lines can't be searched by amount or date range.** `/api/bank/lines` filters by `endToEndId`, `statementId` and match status (`MATCHED`, `SUSPENSE`, `RETURN`, `CLEARED`). `find_statement_lines(reference, amount, date range)` calls PayFlow with `endToEndId` when a reference is given; otherwise it pages the newest lines (or the given match status, usually `SUSPENSE` for unexplained lines) and filters amount and booking date in the agent, up to a page cap, answering `complete: false` when the cap stops it. Wanted: `amount`, `bookedFrom` and `bookedTo` query parameters.
