@@ -41,7 +41,8 @@ def build_parser() -> argparse.ArgumentParser:
     diagnose.add_argument(
         "--allow-proposals",
         action="store_true",
-        help="Allow write tools. Recorded in the trace; this version has no write tools yet.",
+        help="Let the agent propose a reversal (propose_reversal). A different operator still"
+        " approves or rejects it in PayFlow; nothing moves money.",
     )
     diagnose.add_argument("--task", help='What looks wrong, e.g. "it looks stuck".')
     diagnose.add_argument("--json", action="store_true", help="Print the result as JSON.")
@@ -92,7 +93,9 @@ def _diagnose(args: argparse.Namespace) -> int:
         return _usage_error(f"no Anthropic credentials ({exc}); set ANTHROPIC_API_KEY")
     if args.allow_proposals:
         print(
-            "ops-agent: --allow-proposals noted; this version has no write tools.", file=sys.stderr
+            "ops-agent: proposals allowed; any reversal still needs a different operator's"
+            " approval in PayFlow.",
+            file=sys.stderr,
         )
     result = agent.diagnose(transaction_id, args.task)
     print(_as_json(result) if args.json else _as_text(result))
@@ -111,6 +114,11 @@ def _as_text(result: RunResult) -> str:
         *(f"  - [{item.tool_call_id}] {item.finding}" for item in diagnosis.evidence),
         f"Recommended action: {diagnosis.recommended_action}",
     ]
+    if diagnosis.proposal_id:
+        lines.append(
+            f"Proposal: reversal proposed on review case {diagnosis.proposal_id}, awaiting a"
+            " different operator's approval in PayFlow"
+        )
     cost = "cost unknown" if result.cost_usd is None else f"${result.cost_usd:.4f}"
     run = (
         f"Run: {result.outcome} · {result.tool_calls} tool calls · {result.model_calls} model calls"

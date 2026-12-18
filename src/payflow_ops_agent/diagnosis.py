@@ -59,6 +59,9 @@ class Diagnosis(BaseModel):
         return self
 
 
+REVERSAL = Classification.UNKNOWN_OUTCOME_NEEDS_REVERSAL
+
+
 def diagnosis_schema() -> dict[str, Any]:
     return Diagnosis.model_json_schema()
 
@@ -125,8 +128,22 @@ def _grounding_problems(diagnosis: Diagnosis, facts: RunFacts) -> list[str]:
             f"transaction_id {_quote(diagnosis.transaction_id)} is not the payment asked about "
             f"({_quote(facts.transaction_id)})"
         )
-    if diagnosis.proposal_id is not None and diagnosis.proposal_id not in facts.proposal_ids:
-        problems.append(f"proposal_id {_quote(diagnosis.proposal_id)} was not made in this run")
+    return problems + _proposal_problems(diagnosis, facts)
+
+
+def _proposal_problems(diagnosis: Diagnosis, facts: RunFacts) -> list[str]:
+    """A proposal comes only from this run, only with a reversal diagnosis, and is never hidden."""
+    problems = []
+    proposal = diagnosis.proposal_id
+    if proposal is not None and proposal not in facts.proposal_ids:
+        problems.append(f"proposal_id {_quote(proposal)} was not made in this run")
+    if proposal is not None and diagnosis.classification is not REVERSAL:
+        problems.append(f"proposal_id goes only with {REVERSAL.value}")
+    made = sorted(facts.proposal_ids)
+    if made and proposal not in facts.proposal_ids:
+        problems.append(
+            f"this run proposed a reversal on review case {made[0]}; proposal_id must name it"
+        )
     return problems
 
 
@@ -139,13 +156,26 @@ def _quote(value: str) -> str:
     return repr(_clip(value, QUOTE_MAX_LENGTH))
 
 
-def needs_human_review(transaction_id: str, reason: str) -> Diagnosis:
+def needs_human_review(
+    transaction_id: str, reason: str, *, proposal_id: str | None = None
+) -> Diagnosis:
     # The fallback must not fail, so text that may come from the model is clipped to fit.
+    summary = f"No diagnosis backed by this run's tool calls: {_clip(reason, REASON_MAX_LENGTH)}"
+    action = "Investigate the payment's case file in PayFlow."
+    if proposal_id is not None:
+        # A proposal the run made stays visible even when its diagnosis could not be accepted.
+        case = _clip(proposal_id, ID_MAX_LENGTH)
+        summary += f" A reversal proposal on review case {case} awaits approval in PayFlow."
+        action = (
+            f"Investigate the case file, then approve or reject the reversal proposal on review"
+            f" case {case} in PayFlow."
+        )
     return Diagnosis(
         transaction_id=_clip(transaction_id, ID_MAX_LENGTH),
         classification=Classification.NEEDS_HUMAN_REVIEW,
-        summary=f"No diagnosis backed by this run's tool calls: {_clip(reason, REASON_MAX_LENGTH)}",
-        recommended_action="Investigate the payment's case file in PayFlow.",
+        summary=summary,
+        recommended_action=action,
+        proposal_id=_clip(proposal_id, ID_MAX_LENGTH) if proposal_id else None,
         confidence=0.0,
     )
 
@@ -196,4 +226,6 @@ def _fallback(
     rejections: tuple[str, ...],
 ) -> SettledDiagnosis:
     reason = f"the answer was rejected ({last.problems[0]})"
-    return SettledDiagnosis(needs_human_review(facts.transaction_id, reason), attempts, rejections)
+    proposal = min(facts.proposal_ids) if facts.proposal_ids else None
+    fallback = needs_human_review(facts.transaction_id, reason, proposal_id=proposal)
+    return SettledDiagnosis(fallback, attempts, rejections)

@@ -69,7 +69,30 @@ def test_rejects_a_proposal_the_run_did_not_make() -> None:
 
 def test_accepts_a_proposal_the_run_made() -> None:
     facts = RunFacts(TX, frozenset({"toolu_1"}), proposal_ids=frozenset({"rc_1"}))
-    assert check_diagnosis(answer(proposal_id="rc_1"), facts).proposal_id == "rc_1"
+    raw = answer(proposal_id="rc_1", classification="unknown_outcome_needs_reversal")
+    assert check_diagnosis(raw, facts).proposal_id == "rc_1"
+
+
+def test_a_proposal_goes_only_with_the_reversal_class() -> None:
+    facts = RunFacts(TX, frozenset({"toolu_1"}), proposal_ids=frozenset({"rc_1"}))
+    with pytest.raises(DiagnosisRejectedError, match="proposal_id goes only with"):
+        check_diagnosis(answer(proposal_id="rc_1"), facts)
+
+
+def test_a_proposal_made_in_the_run_cannot_be_left_out() -> None:
+    facts = RunFacts(TX, frozenset({"toolu_1"}), proposal_ids=frozenset({"rc_1"}))
+    raw = answer(classification="unknown_outcome_needs_reversal")
+    with pytest.raises(DiagnosisRejectedError, match="proposed a reversal on review case rc_1"):
+        check_diagnosis(raw, facts)
+
+
+def test_the_fallback_keeps_the_runs_proposal() -> None:
+    facts = RunFacts(TX, frozenset({"toolu_1"}), proposal_ids=frozenset({"rc_1"}))
+    settled = settle_diagnosis(answer(), facts, lambda feedback: None)
+    assert settled.fell_back
+    assert settled.diagnosis.proposal_id == "rc_1"
+    assert "review case rc_1 awaits approval" in settled.diagnosis.summary
+    assert "approve or reject" in settled.diagnosis.recommended_action
 
 
 @pytest.mark.parametrize(

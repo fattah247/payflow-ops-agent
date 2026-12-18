@@ -30,6 +30,7 @@ from payflow_ops_agent.diagnosis import (
     settle_diagnosis,
 )
 from payflow_ops_agent.tools.registry import ToolBox, ToolOutcome
+from payflow_ops_agent.tools.write_tools import ProposalResult, propose_reversal_tool
 from payflow_ops_agent.tracing import TraceRecorder, Usage
 from payflow_ops_agent.tracing.recorder import Clock, utc_now
 
@@ -97,12 +98,20 @@ class Agent:
                 limits=self.limits.for_trace(),
                 request=self.request_settings(),
             )
-            return _Run(self, trace, transaction_id).execute(task)
+            tools = self.tools
+            if self.allow_proposals:
+                proposal_tool = propose_reversal_tool(trace.run_id)
+                tools = tools.with_tools([proposal_tool], allow_writes=True)
+            return _Run(self, trace, transaction_id, tools).execute(task)
 
 
 class _Run:
-    def __init__(self, agent: Agent, trace: TraceRecorder, transaction_id: str) -> None:
+    def __init__(
+        self, agent: Agent, trace: TraceRecorder, transaction_id: str, tools: ToolBox
+    ) -> None:
         self.agent = agent
+        self.tools = tools
+        self.proposal_ids: set[str] = set()
         self.limits = agent.limits
         self.trace = trace
         self.transaction_id = transaction_id
@@ -142,9 +151,9 @@ class _Run:
         request: dict[str, Any] = {
             "model": self.agent.model_name,
             "max_tokens": self.limits.max_output_tokens,
-            "system": system_prompt(self.limits.max_tool_calls),
+            "system": system_prompt(self.limits.max_tool_calls, proposals=self.tools.allows_writes),
             "messages": self.messages,
-            "tools": self.agent.tools.definitions(),
+            "tools": self.tools.definitions(),
             "output_config": {"format": {"type": "json_schema", "schema": answer_schema()}},
             "cache_control": {"type": "ephemeral"},
         }
@@ -206,8 +215,11 @@ class _Run:
     def run_tool(self, tool_call_id: str, name: str, arguments: object) -> ToolOutcome:
         args = arguments if isinstance(arguments, dict) else {}
         started = self.agent.timer()
-        outcome = self.agent.tools.run(name, args)
+        outcome = self.tools.run(name, args)
         self.tool_calls += 1
+        output = outcome.output
+        if isinstance(output, ProposalResult) and output.status == "proposed" and output.case_id:
+            self.proposal_ids.add(output.case_id)
         if outcome.ok or (outcome.error and outcome.error.kind in EVIDENCE_ERROR_KINDS):
             self.evidence_ids.add(tool_call_id)
         self.trace.tool_call(
@@ -251,14 +263,18 @@ class _Run:
         return None if message.stop_reason == "refusal" else _text(message)
 
     def settle(self, first_answer: str) -> RunResult:
-        facts = RunFacts(self.transaction_id, frozenset(self.evidence_ids))
+        facts = RunFacts(
+            self.transaction_id, frozenset(self.evidence_ids), frozenset(self.proposal_ids)
+        )
         settled = settle_diagnosis(first_answer, facts, self.ask_again)
         if settled.fell_back:
             return self.finish(settled, "fell_back", settled.diagnosis.summary)
         return self.finish(settled, "diagnosed", None)
 
     def give_up(self, outcome: str, reason: str) -> RunResult:
-        settled = SettledDiagnosis(needs_human_review(self.transaction_id, reason), attempts=0)
+        proposal = min(self.proposal_ids) if self.proposal_ids else None
+        fallback = needs_human_review(self.transaction_id, reason, proposal_id=proposal)
+        settled = SettledDiagnosis(fallback, attempts=0)
         return self.finish(settled, outcome, reason)
 
     def finish(self, settled: SettledDiagnosis, outcome: str, note: str | None) -> RunResult:
