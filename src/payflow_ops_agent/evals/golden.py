@@ -17,6 +17,7 @@ from payflow_ops_agent.tools.read_tools import READ_TOOLS
 PROPOSE_REVERSAL = "propose_reversal"
 SEARCH_RUNBOOKS = "search_runbooks"
 KNOWN_TOOLS = frozenset({tool.name for tool in READ_TOOLS} | {PROPOSE_REVERSAL, SEARCH_RUNBOOKS})
+WORLD_OF_SOURCE = {"payflow-dev-scenarios": "dev", "seeder": "seeded"}
 DEFAULT_TASK = "Investigate payment {id}"
 
 ProposalExpectation = Literal["required", "forbidden", "optional"]
@@ -99,6 +100,9 @@ class Expectation(GoldenModel):
 class Scenario(GoldenModel):
     id: str = Field(pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$")
     source: Literal["payflow-dev-scenarios", "seeder"]
+    # Which seeded PayFlow holds the payment (evals/README.md): PayFlow's own dev-scenarios
+    # database, or a separate one the seeder fills, since the two can't share a database.
+    world: Literal["dev", "seeded"]
     lookup: Lookup
     task: str | None = None
     runs: tuple[bool, ...] = Field(min_length=1)
@@ -113,6 +117,13 @@ class Scenario(GoldenModel):
             except (KeyError, IndexError, ValueError) as exc:
                 raise ValueError(f"task may use only {{id}}: {exc}") from exc
         return task
+
+    @model_validator(mode="after")
+    def _world_matches_source(self) -> Self:
+        expected = WORLD_OF_SOURCE[self.source]
+        if self.world != expected:
+            raise ValueError(f"a {self.source} scenario lives in world {expected!r}")
+        return self
 
     @model_validator(mode="after")
     def _runs(self) -> Self:

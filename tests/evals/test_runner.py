@@ -164,7 +164,7 @@ def test_eval_command(
 ) -> None:
     cassettes = tmp_path / "recordings"
     out = tmp_path / "results"
-    args = ["eval", "--cassettes", str(cassettes), "--out", str(out)]
+    args = ["eval", "--golden", str(GOLDEN), "--cassettes", str(cassettes), "--out", str(out)]
     monkeypatch.setenv("TRACE_DIR", str(tmp_path / "traces"))
     assert cli.main(args) == cli.EXIT_USAGE
     assert "needs the owner's OK; no results were written" in capsys.readouterr().err
@@ -186,7 +186,8 @@ def test_eval_command_fails_on_a_replay_error(
     broken = load_cassette(cassettes, run)
     broken.model_copy(update={"model_exchanges": []}).save(cassettes / run.cassette)
     monkeypatch.setenv("TRACE_DIR", str(tmp_path / "traces"))
-    args = ["eval", "--cassettes", str(cassettes), "--out", str(tmp_path / "results")]
+    results = str(tmp_path / "results")
+    args = ["eval", "--golden", str(GOLDEN), "--cassettes", str(cassettes), "--out", results]
     assert cli.main(args) == cli.EXIT_NEEDS_HUMAN
 
 
