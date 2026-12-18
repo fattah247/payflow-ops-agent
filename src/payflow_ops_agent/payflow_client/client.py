@@ -1,4 +1,4 @@
-"""A typed, synchronous HTTP client for PayFlow's operator API."""
+"""A typed, synchronous HTTP client for PayFlow's API."""
 
 import time
 import uuid
@@ -51,7 +51,7 @@ class PayFlowClient:
     def __init__(
         self,
         base_url: str,
-        operator_key: SecretStr,
+        api_key: SecretStr,
         *,
         timeout_seconds: float = 10.0,
         retry: RetryPolicy | None = None,
@@ -64,7 +64,7 @@ class PayFlowClient:
             base_url=base_url,
             timeout=httpx.Timeout(timeout_seconds, connect=min(timeout_seconds, 5.0)),
             headers={
-                "Authorization": f"Bearer {operator_key.get_secret_value()}",
+                "Authorization": f"Bearer {api_key.get_secret_value()}",
                 "Accept": "application/json",
                 "User-Agent": f"payflow-ops-agent/{__version__}",
             },
@@ -81,7 +81,7 @@ class PayFlowClient:
     ) -> Self:
         return cls(
             str(settings.payflow_base_url),
-            settings.require_operator_key(),
+            settings.require_api_key(),
             timeout_seconds=settings.payflow_timeout_seconds,
             retry=RetryPolicy(max_retries=settings.payflow_max_retries),
             transport=transport,
