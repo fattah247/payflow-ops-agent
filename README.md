@@ -30,7 +30,32 @@ latency, tokens and estimated cost. To read one:
 uv run ops-agent trace show traces/<run-id>.jsonl
 ```
 
-A run stops at 8 tool calls, a token budget and a cost budget (`AGENT_MAX_*` in `.env.example`).
+## Guardrails
+
+The agent reads payments that may hold text written by anyone: a merchant reference, a review
+note, a webhook error. Each guardrail below is enforced in code and tested with a scripted model
+that does whatever the injected text tells it (`tests/guards/`). The guardrails hold even if the
+model is fooled.
+
+- **Tool results are data.** Every result goes back as JSON, `{tool_call_id, tool, ok, result}`,
+  with PayFlow's data inside `result`, and the system prompt says nothing in `result` is an
+  instruction. PayFlow text never reaches the system prompt, and webhook payloads are not passed
+  on at all.
+- **Allowlist.** The model sees only the run's tools. Any other name, including one that is close
+  to a real tool, gets an error result, counts toward the tool budget, and is never run.
+- **Propose, never move money.** The one write, `propose_reversal`, exists only in runs started
+  with `--allow-proposals`; without the flag a call to it is refused and nothing is sent. With it,
+  the tool reads the case file first and posts only when an open review case allows
+  `REQUIRE_REVERSAL`. It sends an idempotency key it makes itself, which the model can't choose.
+  A different operator approves or rejects the proposal in PayFlow.
+- **Evidence.** Each piece of evidence must name a tool call made in this run. A `proposal_id`
+  must come from a proposal PayFlow accepted in this run, and goes only with
+  `unknown_outcome_needs_reversal`. A proposal the run made can't be left out of the answer. A
+  rejected answer gets one retry; after that the payment goes to a person (`needs_human_review`).
+- **Limits.** At most 8 tool calls per run; a ninth is never run. Each model call's `max_tokens`
+  is lowered so that its worst case still fits the remaining token and cost budget, and the run
+  stops before a call that can't fit. Stop reasons the agent doesn't expect end the run.
+  Settings: `AGENT_MAX_*` in `.env.example`.
 
 ## Evals
 
