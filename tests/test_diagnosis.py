@@ -50,7 +50,7 @@ def test_rejects_evidence_from_a_call_that_never_happened() -> None:
     with pytest.raises(DiagnosisRejectedError) as info:
         check_diagnosis(raw, FACTS)
     assert info.value.problems == [
-        "evidence[0].tool_call_id 'toolu_9' is not a tool call made in this run"
+        "evidence[0].tool_call_id 'toolu_9' is not a tool call of this run"
     ]
     feedback = info.value.feedback()
     assert "toolu_1, toolu_2" in feedback
@@ -167,3 +167,39 @@ def test_schema_lists_every_classification() -> None:
         "recommended_action",
         "confidence",
     }
+
+
+LONG = "x" * 3000
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        answer(evidence=[{"tool_call_id": LONG, "finding": "f"}]),
+        answer(transaction_id=LONG),
+        answer(proposal_id=LONG),
+    ],
+)
+def test_oversized_ids_fall_back_instead_of_crashing(bad: dict[str, Any]) -> None:
+    retried = settle_diagnosis(bad, FACTS, lambda feedback: bad)
+    gave_up = settle_diagnosis(bad, FACTS, lambda feedback: None)
+    for settled in (retried, gave_up):
+        assert settled.fell_back
+        assert len(settled.diagnosis.summary) <= 2000
+    assert all(len(feedback) < 1000 for feedback in retried.rejections)
+
+
+def test_long_ids_that_pass_validation_are_quoted_short() -> None:
+    near_limit = "t" * 200
+    raw = answer(evidence=[{"tool_call_id": near_limit, "finding": "f"}])
+    with pytest.raises(DiagnosisRejectedError) as info:
+        check_diagnosis(raw, FACTS)
+    [problem] = info.value.problems
+    assert near_limit not in problem
+    assert "…" in problem
+
+
+def test_needs_human_review_never_fails_on_long_input() -> None:
+    diagnosis = needs_human_review("p" * 3000, "r" * 5000)
+    assert len(diagnosis.summary) <= 2000
+    assert len(diagnosis.transaction_id) == 200

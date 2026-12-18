@@ -7,6 +7,10 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
+ID_MAX_LENGTH = 200
+QUOTE_MAX_LENGTH = 60
+REASON_MAX_LENGTH = 500
+
 
 class Classification(StrEnum):
     OUTBOX_STUCK = "outbox_stuck"
@@ -23,6 +27,7 @@ class Evidence(BaseModel):
 
     tool_call_id: str = Field(
         min_length=1,
+        max_length=ID_MAX_LENGTH,
         description="Id of a tool call made in this run whose result shows the finding.",
     )
     finding: str = Field(
@@ -33,13 +38,17 @@ class Evidence(BaseModel):
 class Diagnosis(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    transaction_id: str = Field(min_length=1, description="The payment that was investigated.")
+    transaction_id: str = Field(
+        min_length=1, max_length=ID_MAX_LENGTH, description="The payment that was investigated."
+    )
     classification: Classification
     summary: str = Field(min_length=1, max_length=2000)
     evidence: list[Evidence] = Field(default_factory=list, max_length=20)
     recommended_action: str = Field(min_length=1, max_length=1000)
     proposal_id: str | None = Field(
-        default=None, description="The proposal this run made in PayFlow, if any."
+        default=None,
+        max_length=ID_MAX_LENGTH,
+        description="The proposal this run made in PayFlow, if any.",
     )
     confidence: float = Field(ge=0.0, le=1.0)
 
@@ -107,25 +116,35 @@ def _validation_problems(exc: ValidationError) -> list[str]:
 
 def _grounding_problems(diagnosis: Diagnosis, facts: RunFacts) -> list[str]:
     problems = [
-        f"evidence[{i}].tool_call_id {item.tool_call_id!r} is not a tool call made in this run"
+        f"evidence[{i}].tool_call_id {_quote(item.tool_call_id)} is not a tool call of this run"
         for i, item in enumerate(diagnosis.evidence)
         if item.tool_call_id not in facts.tool_call_ids
     ]
     if diagnosis.transaction_id.lower() != facts.transaction_id.lower():
         problems.append(
-            f"transaction_id {diagnosis.transaction_id!r} is not the payment asked about "
-            f"({facts.transaction_id!r})"
+            f"transaction_id {_quote(diagnosis.transaction_id)} is not the payment asked about "
+            f"({_quote(facts.transaction_id)})"
         )
     if diagnosis.proposal_id is not None and diagnosis.proposal_id not in facts.proposal_ids:
-        problems.append(f"proposal_id {diagnosis.proposal_id!r} was not made in this run")
+        problems.append(f"proposal_id {_quote(diagnosis.proposal_id)} was not made in this run")
     return problems
 
 
+def _clip(text: str, limit: int) -> str:
+    return text if len(text) <= limit else text[: limit - 1] + "…"
+
+
+def _quote(value: str) -> str:
+    """A value from the model, quoted short enough to put in feedback and summaries."""
+    return repr(_clip(value, QUOTE_MAX_LENGTH))
+
+
 def needs_human_review(transaction_id: str, reason: str) -> Diagnosis:
+    # The fallback must not fail, so text that may come from the model is clipped to fit.
     return Diagnosis(
-        transaction_id=transaction_id,
+        transaction_id=_clip(transaction_id, ID_MAX_LENGTH),
         classification=Classification.NEEDS_HUMAN_REVIEW,
-        summary=f"No diagnosis backed by this run's tool calls: {reason}",
+        summary=f"No diagnosis backed by this run's tool calls: {_clip(reason, REASON_MAX_LENGTH)}",
         recommended_action="Investigate the payment's case file in PayFlow.",
         confidence=0.0,
     )
