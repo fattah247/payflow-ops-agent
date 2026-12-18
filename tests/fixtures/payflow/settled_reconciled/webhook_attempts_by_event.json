@@ -3,7 +3,7 @@
     "method": "GET",
     "path": "/api/webhook-attempts",
     "query": {
-      "eventId": "327fa9e3-1a3d-44d0-801c-387c8baef1eb"
+      "eventId": "98a3ca8b-6183-4baf-bdac-02d7d6aa1b76"
     },
     "caller": "operator",
     "headers": {},
@@ -13,14 +13,14 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "7c345ed2-b7e9-4b58-ab98-3cb0b384cfc2"
+      "x-request-id": "34d6754f-be6a-4980-b5be-bd79fc29edcf"
     },
     "body": [
       {
-        "id": "e3dda0a1-3c39-4f03-8171-bcae9080d545",
-        "eventId": "327fa9e3-1a3d-44d0-801c-387c8baef1eb",
-        "merchantId": "fx-reconciled-20261218160826",
-        "paymentIntentId": "fd909423-5d61-41bb-ad6c-948cfff36f7f",
+        "id": "85a991eb-e717-4a6b-876f-780a008870b6",
+        "eventId": "98a3ca8b-6183-4baf-bdac-02d7d6aa1b76",
+        "merchantId": "fx-reconciled-20261218164125",
+        "paymentIntentId": "624cd17d-c757-4a48-ab83-5bd37684d530",
         "attemptNumber": 1,
         "destination": "http://localhost:8080",
         "succeeded": true,
@@ -28,7 +28,7 @@
         "error": null,
         "durationMillis": 4,
         "eventStatus": "DELIVERED",
-        "attemptedAt": "2026-12-18T09:08:29.842186Z"
+        "attemptedAt": "2026-12-18T09:41:27.277539Z"
       }
     ]
   }

@@ -1,0 +1,222 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/payment-intents/6cef367f-2278-4546-892f-111eefb09a4b/case-file",
+    "query": {},
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "92741acd-72d1-400a-bcc6-453ff053f7b3"
+    },
+    "body": {
+      "payment": {
+        "id": "6cef367f-2278-4546-892f-111eefb09a4b",
+        "merchantId": "scn-missing-ledger",
+        "merchantReference": "SCN-LEDGER-GAP-1",
+        "amount": 64000.00,
+        "currency": "IDR",
+        "state": "SUCCESS",
+        "stateBeforeReview": null,
+        "capturedAt": "2026-12-18T09:41:00.182350Z",
+        "refundedAmount": 0.00,
+        "reversedAmount": 0.00,
+        "startedAt": "2026-12-18T09:41:00.166217Z",
+        "cancellationReason": null,
+        "riskAction": "PHYSICAL_GOODS",
+        "requiredConfirmation": null,
+        "confirmedAt": null,
+        "createdAt": "2026-12-18T09:41:00.158231Z",
+        "updatedAt": "2026-12-18T09:41:00.182354Z"
+      },
+      "attention": {
+        "needsAction": false,
+        "waitingOn": "Next settlement batch for merchant scn-missing-ledger in IDR.",
+        "openReviewCaseIds": []
+      },
+      "certainty": [
+        {
+          "stage": "AUTHORIZED",
+          "known": true,
+          "at": "2026-12-18T09:41:00.188960Z",
+          "evidence": "WEBHOOK event sim_evt_2279cbb7fe52499cb6ee (SUCCESS)"
+        },
+        {
+          "stage": "CAPTURED",
+          "known": false,
+          "at": "2026-12-18T09:41:00.182350Z",
+          "evidence": "no capture journal"
+        },
+        {
+          "stage": "PAID_OUT_BY_PROVIDER",
+          "known": false,
+          "at": null,
+          "evidence": "not in a settlement batch yet"
+        },
+        {
+          "stage": "LANDED_IN_BANK",
+          "known": false,
+          "at": null,
+          "evidence": "no payout yet"
+        },
+        {
+          "stage": "RECONCILED",
+          "known": false,
+          "at": null,
+          "evidence": "provider report not matched yet"
+        }
+      ],
+      "riskDecision": {
+        "id": "86d04e0d-40a3-44b6-af54-518f0666ae5b",
+        "paymentIntentId": "6cef367f-2278-4546-892f-111eefb09a4b",
+        "merchantId": "scn-missing-ledger",
+        "merchantReference": "SCN-LEDGER-GAP-1",
+        "amount": 64000.00,
+        "currency": "IDR",
+        "riskAction": "PHYSICAL_GOODS",
+        "decision": "ALLOW",
+        "rule": "BELOW_THRESHOLDS",
+        "devicePoints": 0,
+        "amountPoints": 0,
+        "actionPoints": 0,
+        "missingEvidencePoints": 0,
+        "totalPoints": 0,
+        "severeSignal": false,
+        "deviceLevel": null,
+        "reportedLevel": null,
+        "evidencePresent": false,
+        "simulatedEvidence": false,
+        "signals": "",
+        "requiredConfirmation": "NONE",
+        "outcome": "ALLOWED",
+        "decidedAt": "2026-12-18T09:41:00.162007Z",
+        "outcomeAt": "2026-12-18T09:41:00.162007Z",
+        "label": null,
+        "labelSource": null,
+        "labelledAt": null
+      },
+      "providerTransactions": [
+        {
+          "id": "aa9a2c24-c692-4103-8458-c2bc9d1c8f8d",
+          "paymentIntentId": "6cef367f-2278-4546-892f-111eefb09a4b",
+          "merchantId": "scn-missing-ledger",
+          "providerTransactionId": "sim_tx_83d11b2348f7429f",
+          "providerStatus": "SUCCESS",
+          "amount": 64000.00,
+          "currency": "IDR",
+          "settled": false,
+          "settledOn": null,
+          "createdAt": "2026-12-18T09:41:00.182392Z",
+          "updatedAt": "2026-12-18T09:41:00.182392Z"
+        }
+      ],
+      "providerEvents": [
+        {
+          "id": "10385893-f3c6-4d8c-b9f0-3c7130e4b403",
+          "providerEventId": "sim_evt_2279cbb7fe52499cb6ee",
+          "providerTransactionId": "sim_tx_83d11b2348f7429f",
+          "paymentIntentId": "6cef367f-2278-4546-892f-111eefb09a4b",
+          "status": "SUCCESS",
+          "amount": 64000.00,
+          "currency": "IDR",
+          "outcome": "APPLIED",
+          "source": "WEBHOOK",
+          "detail": "Provider status SUCCESS moved the payment from PENDING to SUCCESS.",
+          "reviewCaseId": null,
+          "receivedAt": "2026-12-18T09:41:00.188960Z"
+        }
+      ],
+      "providerCalls": [],
+      "refunds": [],
+      "settlementItems": [],
+      "ledger": [],
+      "reviewCases": [],
+      "auditChain": {
+        "chainKey": "payment:6cef367f-2278-4546-892f-111eefb09a4b",
+        "events": 4,
+        "valid": true,
+        "firstBrokenSequence": null,
+        "problem": null,
+        "headHash": "9af5d2b201bb1019f3c3025e28a092d96a1c6ce1c978c1105705bbeaa20741ea"
+      },
+      "timeline": [
+        {
+          "id": "def80232-279d-40e3-8aba-16780fbd6d82",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "6cef367f-2278-4546-892f-111eefb09a4b",
+          "paymentIntentId": "6cef367f-2278-4546-892f-111eefb09a4b",
+          "eventType": "PAYMENT_INTENT_CREATED",
+          "previousState": null,
+          "newState": null,
+          "actor": "merchant:scn-missing-ledger",
+          "reason": "Payment intent created for merchant reference SCN-LEDGER-GAP-1",
+          "metadata": "idempotencyKey=scn-create-scn-ledger-gap-1",
+          "requestId": null,
+          "createdAt": "2026-12-18T09:41:00.159242Z",
+          "chainKey": "payment:6cef367f-2278-4546-892f-111eefb09a4b",
+          "sequenceNumber": 1,
+          "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "eventHash": "849625eb7a8bc7dfe44145ba0f4b187adddae1a75aa2fd92d5fcfd6b2ddd02af"
+        },
+        {
+          "id": "626c1d36-6023-4268-92d1-a9dd5efdcc3a",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "6cef367f-2278-4546-892f-111eefb09a4b",
+          "paymentIntentId": "6cef367f-2278-4546-892f-111eefb09a4b",
+          "eventType": "RISK_DECISION",
+          "previousState": null,
+          "newState": null,
+          "actor": "merchant:scn-missing-ledger",
+          "reason": "Allowed: 0 risk points, below every threshold.",
+          "metadata": "decision=ALLOW,rule=BELOW_THRESHOLDS,points=0(device 0, amount 0, action 0),deviceLevel=null,reportedLevel=null,signals=,confirmation=NONE",
+          "requestId": null,
+          "createdAt": "2026-12-18T09:41:00.162178Z",
+          "chainKey": "payment:6cef367f-2278-4546-892f-111eefb09a4b",
+          "sequenceNumber": 2,
+          "previousHash": "849625eb7a8bc7dfe44145ba0f4b187adddae1a75aa2fd92d5fcfd6b2ddd02af",
+          "eventHash": "89aaae16d007faf0cf3431431789a8ecda9b9e2803f887d070dd6656061728db"
+        },
+        {
+          "id": "139e686e-477a-4bb6-983c-bce5c06be07d",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "6cef367f-2278-4546-892f-111eefb09a4b",
+          "paymentIntentId": "6cef367f-2278-4546-892f-111eefb09a4b",
+          "eventType": "TRANSACTION_STATE_CHANGED",
+          "previousState": "CREATED",
+          "newState": "PENDING",
+          "actor": "merchant:scn-missing-ledger",
+          "reason": "Payment execution started.",
+          "metadata": "merchantReference=SCN-LEDGER-GAP-1",
+          "requestId": null,
+          "createdAt": "2026-12-18T09:41:00.166256Z",
+          "chainKey": "payment:6cef367f-2278-4546-892f-111eefb09a4b",
+          "sequenceNumber": 3,
+          "previousHash": "89aaae16d007faf0cf3431431789a8ecda9b9e2803f887d070dd6656061728db",
+          "eventHash": "6f7fd8c2b51ae02922c70853ab9b0206462f8bb314fdb54d511b4861491cfc3a"
+        },
+        {
+          "id": "97ae4342-5ead-494e-b2a8-931d35769f70",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "6cef367f-2278-4546-892f-111eefb09a4b",
+          "paymentIntentId": "6cef367f-2278-4546-892f-111eefb09a4b",
+          "eventType": "TRANSACTION_STATE_CHANGED",
+          "previousState": "PENDING",
+          "newState": "SUCCESS",
+          "actor": "provider",
+          "reason": "Provider captured the payment.",
+          "metadata": "providerEventId=sim_evt_2279cbb7fe52499cb6ee,providerTransactionId=sim_tx_83d11b2348f7429f,status=SUCCESS,source=WEBHOOK",
+          "requestId": "1660979c-1cdd-440b-920d-2faab5930e50",
+          "createdAt": "2026-12-18T09:41:00.182779Z",
+          "chainKey": "payment:6cef367f-2278-4546-892f-111eefb09a4b",
+          "sequenceNumber": 4,
+          "previousHash": "6f7fd8c2b51ae02922c70853ab9b0206462f8bb314fdb54d511b4861491cfc3a",
+          "eventHash": "9af5d2b201bb1019f3c3025e28a092d96a1c6ce1c978c1105705bbeaa20741ea"
+        }
+      ]
+    }
+  }
+}

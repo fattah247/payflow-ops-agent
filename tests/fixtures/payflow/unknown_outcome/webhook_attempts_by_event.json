@@ -3,7 +3,7 @@
     "method": "GET",
     "path": "/api/webhook-attempts",
     "query": {
-      "eventId": "fb8b8c04-4ad4-4584-bb94-453fdf0b2d77"
+      "eventId": "018978ff-f40c-427c-8e3d-9f2ba1f70bee"
     },
     "caller": "operator",
     "headers": {},
@@ -13,22 +13,22 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "28be5b71-6b2b-444d-9273-9be308c5b4a5"
+      "x-request-id": "255b1f3a-2d4a-484a-8d9a-cc70f8d695fe"
     },
     "body": [
       {
-        "id": "cc0f271d-5cce-49ab-b6f5-655a5ad0e780",
-        "eventId": "fb8b8c04-4ad4-4584-bb94-453fdf0b2d77",
-        "merchantId": "fx-unknown-20261218160826",
-        "paymentIntentId": "98bede0b-ce87-4013-aaf4-482b8529e11d",
+        "id": "2ee163a2-c71f-4f66-ae4c-84d0c9316d00",
+        "eventId": "018978ff-f40c-427c-8e3d-9f2ba1f70bee",
+        "merchantId": "fx-unknown-20261218164125",
+        "paymentIntentId": "8cd63d2b-b0cd-4687-821c-2831532b22e5",
         "attemptNumber": 1,
         "destination": "http://localhost:8080",
         "succeeded": true,
         "statusCode": 200,
         "error": null,
-        "durationMillis": 4,
+        "durationMillis": 2,
         "eventStatus": "DELIVERED",
-        "attemptedAt": "2026-12-18T09:09:06.473428Z"
+        "attemptedAt": "2026-12-18T09:41:58.443684Z"
       }
     ]
   }

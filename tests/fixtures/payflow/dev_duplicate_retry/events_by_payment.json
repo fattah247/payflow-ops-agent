@@ -1,0 +1,184 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/events",
+    "query": {
+      "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291"
+    },
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "e8c49bd3-a10e-43b8-9978-54d5d56953b8"
+    },
+    "body": [
+      {
+        "id": "059274e7-e122-44e9-b795-63083af35ec7",
+        "type": "payment.created",
+        "merchantId": "scn-duplicate-retry",
+        "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+        "refundId": null,
+        "sequence": 1,
+        "state": "CREATED",
+        "status": "SKIPPED",
+        "attempts": 0,
+        "lastStatusCode": null,
+        "lastError": null,
+        "nextAttemptAt": null,
+        "deliveredAt": null,
+        "createdAt": "2026-12-18T09:41:00.018521Z",
+        "payload": {
+          "id": "059274e7-e122-44e9-b795-63083af35ec7",
+          "type": "payment.created",
+          "createdAt": "2026-12-18T09:41:00.018521135Z",
+          "merchantId": "scn-duplicate-retry",
+          "sequence": 1,
+          "data": {
+            "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+            "merchantReference": "SCN-DUP-RETRY-1",
+            "state": "CREATED",
+            "previousState": null,
+            "amount": "75000.00",
+            "currency": "IDR",
+            "refundedAmount": "0.00",
+            "reversedAmount": "0.00"
+          }
+        }
+      },
+      {
+        "id": "9e6d4d50-ab6d-4560-82a2-1e1284a5d811",
+        "type": "payment.updated",
+        "merchantId": "scn-duplicate-retry",
+        "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+        "refundId": null,
+        "sequence": 2,
+        "state": "PENDING",
+        "status": "SKIPPED",
+        "attempts": 0,
+        "lastStatusCode": null,
+        "lastError": null,
+        "nextAttemptAt": null,
+        "deliveredAt": null,
+        "createdAt": "2026-12-18T09:41:00.031089Z",
+        "payload": {
+          "id": "9e6d4d50-ab6d-4560-82a2-1e1284a5d811",
+          "type": "payment.updated",
+          "createdAt": "2026-12-18T09:41:00.031088677Z",
+          "merchantId": "scn-duplicate-retry",
+          "sequence": 2,
+          "data": {
+            "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+            "merchantReference": "SCN-DUP-RETRY-1",
+            "state": "PENDING",
+            "previousState": "CREATED",
+            "amount": "75000.00",
+            "currency": "IDR",
+            "refundedAmount": "0.00",
+            "reversedAmount": "0.00"
+          }
+        }
+      },
+      {
+        "id": "5351adc1-15c5-4536-b985-262d8e20d1db",
+        "type": "payment.updated",
+        "merchantId": "scn-duplicate-retry",
+        "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+        "refundId": null,
+        "sequence": 3,
+        "state": "SUCCESS",
+        "status": "SKIPPED",
+        "attempts": 0,
+        "lastStatusCode": null,
+        "lastError": null,
+        "nextAttemptAt": null,
+        "deliveredAt": null,
+        "createdAt": "2026-12-18T09:41:00.046061Z",
+        "payload": {
+          "id": "5351adc1-15c5-4536-b985-262d8e20d1db",
+          "type": "payment.updated",
+          "createdAt": "2026-12-18T09:41:00.046060927Z",
+          "merchantId": "scn-duplicate-retry",
+          "sequence": 3,
+          "data": {
+            "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+            "merchantReference": "SCN-DUP-RETRY-1",
+            "state": "SUCCESS",
+            "previousState": "PENDING",
+            "amount": "75000.00",
+            "currency": "IDR",
+            "refundedAmount": "0.00",
+            "reversedAmount": "0.00"
+          }
+        }
+      },
+      {
+        "id": "0437ad63-5c16-4f9f-bcc3-b94fb178e116",
+        "type": "refund.created",
+        "merchantId": "scn-duplicate-retry",
+        "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+        "refundId": "8ecb431e-62e5-4ed9-ac21-3540ceb2b015",
+        "sequence": 4,
+        "state": "REQUESTED",
+        "status": "SKIPPED",
+        "attempts": 0,
+        "lastStatusCode": null,
+        "lastError": null,
+        "nextAttemptAt": null,
+        "deliveredAt": null,
+        "createdAt": "2026-12-18T09:41:00.067995Z",
+        "payload": {
+          "id": "0437ad63-5c16-4f9f-bcc3-b94fb178e116",
+          "type": "refund.created",
+          "createdAt": "2026-12-18T09:41:00.067995052Z",
+          "merchantId": "scn-duplicate-retry",
+          "sequence": 4,
+          "data": {
+            "refundId": "8ecb431e-62e5-4ed9-ac21-3540ceb2b015",
+            "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+            "merchantReference": "SCN-DUP-RETRY-1",
+            "status": "REQUESTED",
+            "amount": "25000.00",
+            "currency": "IDR",
+            "failureReason": null
+          }
+        }
+      },
+      {
+        "id": "385f2f49-5191-444f-bf7b-8f05c483ef25",
+        "type": "refund.updated",
+        "merchantId": "scn-duplicate-retry",
+        "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+        "refundId": "8ecb431e-62e5-4ed9-ac21-3540ceb2b015",
+        "sequence": 5,
+        "state": "COMPLETED",
+        "status": "SKIPPED",
+        "attempts": 0,
+        "lastStatusCode": null,
+        "lastError": null,
+        "nextAttemptAt": null,
+        "deliveredAt": null,
+        "createdAt": "2026-12-18T09:41:00.104563Z",
+        "payload": {
+          "id": "385f2f49-5191-444f-bf7b-8f05c483ef25",
+          "type": "refund.updated",
+          "createdAt": "2026-12-18T09:41:00.104562593Z",
+          "merchantId": "scn-duplicate-retry",
+          "sequence": 5,
+          "data": {
+            "refundId": "8ecb431e-62e5-4ed9-ac21-3540ceb2b015",
+            "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+            "merchantReference": "SCN-DUP-RETRY-1",
+            "status": "COMPLETED",
+            "amount": "25000.00",
+            "currency": "IDR",
+            "failureReason": null
+          }
+        }
+      }
+    ]
+  }
+}

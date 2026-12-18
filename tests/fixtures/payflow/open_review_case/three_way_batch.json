@@ -1,7 +1,7 @@
 {
   "request": {
     "method": "GET",
-    "path": "/api/reconciliation/three-way/batches/953dae0c-dc83-493c-afb3-bb9d9df13bca",
+    "path": "/api/reconciliation/three-way/batches/e2b02592-e32b-488e-896d-7fac7c52e228",
     "query": {},
     "caller": "operator",
     "headers": {},
@@ -11,13 +11,13 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "78f65dce-0ecf-492f-be4b-397693cc4e47"
+      "x-request-id": "8de3e40a-f0d5-486a-a2dd-d42652095205"
     },
     "body": {
-      "batchId": "953dae0c-dc83-493c-afb3-bb9d9df13bca",
-      "merchantId": "fx-review-20261218160826",
+      "batchId": "e2b02592-e32b-488e-896d-7fac7c52e228",
+      "merchantId": "fx-review-20261218164125",
       "currency": "IDR",
-      "payoutReference": "PFB953DAE0CDC83493CAFB3BB9D9DF13BCA",
+      "payoutReference": "PFBE2B02592E32B488E896D7FAC7C52E228",
       "payoutStatus": "IN_TRANSIT",
       "brokenReason": null,
       "ledger": {
@@ -30,7 +30,7 @@
         ]
       },
       "provider": {
-        "providerPayoutId": "sim_po_726df86e2a65404f9e78",
+        "providerPayoutId": "sim_po_f2360e5cdbed4e91bc54",
         "fee": 270.00,
         "net": 89730.00,
         "expectedValueDate": "2026-12-21",
@@ -41,7 +41,7 @@
         {
           "name": "provider accepted the payout",
           "passed": true,
-          "detail": "payout sim_po_726df86e2a65404f9e78: fee 270.00, net 89730.00, expected value date 2026-12-21"
+          "detail": "payout sim_po_f2360e5cdbed4e91bc54: fee 270.00, net 89730.00, expected value date 2026-12-21"
         },
         {
           "name": "provider: gross - fee = net",

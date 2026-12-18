@@ -1,0 +1,299 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/payment-intents/62e1754f-0f47-42a8-acba-440fb615ee0d/case-file",
+    "query": {},
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "3aa8693b-4680-43f2-9846-5932ab51afe9"
+    },
+    "body": {
+      "payment": {
+        "id": "62e1754f-0f47-42a8-acba-440fb615ee0d",
+        "merchantId": "scn-stuck-outbox",
+        "merchantReference": "SCN-STUCK-OUTBOX-1",
+        "amount": 88000.00,
+        "currency": "IDR",
+        "state": "SUCCESS",
+        "stateBeforeReview": null,
+        "capturedAt": "2026-12-18T09:41:00.350508Z",
+        "refundedAmount": 0.00,
+        "reversedAmount": 0.00,
+        "startedAt": "2026-12-18T09:41:00.335926Z",
+        "cancellationReason": null,
+        "riskAction": "PHYSICAL_GOODS",
+        "requiredConfirmation": null,
+        "confirmedAt": null,
+        "createdAt": "2026-12-18T09:41:00.329396Z",
+        "updatedAt": "2026-12-18T09:41:00.350511Z"
+      },
+      "attention": {
+        "needsAction": false,
+        "waitingOn": "Next settlement batch for merchant scn-stuck-outbox in IDR. Also: 1 refund(s) being executed by the provider.",
+        "openReviewCaseIds": []
+      },
+      "certainty": [
+        {
+          "stage": "AUTHORIZED",
+          "known": true,
+          "at": "2026-12-18T09:41:00.354634Z",
+          "evidence": "WEBHOOK event sim_evt_2afb387501714fef9386 (SUCCESS)"
+        },
+        {
+          "stage": "CAPTURED",
+          "known": true,
+          "at": "2026-12-18T09:41:00.350508Z",
+          "evidence": "CAPTURE journal e7fb21dc-97a6-4b22-bf8a-2f1de54a63a8"
+        },
+        {
+          "stage": "PAID_OUT_BY_PROVIDER",
+          "known": false,
+          "at": null,
+          "evidence": "not in a settlement batch yet"
+        },
+        {
+          "stage": "LANDED_IN_BANK",
+          "known": false,
+          "at": null,
+          "evidence": "no payout yet"
+        },
+        {
+          "stage": "RECONCILED",
+          "known": false,
+          "at": null,
+          "evidence": "provider report not matched yet"
+        }
+      ],
+      "riskDecision": {
+        "id": "54ff6a89-5189-4765-8780-5a806fe18f91",
+        "paymentIntentId": "62e1754f-0f47-42a8-acba-440fb615ee0d",
+        "merchantId": "scn-stuck-outbox",
+        "merchantReference": "SCN-STUCK-OUTBOX-1",
+        "amount": 88000.00,
+        "currency": "IDR",
+        "riskAction": "PHYSICAL_GOODS",
+        "decision": "ALLOW",
+        "rule": "BELOW_THRESHOLDS",
+        "devicePoints": 0,
+        "amountPoints": 0,
+        "actionPoints": 0,
+        "missingEvidencePoints": 0,
+        "totalPoints": 0,
+        "severeSignal": false,
+        "deviceLevel": null,
+        "reportedLevel": null,
+        "evidencePresent": false,
+        "simulatedEvidence": false,
+        "signals": "",
+        "requiredConfirmation": "NONE",
+        "outcome": "ALLOWED",
+        "decidedAt": "2026-12-18T09:41:00.332153Z",
+        "outcomeAt": "2026-12-18T09:41:00.332153Z",
+        "label": null,
+        "labelSource": null,
+        "labelledAt": null
+      },
+      "providerTransactions": [
+        {
+          "id": "1169b5e1-236e-41d6-b5e2-163ba1e6bb92",
+          "paymentIntentId": "62e1754f-0f47-42a8-acba-440fb615ee0d",
+          "merchantId": "scn-stuck-outbox",
+          "providerTransactionId": "sim_tx_8b8474389c1446c3",
+          "providerStatus": "SUCCESS",
+          "amount": 88000.00,
+          "currency": "IDR",
+          "settled": false,
+          "settledOn": null,
+          "createdAt": "2026-12-18T09:41:00.350526Z",
+          "updatedAt": "2026-12-18T09:41:00.350526Z"
+        }
+      ],
+      "providerEvents": [
+        {
+          "id": "b5545f5e-2059-4b9c-b816-76dce07b5426",
+          "providerEventId": "sim_evt_2afb387501714fef9386",
+          "providerTransactionId": "sim_tx_8b8474389c1446c3",
+          "paymentIntentId": "62e1754f-0f47-42a8-acba-440fb615ee0d",
+          "status": "SUCCESS",
+          "amount": 88000.00,
+          "currency": "IDR",
+          "outcome": "APPLIED",
+          "source": "WEBHOOK",
+          "detail": "Provider status SUCCESS moved the payment from PENDING to SUCCESS.",
+          "reviewCaseId": null,
+          "receivedAt": "2026-12-18T09:41:00.354634Z"
+        }
+      ],
+      "providerCalls": [
+        {
+          "id": "b5da8e5c-70e5-4473-9d17-df2008dec74e",
+          "version": 0,
+          "commandType": "REFUND",
+          "paymentIntentId": "62e1754f-0f47-42a8-acba-440fb615ee0d",
+          "settlementBatchId": null,
+          "referenceId": "0e1351cf-9ce9-45fb-9112-ea5e484d9390",
+          "idempotencyKey": "refund-0e1351cf-9ce9-45fb-9112-ea5e484d9390",
+          "status": "PENDING",
+          "attempts": 0,
+          "nextAttemptAt": "2026-12-18T07:41:00.372369Z",
+          "leaseOwner": "worker-crashed",
+          "leaseUntil": "2026-12-18T07:41:30.372369Z",
+          "lastError": null,
+          "providerReference": null,
+          "dispatchedAt": null,
+          "providerTransactionId": null,
+          "createdAt": "2026-12-18T07:41:00.372369Z",
+          "updatedAt": "2026-12-18T09:41:00.366958Z"
+        }
+      ],
+      "refunds": [
+        {
+          "id": "0e1351cf-9ce9-45fb-9112-ea5e484d9390",
+          "paymentIntentId": "62e1754f-0f47-42a8-acba-440fb615ee0d",
+          "amount": 88000.00,
+          "currency": "IDR",
+          "reason": "Order cancelled",
+          "status": "REQUESTED",
+          "idempotencyKey": "scn-stuck-refund-1",
+          "requestFingerprint": "ca33308c599bf518a3aa89ed99ca4301a227eb4b98e90a4f327ba0a8067e79ec",
+          "requestedBy": "merchant:scn-stuck-outbox",
+          "providerRefundId": null,
+          "failureReason": null,
+          "completedAt": null,
+          "createdAt": "2026-12-18T09:41:00.366748Z",
+          "updatedAt": "2026-12-18T09:41:00.366748Z"
+        }
+      ],
+      "settlementItems": [],
+      "ledger": [
+        {
+          "id": "e7fb21dc-97a6-4b22-bf8a-2f1de54a63a8",
+          "type": "CAPTURE",
+          "reference": "62e1754f-0f47-42a8-acba-440fb615ee0d",
+          "paymentIntentId": "62e1754f-0f47-42a8-acba-440fb615ee0d",
+          "currency": "IDR",
+          "description": "Payment captured by the provider.",
+          "requestId": "ed34b810-555f-4064-a9f6-cd7708039c1a",
+          "createdAt": "2026-12-18T09:41:00.354318Z",
+          "postings": [
+            {
+              "account": "provider_receivable",
+              "amount": 88000.00
+            },
+            {
+              "account": "merchant_payable:scn-stuck-outbox",
+              "amount": -88000.00
+            }
+          ]
+        }
+      ],
+      "reviewCases": [],
+      "auditChain": {
+        "chainKey": "payment:62e1754f-0f47-42a8-acba-440fb615ee0d",
+        "events": 5,
+        "valid": true,
+        "firstBrokenSequence": null,
+        "problem": null,
+        "headHash": "72a02013b7a7fbb5bb9636c4decbe93c7c45a89cad9ace1c1a8ac891799ecdf4"
+      },
+      "timeline": [
+        {
+          "id": "d1337fe1-1dd1-43d4-a666-e73635b55936",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "62e1754f-0f47-42a8-acba-440fb615ee0d",
+          "paymentIntentId": "62e1754f-0f47-42a8-acba-440fb615ee0d",
+          "eventType": "PAYMENT_INTENT_CREATED",
+          "previousState": null,
+          "newState": null,
+          "actor": "merchant:scn-stuck-outbox",
+          "reason": "Payment intent created for merchant reference SCN-STUCK-OUTBOX-1",
+          "metadata": "idempotencyKey=scn-create-scn-stuck-outbox-1",
+          "requestId": null,
+          "createdAt": "2026-12-18T09:41:00.330025Z",
+          "chainKey": "payment:62e1754f-0f47-42a8-acba-440fb615ee0d",
+          "sequenceNumber": 1,
+          "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "eventHash": "fc51d53c1d77d6f5b82c1b5dfda848e130de1fb69ac1e7342781abcf80ce0d14"
+        },
+        {
+          "id": "2d429e0a-120d-4c9e-82f6-7559783e7bf0",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "62e1754f-0f47-42a8-acba-440fb615ee0d",
+          "paymentIntentId": "62e1754f-0f47-42a8-acba-440fb615ee0d",
+          "eventType": "RISK_DECISION",
+          "previousState": null,
+          "newState": null,
+          "actor": "merchant:scn-stuck-outbox",
+          "reason": "Allowed: 0 risk points, below every threshold.",
+          "metadata": "decision=ALLOW,rule=BELOW_THRESHOLDS,points=0(device 0, amount 0, action 0),deviceLevel=null,reportedLevel=null,signals=,confirmation=NONE",
+          "requestId": null,
+          "createdAt": "2026-12-18T09:41:00.332309Z",
+          "chainKey": "payment:62e1754f-0f47-42a8-acba-440fb615ee0d",
+          "sequenceNumber": 2,
+          "previousHash": "fc51d53c1d77d6f5b82c1b5dfda848e130de1fb69ac1e7342781abcf80ce0d14",
+          "eventHash": "fcb8c74ee91353c1ac6b04420776feedbc0f1119b2a113924cc500b959a14981"
+        },
+        {
+          "id": "445d38b1-cbbd-49c0-974e-7eddf34ccc74",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "62e1754f-0f47-42a8-acba-440fb615ee0d",
+          "paymentIntentId": "62e1754f-0f47-42a8-acba-440fb615ee0d",
+          "eventType": "TRANSACTION_STATE_CHANGED",
+          "previousState": "CREATED",
+          "newState": "PENDING",
+          "actor": "merchant:scn-stuck-outbox",
+          "reason": "Payment execution started.",
+          "metadata": "merchantReference=SCN-STUCK-OUTBOX-1",
+          "requestId": null,
+          "createdAt": "2026-12-18T09:41:00.335957Z",
+          "chainKey": "payment:62e1754f-0f47-42a8-acba-440fb615ee0d",
+          "sequenceNumber": 3,
+          "previousHash": "fcb8c74ee91353c1ac6b04420776feedbc0f1119b2a113924cc500b959a14981",
+          "eventHash": "c8d830f3de8074b90644f8d2a78ae3d298f1ea921fab7d306a3818a787815b0c"
+        },
+        {
+          "id": "c3387825-ebf0-49f8-99f3-0fac317bafe1",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "62e1754f-0f47-42a8-acba-440fb615ee0d",
+          "paymentIntentId": "62e1754f-0f47-42a8-acba-440fb615ee0d",
+          "eventType": "TRANSACTION_STATE_CHANGED",
+          "previousState": "PENDING",
+          "newState": "SUCCESS",
+          "actor": "provider",
+          "reason": "Provider captured the payment.",
+          "metadata": "providerEventId=sim_evt_2afb387501714fef9386,providerTransactionId=sim_tx_8b8474389c1446c3,status=SUCCESS,source=WEBHOOK",
+          "requestId": "ed34b810-555f-4064-a9f6-cd7708039c1a",
+          "createdAt": "2026-12-18T09:41:00.350797Z",
+          "chainKey": "payment:62e1754f-0f47-42a8-acba-440fb615ee0d",
+          "sequenceNumber": 4,
+          "previousHash": "c8d830f3de8074b90644f8d2a78ae3d298f1ea921fab7d306a3818a787815b0c",
+          "eventHash": "0ec57c40eeeda7f975de1b410c21c8d8207e6cb12cb7e5129ab65bec1c9165af"
+        },
+        {
+          "id": "d4f84c26-2157-4d6e-a669-a8d7e7d9afd5",
+          "aggregateType": "REFUND_REQUEST",
+          "aggregateId": "0e1351cf-9ce9-45fb-9112-ea5e484d9390",
+          "paymentIntentId": "62e1754f-0f47-42a8-acba-440fb615ee0d",
+          "eventType": "REFUND_REQUESTED",
+          "previousState": null,
+          "newState": null,
+          "actor": "merchant:scn-stuck-outbox",
+          "reason": "Order cancelled",
+          "metadata": "refundId=0e1351cf-9ce9-45fb-9112-ea5e484d9390,amount=88000.00",
+          "requestId": null,
+          "createdAt": "2026-12-18T09:41:00.367088Z",
+          "chainKey": "payment:62e1754f-0f47-42a8-acba-440fb615ee0d",
+          "sequenceNumber": 5,
+          "previousHash": "0ec57c40eeeda7f975de1b410c21c8d8207e6cb12cb7e5129ab65bec1c9165af",
+          "eventHash": "72a02013b7a7fbb5bb9636c4decbe93c7c45a89cad9ace1c1a8ac891799ecdf4"
+        }
+      ]
+    }
+  }
+}

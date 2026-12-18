@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/payment-intents",
+    "query": {
+      "merchantId": "scn-missing-ledger",
+      "merchantReference": "SCN-LEDGER-GAP-1"
+    },
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "7d2e4487-d622-49a0-a411-e85d5cd08b8d"
+    },
+    "body": [
+      {
+        "id": "6cef367f-2278-4546-892f-111eefb09a4b",
+        "merchantId": "scn-missing-ledger",
+        "merchantReference": "SCN-LEDGER-GAP-1",
+        "amount": 64000.00,
+        "currency": "IDR",
+        "state": "SUCCESS",
+        "stateBeforeReview": null,
+        "capturedAt": "2026-12-18T09:41:00.182350Z",
+        "refundedAmount": 0.00,
+        "reversedAmount": 0.00,
+        "startedAt": "2026-12-18T09:41:00.166217Z",
+        "cancellationReason": null,
+        "riskAction": "PHYSICAL_GOODS",
+        "requiredConfirmation": null,
+        "confirmedAt": null,
+        "createdAt": "2026-12-18T09:41:00.158231Z",
+        "updatedAt": "2026-12-18T09:41:00.182354Z"
+      }
+    ]
+  }
+}

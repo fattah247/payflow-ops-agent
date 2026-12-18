@@ -3,7 +3,7 @@
     "method": "GET",
     "path": "/api/ledger/journals",
     "query": {
-      "reference": "a080c578-9f2c-474c-af63-eeb2f1684986"
+      "reference": "6547f2c3-9080-4a3c-ad94-1136a804d50e"
     },
     "caller": "operator",
     "headers": {},
@@ -13,38 +13,38 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "e9142a39-0a89-4cee-b5dd-555231632649"
+      "x-request-id": "9ec89b58-15e6-4e8d-bf39-304df7deb394"
     },
     "body": [
       {
-        "id": "f3490981-4e0d-48b4-8008-3ca1a3a5853f",
+        "id": "57a25035-0f2f-4f84-8229-55c52ab5dc90",
         "type": "PAYOUT",
-        "reference": "a080c578-9f2c-474c-af63-eeb2f1684986",
+        "reference": "6547f2c3-9080-4a3c-ad94-1136a804d50e",
         "paymentIntentId": null,
         "currency": "IDR",
         "description": "Settlement batch committed to a payout to the merchant.",
-        "requestId": "d3755498-35b1-4eda-9412-da43e704ccc7",
-        "createdAt": "2026-12-18T09:08:29.669857Z",
+        "requestId": "a480b4c3-b998-4a07-bbb5-9845998187dd",
+        "createdAt": "2026-12-18T09:41:27.961221Z",
         "postings": [
           {
-            "account": "merchant_payable:fx-reconciled-20261218160826",
+            "account": "merchant_payable:fx-reconciled-20261218164125",
             "amount": 250000.00
           },
           {
-            "account": "payouts_due:fx-reconciled-20261218160826",
+            "account": "payouts_due:fx-reconciled-20261218164125",
             "amount": -250000.00
           }
         ]
       },
       {
-        "id": "9cbb1de8-27a7-41ed-b940-e2d60f05c33a",
+        "id": "ca8376a3-3d8b-43a7-a651-e3b7dfb01700",
         "type": "PAYOUT_IN_TRANSIT",
-        "reference": "a080c578-9f2c-474c-af63-eeb2f1684986",
+        "reference": "6547f2c3-9080-4a3c-ad94-1136a804d50e",
         "paymentIntentId": null,
         "currency": "IDR",
         "description": "Provider accepted the payout; in transit to the settlement account.",
-        "requestId": "942a9966-8266-4c83-96ea-42e85a7d3a52",
-        "createdAt": "2026-12-18T09:08:29.755783Z",
+        "requestId": "4046aaa4-02ea-4608-a628-d5145a952a8e",
+        "createdAt": "2026-12-18T09:41:28.068347Z",
         "postings": [
           {
             "account": "payouts_in_transit",
@@ -57,14 +57,14 @@
         ]
       },
       {
-        "id": "ea48ed88-5b63-4123-a700-c58f6eb31f4f",
+        "id": "1e0ebf49-504d-4355-b0c0-c453426d81a7",
         "type": "PAYOUT_LANDED",
-        "reference": "a080c578-9f2c-474c-af63-eeb2f1684986",
+        "reference": "6547f2c3-9080-4a3c-ad94-1136a804d50e",
         "paymentIntentId": null,
         "currency": "IDR",
         "description": "Bank credit matched the payout: net to cash, fees as their own lines.",
-        "requestId": "90fad1f2-5cad-4f28-ab11-0b25f952d03d",
-        "createdAt": "2026-12-18T09:08:30.548108Z",
+        "requestId": "8d6f9df8-73d3-4264-a06b-f35b50fc0c33",
+        "createdAt": "2026-12-18T09:41:29.072711Z",
         "postings": [
           {
             "account": "bank_cash",

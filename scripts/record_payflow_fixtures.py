@@ -5,7 +5,11 @@ PAYFLOW_BASE_URL, PAYFLOW_OPERATOR_KEY, PAYFLOW_CHECKER_KEY, PAYFLOW_PROVIDER_SI
 PAYFLOW_BANK_SIM_KEY and PAYFLOW_AGENT_KEY (PayFlow's local demo values, in its README,
 scripts/lib/http.sh and application.yml).
 
-    uv run python scripts/record_payflow_fixtures.py   # or plain python3: stdlib only
+    python3 scripts/record_payflow_fixtures.py dev-scenarios   # PayFlow with that profile
+    python3 scripts/record_payflow_fixtures.py main            # then a fresh default database
+
+Two passes, each on a fresh database: the seeded scenarios are broken on purpose and would show up
+in every shared list (invariants, open breaks), so the recorder's own scenarios get a clean world.
 
 It drives PayFlow's own simulators to create one payment of each kind the read tools see,
 then records every endpoint of the tool map in docs/payflow-gaps.md under
@@ -19,9 +23,11 @@ from __future__ import annotations
 
 import datetime as dt
 import decimal
+import functools
 import json
 import os
 import re
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -231,8 +237,10 @@ def create_and_start(merchant_key: str, reference: str, amount: int) -> str:
 
 
 def nudge() -> None:
+    # The dev-scenarios profile turns PayFlow's background workers off, so the recorder runs them.
     call("POST", "/provider-sim/v1/webhooks/dispatch", role="provider")
     call("POST", "/api/outbox/run")
+    call("POST", "/api/merchant-webhooks/run")
 
 
 def wait_for(description: str, probe: Any, seconds: float = 30) -> Any:
@@ -334,25 +342,26 @@ def case_file(payment: str) -> dict[str, Any]:
 # What every read tool sees for one payment
 
 
-def record_payment_views(scenario: str, payment: str) -> dict[str, Any]:
-    record(scenario, "payment_intent", "GET", f"/api/payment-intents/{payment}")
-    case = record(scenario, "case_file", "GET", f"/api/payment-intents/{payment}/case-file").body
-    record(
+def record_payment_views(scenario: str, payment: str, role: str = "operator") -> dict[str, Any]:
+    rec = functools.partial(record, role=role)
+    rec(scenario, "payment_intent", "GET", f"/api/payment-intents/{payment}")
+    case = rec(scenario, "case_file", "GET", f"/api/payment-intents/{payment}/case-file").body
+    rec(
         scenario,
         "ledger_journals_by_payment",
         "GET",
         "/api/ledger/journals",
         query={"paymentIntentId": payment},
     )
-    outbox = record(
+    outbox = rec(
         scenario, "outbox_by_payment", "GET", "/api/outbox", query={"paymentIntentId": payment}
     ).body
     for index, command in enumerate(outbox):
-        record(scenario, f"outbox_command_{index}", "GET", f"/api/outbox/{command['id']}")
-    events = record(
+        rec(scenario, f"outbox_command_{index}", "GET", f"/api/outbox/{command['id']}")
+    events = rec(
         scenario, "events_by_payment", "GET", "/api/events", query={"paymentIntentId": payment}
     ).body
-    record(
+    rec(
         scenario,
         "webhook_attempts_by_payment",
         "GET",
@@ -360,14 +369,14 @@ def record_payment_views(scenario: str, payment: str) -> dict[str, Any]:
         query={"paymentIntentId": payment},
     )
     if events:
-        record(
+        rec(
             scenario,
             "webhook_attempts_by_event",
             "GET",
             "/api/webhook-attempts",
             query={"eventId": events[0]["id"]},
         )
-    record(
+    rec(
         scenario,
         "review_cases_by_payment",
         "GET",
@@ -375,22 +384,23 @@ def record_payment_views(scenario: str, payment: str) -> dict[str, Any]:
         query={"paymentIntentId": payment, "status": "ALL"},
     )
     for index, review in enumerate(case.get("reviewCases", [])):
-        record(scenario, f"review_case_{index}", "GET", f"/api/review-cases/{review['id']}")
+        rec(scenario, f"review_case_{index}", "GET", f"/api/review-cases/{review['id']}")
     return dict(case)
 
 
-def record_batch_views(scenario: str, batch_id: str) -> dict[str, Any]:
-    view = record(
+def record_batch_views(scenario: str, batch_id: str, role: str = "operator") -> dict[str, Any]:
+    rec = functools.partial(record, role=role)
+    view = rec(
         scenario, "three_way_batch", "GET", f"/api/reconciliation/three-way/batches/{batch_id}"
     ).body
-    record(
+    rec(
         scenario,
         "ledger_journals_by_batch",
         "GET",
         "/api/ledger/journals",
         query={"reference": batch_id},
     )
-    record(
+    rec(
         scenario,
         "breaks_by_batch",
         "GET",
@@ -399,7 +409,7 @@ def record_batch_views(scenario: str, batch_id: str) -> dict[str, Any]:
     )
     reference = view.get("payoutReference")
     if reference:
-        record(
+        rec(
             scenario,
             "bank_lines_by_end_to_end_id",
             "GET",
@@ -510,10 +520,130 @@ def record_agent(payment: str, not_held: str, batch_id: str, *, review_case_id: 
     )
 
 
+DEV_SCENARIOS = (
+    ("dev_healthy_settled", "scn-healthy", "SCN-HEALTHY-1"),
+    ("dev_missing_bank_line", "scn-missing-bank-line", "SCN-NO-BANK-LINE-1"),
+    ("dev_duplicate_retry", "scn-duplicate-retry", "SCN-DUP-RETRY-1"),
+    ("dev_unknown_outcome", "scn-unknown-outcome", "SCN-UNKNOWN-OUTCOME-1"),
+    ("dev_missing_ledger", "scn-missing-ledger", "SCN-LEDGER-GAP-1"),
+    ("dev_failing_webhook", "scn-failing-webhook", "SCN-WEBHOOK-FAIL-1"),
+    ("dev_stuck_outbox", "scn-stuck-outbox", "SCN-STUCK-OUTBOX-1"),
+)
+
+
+def record_dev_scenarios(index: dict[str, Any]) -> None:
+    """The seven payments PayFlow's dev-scenarios profile seeds (its docs/dev-scenarios.md), read
+    with the agent's key exactly as seeded: before anything here runs a PayFlow worker."""
+    for scenario, merchant, reference in DEV_SCENARIOS:
+        found = record(
+            scenario,
+            "payment_by_reference",
+            "GET",
+            "/api/payment-intents",
+            role="agent",
+            query={"merchantId": merchant, "merchantReference": reference},
+        ).body
+        if not found:
+            raise SystemExit(f"{scenario}: no seeded payment; start PayFlow with dev-scenarios")
+        payment = found[0]["id"]
+        case = record_payment_views(scenario, payment, role="agent")
+        batches = list(dict.fromkeys(item["batchId"] for item in case["settlementItems"]))
+        entry: dict[str, Any] = {
+            "merchantId": merchant,
+            "merchantReference": reference,
+            "paymentIntentId": payment,
+            "state": case["payment"]["state"],
+            "openReviewCaseIds": case["attention"]["openReviewCaseIds"],
+            "batchIds": batches,
+        }
+        for batch_id in batches:
+            view = record_batch_views(scenario, batch_id, role="agent")
+            net = view["provider"]["net"]
+            when = view["provider"]["expectedValueDate"]
+            if net is not None and when is not None:
+                record(
+                    scenario,
+                    "bank_lines_by_amount_and_date",
+                    "GET",
+                    "/api/bank/lines",
+                    role="agent",
+                    query={"amount": str(net), "bookedFrom": when, "bookedTo": when},
+                )
+        index["scenarios"][scenario] = entry
+    rec = functools.partial(record, role="agent")
+    rec(
+        "dev_missing_bank_line",
+        "breaks_open_missing_credit",
+        "GET",
+        "/api/reconciliation/breaks",
+        query={"status": "OPEN", "category": "MISSING_CREDIT"},
+    )
+    rec("dev_missing_ledger", "ledger_invariants", "GET", "/api/ledger/invariants")
+    rec(
+        "dev_failing_webhook",
+        "webhook_attempts_by_merchant",
+        "GET",
+        "/api/webhook-attempts",
+        query={"merchantId": "scn-failing-webhook"},
+    )
+    rec("dev_stuck_outbox", "operations_summary", "GET", "/api/operations/summary")
+    rec("dev_stuck_outbox", "outbox_pending", "GET", "/api/outbox", query={"status": "PENDING"})
+
+
+PASSES = ("dev-scenarios", "main")
+
+
+def load_index(pass_name: str) -> dict[str, Any]:
+    """index.json, keeping what the other pass recorded and dropping what this pass replaces."""
+    path = OUT / "index.json"
+    index: dict[str, Any] = (
+        json.loads(path.read_text()) if path.exists() else {"passes": {}, "scenarios": {}}
+    )
+    index["scenarios"] = {
+        name: entry for name, entry in index["scenarios"].items() if entry["pass"] != pass_name
+    }
+    index["passes"][pass_name] = {
+        "recordedAt": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
+        "payflowCommit": ENV.get("PAYFLOW_COMMIT", "unknown"),
+        "profile": "dev-scenarios" if pass_name == "dev-scenarios" else "default",
+    }
+    return index
+
+
+def write_index(index: dict[str, Any], pass_name: str) -> None:
+    for entry in index["scenarios"].values():
+        entry.setdefault("pass", pass_name)
+    (OUT / "index.json").write_text(json.dumps(index, indent=2, sort_keys=True) + "\n")
+    print(f"wrote {OUT / 'index.json'}")
+
+
 def main() -> None:
-    run = dt.datetime.now().strftime("%Y%m%d%H%M%S")
-    print(f"PayFlow at {BASE}, run {run}")
+    pass_name = sys.argv[1] if len(sys.argv) > 1 else ""
+    if pass_name not in PASSES:
+        raise SystemExit(f"usage: record_payflow_fixtures.py {{{'|'.join(PASSES)}}}")
+    print(f"PayFlow at {BASE}, pass {pass_name}")
     expect(call("GET", "/actuator/health", role="anonymous"), 200)
+    index = load_index(pass_name)
+    seeded = call(
+        "GET",
+        "/api/payment-intents",
+        query={"merchantId": DEV_SCENARIOS[0][1], "merchantReference": DEV_SCENARIOS[0][2]},
+    ).body
+    if pass_name == "dev-scenarios":
+        # Read exactly as seeded, before anything runs a PayFlow worker.
+        if not seeded:
+            raise SystemExit("no seeded scenarios: start PayFlow with the dev-scenarios profile")
+        record_dev_scenarios(index)
+        write_index(index, pass_name)
+        return
+    if seeded:
+        raise SystemExit("the main pass needs a fresh database without the dev-scenarios profile")
+    run_main_pass(index)
+    write_index(index, pass_name)
+
+
+def run_main_pass(index: dict[str, Any]) -> None:
+    run = dt.datetime.now().strftime("%Y%m%d%H%M%S")
     expect(call("DELETE", "/provider-sim/v1/faults", role="provider"), 200, 204)
     expect(call("DELETE", "/bank-sim/v1/faults", role="bank"), 200, 204)
 
@@ -527,11 +657,6 @@ def main() -> None:
     keys = {
         scenario: onboard(merchant, f"shop-{merchant}", failing=scenario == "failing_webhook")
         for scenario, merchant in merchants.items()
-    }
-    index: dict[str, Any] = {
-        "recordedAt": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
-        "payflowCommit": ENV.get("PAYFLOW_COMMIT", "unknown"),
-        "scenarios": {},
     }
 
     # 1. Unmatched bank line: the bank credits the payout under a wrong reference,
@@ -668,6 +793,14 @@ def main() -> None:
         "/api/bank/lines",
         query={"status": "SUSPENSE"},
     ).body
+    if suspense:
+        record(
+            "unmatched_bank_line",
+            "bank_lines_by_amount",
+            "GET",
+            "/api/bank/lines",
+            query={"amount": str(suspense[0]["amount"]), "status": "SUSPENSE"},
+        )
     record(
         "unmatched_bank_line",
         "breaks_open",
@@ -831,6 +964,13 @@ def main() -> None:
     )
     record("common", "error_limit_too_large", "GET", "/api/outbox", query={"limit": 1001})
     record("common", "error_bad_cursor", "GET", "/api/outbox", query={"after": "not-a-cursor"})
+    record(
+        "common",
+        "error_bank_lines_booked_range_reversed",
+        "GET",
+        "/api/bank/lines",
+        query={"bookedFrom": "2026-12-20", "bookedTo": "2026-12-19"},
+    )
     record("common", "error_webhook_endpoint_as_operator", "GET", "/api/webhook-endpoint")
     record(
         "common",
@@ -840,9 +980,6 @@ def main() -> None:
     )
     record("common", "error_review_case_not_found", "GET", f"/api/review-cases/{uuid.uuid4()}")
     record("common", "webhook_attempts_page", "GET", "/api/webhook-attempts", query={"limit": 2})
-
-    (OUT / "index.json").write_text(json.dumps(index, indent=2) + "\n")
-    print(f"wrote {OUT / 'index.json'}")
 
 
 if __name__ == "__main__":

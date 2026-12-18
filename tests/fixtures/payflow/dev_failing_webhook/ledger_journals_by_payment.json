@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/ledger/journals",
+    "query": {
+      "paymentIntentId": "01fbe6df-34f4-4335-ba5a-36e81cff077a"
+    },
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "d9b2cc3d-3804-49ad-845b-04fdee7dcb70"
+    },
+    "body": [
+      {
+        "id": "2c372dcf-c622-45cd-b00d-b86b72158ac0",
+        "type": "CAPTURE",
+        "reference": "01fbe6df-34f4-4335-ba5a-36e81cff077a",
+        "paymentIntentId": "01fbe6df-34f4-4335-ba5a-36e81cff077a",
+        "currency": "IDR",
+        "description": "Payment captured by the provider.",
+        "requestId": "bdcacbb1-53ec-42bd-a573-81b279c1ec52",
+        "createdAt": "2026-12-18T09:41:00.235400Z",
+        "postings": [
+          {
+            "account": "provider_receivable",
+            "amount": 52000.00
+          },
+          {
+            "account": "merchant_payable:scn-failing-webhook",
+            "amount": -52000.00
+          }
+        ]
+      }
+    ]
+  }
+}

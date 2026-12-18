@@ -1,0 +1,85 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/ledger/journals",
+    "query": {
+      "reference": "3b8f6574-701c-4256-b604-458d87e19b10"
+    },
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "330fdf90-ca2f-4bb4-807d-82d82c5e4c50"
+    },
+    "body": [
+      {
+        "id": "fec6d341-229e-4dd3-910f-fd44b0628fbc",
+        "type": "PAYOUT",
+        "reference": "3b8f6574-701c-4256-b604-458d87e19b10",
+        "paymentIntentId": null,
+        "currency": "IDR",
+        "description": "Settlement batch committed to a payout to the merchant.",
+        "requestId": null,
+        "createdAt": "2026-12-18T09:40:59.633873Z",
+        "postings": [
+          {
+            "account": "merchant_payable:scn-healthy",
+            "amount": 150000.00
+          },
+          {
+            "account": "payouts_due:scn-healthy",
+            "amount": -150000.00
+          }
+        ]
+      },
+      {
+        "id": "5da00e11-bf39-41f6-b2ba-8438c4de3aa9",
+        "type": "PAYOUT_IN_TRANSIT",
+        "reference": "3b8f6574-701c-4256-b604-458d87e19b10",
+        "paymentIntentId": null,
+        "currency": "IDR",
+        "description": "Provider accepted the payout; in transit to the settlement account.",
+        "requestId": null,
+        "createdAt": "2026-12-18T09:40:59.752045Z",
+        "postings": [
+          {
+            "account": "payouts_in_transit",
+            "amount": 150000.00
+          },
+          {
+            "account": "provider_receivable",
+            "amount": -150000.00
+          }
+        ]
+      },
+      {
+        "id": "6d00d50a-e654-4816-9058-ae1ce90f9daa",
+        "type": "PAYOUT_LANDED",
+        "reference": "3b8f6574-701c-4256-b604-458d87e19b10",
+        "paymentIntentId": null,
+        "currency": "IDR",
+        "description": "Bank credit matched the payout: net to cash, fees as their own lines.",
+        "requestId": null,
+        "createdAt": "2026-12-18T09:40:59.928482Z",
+        "postings": [
+          {
+            "account": "bank_cash",
+            "amount": 149550.00
+          },
+          {
+            "account": "provider_fees",
+            "amount": 450.00
+          },
+          {
+            "account": "payouts_in_transit",
+            "amount": -150000.00
+          }
+        ]
+      }
+    ]
+  }
+}
