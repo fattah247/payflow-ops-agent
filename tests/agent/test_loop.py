@@ -361,3 +361,37 @@ def test_thinking_and_effort_are_sent_only_when_set(
         "thinking": {"type": "adaptive"},
         "effort": "high",
     }
+
+
+def test_unknown_outcome_on_a_payment_that_is_not_held(
+    payflow: FakePayFlow, api: PayFlowApi, tmp_path: Path
+) -> None:
+    unknown = scenario("unknown_outcome")["paymentIntentId"]
+    payflow.replay(recorded("unknown_outcome", "case_file"))
+    payflow.replay(recorded("unknown_outcome", "outbox_by_payment"))
+    model = ScriptedModel(
+        calls(
+            tool_use("toolu_1", "get_transaction", transaction_id=unknown),
+            tool_use("toolu_2", "get_outbox_events", transaction_id=unknown),
+        ),
+        answer(
+            diagnosis(
+                "toolu_1",
+                "toolu_2",
+                transaction_id=unknown,
+                classification="provider_outcome_unknown",
+                recommended_action="Wait for the outbox worker; it looks the refund up and"
+                " resends under the same key.",
+            )
+        ),
+    )
+    agent = Agent(model, MODEL, ToolBox(api, READ_TOOLS), Limits(), tmp_path)
+    result = agent.diagnose(unknown)
+
+    assert result.outcome == "diagnosed"
+    assert result.diagnosis.classification is Classification.PROVIDER_OUTCOME_UNKNOWN
+    case, outbox = (block["content"]["result"] for block in tool_results(model.requests[1]))
+    assert case["payment"]["state"] == "SUCCESS"
+    assert case["attention"]["needs_action"] is False
+    assert outbox["provider_calls"][0]["status"] == "PENDING"
+    assert outbox["provider_calls"][0]["last_error"].startswith("No response from provider")
