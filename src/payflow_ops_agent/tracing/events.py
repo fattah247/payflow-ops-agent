@@ -1,0 +1,90 @@
+"""The records of a run's JSON Lines trace, one per line."""
+
+from datetime import datetime
+from typing import Annotated, Literal
+
+from pydantic import BaseModel, ConfigDict, Field, JsonValue, TypeAdapter
+
+
+class Usage(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    input_tokens: int = 0
+    output_tokens: int = 0
+    cache_read_input_tokens: int = 0
+    cache_creation_input_tokens: int = 0
+
+    def __add__(self, other: "Usage") -> "Usage":
+        return Usage(
+            input_tokens=self.input_tokens + other.input_tokens,
+            output_tokens=self.output_tokens + other.output_tokens,
+            cache_read_input_tokens=self.cache_read_input_tokens + other.cache_read_input_tokens,
+            cache_creation_input_tokens=(
+                self.cache_creation_input_tokens + other.cache_creation_input_tokens
+            ),
+        )
+
+
+class _Event(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    run_id: str
+    at: datetime
+
+
+class RunStarted(_Event):
+    type: Literal["run_started"] = "run_started"
+    transaction_id: str
+    model: str
+    allow_proposals: bool
+    limits: dict[str, float]
+
+
+class ModelCall(_Event):
+    type: Literal["model_call"] = "model_call"
+    step: int
+    model: str
+    stop_reason: str | None
+    latency_ms: float
+    usage: Usage
+    cost_usd: float | None
+    request_id: str | None = None
+
+
+class ToolCall(_Event):
+    type: Literal["tool_call"] = "tool_call"
+    step: int
+    tool_call_id: str
+    tool: str
+    arguments: dict[str, JsonValue]
+    ok: bool
+    summary: str
+    error_kind: str | None = None
+    latency_ms: float
+
+
+class DiagnosisMade(_Event):
+    type: Literal["diagnosis"] = "diagnosis"
+    classification: str
+    confidence: float
+    evidence: list[str]
+    attempts: int
+    fell_back: bool
+
+
+class RunFinished(_Event):
+    type: Literal["run_finished"] = "run_finished"
+    outcome: str
+    model_calls: int
+    tool_calls: int
+    usage: Usage
+    cost_usd: float | None
+    latency_ms: float
+    note: str | None = None
+
+
+TraceEvent = Annotated[
+    RunStarted | ModelCall | ToolCall | DiagnosisMade | RunFinished,
+    Field(discriminator="type"),
+]
+TRACE_EVENT: TypeAdapter[TraceEvent] = TypeAdapter(TraceEvent)
