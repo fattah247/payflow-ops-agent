@@ -88,8 +88,31 @@ class RunFinished(_Event):
     note: str | None = None
 
 
+class SessionStarted(_Event):
+    """An MCP session: the client's model drives it, so it has tool calls but no model calls."""
+
+    type: Literal["session_started"] = "session_started"
+    allow_proposals: bool
+    max_tool_calls: int
+    tools: list[str]
+
+
+class SessionFinished(_Event):
+    type: Literal["session_finished"] = "session_finished"
+    tool_calls: int
+    # Calls past the session's limit: traced, never run.
+    over_limit: int
+    latency_ms: float
+
+
 TraceEvent = Annotated[
-    RunStarted | ModelCall | ToolCall | DiagnosisMade | RunFinished,
+    RunStarted
+    | ModelCall
+    | ToolCall
+    | DiagnosisMade
+    | RunFinished
+    | SessionStarted
+    | SessionFinished,
     Field(discriminator="type"),
 ]
 TRACE_EVENT: TypeAdapter[TraceEvent] = TypeAdapter(TraceEvent)

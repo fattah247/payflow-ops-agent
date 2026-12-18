@@ -17,6 +17,7 @@ from anthropic.types import Message
 from pydantic import BaseModel, ConfigDict, Field, JsonValue
 
 from payflow_ops_agent.agent.model import Model
+from payflow_ops_agent.retrieval.search import Passage, Searcher
 
 
 class CassetteMismatchError(Exception):
@@ -48,6 +49,22 @@ class HttpExchange(_CassetteModel):
         return _request_key(self.method, self.path, self.query, self.body)
 
 
+class RunbookPassage(_CassetteModel):
+    path: str
+    heading_path: str
+    text: str
+    commit: str
+    score: float
+
+
+class RunbookSearch(_CassetteModel):
+    """One search_runbooks call: what was asked, and the passages it returned."""
+
+    query: str
+    k: int
+    passages: list[RunbookPassage]
+
+
 class Cassette(_CassetteModel):
     version: Literal[1] = 1
     scenario: str
@@ -61,6 +78,9 @@ class Cassette(_CassetteModel):
     run_latency_ms: float = 0.0
     model_exchanges: list[ModelExchange] = []
     http_exchanges: list[HttpExchange] = []
+    # The commit search_runbooks searched; None means the run didn't offer the tool.
+    runbook_commit: str | None = None
+    runbook_searches: list[RunbookSearch] = []
 
     def save(self, path: Path) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -131,6 +151,52 @@ class RecordingModel:
             )
         )
         return message
+
+
+class RecordingSearcher:
+    """Wraps the real runbook search and keeps each call's results for the cassette."""
+
+    def __init__(self, inner: Searcher) -> None:
+        self._inner = inner
+        self.searches: list[RunbookSearch] = []
+
+    @property
+    def commit(self) -> str:
+        return self._inner.commit
+
+    def search(self, query: str, k: int) -> list[Passage]:
+        passages = self._inner.search(query, k)
+        self.searches.append(
+            RunbookSearch(
+                query=query,
+                k=k,
+                passages=[RunbookPassage(**vars(passage)) for passage in passages],
+            )
+        )
+        return passages
+
+
+class ReplaySearcher:
+    """Answers each search with the recorded results for the same query and k, in order."""
+
+    def __init__(self, commit: str, searches: list[RunbookSearch]) -> None:
+        self._commit = commit
+        self._queues: dict[tuple[str, int], list[RunbookSearch]] = {}
+        for search in searches:
+            self._queues.setdefault((search.query, search.k), []).append(search)
+        self.served: list[list[Passage]] = []
+
+    @property
+    def commit(self) -> str:
+        return self._commit
+
+    def search(self, query: str, k: int) -> list[Passage]:
+        queue = self._queues.get((query, k))
+        if not queue:
+            raise CassetteMismatchError(f"search_runbooks({query!r}, k={k}) was not recorded")
+        passages = [Passage(**passage.model_dump()) for passage in queue.pop(0).passages]
+        self.served.append(passages)
+        return passages
 
 
 class ReplayTransport(httpx.BaseTransport):

@@ -8,6 +8,7 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
     "anthropic>=2.22",
     "httpx>=0.27",
+    "mcp>=2.3.0",
     "pydantic>=2.9",
     "pydantic-settings>=2.6",
     "pyyaml>=6.0",
@@ -48,6 +49,7 @@ select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF", "N", "C4", "PT", "RET"]
 [tool.ruff.lint.per-file-ignores]
 # Heading paths use the "›" separator on purpose.
 "tests/retrieval/*" = ["RUF001"]
+"tests/evals/test_runbook_citation.py" = ["RUF001"]
 
 [tool.mypy]
 python_version = "3.12"

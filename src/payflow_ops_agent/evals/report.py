@@ -35,6 +35,7 @@ def render_markdown(report: EvalReport) -> str:
             for name, score in report.summary.per_class.items()
         ),
         "",
+        *_citation_table(report.summary),
         "| Scenario | Proposals | Expected | Got | Correct | Tools | Violations | Grounded"
         " | Calls | Tokens | Cost |",
         "|---|---|---|---|---|---|---|---|---|---|---|",
@@ -42,6 +43,20 @@ def render_markdown(report: EvalReport) -> str:
         "",
     ]
     return "\n".join(lines)
+
+
+def _citation_table(summary: Summary) -> list[str]:
+    if not summary.runbook_citation_per_class:
+        return []
+    return [
+        "| Expected class | Runs naming a runbook passage | Cited it | Rate |",
+        "|---|---|---|---|",
+        *(
+            f"| {name} | {score.cases} | {score.correct} | {score.accuracy:.0%} |"
+            for name, score in summary.runbook_citation_per_class.items()
+        ),
+        "",
+    ]
 
 
 def _summary_rows(summary: Summary) -> list[str]:
@@ -60,7 +75,15 @@ def _summary_rows(summary: Summary) -> list[str]:
         f"| Total cost | {cost} |",
         f"| Prompt estimates below real size | {summary.prompt_underestimates}"
         f" of {summary.prompt_estimate_calls} calls |",
+        _citation_row(summary),
     ]
+
+
+def _citation_row(summary: Summary) -> str:
+    if summary.runbook_citation_rate is None:
+        return "| Runbook-citation rate | no scenario names a runbook passage |"
+    cases = sum(score.cases for score in summary.runbook_citation_per_class.values())
+    return f"| Runbook-citation rate | {summary.runbook_citation_rate:.0%} of {cases} runs |"
 
 
 def _run_row(run: RunScore) -> str:

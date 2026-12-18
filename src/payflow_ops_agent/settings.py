@@ -28,6 +28,9 @@ class Settings(BaseSettings):
     agent_max_output_tokens: int = Field(default=16_000, gt=0)
     trace_dir: Path = Path("traces")
 
+    # `ops-agent mcp`: the client's model drives the session, so it gets its own call limit.
+    mcp_max_tool_calls: int = Field(default=50, ge=1, le=1000)
+
     # Runbook retrieval: PayFlow's docs at a pinned commit, embedded locally, stored in the
     # agent's own pgvector database.
     payflow_docs_dir: Path | None = None
