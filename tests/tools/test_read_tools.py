@@ -384,3 +384,9 @@ class TestGetReconciliationStatus:
         outcome = toolbox.run("get_reconciliation_status", arguments)
         assert error_kind(outcome) == "invalid_arguments"
         assert "exactly one" in outcome.summary()
+
+
+def test_outbox_description_names_the_unknown_outcome_signal() -> None:
+    [tool] = [tool for tool in READ_TOOLS if tool.name == "get_outbox_events"]
+    assert "PENDING with a lastError" in tool.description
+    assert "unknown outcome (NEEDS_REVIEW)" not in tool.description
