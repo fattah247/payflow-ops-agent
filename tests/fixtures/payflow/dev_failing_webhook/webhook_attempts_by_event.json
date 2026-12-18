@@ -1,0 +1,63 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/webhook-attempts",
+    "query": {
+      "eventId": "b3cccc9a-8fb7-443a-be70-cb6c64ea7928"
+    },
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "9bcab956-76fe-43c8-87d9-585e6aca05a7"
+    },
+    "body": [
+      {
+        "id": "cad670ab-1640-4115-8867-cf2e903b1395",
+        "eventId": "b3cccc9a-8fb7-443a-be70-cb6c64ea7928",
+        "merchantId": "scn-failing-webhook",
+        "paymentIntentId": "01fbe6df-34f4-4335-ba5a-36e81cff077a",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": false,
+        "statusCode": 500,
+        "error": "The endpoint answered HTTP 500.",
+        "durationMillis": 6,
+        "eventStatus": "PENDING",
+        "attemptedAt": "2026-12-18T09:41:00.257339Z"
+      },
+      {
+        "id": "b5aa1f18-4fdf-46ee-bf02-b2de5319cf47",
+        "eventId": "b3cccc9a-8fb7-443a-be70-cb6c64ea7928",
+        "merchantId": "scn-failing-webhook",
+        "paymentIntentId": "01fbe6df-34f4-4335-ba5a-36e81cff077a",
+        "attemptNumber": 2,
+        "destination": "http://localhost:8080",
+        "succeeded": false,
+        "statusCode": 500,
+        "error": "The endpoint answered HTTP 500.",
+        "durationMillis": 3,
+        "eventStatus": "PENDING",
+        "attemptedAt": "2026-12-18T09:41:00.294048Z"
+      },
+      {
+        "id": "9f7292c1-8ab1-4bcc-a11a-b1191985dfee",
+        "eventId": "b3cccc9a-8fb7-443a-be70-cb6c64ea7928",
+        "merchantId": "scn-failing-webhook",
+        "paymentIntentId": "01fbe6df-34f4-4335-ba5a-36e81cff077a",
+        "attemptNumber": 3,
+        "destination": "http://localhost:8080",
+        "succeeded": false,
+        "statusCode": 500,
+        "error": "The endpoint answered HTTP 500.",
+        "durationMillis": 3,
+        "eventStatus": "PENDING",
+        "attemptedAt": "2026-12-18T09:41:00.318721Z"
+      }
+    ]
+  }
+}

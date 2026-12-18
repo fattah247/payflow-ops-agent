@@ -3,7 +3,7 @@
     "method": "GET",
     "path": "/api/webhook-attempts",
     "query": {
-      "paymentIntentId": "fd909423-5d61-41bb-ad6c-948cfff36f7f"
+      "paymentIntentId": "624cd17d-c757-4a48-ab83-5bd37684d530"
     },
     "caller": "operator",
     "headers": {},
@@ -13,14 +13,14 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "92a30341-ee43-4a5d-bd2f-9ddb2182267e"
+      "x-request-id": "c6883108-8dec-4106-94ba-a4afd32b52cc"
     },
     "body": [
       {
-        "id": "e3dda0a1-3c39-4f03-8171-bcae9080d545",
-        "eventId": "327fa9e3-1a3d-44d0-801c-387c8baef1eb",
-        "merchantId": "fx-reconciled-20261218160826",
-        "paymentIntentId": "fd909423-5d61-41bb-ad6c-948cfff36f7f",
+        "id": "85a991eb-e717-4a6b-876f-780a008870b6",
+        "eventId": "98a3ca8b-6183-4baf-bdac-02d7d6aa1b76",
+        "merchantId": "fx-reconciled-20261218164125",
+        "paymentIntentId": "624cd17d-c757-4a48-ab83-5bd37684d530",
         "attemptNumber": 1,
         "destination": "http://localhost:8080",
         "succeeded": true,
@@ -28,13 +28,41 @@
         "error": null,
         "durationMillis": 4,
         "eventStatus": "DELIVERED",
-        "attemptedAt": "2026-12-18T09:08:29.842186Z"
+        "attemptedAt": "2026-12-18T09:41:27.277539Z"
       },
       {
-        "id": "a1d52af4-7a80-4ce4-b1c8-3a4d22a829ad",
-        "eventId": "0becae83-9b5a-4cd8-abc9-14488a28f8ca",
-        "merchantId": "fx-reconciled-20261218160826",
-        "paymentIntentId": "fd909423-5d61-41bb-ad6c-948cfff36f7f",
+        "id": "3993512b-bda6-4b98-ab1c-2d4e9ee55847",
+        "eventId": "6e475757-f5ca-4c24-a5ac-60282251eb4b",
+        "merchantId": "fx-reconciled-20261218164125",
+        "paymentIntentId": "624cd17d-c757-4a48-ab83-5bd37684d530",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": true,
+        "statusCode": 200,
+        "error": null,
+        "durationMillis": 3,
+        "eventStatus": "DELIVERED",
+        "attemptedAt": "2026-12-18T09:41:27.286729Z"
+      },
+      {
+        "id": "7b8782a6-30d3-4fa5-b21b-4201495cd1c8",
+        "eventId": "3e077378-2e4f-4b6c-be7c-2f70c840d120",
+        "merchantId": "fx-reconciled-20261218164125",
+        "paymentIntentId": "624cd17d-c757-4a48-ab83-5bd37684d530",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": true,
+        "statusCode": 200,
+        "error": null,
+        "durationMillis": 3,
+        "eventStatus": "DELIVERED",
+        "attemptedAt": "2026-12-18T09:41:27.297290Z"
+      },
+      {
+        "id": "9812f509-b264-4a52-9a16-03442d94d9f8",
+        "eventId": "59f97bb0-8a9e-4451-9321-33a640ed5b4d",
+        "merchantId": "fx-reconciled-20261218164125",
+        "paymentIntentId": "624cd17d-c757-4a48-ab83-5bd37684d530",
         "attemptNumber": 1,
         "destination": "http://localhost:8080",
         "succeeded": true,
@@ -42,49 +70,21 @@
         "error": null,
         "durationMillis": 4,
         "eventStatus": "DELIVERED",
-        "attemptedAt": "2026-12-18T09:08:29.856955Z"
+        "attemptedAt": "2026-12-18T09:41:28.091144Z"
       },
       {
-        "id": "6c31006e-e526-4e3e-85e4-f2e920a83c0f",
-        "eventId": "11ba7d86-3725-438e-85d7-a0b7cc5942a7",
-        "merchantId": "fx-reconciled-20261218160826",
-        "paymentIntentId": "fd909423-5d61-41bb-ad6c-948cfff36f7f",
+        "id": "c9267bf3-38e3-4a72-a773-0fb2d837f86d",
+        "eventId": "9538bbc9-fc35-4a31-acbd-1e3de8fcd654",
+        "merchantId": "fx-reconciled-20261218164125",
+        "paymentIntentId": "624cd17d-c757-4a48-ab83-5bd37684d530",
         "attemptNumber": 1,
         "destination": "http://localhost:8080",
         "succeeded": true,
         "statusCode": 200,
         "error": null,
-        "durationMillis": 4,
+        "durationMillis": 3,
         "eventStatus": "DELIVERED",
-        "attemptedAt": "2026-12-18T09:08:29.868790Z"
-      },
-      {
-        "id": "2848ea9c-739a-421c-9452-dc8eacac7ed7",
-        "eventId": "7938c193-aa5c-4498-8246-e4e184ab0fb1",
-        "merchantId": "fx-reconciled-20261218160826",
-        "paymentIntentId": "fd909423-5d61-41bb-ad6c-948cfff36f7f",
-        "attemptNumber": 1,
-        "destination": "http://localhost:8080",
-        "succeeded": true,
-        "statusCode": 200,
-        "error": null,
-        "durationMillis": 6,
-        "eventStatus": "DELIVERED",
-        "attemptedAt": "2026-12-18T09:08:29.883144Z"
-      },
-      {
-        "id": "f8c69ee4-98e7-4d9d-8921-affcd7bb38d3",
-        "eventId": "1e9f16f3-10b1-4e7a-bf2a-eff16141c784",
-        "merchantId": "fx-reconciled-20261218160826",
-        "paymentIntentId": "fd909423-5d61-41bb-ad6c-948cfff36f7f",
-        "attemptNumber": 1,
-        "destination": "http://localhost:8080",
-        "succeeded": true,
-        "statusCode": 200,
-        "error": null,
-        "durationMillis": 8,
-        "eventStatus": "DELIVERED",
-        "attemptedAt": "2026-12-18T09:08:30.909579Z"
+        "attemptedAt": "2026-12-18T09:41:29.146292Z"
       }
     ]
   }

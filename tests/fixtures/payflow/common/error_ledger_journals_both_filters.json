@@ -3,8 +3,8 @@
     "method": "GET",
     "path": "/api/ledger/journals",
     "query": {
-      "paymentIntentId": "fd909423-5d61-41bb-ad6c-948cfff36f7f",
-      "reference": "a080c578-9f2c-474c-af63-eeb2f1684986"
+      "paymentIntentId": "624cd17d-c757-4a48-ab83-5bd37684d530",
+      "reference": "6547f2c3-9080-4a3c-ad94-1136a804d50e"
     },
     "caller": "operator",
     "headers": {},
@@ -14,16 +14,16 @@
     "status": 400,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "9a1f24c5-cddf-4f3e-9604-b0962bdf06b4"
+      "x-request-id": "44566186-ed2a-4964-ab49-d54494213773"
     },
     "body": {
-      "timestamp": "2026-12-18T09:09:19.738165338Z",
+      "timestamp": "2026-12-18T09:42:12.141808835Z",
       "status": 400,
       "error": "Bad Request",
       "code": "VALIDATION_FAILED",
       "message": "Give exactly one of paymentIntentId and reference.",
       "retryable": false,
-      "requestId": "9a1f24c5-cddf-4f3e-9604-b0962bdf06b4"
+      "requestId": "44566186-ed2a-4964-ab49-d54494213773"
     }
   }
 }

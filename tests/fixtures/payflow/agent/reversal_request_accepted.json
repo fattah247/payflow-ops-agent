@@ -1,11 +1,11 @@
 {
   "request": {
     "method": "POST",
-    "path": "/api/payment-intents/9f5c7af2-a5fb-412c-93f4-de9b4d8e9c22/reversal-requests",
+    "path": "/api/payment-intents/03eb88d4-cefe-418f-8b48-f0e4120cf7e8/reversal-requests",
     "query": {},
     "caller": "agent",
     "headers": {
-      "Idempotency-Key": "agent-reversal-6536a12a-1497-4326-adca-790fafdc457b"
+      "Idempotency-Key": "agent-reversal-c9ebd4f4-3fbd-4874-bbd4-db784bfedbdc"
     },
     "body": {
       "note": "Chargeback after payout; the provider asks for the money back."
@@ -15,26 +15,26 @@
     "status": 202,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "234ad341-2a39-4b55-b40b-60b8c235c6a5"
+      "x-request-id": "c736a35f-cf5d-4c7b-be98-8ab292267f4f"
     },
     "body": {
-      "id": "6cebf05d-3b9a-4483-ac47-dad46cb10121",
+      "id": "7fb38525-9d8b-4d5a-aaea-982b718915e7",
       "reason": "INVALID_STATE_TRANSITION",
       "status": "AWAITING_APPROVAL",
       "referenceType": "PAYMENT_INTENT",
-      "referenceId": "9f5c7af2-a5fb-412c-93f4-de9b4d8e9c22",
-      "paymentIntentId": "9f5c7af2-a5fb-412c-93f4-de9b4d8e9c22",
+      "referenceId": "03eb88d4-cefe-418f-8b48-f0e4120cf7e8",
+      "paymentIntentId": "03eb88d4-cefe-418f-8b48-f0e4120cf7e8",
       "paymentState": "MANUAL_REVIEW",
       "details": "Provider status REVERSAL_REQUIRED contradicts the payment: Only an authorized or successful payment can require reversal. Current state: SETTLED Payment held in MANUAL_REVIEW.",
       "createdBy": "provider",
-      "createdAt": "2026-12-18T09:08:35.583771Z",
-      "dueAt": "2026-12-18T10:09:19.617327754Z",
+      "createdAt": "2026-12-18T09:41:34.148719Z",
+      "dueAt": "2026-12-18T10:42:12.031503835Z",
       "overdue": false,
       "allowedActions": [],
       "approvalRequiredFor": [],
       "proposedAction": "REQUIRE_REVERSAL",
       "proposedBy": "agent:ops-agent",
-      "proposedAt": "2026-12-18T09:09:19.617327754Z",
+      "proposedAt": "2026-12-18T09:42:12.031503835Z",
       "proposalNote": "Chargeback after payout; the provider asks for the money back.",
       "resolvedBy": null,
       "approvedBy": null,

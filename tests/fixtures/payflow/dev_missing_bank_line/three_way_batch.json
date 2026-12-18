@@ -1,0 +1,87 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/reconciliation/three-way/batches/a8dc7ef8-2833-48f5-bd1c-3bed767b1fa1",
+    "query": {},
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "5b51778d-630d-48aa-b4ff-a0ed34b667be"
+    },
+    "body": {
+      "batchId": "a8dc7ef8-2833-48f5-bd1c-3bed767b1fa1",
+      "merchantId": "scn-missing-bank-line",
+      "currency": "IDR",
+      "payoutReference": "PFBA8DC7EF8283348F5BD1C3BED767B1FA1",
+      "payoutStatus": "BROKEN",
+      "brokenReason": "MISSING_CREDIT",
+      "ledger": {
+        "batchTotal": 120000.00,
+        "captures": 120000.00,
+        "deductions": 0,
+        "journals": [
+          "PAYOUT",
+          "PAYOUT_IN_TRANSIT"
+        ]
+      },
+      "provider": {
+        "providerPayoutId": "sim_po_6d22368132ba40f899dc",
+        "fee": 360.00,
+        "net": 119640.00,
+        "expectedValueDate": "2026-12-19",
+        "reported": null
+      },
+      "bank": [],
+      "checks": [
+        {
+          "name": "provider accepted the payout",
+          "passed": true,
+          "detail": "payout sim_po_6d22368132ba40f899dc: fee 360.00, net 119640.00, expected value date 2026-12-19"
+        },
+        {
+          "name": "provider: gross - fee = net",
+          "passed": true,
+          "detail": "120000.00 - 360.00 = 119640.00"
+        },
+        {
+          "name": "provider report agrees with the ledger",
+          "passed": null,
+          "detail": "not reported yet"
+        },
+        {
+          "name": "bank credit matched",
+          "passed": null,
+          "detail": "broken: MISSING_CREDIT"
+        }
+      ],
+      "breaks": [
+        {
+          "id": "2d6cdf14-7b5f-43a6-af54-f437ebdfcd46",
+          "category": "MISSING_CREDIT",
+          "owner": "TREASURY",
+          "status": "OPEN",
+          "subjectKey": "batch:a8dc7ef8-2833-48f5-bd1c-3bed767b1fa1",
+          "settlementBatchId": "a8dc7ef8-2833-48f5-bd1c-3bed767b1fa1",
+          "bankLineId": null,
+          "statementId": null,
+          "currency": "IDR",
+          "amount": 119640.00,
+          "suspenseAmount": 0.00,
+          "detail": "No credit for payout PFBA8DC7EF8283348F5BD1C3BED767B1FA1 (net 119640.00 IDR, expected value date 2026-12-19): every statement through 2026-12-21 has arrived, past the window ending 2026-12-21. The money left the provider and is not in the bank.",
+          "openedAt": "2026-12-18T09:40:59.996546Z",
+          "dueAt": "2026-12-19T09:40:59.996546Z",
+          "resolvedAt": null,
+          "resolvedBy": null,
+          "resolution": null,
+          "resolutionNote": null,
+          "open": true
+        }
+      ]
+    }
+  }
+}

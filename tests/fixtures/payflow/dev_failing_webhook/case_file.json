@@ -1,0 +1,243 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/payment-intents/01fbe6df-34f4-4335-ba5a-36e81cff077a/case-file",
+    "query": {},
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "77c3a594-ba3c-485d-84c9-d2fbc7811331"
+    },
+    "body": {
+      "payment": {
+        "id": "01fbe6df-34f4-4335-ba5a-36e81cff077a",
+        "merchantId": "scn-failing-webhook",
+        "merchantReference": "SCN-WEBHOOK-FAIL-1",
+        "amount": 52000.00,
+        "currency": "IDR",
+        "state": "SUCCESS",
+        "stateBeforeReview": null,
+        "capturedAt": "2026-12-18T09:41:00.231875Z",
+        "refundedAmount": 0.00,
+        "reversedAmount": 0.00,
+        "startedAt": "2026-12-18T09:41:00.219158Z",
+        "cancellationReason": null,
+        "riskAction": "PHYSICAL_GOODS",
+        "requiredConfirmation": null,
+        "confirmedAt": null,
+        "createdAt": "2026-12-18T09:41:00.212842Z",
+        "updatedAt": "2026-12-18T09:41:00.231877Z"
+      },
+      "attention": {
+        "needsAction": false,
+        "waitingOn": "Next settlement batch for merchant scn-failing-webhook in IDR.",
+        "openReviewCaseIds": []
+      },
+      "certainty": [
+        {
+          "stage": "AUTHORIZED",
+          "known": true,
+          "at": "2026-12-18T09:41:00.235630Z",
+          "evidence": "WEBHOOK event sim_evt_442100b8a3614e4a866e (SUCCESS)"
+        },
+        {
+          "stage": "CAPTURED",
+          "known": true,
+          "at": "2026-12-18T09:41:00.231875Z",
+          "evidence": "CAPTURE journal 2c372dcf-c622-45cd-b00d-b86b72158ac0"
+        },
+        {
+          "stage": "PAID_OUT_BY_PROVIDER",
+          "known": false,
+          "at": null,
+          "evidence": "not in a settlement batch yet"
+        },
+        {
+          "stage": "LANDED_IN_BANK",
+          "known": false,
+          "at": null,
+          "evidence": "no payout yet"
+        },
+        {
+          "stage": "RECONCILED",
+          "known": false,
+          "at": null,
+          "evidence": "provider report not matched yet"
+        }
+      ],
+      "riskDecision": {
+        "id": "c2f4892f-dabe-40c8-b414-68d9eef58318",
+        "paymentIntentId": "01fbe6df-34f4-4335-ba5a-36e81cff077a",
+        "merchantId": "scn-failing-webhook",
+        "merchantReference": "SCN-WEBHOOK-FAIL-1",
+        "amount": 52000.00,
+        "currency": "IDR",
+        "riskAction": "PHYSICAL_GOODS",
+        "decision": "ALLOW",
+        "rule": "BELOW_THRESHOLDS",
+        "devicePoints": 0,
+        "amountPoints": 0,
+        "actionPoints": 0,
+        "missingEvidencePoints": 0,
+        "totalPoints": 0,
+        "severeSignal": false,
+        "deviceLevel": null,
+        "reportedLevel": null,
+        "evidencePresent": false,
+        "simulatedEvidence": false,
+        "signals": "",
+        "requiredConfirmation": "NONE",
+        "outcome": "ALLOWED",
+        "decidedAt": "2026-12-18T09:41:00.215677Z",
+        "outcomeAt": "2026-12-18T09:41:00.215677Z",
+        "label": null,
+        "labelSource": null,
+        "labelledAt": null
+      },
+      "providerTransactions": [
+        {
+          "id": "3ec98cd2-a075-4b55-adc7-7210ac8229e0",
+          "paymentIntentId": "01fbe6df-34f4-4335-ba5a-36e81cff077a",
+          "merchantId": "scn-failing-webhook",
+          "providerTransactionId": "sim_tx_c72bd4fb655247c1",
+          "providerStatus": "SUCCESS",
+          "amount": 52000.00,
+          "currency": "IDR",
+          "settled": false,
+          "settledOn": null,
+          "createdAt": "2026-12-18T09:41:00.231895Z",
+          "updatedAt": "2026-12-18T09:41:00.231895Z"
+        }
+      ],
+      "providerEvents": [
+        {
+          "id": "977eed27-f46a-426e-b838-399d7cf14c25",
+          "providerEventId": "sim_evt_442100b8a3614e4a866e",
+          "providerTransactionId": "sim_tx_c72bd4fb655247c1",
+          "paymentIntentId": "01fbe6df-34f4-4335-ba5a-36e81cff077a",
+          "status": "SUCCESS",
+          "amount": 52000.00,
+          "currency": "IDR",
+          "outcome": "APPLIED",
+          "source": "WEBHOOK",
+          "detail": "Provider status SUCCESS moved the payment from PENDING to SUCCESS.",
+          "reviewCaseId": null,
+          "receivedAt": "2026-12-18T09:41:00.235630Z"
+        }
+      ],
+      "providerCalls": [],
+      "refunds": [],
+      "settlementItems": [],
+      "ledger": [
+        {
+          "id": "2c372dcf-c622-45cd-b00d-b86b72158ac0",
+          "type": "CAPTURE",
+          "reference": "01fbe6df-34f4-4335-ba5a-36e81cff077a",
+          "paymentIntentId": "01fbe6df-34f4-4335-ba5a-36e81cff077a",
+          "currency": "IDR",
+          "description": "Payment captured by the provider.",
+          "requestId": "bdcacbb1-53ec-42bd-a573-81b279c1ec52",
+          "createdAt": "2026-12-18T09:41:00.235400Z",
+          "postings": [
+            {
+              "account": "provider_receivable",
+              "amount": 52000.00
+            },
+            {
+              "account": "merchant_payable:scn-failing-webhook",
+              "amount": -52000.00
+            }
+          ]
+        }
+      ],
+      "reviewCases": [],
+      "auditChain": {
+        "chainKey": "payment:01fbe6df-34f4-4335-ba5a-36e81cff077a",
+        "events": 4,
+        "valid": true,
+        "firstBrokenSequence": null,
+        "problem": null,
+        "headHash": "0c13b40c65ac102ed3fba7bc11fce512f2099e028dbb4dfd5f967b6a2f3b0534"
+      },
+      "timeline": [
+        {
+          "id": "a9666ef5-64b7-436a-b1e6-38b27093a709",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "01fbe6df-34f4-4335-ba5a-36e81cff077a",
+          "paymentIntentId": "01fbe6df-34f4-4335-ba5a-36e81cff077a",
+          "eventType": "PAYMENT_INTENT_CREATED",
+          "previousState": null,
+          "newState": null,
+          "actor": "merchant:scn-failing-webhook",
+          "reason": "Payment intent created for merchant reference SCN-WEBHOOK-FAIL-1",
+          "metadata": "idempotencyKey=scn-create-scn-webhook-fail-1",
+          "requestId": null,
+          "createdAt": "2026-12-18T09:41:00.213479Z",
+          "chainKey": "payment:01fbe6df-34f4-4335-ba5a-36e81cff077a",
+          "sequenceNumber": 1,
+          "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "eventHash": "cd25503f005b2a4f556064f12f8eb3ed1571e5f2b7f458fa099de7b99fd6de52"
+        },
+        {
+          "id": "966a8bb6-4ade-4865-890f-07b51a77155e",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "01fbe6df-34f4-4335-ba5a-36e81cff077a",
+          "paymentIntentId": "01fbe6df-34f4-4335-ba5a-36e81cff077a",
+          "eventType": "RISK_DECISION",
+          "previousState": null,
+          "newState": null,
+          "actor": "merchant:scn-failing-webhook",
+          "reason": "Allowed: 0 risk points, below every threshold.",
+          "metadata": "decision=ALLOW,rule=BELOW_THRESHOLDS,points=0(device 0, amount 0, action 0),deviceLevel=null,reportedLevel=null,signals=,confirmation=NONE",
+          "requestId": null,
+          "createdAt": "2026-12-18T09:41:00.215865Z",
+          "chainKey": "payment:01fbe6df-34f4-4335-ba5a-36e81cff077a",
+          "sequenceNumber": 2,
+          "previousHash": "cd25503f005b2a4f556064f12f8eb3ed1571e5f2b7f458fa099de7b99fd6de52",
+          "eventHash": "51d6885af66b2df81b2ea4619297afd3b22ced6d1afd232b96e09094078f0afc"
+        },
+        {
+          "id": "a42135cd-1ea2-4893-93ad-ddebec2edae2",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "01fbe6df-34f4-4335-ba5a-36e81cff077a",
+          "paymentIntentId": "01fbe6df-34f4-4335-ba5a-36e81cff077a",
+          "eventType": "TRANSACTION_STATE_CHANGED",
+          "previousState": "CREATED",
+          "newState": "PENDING",
+          "actor": "merchant:scn-failing-webhook",
+          "reason": "Payment execution started.",
+          "metadata": "merchantReference=SCN-WEBHOOK-FAIL-1",
+          "requestId": null,
+          "createdAt": "2026-12-18T09:41:00.219197Z",
+          "chainKey": "payment:01fbe6df-34f4-4335-ba5a-36e81cff077a",
+          "sequenceNumber": 3,
+          "previousHash": "51d6885af66b2df81b2ea4619297afd3b22ced6d1afd232b96e09094078f0afc",
+          "eventHash": "aae154733d17a04d81ebaef726c2f0f04cad02ade0ab11cdcd9017c0a7892b89"
+        },
+        {
+          "id": "b33a2cc8-1bf3-4db9-885b-b8b8964e8f65",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "01fbe6df-34f4-4335-ba5a-36e81cff077a",
+          "paymentIntentId": "01fbe6df-34f4-4335-ba5a-36e81cff077a",
+          "eventType": "TRANSACTION_STATE_CHANGED",
+          "previousState": "PENDING",
+          "newState": "SUCCESS",
+          "actor": "provider",
+          "reason": "Provider captured the payment.",
+          "metadata": "providerEventId=sim_evt_442100b8a3614e4a866e,providerTransactionId=sim_tx_c72bd4fb655247c1,status=SUCCESS,source=WEBHOOK",
+          "requestId": "bdcacbb1-53ec-42bd-a573-81b279c1ec52",
+          "createdAt": "2026-12-18T09:41:00.232154Z",
+          "chainKey": "payment:01fbe6df-34f4-4335-ba5a-36e81cff077a",
+          "sequenceNumber": 4,
+          "previousHash": "aae154733d17a04d81ebaef726c2f0f04cad02ade0ab11cdcd9017c0a7892b89",
+          "eventHash": "0c13b40c65ac102ed3fba7bc11fce512f2099e028dbb4dfd5f967b6a2f3b0534"
+        }
+      ]
+    }
+  }
+}

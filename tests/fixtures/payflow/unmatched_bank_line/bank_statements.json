@@ -11,28 +11,28 @@
     "status": 200,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "240825d2-c973-4395-addd-e30e6f2672ce"
+      "x-request-id": "d8412724-8e6f-4bf9-b927-14723d3e5074"
     },
     "body": [
       {
-        "importedAt": "2026-12-18T09:08:30.517769Z",
-        "statementId": "STMT-IDR-20261219-2",
-        "sequenceNumber": 2,
         "statementDate": "2026-12-19",
         "entryCount": 2,
         "openingBalance": 0.00,
         "closingBalance": 423725.00,
-        "accountId": "PAYFLOW-SETTLE-IDR"
+        "accountId": "PAYFLOW-SETTLE-IDR",
+        "importedAt": "2026-12-18T09:41:29.051047Z",
+        "statementId": "STMT-IDR-20261219-2",
+        "sequenceNumber": 2
       },
       {
-        "importedAt": "2026-12-18T09:08:30.492266Z",
-        "statementId": "STMT-IDR-20261218-1",
-        "sequenceNumber": 1,
         "statementDate": "2026-12-18",
         "entryCount": 0,
         "openingBalance": 0.00,
         "closingBalance": 0.00,
-        "accountId": "PAYFLOW-SETTLE-IDR"
+        "accountId": "PAYFLOW-SETTLE-IDR",
+        "importedAt": "2026-12-18T09:41:29.024778Z",
+        "statementId": "STMT-IDR-20261218-1",
+        "sequenceNumber": 1
       }
     ]
   }

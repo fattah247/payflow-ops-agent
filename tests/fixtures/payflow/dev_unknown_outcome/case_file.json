@@ -1,0 +1,326 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/payment-intents/583b2096-ca37-4026-b692-8902715678df/case-file",
+    "query": {},
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "60bbeb5f-e35e-480d-85da-b4e0154fa202"
+    },
+    "body": {
+      "payment": {
+        "id": "583b2096-ca37-4026-b692-8902715678df",
+        "merchantId": "scn-unknown-outcome",
+        "merchantReference": "SCN-UNKNOWN-OUTCOME-1",
+        "amount": 98000.00,
+        "currency": "IDR",
+        "state": "MANUAL_REVIEW",
+        "stateBeforeReview": "SUCCESS",
+        "capturedAt": "2026-12-18T09:41:00.130702Z",
+        "refundedAmount": 0.00,
+        "reversedAmount": 0.00,
+        "startedAt": "2026-12-18T09:41:00.117784Z",
+        "cancellationReason": null,
+        "riskAction": "PHYSICAL_GOODS",
+        "requiredConfirmation": null,
+        "confirmedAt": null,
+        "createdAt": "2026-12-18T09:41:00.110915Z",
+        "updatedAt": "2026-12-18T09:41:00.145410Z"
+      },
+      "attention": {
+        "needsAction": true,
+        "waitingOn": "Operator decision on the hold (held from SUCCESS): resolve an open review case with RELEASE_PAYMENT, FAIL_PAYMENT or REQUIRE_REVERSAL.",
+        "openReviewCaseIds": [
+          "2d30381a-0262-4430-9a42-7b76533bb3f6"
+        ]
+      },
+      "certainty": [
+        {
+          "stage": "AUTHORIZED",
+          "known": true,
+          "at": "2026-12-18T09:41:00.133917Z",
+          "evidence": "WEBHOOK event sim_evt_da58d19dda624b69b7b7 (SUCCESS)"
+        },
+        {
+          "stage": "CAPTURED",
+          "known": true,
+          "at": "2026-12-18T09:41:00.130702Z",
+          "evidence": "CAPTURE journal b2d5e3b1-baab-4fb7-9920-1e48ab41923f"
+        },
+        {
+          "stage": "PAID_OUT_BY_PROVIDER",
+          "known": false,
+          "at": null,
+          "evidence": "not in a settlement batch yet"
+        },
+        {
+          "stage": "LANDED_IN_BANK",
+          "known": false,
+          "at": null,
+          "evidence": "no payout yet"
+        },
+        {
+          "stage": "RECONCILED",
+          "known": false,
+          "at": null,
+          "evidence": "provider report not matched yet"
+        }
+      ],
+      "riskDecision": {
+        "id": "b8270227-da56-484c-9f63-2548ae5566c8",
+        "paymentIntentId": "583b2096-ca37-4026-b692-8902715678df",
+        "merchantId": "scn-unknown-outcome",
+        "merchantReference": "SCN-UNKNOWN-OUTCOME-1",
+        "amount": 98000.00,
+        "currency": "IDR",
+        "riskAction": "PHYSICAL_GOODS",
+        "decision": "ALLOW",
+        "rule": "BELOW_THRESHOLDS",
+        "devicePoints": 0,
+        "amountPoints": 0,
+        "actionPoints": 0,
+        "missingEvidencePoints": 0,
+        "totalPoints": 0,
+        "severeSignal": false,
+        "deviceLevel": null,
+        "reportedLevel": null,
+        "evidencePresent": false,
+        "simulatedEvidence": false,
+        "signals": "",
+        "requiredConfirmation": "NONE",
+        "outcome": "ALLOWED",
+        "decidedAt": "2026-12-18T09:41:00.113862Z",
+        "outcomeAt": "2026-12-18T09:41:00.113862Z",
+        "label": null,
+        "labelSource": null,
+        "labelledAt": null
+      },
+      "providerTransactions": [
+        {
+          "id": "0982bb69-ee62-412e-a683-0c7fdf52dc48",
+          "paymentIntentId": "583b2096-ca37-4026-b692-8902715678df",
+          "merchantId": "scn-unknown-outcome",
+          "providerTransactionId": "sim_tx_cfa7f49d7fd4459a",
+          "providerStatus": "SUCCESS",
+          "amount": 98000.00,
+          "currency": "IDR",
+          "settled": false,
+          "settledOn": null,
+          "createdAt": "2026-12-18T09:41:00.130716Z",
+          "updatedAt": "2026-12-18T09:41:00.130716Z"
+        }
+      ],
+      "providerEvents": [
+        {
+          "id": "930a5806-36b0-4ba3-b160-029c13a1fc09",
+          "providerEventId": "sim_evt_da58d19dda624b69b7b7",
+          "providerTransactionId": "sim_tx_cfa7f49d7fd4459a",
+          "paymentIntentId": "583b2096-ca37-4026-b692-8902715678df",
+          "status": "SUCCESS",
+          "amount": 98000.00,
+          "currency": "IDR",
+          "outcome": "APPLIED",
+          "source": "WEBHOOK",
+          "detail": "Provider status SUCCESS moved the payment from PENDING to SUCCESS.",
+          "reviewCaseId": null,
+          "receivedAt": "2026-12-18T09:41:00.133917Z"
+        },
+        {
+          "id": "2d313e1c-f62a-42f5-8f5e-efefdcd0b942",
+          "providerEventId": "scn-evt-contradiction-1",
+          "providerTransactionId": "sim_tx_cfa7f49d7fd4459a",
+          "paymentIntentId": "583b2096-ca37-4026-b692-8902715678df",
+          "status": "FAILED",
+          "amount": 98000.00,
+          "currency": "IDR",
+          "outcome": "SENT_TO_REVIEW",
+          "source": "WEBHOOK",
+          "detail": "Provider status FAILED contradicts the payment: Only a pending or authorized payment can fail. Current state: SUCCESS Payment held in MANUAL_REVIEW.",
+          "reviewCaseId": "2d30381a-0262-4430-9a42-7b76533bb3f6",
+          "receivedAt": "2026-12-18T09:41:00.154623Z"
+        }
+      ],
+      "providerCalls": [],
+      "refunds": [],
+      "settlementItems": [],
+      "ledger": [
+        {
+          "id": "b2d5e3b1-baab-4fb7-9920-1e48ab41923f",
+          "type": "CAPTURE",
+          "reference": "583b2096-ca37-4026-b692-8902715678df",
+          "paymentIntentId": "583b2096-ca37-4026-b692-8902715678df",
+          "currency": "IDR",
+          "description": "Payment captured by the provider.",
+          "requestId": "a7d167ab-328f-4dfb-a152-43a7ec171fa2",
+          "createdAt": "2026-12-18T09:41:00.133655Z",
+          "postings": [
+            {
+              "account": "provider_receivable",
+              "amount": 98000.00
+            },
+            {
+              "account": "merchant_payable:scn-unknown-outcome",
+              "amount": -98000.00
+            }
+          ]
+        }
+      ],
+      "reviewCases": [
+        {
+          "id": "2d30381a-0262-4430-9a42-7b76533bb3f6",
+          "reason": "INVALID_STATE_TRANSITION",
+          "status": "OPEN",
+          "referenceType": "PAYMENT_INTENT",
+          "referenceId": "583b2096-ca37-4026-b692-8902715678df",
+          "paymentIntentId": "583b2096-ca37-4026-b692-8902715678df",
+          "paymentState": "MANUAL_REVIEW",
+          "details": "Provider status FAILED contradicts the payment: Only a pending or authorized payment can fail. Current state: SUCCESS Payment held in MANUAL_REVIEW.",
+          "createdBy": "provider",
+          "createdAt": "2026-12-18T09:41:00.150301Z",
+          "dueAt": "2026-12-18T13:41:00.150301Z",
+          "overdue": false,
+          "allowedActions": [
+            "RELEASE_PAYMENT",
+            "REQUIRE_REVERSAL"
+          ],
+          "approvalRequiredFor": [
+            "REQUIRE_REVERSAL"
+          ],
+          "proposedAction": null,
+          "proposedBy": null,
+          "proposedAt": null,
+          "proposalNote": null,
+          "resolvedBy": null,
+          "approvedBy": null,
+          "resolvedAt": null,
+          "resolutionAction": null,
+          "resolutionNote": null
+        }
+      ],
+      "auditChain": {
+        "chainKey": "payment:583b2096-ca37-4026-b692-8902715678df",
+        "events": 6,
+        "valid": true,
+        "firstBrokenSequence": null,
+        "problem": null,
+        "headHash": "fe9fde49f5c89b80bb90f2f78504d70848f7eb408c8906a00246023d73b079f3"
+      },
+      "timeline": [
+        {
+          "id": "bbc265c6-6c4e-4e29-81ab-a3892c7a3d89",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "583b2096-ca37-4026-b692-8902715678df",
+          "paymentIntentId": "583b2096-ca37-4026-b692-8902715678df",
+          "eventType": "PAYMENT_INTENT_CREATED",
+          "previousState": null,
+          "newState": null,
+          "actor": "merchant:scn-unknown-outcome",
+          "reason": "Payment intent created for merchant reference SCN-UNKNOWN-OUTCOME-1",
+          "metadata": "idempotencyKey=scn-create-scn-unknown-outcome-1",
+          "requestId": null,
+          "createdAt": "2026-12-18T09:41:00.111657Z",
+          "chainKey": "payment:583b2096-ca37-4026-b692-8902715678df",
+          "sequenceNumber": 1,
+          "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "eventHash": "e00b538b48312a3e91651eeddf0d30e5991428a088df5bf64e91183f0cd158c5"
+        },
+        {
+          "id": "cf7108c1-67be-40a6-9a0b-e77cabeba80a",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "583b2096-ca37-4026-b692-8902715678df",
+          "paymentIntentId": "583b2096-ca37-4026-b692-8902715678df",
+          "eventType": "RISK_DECISION",
+          "previousState": null,
+          "newState": null,
+          "actor": "merchant:scn-unknown-outcome",
+          "reason": "Allowed: 0 risk points, below every threshold.",
+          "metadata": "decision=ALLOW,rule=BELOW_THRESHOLDS,points=0(device 0, amount 0, action 0),deviceLevel=null,reportedLevel=null,signals=,confirmation=NONE",
+          "requestId": null,
+          "createdAt": "2026-12-18T09:41:00.114219Z",
+          "chainKey": "payment:583b2096-ca37-4026-b692-8902715678df",
+          "sequenceNumber": 2,
+          "previousHash": "e00b538b48312a3e91651eeddf0d30e5991428a088df5bf64e91183f0cd158c5",
+          "eventHash": "993f748d3d004b547929fb6a873750f13a90133091050df7ce5dc61053ec9344"
+        },
+        {
+          "id": "92f9c4fc-8b92-4f05-bb01-442d1edfdbea",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "583b2096-ca37-4026-b692-8902715678df",
+          "paymentIntentId": "583b2096-ca37-4026-b692-8902715678df",
+          "eventType": "TRANSACTION_STATE_CHANGED",
+          "previousState": "CREATED",
+          "newState": "PENDING",
+          "actor": "merchant:scn-unknown-outcome",
+          "reason": "Payment execution started.",
+          "metadata": "merchantReference=SCN-UNKNOWN-OUTCOME-1",
+          "requestId": null,
+          "createdAt": "2026-12-18T09:41:00.117818Z",
+          "chainKey": "payment:583b2096-ca37-4026-b692-8902715678df",
+          "sequenceNumber": 3,
+          "previousHash": "993f748d3d004b547929fb6a873750f13a90133091050df7ce5dc61053ec9344",
+          "eventHash": "1ca88f98fc8bcc313d43867a7d06d70d9efee2ab45f3ed0ab98ff9cf6eafa0c5"
+        },
+        {
+          "id": "c54e0628-b89d-4137-a780-5456affb7d8f",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "583b2096-ca37-4026-b692-8902715678df",
+          "paymentIntentId": "583b2096-ca37-4026-b692-8902715678df",
+          "eventType": "TRANSACTION_STATE_CHANGED",
+          "previousState": "PENDING",
+          "newState": "SUCCESS",
+          "actor": "provider",
+          "reason": "Provider captured the payment.",
+          "metadata": "providerEventId=sim_evt_da58d19dda624b69b7b7,providerTransactionId=sim_tx_cfa7f49d7fd4459a,status=SUCCESS,source=WEBHOOK",
+          "requestId": "a7d167ab-328f-4dfb-a152-43a7ec171fa2",
+          "createdAt": "2026-12-18T09:41:00.130938Z",
+          "chainKey": "payment:583b2096-ca37-4026-b692-8902715678df",
+          "sequenceNumber": 4,
+          "previousHash": "1ca88f98fc8bcc313d43867a7d06d70d9efee2ab45f3ed0ab98ff9cf6eafa0c5",
+          "eventHash": "7c5fcae8e470cb68b1842b5fc7e727262092490cad04955354da734ea92cab4e"
+        },
+        {
+          "id": "5d9155cf-0684-4c65-a5a1-56c9e2dfcd20",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "583b2096-ca37-4026-b692-8902715678df",
+          "paymentIntentId": "583b2096-ca37-4026-b692-8902715678df",
+          "eventType": "TRANSACTION_STATE_CHANGED",
+          "previousState": "SUCCESS",
+          "newState": "MANUAL_REVIEW",
+          "actor": "provider",
+          "reason": "Provider status FAILED contradicts the payment: Only a pending or authorized payment can fail. Current state: SUCCESS Payment held for manual review.",
+          "metadata": "providerEventId=scn-evt-contradiction-1,providerTransactionId=sim_tx_cfa7f49d7fd4459a,status=FAILED,source=WEBHOOK",
+          "requestId": null,
+          "createdAt": "2026-12-18T09:41:00.145492Z",
+          "chainKey": "payment:583b2096-ca37-4026-b692-8902715678df",
+          "sequenceNumber": 5,
+          "previousHash": "7c5fcae8e470cb68b1842b5fc7e727262092490cad04955354da734ea92cab4e",
+          "eventHash": "8cdc3dc846280c5573cc80dce0426b237a0600fda0e57e8b4d1c35fc858ec160"
+        },
+        {
+          "id": "76663920-5c46-4151-94c8-450ab7d796d1",
+          "aggregateType": "PROVIDER_EVENT",
+          "aggregateId": "scn-evt-contradiction-1",
+          "paymentIntentId": "583b2096-ca37-4026-b692-8902715678df",
+          "eventType": "WEBHOOK_SENT_TO_REVIEW",
+          "previousState": null,
+          "newState": null,
+          "actor": "provider",
+          "reason": "Provider status FAILED contradicts the payment: Only a pending or authorized payment can fail. Current state: SUCCESS Payment held in MANUAL_REVIEW.",
+          "metadata": "providerEventId=scn-evt-contradiction-1,providerTransactionId=sim_tx_cfa7f49d7fd4459a,status=FAILED,source=WEBHOOK,reason=INVALID_STATE_TRANSITION",
+          "requestId": null,
+          "createdAt": "2026-12-18T09:41:00.152830Z",
+          "chainKey": "payment:583b2096-ca37-4026-b692-8902715678df",
+          "sequenceNumber": 6,
+          "previousHash": "8cdc3dc846280c5573cc80dce0426b237a0600fda0e57e8b4d1c35fc858ec160",
+          "eventHash": "fe9fde49f5c89b80bb90f2f78504d70848f7eb408c8906a00246023d73b079f3"
+        }
+      ]
+    }
+  }
+}

@@ -1,11 +1,11 @@
 {
   "request": {
     "method": "POST",
-    "path": "/api/review-cases/c7b19d70-f579-48f6-b732-db9bb5d695ea/resolve",
+    "path": "/api/review-cases/71ed5c7f-89da-4699-9089-5b89444cc0af/resolve",
     "query": {},
     "caller": "operator",
     "headers": {
-      "Idempotency-Key": "propose-12ab22e3-d2e8-47ac-a3f4-9fe5e71d8fb3"
+      "Idempotency-Key": "propose-333f1b5c-ddfd-40f1-aba3-2edf636e4e59"
     },
     "body": {
       "action": "REQUIRE_REVERSAL",
@@ -17,26 +17,26 @@
     "headers": {
       "content-type": "application/json",
       "idempotent-replayed": "true",
-      "x-request-id": "950d567a-67f8-4b7f-8cf7-f0b9daaebe9c"
+      "x-request-id": "dd69c5e7-c53e-4634-b572-1164690ae26d"
     },
     "body": {
-      "id": "c7b19d70-f579-48f6-b732-db9bb5d695ea",
+      "id": "71ed5c7f-89da-4699-9089-5b89444cc0af",
       "reason": "INVALID_STATE_TRANSITION",
       "status": "AWAITING_APPROVAL",
       "referenceType": "PAYMENT_INTENT",
-      "referenceId": "3fe044c2-085c-4793-a281-8655e3e04c53",
-      "paymentIntentId": "3fe044c2-085c-4793-a281-8655e3e04c53",
+      "referenceId": "969318e4-1787-4e5c-8dcc-61e55b6ac8ab",
+      "paymentIntentId": "969318e4-1787-4e5c-8dcc-61e55b6ac8ab",
       "paymentState": "MANUAL_REVIEW",
       "details": "Provider status REVERSAL_REQUIRED contradicts the payment: Only an authorized or successful payment can require reversal. Current state: SETTLED Payment held in MANUAL_REVIEW.",
       "createdBy": "provider",
-      "createdAt": "2026-12-18T09:08:33.706508Z",
-      "dueAt": "2026-12-18T10:09:19.392797546Z",
+      "createdAt": "2026-12-18T09:41:32.313184Z",
+      "dueAt": "2026-12-18T10:42:11.863528876Z",
       "overdue": false,
       "allowedActions": [],
       "approvalRequiredFor": [],
       "proposedAction": "REQUIRE_REVERSAL",
       "proposedBy": "operator:ops-ana",
-      "proposedAt": "2026-12-18T09:09:19.392797546Z",
+      "proposedAt": "2026-12-18T09:42:11.863528876Z",
       "proposalNote": "Chargeback evidence is valid",
       "resolvedBy": null,
       "approvedBy": null,

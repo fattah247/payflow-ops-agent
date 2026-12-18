@@ -1,0 +1,36 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/payment-intents/f0704c32-12c4-4031-9267-cf8235d99909",
+    "query": {},
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "cc9f37d6-48c3-448a-8535-f14e61454eb3"
+    },
+    "body": {
+      "id": "f0704c32-12c4-4031-9267-cf8235d99909",
+      "merchantId": "scn-healthy",
+      "merchantReference": "SCN-HEALTHY-1",
+      "amount": 150000.00,
+      "currency": "IDR",
+      "state": "RECONCILED",
+      "stateBeforeReview": null,
+      "capturedAt": "2026-12-18T09:40:59.425350Z",
+      "refundedAmount": 0.00,
+      "reversedAmount": 0.00,
+      "startedAt": "2026-12-18T09:40:59.211775Z",
+      "cancellationReason": null,
+      "riskAction": "PHYSICAL_GOODS",
+      "requiredConfirmation": null,
+      "confirmedAt": null,
+      "createdAt": "2026-12-18T09:40:59.181550Z",
+      "updatedAt": "2026-12-18T09:40:59.978822Z"
+    }
+  }
+}

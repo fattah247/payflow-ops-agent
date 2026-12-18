@@ -11,16 +11,16 @@
     "status": 400,
     "headers": {
       "content-type": "application/json",
-      "x-request-id": "3bcaf415-dea7-44aa-8943-a0f394711cf2"
+      "x-request-id": "581ebcd9-7bc7-459f-92b6-dd1dabfe638d"
     },
     "body": {
-      "timestamp": "2026-12-18T09:09:19.733984004Z",
+      "timestamp": "2026-12-18T09:42:12.138345126Z",
       "status": 400,
       "error": "Bad Request",
       "code": "VALIDATION_FAILED",
       "message": "Give exactly one of paymentIntentId and reference.",
       "retryable": false,
-      "requestId": "3bcaf415-dea7-44aa-8943-a0f394711cf2"
+      "requestId": "581ebcd9-7bc7-459f-92b6-dd1dabfe638d"
     }
   }
 }
