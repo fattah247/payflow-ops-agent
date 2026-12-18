@@ -1,0 +1,26 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/webhook-endpoint",
+    "query": {},
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "61a5d9d5-93b9-40d3-b35c-9efa6c2151e1"
+    },
+    "body": {
+      "timestamp": "2026-12-18T08:53:16.528622170Z",
+      "status": 403,
+      "error": "Forbidden",
+      "code": "FORBIDDEN",
+      "message": "This API key may not call this endpoint.",
+      "retryable": false,
+      "requestId": "61a5d9d5-93b9-40d3-b35c-9efa6c2151e1"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/bank/lines",
+    "query": {
+      "status": "UNMATCHED"
+    },
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "3757036c-4cea-4e61-ad5e-9f5d71e6e5cc"
+    },
+    "body": {
+      "timestamp": "2026-12-18T08:53:16.511406420Z",
+      "status": 400,
+      "error": "Bad Request",
+      "code": "VALIDATION_FAILED",
+      "message": "status has an invalid value",
+      "retryable": false,
+      "requestId": "3757036c-4cea-4e61-ad5e-9f5d71e6e5cc"
+    }
+  }
+}

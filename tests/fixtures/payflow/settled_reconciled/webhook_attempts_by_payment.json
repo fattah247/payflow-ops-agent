@@ -1,0 +1,91 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/webhook-attempts",
+    "query": {
+      "paymentIntentId": "7a033d9e-b7bf-4d76-98d7-fc1efb6d4434"
+    },
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "66715c27-d1db-480d-8bc3-c973a3e998be"
+    },
+    "body": [
+      {
+        "id": "a00126a9-8209-455b-b21e-41a9b9b009de",
+        "eventId": "f9f00d7d-7fa1-4a85-afb5-412f72f2d729",
+        "merchantId": "fx-reconciled-20261218155227",
+        "paymentIntentId": "7a033d9e-b7bf-4d76-98d7-fc1efb6d4434",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": true,
+        "statusCode": 200,
+        "error": null,
+        "durationMillis": 17,
+        "eventStatus": "DELIVERED",
+        "attemptedAt": "2026-12-18T08:52:31.659067Z"
+      },
+      {
+        "id": "aee033b8-90be-4509-a962-d015be3641af",
+        "eventId": "0a9bab2a-48e3-4986-b0d3-78d55a77e3bc",
+        "merchantId": "fx-reconciled-20261218155227",
+        "paymentIntentId": "7a033d9e-b7bf-4d76-98d7-fc1efb6d4434",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": true,
+        "statusCode": 200,
+        "error": null,
+        "durationMillis": 13,
+        "eventStatus": "DELIVERED",
+        "attemptedAt": "2026-12-18T08:52:31.721279Z"
+      },
+      {
+        "id": "3b9b640a-f205-459d-9a85-6d43dd6b3da2",
+        "eventId": "08fb7348-7b16-425a-8b98-66b1ae933029",
+        "merchantId": "fx-reconciled-20261218155227",
+        "paymentIntentId": "7a033d9e-b7bf-4d76-98d7-fc1efb6d4434",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": true,
+        "statusCode": 200,
+        "error": null,
+        "durationMillis": 10,
+        "eventStatus": "DELIVERED",
+        "attemptedAt": "2026-12-18T08:52:32.760434Z"
+      },
+      {
+        "id": "a5fffe9e-6bb7-4b0d-ad09-6a7c2570ad2c",
+        "eventId": "bbc55cb5-892d-4c4c-98fb-e17004ee29fc",
+        "merchantId": "fx-reconciled-20261218155227",
+        "paymentIntentId": "7a033d9e-b7bf-4d76-98d7-fc1efb6d4434",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": true,
+        "statusCode": 200,
+        "error": null,
+        "durationMillis": 8,
+        "eventStatus": "DELIVERED",
+        "attemptedAt": "2026-12-18T08:52:32.784399Z"
+      },
+      {
+        "id": "df77c57e-89a3-4a09-a8b8-a404bfb2bd40",
+        "eventId": "5ba94ee9-2fe3-4977-9eee-ed9e77b643d2",
+        "merchantId": "fx-reconciled-20261218155227",
+        "paymentIntentId": "7a033d9e-b7bf-4d76-98d7-fc1efb6d4434",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": true,
+        "statusCode": 200,
+        "error": null,
+        "durationMillis": 9,
+        "eventStatus": "DELIVERED",
+        "attemptedAt": "2026-12-18T08:52:34.845048Z"
+      }
+    ]
+  }
+}

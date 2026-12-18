@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/outbox",
+    "query": {
+      "paymentIntentId": "32d3dd39-32cc-4177-a58d-09a7f25d955a"
+    },
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "fd9cf6ce-c35c-4d86-b765-4687dae7cdd9"
+    },
+    "body": [
+      {
+        "id": "a902bbd8-2a8c-462b-a6d9-1758a1879ccc",
+        "version": 6,
+        "commandType": "REFUND",
+        "paymentIntentId": "32d3dd39-32cc-4177-a58d-09a7f25d955a",
+        "settlementBatchId": null,
+        "referenceId": "75acc416-4b53-4f50-9389-c25b373f5b7b",
+        "idempotencyKey": "refund-75acc416-4b53-4f50-9389-c25b373f5b7b",
+        "status": "PENDING",
+        "attempts": 2,
+        "nextAttemptAt": "2026-12-18T08:53:16.440137Z",
+        "leaseOwner": null,
+        "leaseUntil": null,
+        "lastError": "No response from provider: I/O error on POST request for \"http://localhost:8080/provider-sim/v1/refunds\": Request cancelled",
+        "providerReference": null,
+        "dispatchedAt": "2026-12-18T08:53:02.455590Z",
+        "providerTransactionId": "sim_tx_7c7914262bfc4a20",
+        "createdAt": "2026-12-18T08:53:02.405391Z",
+        "updatedAt": "2026-12-18T08:53:14.282137Z"
+      }
+    ]
+  }
+}

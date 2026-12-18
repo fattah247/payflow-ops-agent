@@ -1,0 +1,51 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/webhook-attempts",
+    "query": {
+      "limit": 2
+    },
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "link": "<http://localhost:8080/api/webhook-attempts?limit=2&after=MTc5NzU4Mzk4Mi41MjkzMjUwMDAuZTE4OTE5YjEtMDhjZC00ZDg2LWEyNjAtYmVhNGQxOWQ0ZGY3>; rel=\"next\"",
+      "x-next-after": "MTc5NzU4Mzk4Mi41MjkzMjUwMDAuZTE4OTE5YjEtMDhjZC00ZDg2LWEyNjAtYmVhNGQxOWQ0ZGY3",
+      "x-request-id": "c53197e5-af30-4ed8-869b-6243ba634201"
+    },
+    "body": [
+      {
+        "id": "14431c8a-6248-45bb-a4c1-5553b3030555",
+        "eventId": "42e6a402-1d66-48eb-a46d-ce28451324fa",
+        "merchantId": "fx-unknown-20261218155227",
+        "paymentIntentId": "32d3dd39-32cc-4177-a58d-09a7f25d955a",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": true,
+        "statusCode": 200,
+        "error": null,
+        "durationMillis": 4,
+        "eventStatus": "DELIVERED",
+        "attemptedAt": "2026-12-18T08:53:02.543670Z"
+      },
+      {
+        "id": "e18919b1-08cd-4d86-a260-bea4d19d4df7",
+        "eventId": "2b16b197-98af-496c-9078-934268eb8f8d",
+        "merchantId": "fx-unknown-20261218155227",
+        "paymentIntentId": "32d3dd39-32cc-4177-a58d-09a7f25d955a",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": true,
+        "statusCode": 200,
+        "error": null,
+        "durationMillis": 5,
+        "eventStatus": "DELIVERED",
+        "attemptedAt": "2026-12-18T08:53:02.529325Z"
+      }
+    ]
+  }
+}

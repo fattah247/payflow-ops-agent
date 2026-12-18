@@ -1,0 +1,26 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/reconciliation/three-way/batches/8b3fb2c3-1230-4ef9-b2f6-78bc3031deb3",
+    "query": {},
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "536d0c9a-61d1-4389-a470-8d8a6541b749"
+    },
+    "body": {
+      "timestamp": "2026-12-18T08:53:16.534772003Z",
+      "status": 404,
+      "error": "Not Found",
+      "code": "SETTLEMENT_BATCH_NOT_FOUND",
+      "message": "Settlement batch not found: 8b3fb2c3-1230-4ef9-b2f6-78bc3031deb3",
+      "retryable": false,
+      "requestId": "536d0c9a-61d1-4389-a470-8d8a6541b749"
+    }
+  }
+}

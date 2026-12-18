@@ -1,0 +1,35 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/webhook-attempts",
+    "query": {
+      "eventId": "f9f00d7d-7fa1-4a85-afb5-412f72f2d729"
+    },
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "ae11ce7e-f0c5-414b-80fd-cbd4f845d5ff"
+    },
+    "body": [
+      {
+        "id": "a00126a9-8209-455b-b21e-41a9b9b009de",
+        "eventId": "f9f00d7d-7fa1-4a85-afb5-412f72f2d729",
+        "merchantId": "fx-reconciled-20261218155227",
+        "paymentIntentId": "7a033d9e-b7bf-4d76-98d7-fc1efb6d4434",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": true,
+        "statusCode": 200,
+        "error": null,
+        "durationMillis": 17,
+        "eventStatus": "DELIVERED",
+        "attemptedAt": "2026-12-18T08:52:31.659067Z"
+      }
+    ]
+  }
+}
