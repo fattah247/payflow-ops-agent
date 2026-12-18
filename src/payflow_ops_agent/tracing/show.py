@@ -1,5 +1,6 @@
 """Renders a trace for a person: one line per model call and tool call, then the outcome."""
 
+import re
 from collections.abc import Iterable, Mapping
 
 from payflow_ops_agent.tracing.events import (
@@ -15,8 +16,17 @@ from payflow_ops_agent.tracing.events import (
 ARGUMENT_WIDTH = 60
 
 
+# Summaries and arguments carry PayFlow and model text: no terminal escapes or line breaks.
+_ANSI_ESCAPE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]|\x1b[@-_]")
+_CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f]")
+
+
 def render_trace(events: Iterable[TraceEvent]) -> str:
-    return "\n".join(_line(event) for event in events)
+    return "\n".join(_printable(_line(event)) for event in events)
+
+
+def _printable(text: str) -> str:
+    return _CONTROL.sub(" ", _ANSI_ESCAPE.sub("", text))
 
 
 def _line(event: TraceEvent) -> str:

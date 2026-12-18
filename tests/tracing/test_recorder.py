@@ -137,3 +137,21 @@ def test_render_shows_steps_and_outcome(tmp_path: Path) -> None:
     assert lines[4] == ("diagnosis healthy · confidence 0.90 · attempts 1 · evidence toolu_1")
     assert lines[5].startswith("finished diagnosed · 1 tool calls · 2 model calls")
     assert lines[5].endswith("· 2.3s")
+
+
+def test_render_strips_terminal_escapes(tmp_path: Path) -> None:
+    with TraceRecorder(tmp_path, run_id="esc") as trace:
+        trace.tool_call(
+            step=1,
+            tool_call_id="toolu_1",
+            tool="get_transaction",
+            arguments={"transaction_id": "tx\x1b[2J"},
+            ok=False,
+            summary="error: \x1b[31mred\x1b[0m\nsecond line\x07",
+            error_kind="payflow_error",
+            latency_ms=5,
+        )
+    [line] = render_trace(read_trace(trace.path)).splitlines()
+    assert "\x1b" not in line
+    assert "\x07" not in line
+    assert line.endswith("error: red second line ")
