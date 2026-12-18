@@ -24,6 +24,7 @@ from payflow_ops_agent.tools.payflow_models import (
     Journal,
     MerchantEvent,
     OutboxCommand,
+    PaymentIntent,
     ReviewCase,
     WebhookAttempt,
 )
@@ -71,6 +72,16 @@ class PayFlowApi:
 
     def now(self) -> datetime:
         return self._clock()
+
+    def find_payment(self, *, merchant_id: str, merchant_reference: str) -> PaymentIntent:
+        """The one payment a merchant reference names; evals find payments this way, not by id."""
+        params = {"merchantId": merchant_id, "merchantReference": merchant_reference}
+        rows = self._many(PaymentIntent, api_path("payment-intents"), params)
+        if len(rows.items) != 1:
+            raise LookupError(
+                f"{merchant_id}/{merchant_reference} names {len(rows.items)} payments, not one"
+            )
+        return rows.items[0]
 
     def case_file(self, payment_intent_id: str) -> CaseFile:
         return self._one(CaseFile, api_path("payment-intents", payment_intent_id, "case-file"))

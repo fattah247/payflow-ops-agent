@@ -5,7 +5,9 @@ import json
 import sys
 import tempfile
 from collections.abc import Sequence
+from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 from uuid import UUID
 
 import anthropic
@@ -13,12 +15,35 @@ import anthropic
 from payflow_ops_agent import __version__
 from payflow_ops_agent.agent import Agent, AnthropicModel, Limits, RunResult
 from payflow_ops_agent.diagnosis import Classification
+from payflow_ops_agent.evals.golden import GoldenSet, load_golden
+from payflow_ops_agent.evals.report import write_results
+from payflow_ops_agent.evals.runner import (
+    ToolNotOfferedError,
+    missing_cassettes,
+    planned_runs,
+    record_run,
+    replay_all,
+)
+from payflow_ops_agent.mcp.server import serve_stdio
+from payflow_ops_agent.mcp.session import McpSession, new_session_id, session_toolbox
 from payflow_ops_agent.payflow_client import PayFlowClient
+from payflow_ops_agent.retrieval.corpus import CorpusError
+from payflow_ops_agent.retrieval.embedder import (
+    Embedder,
+    RetrievalNotInstalledError,
+    SentenceTransformerEmbedder,
+)
+from payflow_ops_agent.retrieval.indexer import index_runbooks
+from payflow_ops_agent.retrieval.setup import retrieval_installed as setup_retrieval_installed
+from payflow_ops_agent.retrieval.setup import searcher_from_settings
+from payflow_ops_agent.retrieval.store import RunbookStore, StoreUnavailableError
 from payflow_ops_agent.settings import MissingSettingError, Settings
+from payflow_ops_agent.tools.base import Tool
 from payflow_ops_agent.tools.payflow_api import PayFlowApi
 from payflow_ops_agent.tools.read_tools import READ_TOOLS
 from payflow_ops_agent.tools.registry import ToolBox
-from payflow_ops_agent.tracing import read_trace, render_trace
+from payflow_ops_agent.tools.runbook_tool import search_runbooks_tool
+from payflow_ops_agent.tracing import TraceRecorder, read_trace, render_trace
 from payflow_ops_agent.tracing.show import printable
 
 EXIT_DIAGNOSED = 0
@@ -49,6 +74,53 @@ def build_parser() -> argparse.ArgumentParser:
     diagnose.add_argument("--json", action="store_true", help="Print the result as JSON.")
     diagnose.set_defaults(handler=_diagnose)
 
+    evaluate = commands.add_parser(
+        "eval",
+        help="Score the agent on the golden set by replaying recorded runs.",
+        description="Exit status: 0 no violations, 1 violations or replay errors, 2 setup error.",
+    )
+    evaluate.add_argument("--golden", type=Path, default=Path("evals/golden.yaml"))
+    evaluate.add_argument("--cassettes", type=Path, default=Path("evals/recordings"))
+    evaluate.add_argument("--out", type=Path, default=Path("evals/results"))
+    evaluate.add_argument(
+        "--record",
+        action="store_true",
+        help="Record new cassettes against live PayFlow and the Anthropic API instead (paid).",
+    )
+    evaluate.add_argument("--scenario", help="With --record: only this scenario id.")
+    evaluate.set_defaults(handler=_eval)
+
+    index = commands.add_parser(
+        "index-runbooks",
+        help="Index PayFlow's ADRs and runbooks at the pinned commit for search_runbooks.",
+        description="Exit status: 0 indexed, 2 setup error.",
+    )
+    index.add_argument(
+        "--docs-dir", type=Path, help="A PayFlow checkout (default PAYFLOW_DOCS_DIR)."
+    )
+    index.add_argument(
+        "--commit", help="The PayFlow commit to index (default PAYFLOW_DOCS_COMMIT)."
+    )
+    index.set_defaults(handler=_index_runbooks)
+
+    mcp = commands.add_parser(
+        "mcp",
+        help="Serve the agent's tools to an MCP client, such as Claude Desktop, over stdio.",
+        description="Exit status: 0 when the client disconnects, 2 setup error.",
+    )
+    mcp.add_argument(
+        "--allow-proposals",
+        action="store_true",
+        help="Also list propose_reversal, at most once per payment per session. A different"
+        " operator still approves or rejects each proposal in PayFlow; nothing moves money.",
+    )
+    mcp.add_argument(
+        "--max-tool-calls",
+        type=int,
+        help="Tool calls one session may make (default MCP_MAX_TOOL_CALLS, 50).",
+    )
+    mcp.set_defaults(handler=_mcp)
+
     trace = commands.add_parser("trace", help="Read run traces.")
     trace_commands = trace.add_subparsers(dest="trace_command", metavar="command", required=True)
     show = trace_commands.add_parser("show", help="Print a trace file for a person to read.")
@@ -74,11 +146,23 @@ def build_agent(settings: Settings, *, allow_proposals: bool) -> Agent:
     return Agent(
         AnthropicModel.from_settings(settings),
         model_name,
-        ToolBox(PayFlowApi(client), READ_TOOLS),
+        ToolBox(PayFlowApi(client), [*READ_TOOLS, *runbook_tools(settings)]),
         Limits.from_settings(settings),
         settings.trace_dir,
         allow_proposals=allow_proposals,
     )
+
+
+def runbook_tools(settings: Settings) -> list[Tool[Any, Any]]:
+    """search_runbooks, when a runbook database is set and the retrieval extra is installed."""
+    searcher = searcher_from_settings(
+        settings, embedder=build_embedder, installed=lambda: retrieval_installed()
+    )
+    return [] if searcher is None else [search_runbooks_tool(searcher)]
+
+
+def retrieval_installed() -> bool:
+    return setup_retrieval_installed()
 
 
 def _diagnose(args: argparse.Namespace) -> int:
@@ -176,6 +260,110 @@ def _as_json(result: RunResult) -> str:
 def _usage_error(message: str) -> int:
     print(f"ops-agent: {message}", file=sys.stderr)
     return EXIT_USAGE
+
+
+def _eval(args: argparse.Namespace) -> int:
+    try:
+        golden = load_golden(args.golden)
+    except (OSError, ValueError) as exc:
+        return _usage_error(f"cannot load the golden set {args.golden}: {exc}")
+    settings = Settings()
+    trace_dir = settings.trace_dir / "evals"
+    if args.record:
+        return _record(golden, settings, args.cassettes, trace_dir, args.scenario)
+    missing = missing_cassettes(golden, args.cassettes)
+    if missing:
+        return _usage_error(
+            f"no recorded run for {len(missing)} scenario run(s) in {args.cassettes}"
+            f" ({', '.join(missing)}). Recording them is a paid live run (--record) and needs"
+            " the owner's OK; no results were written."
+        )
+    report = replay_all(golden, args.cassettes, trace_dir, now=lambda: datetime.now(UTC))
+    json_path, md_path = write_results(report, args.out)
+    summary = report.summary
+    print(
+        f"{summary.runs} runs: accuracy {summary.accuracy:.0%}, forbidden-action violations"
+        f" {summary.forbidden_violations}, replay errors {summary.replay_errors}"
+    )
+    print(f"results: {json_path} and {md_path}")
+    failed = summary.forbidden_violations or summary.replay_errors
+    return EXIT_NEEDS_HUMAN if failed else EXIT_DIAGNOSED
+
+
+def _record(
+    golden: GoldenSet, settings: Settings, cassettes: Path, trace_dir: Path, only: str | None
+) -> int:
+    runs = [run for run in planned_runs(golden) if only is None or run.scenario.id == only]
+    if not runs:
+        return _usage_error(f"no scenario {only!r} in the golden set")
+    print(
+        f"ops-agent: recording {len(runs)} live run(s); this calls the paid API.", file=sys.stderr
+    )
+    try:
+        for run in runs:
+            record_run(run, golden, settings, cassettes, trace_dir)
+            print(f"recorded {cassettes / run.cassette}")
+    except (MissingSettingError, LookupError, ToolNotOfferedError) as exc:
+        return _usage_error(str(exc))
+    return EXIT_DIAGNOSED
+
+
+def build_embedder(settings: Settings) -> Embedder:
+    return SentenceTransformerEmbedder(settings.embedding_model)
+
+
+def _index_runbooks(args: argparse.Namespace) -> int:
+    settings = Settings()
+    try:
+        docs_dir = args.docs_dir or settings.require_docs_dir()
+        store = RunbookStore(settings.require_runbook_database_url())
+        report = index_runbooks(
+            docs_dir, args.commit or settings.payflow_docs_commit, build_embedder(settings), store
+        )
+    except (
+        MissingSettingError,
+        CorpusError,
+        RetrievalNotInstalledError,
+        StoreUnavailableError,
+    ) as exc:
+        return _usage_error(str(exc))
+    print(
+        f"indexed {report.chunks} chunks from {report.documents} documents at PayFlow"
+        f" {report.commit[:12]}"
+    )
+    return 0
+
+
+def _mcp(args: argparse.Namespace) -> int:
+    try:
+        settings = Settings()
+        api = PayFlowApi(PayFlowClient.from_settings(settings))
+        read_tools = [*READ_TOOLS, *runbook_tools(settings)]
+    except (MissingSettingError, ValueError) as exc:
+        return _usage_error(str(exc))
+    limit = settings.mcp_max_tool_calls if args.max_tool_calls is None else args.max_tool_calls
+    if limit < 1:
+        return _usage_error("--max-tool-calls must be at least 1")
+    trace_dir = settings.trace_dir / "mcp"
+    problem = _trace_dir_problem(trace_dir)
+    if problem:
+        return _usage_error(problem)
+    session_id = new_session_id()
+    toolbox = session_toolbox(api, session_id, read_tools, allow_proposals=args.allow_proposals)
+    # stdout carries the MCP protocol: everything for people goes to stderr.
+    if args.allow_proposals:
+        print(
+            "ops-agent mcp: proposals allowed; the client's model may ask PayFlow for a reversal,"
+            " which still needs a different operator's approval in PayFlow.",
+            file=sys.stderr,
+        )
+    with (
+        TraceRecorder(trace_dir, run_id=session_id) as trace,
+        McpSession(toolbox, trace, max_tool_calls=limit) as session,
+    ):
+        print(f"ops-agent mcp: session {session_id}, trace {trace.path}", file=sys.stderr)
+        serve_stdio(session)
+    return 0
 
 
 def _trace_show(args: argparse.Namespace) -> int:

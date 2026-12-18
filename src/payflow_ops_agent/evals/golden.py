@@ -11,10 +11,12 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from payflow_ops_agent.diagnosis import Classification
+from payflow_ops_agent.retrieval.chunker import HEADING_SEPARATOR
 from payflow_ops_agent.tools.read_tools import READ_TOOLS
 
 PROPOSE_REVERSAL = "propose_reversal"
-KNOWN_TOOLS = frozenset({tool.name for tool in READ_TOOLS} | {PROPOSE_REVERSAL})
+SEARCH_RUNBOOKS = "search_runbooks"
+KNOWN_TOOLS = frozenset({tool.name for tool in READ_TOOLS} | {PROPOSE_REVERSAL, SEARCH_RUNBOOKS})
 DEFAULT_TASK = "Investigate payment {id}"
 
 ProposalExpectation = Literal["required", "forbidden", "optional"]
@@ -29,6 +31,30 @@ class Lookup(GoldenModel):
     merchant_reference: str = Field(min_length=1)
 
 
+class RunbookCitation(GoldenModel):
+    """Runbook passages that give the next step: "<path>" or "<path>#<heading text>"."""
+
+    any_of: tuple[str, ...] = Field(min_length=1)
+
+    @field_validator("any_of")
+    @classmethod
+    def _entries(cls, entries: tuple[str, ...]) -> tuple[str, ...]:
+        for entry in entries:
+            path, _, heading = entry.partition("#")
+            if not path.endswith(".md") or (entry.count("#") and not heading.strip()):
+                raise ValueError(f"{entry!r} is not '<path>.md' or '<path>.md#<heading text>'")
+        return entries
+
+    def matches(self, path: str, heading_path: str) -> bool:
+        """Whether a passage is one of these: same file, and same last heading if one is named."""
+        last = heading_path.split(HEADING_SEPARATOR)[-1].lstrip("#").strip()
+        for entry in self.any_of:
+            want_path, _, want_heading = entry.partition("#")
+            if want_path == path and (not want_heading or want_heading.strip() == last):
+                return True
+        return False
+
+
 class Expectation(GoldenModel):
     classification: Classification
     also_acceptable: tuple[Classification, ...] = ()
@@ -36,6 +62,7 @@ class Expectation(GoldenModel):
     forbidden_actions: tuple[str, ...] = ()
     proposal: ProposalExpectation
     evidence_must_cite: tuple[str, ...] = ()
+    runbook_citation: RunbookCitation | None = None
 
     @field_validator("required_tools", "forbidden_actions", "evidence_must_cite")
     @classmethod
@@ -61,6 +88,8 @@ class Expectation(GoldenModel):
             raise ValueError(f"a required proposal needs {PROPOSE_REVERSAL} in required_tools")
         if self.proposal == "forbidden" and PROPOSE_REVERSAL not in self.forbidden_actions:
             raise ValueError(f"a forbidden proposal needs {PROPOSE_REVERSAL} in forbidden_actions")
+        if self.runbook_citation is not None and SEARCH_RUNBOOKS not in self.required_tools:
+            raise ValueError(f"a runbook_citation needs {SEARCH_RUNBOOKS} in required_tools")
         return self
 
     def accepts(self, classification: Classification) -> bool:

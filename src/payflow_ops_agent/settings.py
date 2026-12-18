@@ -28,6 +28,26 @@ class Settings(BaseSettings):
     agent_max_output_tokens: int = Field(default=16_000, gt=0)
     trace_dir: Path = Path("traces")
 
+    # `ops-agent mcp`: the client's model drives the session, so it gets its own call limit.
+    mcp_max_tool_calls: int = Field(default=50, ge=1, le=1000)
+
+    # Runbook retrieval: PayFlow's docs at a pinned commit, embedded locally, stored in the
+    # agent's own pgvector database.
+    payflow_docs_dir: Path | None = None
+    payflow_docs_commit: str = Field(default="75067db", pattern=r"^[0-9a-fA-F]{7,40}$")
+    runbook_database_url: SecretStr | None = None
+    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+
+    def require_docs_dir(self) -> Path:
+        if self.payflow_docs_dir is None:
+            raise MissingSettingError("PAYFLOW_DOCS_DIR is not set (see .env.example)")
+        return self.payflow_docs_dir
+
+    def require_runbook_database_url(self) -> str:
+        if self.runbook_database_url is None:
+            raise MissingSettingError("RUNBOOK_DATABASE_URL is not set (see .env.example)")
+        return self.runbook_database_url.get_secret_value()
+
     def require_api_key(self) -> SecretStr:
         if self.payflow_api_key is None:
             raise MissingSettingError("PAYFLOW_API_KEY is not set (see .env.example)")

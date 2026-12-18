@@ -1,0 +1,93 @@
+# Lint, types, tests and replayed evals. Uses no secrets: tests and evals never call the API.
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    name: Lint, types, tests, evals
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.9.28"
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install
+        run: uv sync --locked
+
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Types
+        run: uv run mypy src tests
+
+      - name: Tests
+        run: uv run pytest -q
+
+      - name: Evals (recorded runs only)
+        run: |
+          if compgen -G "evals/recordings/*.json" > /dev/null; then
+            make eval
+          else
+            echo "::notice title=Evals not run::No recorded runs in evals/recordings yet. Recording them is a paid live run that needs the owner's OK."
+          fi
+
+  pgvector:
+    name: Runbook store on pgvector
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      pgvector:
+        # Same image as docker-compose.yml: pgvector 0.8.7 on PostgreSQL 16, pinned by digest.
+        image: pgvector/pgvector:0.8.7-pg16@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f
+        env:
+          POSTGRES_DB: ops_agent
+          POSTGRES_USER: ops_agent
+          POSTGRES_PASSWORD: ops_agent
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ops_agent -d ops_agent"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      # A throwaway database inside this job, not a secret.
+      PGVECTOR_TEST_URL: postgresql://ops_agent:ops_agent@localhost:5432/ops_agent
+      PGVECTOR_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.9.28"
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install
+        run: uv sync --locked
+
+      - name: pgvector store test
+        run: uv run pytest -q tests/retrieval/test_store.py

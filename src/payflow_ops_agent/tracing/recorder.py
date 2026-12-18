@@ -15,6 +15,8 @@ from payflow_ops_agent.tracing.events import (
     ModelCall,
     RunFinished,
     RunStarted,
+    SessionFinished,
+    SessionStarted,
     ToolCall,
     TraceEvent,
     Usage,
@@ -93,6 +95,7 @@ class TraceRecorder:
         usage: Usage,
         request_id: str | None = None,
         max_tokens: int | None = None,
+        prompt_estimate: int | None = None,
     ) -> ModelCall:
         cost = estimate_cost(model, usage)
         self.model_calls += 1
@@ -109,6 +112,7 @@ class TraceRecorder:
             cost_usd=cost,
             request_id=request_id,
             max_tokens=max_tokens,
+            prompt_estimate=prompt_estimate,
         )
         self._write(event)
         return event
@@ -174,6 +178,30 @@ class TraceRecorder:
                 cost_usd=self.cost_usd,
                 latency_ms=latency_ms,
                 note=note,
+            )
+        )
+
+    def session_started(
+        self, *, allow_proposals: bool, max_tool_calls: int, tools: list[str]
+    ) -> None:
+        self._write(
+            SessionStarted(
+                run_id=self.run_id,
+                at=self._clock(),
+                allow_proposals=allow_proposals,
+                max_tool_calls=max_tool_calls,
+                tools=tools,
+            )
+        )
+
+    def session_finished(self, *, over_limit: int, latency_ms: float) -> None:
+        self._write(
+            SessionFinished(
+                run_id=self.run_id,
+                at=self._clock(),
+                tool_calls=self.tool_calls,
+                over_limit=over_limit,
+                latency_ms=latency_ms,
             )
         )
 

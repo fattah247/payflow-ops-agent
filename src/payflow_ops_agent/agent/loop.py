@@ -92,8 +92,11 @@ class Agent:
             "effort": self.effort,
         }
 
-    def diagnose(self, transaction_id: str, task: str | None = None) -> RunResult:
-        with TraceRecorder(self.trace_dir, clock=self.clock) as trace:
+    def diagnose(
+        self, transaction_id: str, task: str | None = None, *, run_id: str | None = None
+    ) -> RunResult:
+        """Investigate one payment. `run_id` is for replays, which must reuse the recorded one."""
+        with TraceRecorder(self.trace_dir, run_id=run_id, clock=self.clock) as trace:
             trace.run_started(
                 transaction_id=transaction_id,
                 model=self.model_name,
@@ -167,12 +170,13 @@ class _Run:
             request["output_config"]["effort"] = self.agent.effort
         if not allow_tools:
             request["tool_choice"] = {"type": "none"}
+        prompt_estimate = self.estimate_prompt(request)
         allowance = output_allowance(
             model=self.agent.model_name,
             limits=self.limits,
             used=self.trace.usage,
             cost_so_far=self.trace.cost_usd,
-            prompt_estimate=self.estimate_prompt(request),
+            prompt_estimate=prompt_estimate,
         )
         if not allowance.enough:
             raise BudgetSpentError(f"no room for another model call: {allowance.limited_by}")
@@ -190,6 +194,7 @@ class _Run:
             usage=usage,
             request_id=getattr(message, "_request_id", None),
             max_tokens=allowance.max_tokens,
+            prompt_estimate=prompt_estimate,
         )
         self.messages.append({"role": "assistant", "content": message.content})
         return message

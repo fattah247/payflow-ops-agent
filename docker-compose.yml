@@ -1,0 +1,22 @@
+# The agent's own runbook store: PostgreSQL 16 with pgvector. Never PayFlow's database.
+# Port 5433 on the host, so it can run next to a local PayFlow on 5432.
+services:
+  runbooks-db:
+    # pgvector 0.8.7 on PostgreSQL 16 (2026-11-12), pinned by digest; never a floating tag.
+    image: pgvector/pgvector:0.8.7-pg16@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f
+    environment:
+      POSTGRES_DB: ops_agent
+      POSTGRES_USER: ops_agent
+      POSTGRES_PASSWORD: ops_agent
+    ports:
+      - "5433:5432"
+    volumes:
+      - runbooks-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ops_agent -d ops_agent"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  runbooks-data:
