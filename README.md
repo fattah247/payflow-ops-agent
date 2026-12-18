@@ -31,6 +31,23 @@ latency, tokens and estimated cost. To read one:
 uv run ops-agent trace show traces/<run-id>.jsonl
 ```
 
+## Running the stack in Docker
+
+`docker-compose.yml` runs PayFlow, its PostgreSQL, the agent's pgvector runbook store and the
+agent's HTTP API together (compose project `payflow-ops-stack`). PayFlow is built from a local
+checkout, so check out the pinned commit first:
+
+```bash
+git -C ../Payflow-reliability checkout 75067db
+cp .env.example .env   # then fill in the keys
+docker compose --profile payflow up -d --build
+```
+
+`--profile scenarios` starts PayFlow with its `dev-scenarios` profile instead, which seeds the
+seven ops-agent scenarios into a fresh database (`docker compose down -v` empties it). Every
+host port binds to 127.0.0.1 and can be changed in `.env`. The agent image runs as a non-root
+user and leaves out the `retrieval` extra unless built with `WITH_RETRIEVAL=1`.
+
 ## Guardrails
 
 The agent reads payments that may hold text written by anyone: a merchant reference, a review
