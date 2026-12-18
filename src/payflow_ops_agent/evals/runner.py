@@ -20,7 +20,7 @@ from payflow_ops_agent.evals.cassette import (
     ReplayTransport,
     cassette_name,
 )
-from payflow_ops_agent.evals.golden import GoldenSet, Scenario
+from payflow_ops_agent.evals.golden import PROPOSE_REVERSAL, Expectation, GoldenSet, Scenario
 from payflow_ops_agent.evals.scoring import (
     EvalReport,
     RunScore,
@@ -36,6 +36,18 @@ from payflow_ops_agent.tools.registry import ToolBox
 from payflow_ops_agent.tracing import read_trace
 
 REPLAY_BASE_URL = "http://payflow.replay"
+
+
+class ToolNotOfferedError(Exception):
+    """A scenario needs a tool this run doesn't offer, e.g. search_runbooks without retrieval."""
+
+
+def check_offered(expect: Expectation, tools: ToolBox, allow_proposals: bool) -> None:
+    """Fail loudly rather than score a run that could never use a tool its scenario needs."""
+    offered = set(tools.names) | ({PROPOSE_REVERSAL} if allow_proposals else set())
+    missing = sorted((set(expect.required_tools) | set(expect.evidence_must_cite)) - offered)
+    if missing:
+        raise ToolNotOfferedError(f"this run doesn't offer {', '.join(missing)}, which it needs")
 
 
 @dataclass(frozen=True)
@@ -91,10 +103,12 @@ def replay_run(run: PlannedRun, cassette: Cassette, trace_dir: Path) -> RunScore
                 merchant_id=run.scenario.lookup.merchant_id,
                 merchant_reference=run.scenario.lookup.merchant_reference,
             )
+            tools = ToolBox(api, READ_TOOLS)
+            check_offered(expect, tools, run.allow_proposals)
             agent = Agent(
                 ReplayModel(cassette.model_exchanges),
                 cassette.model,
-                ToolBox(api, READ_TOOLS),
+                tools,
                 _limits(cassette),
                 trace_dir,
                 allow_proposals=run.allow_proposals,
@@ -102,7 +116,7 @@ def replay_run(run: PlannedRun, cassette: Cassette, trace_dir: Path) -> RunScore
             result = agent.diagnose(
                 payment.id, run.scenario.task_for(payment.id), run_id=cassette.run_id
             )
-    except (CassetteMismatchError, LookupError) as exc:
+    except (CassetteMismatchError, LookupError, ToolNotOfferedError) as exc:
         return replay_error(run.scenario.id, run.allow_proposals, expect, str(exc))
     events = read_trace(result.trace_path)
     return score_run(
@@ -135,10 +149,12 @@ def record_run(
             merchant_id=run.scenario.lookup.merchant_id,
             merchant_reference=run.scenario.lookup.merchant_reference,
         )
+        tools = ToolBox(api, READ_TOOLS)
+        check_offered(run.scenario.expectation_for(run.allow_proposals), tools, run.allow_proposals)
         agent = Agent(
             recorder,
             settings.require_model(),
-            ToolBox(api, READ_TOOLS),
+            tools,
             limits,
             trace_dir,
             allow_proposals=run.allow_proposals,

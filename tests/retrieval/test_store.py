@@ -10,6 +10,8 @@ from payflow_ops_agent.retrieval.store import RunbookStore, StoreUnavailableErro
 from .fakes import FakeEmbedder
 
 TEST_DATABASE = os.environ.get("PGVECTOR_TEST_URL")
+# CI's pgvector job sets this, so the test fails there instead of skipping.
+REQUIRED = os.environ.get("PGVECTOR_REQUIRED") == "1"
 CHUNKS = chunk_markdown(
     "# 022 Status Sweeper\n\n## Context\n\nPayments wait.\n\n## Decision\n\nPoll the provider.\n",
     path="docs/adr/022.md",
@@ -35,11 +37,14 @@ def test_an_unreachable_database_is_a_clear_error() -> None:
         store.count("c")
 
 
-@pytest.mark.skipif(TEST_DATABASE is None, reason="set PGVECTOR_TEST_URL to a pgvector database")
+@pytest.mark.skipif(
+    TEST_DATABASE is None and not REQUIRED,
+    reason="set PGVECTOR_TEST_URL to a pgvector database",
+)
 def test_replaces_a_commit_and_searches_by_cosine() -> None:
     import psycopg
 
-    assert TEST_DATABASE is not None
+    assert TEST_DATABASE is not None, "PGVECTOR_REQUIRED=1 but PGVECTOR_TEST_URL is unset"
     store = RunbookStore(TEST_DATABASE)
     embedder = FakeEmbedder()
     vectors = embedder.embed([chunk.embedding_input() for chunk in CHUNKS])
@@ -60,9 +65,17 @@ def test_replaces_a_commit_and_searches_by_cosine() -> None:
         indexes = connection.execute(
             "SELECT indexdef FROM pg_indexes WHERE tablename = 'runbook_chunks'"
         ).fetchall()
+        found = store.search("test-", embedder.embed(["Poll the provider."])[0], k=1)
         connection.execute(
             "DELETE FROM runbook_chunks WHERE commit IN ('test-commit', 'other-commit')"
         )
     assert nearest is not None
     assert nearest[0] == "# 022 Status Sweeper › ## Decision"
+    [(path, heading, _, commit, score)] = found
+    assert (path, heading, commit) == (
+        "docs/adr/022.md",
+        "# 022 Status Sweeper › ## Decision",
+        "test-commit",
+    )
+    assert 0 < score <= 1
     assert any("hnsw" in row[0] and "vector_cosine_ops" in row[0] for row in indexes)

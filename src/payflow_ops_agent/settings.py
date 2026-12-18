@@ -31,7 +31,7 @@ class Settings(BaseSettings):
     # Runbook retrieval: PayFlow's docs at a pinned commit, embedded locally, stored in the
     # agent's own pgvector database.
     payflow_docs_dir: Path | None = None
-    payflow_docs_commit: str = "75067db"
+    payflow_docs_commit: str = Field(default="75067db", pattern=r"^[0-9a-fA-F]{7,40}$")
     runbook_database_url: SecretStr | None = None
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
 

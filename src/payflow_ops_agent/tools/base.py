@@ -9,6 +9,10 @@ from pydantic import BaseModel, ConfigDict
 from payflow_ops_agent.tools.payflow_api import PayFlowApi
 
 
+class ToolUnavailableError(Exception):
+    """A tool's own backend is down or not installed (not PayFlow): the run goes on without it."""
+
+
 class ToolInput(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 

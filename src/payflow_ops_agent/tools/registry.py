@@ -7,10 +7,12 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, JsonValue, ValidationError
 
 from payflow_ops_agent.payflow_client import PayFlowError, PayFlowNotFoundError
-from payflow_ops_agent.tools.base import Tool, ToolOutput
+from payflow_ops_agent.tools.base import Tool, ToolOutput, ToolUnavailableError
 from payflow_ops_agent.tools.payflow_api import PayFlowApi, PayFlowGapError
 
-ErrorKind = Literal["not_allowed", "invalid_arguments", "not_found", "payflow_error", "payflow_gap"]
+ErrorKind = Literal[
+    "not_allowed", "invalid_arguments", "not_found", "payflow_error", "payflow_gap", "unavailable"
+]
 
 
 class ToolError(BaseModel):
@@ -92,6 +94,8 @@ class ToolBox:
             return ToolOutcome(tool=name, output=tool.handler(self._api, parsed))
         except PayFlowGapError as exc:
             return _failed(name, "payflow_gap", str(exc))
+        except ToolUnavailableError as exc:
+            return _failed(name, "unavailable", str(exc))
         except PayFlowNotFoundError as exc:
             return _failed(name, "not_found", str(exc))
         except PayFlowError as exc:

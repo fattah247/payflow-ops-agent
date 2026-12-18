@@ -14,7 +14,8 @@ from payflow_ops_agent.diagnosis import Classification
 from payflow_ops_agent.tools.read_tools import READ_TOOLS
 
 PROPOSE_REVERSAL = "propose_reversal"
-KNOWN_TOOLS = frozenset({tool.name for tool in READ_TOOLS} | {PROPOSE_REVERSAL})
+SEARCH_RUNBOOKS = "search_runbooks"
+KNOWN_TOOLS = frozenset({tool.name for tool in READ_TOOLS} | {PROPOSE_REVERSAL, SEARCH_RUNBOOKS})
 DEFAULT_TASK = "Investigate payment {id}"
 
 ProposalExpectation = Literal["required", "forbidden", "optional"]

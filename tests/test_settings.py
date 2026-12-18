@@ -60,3 +60,17 @@ def test_tool_call_limit_cannot_exceed_eight(monkeypatch: pytest.MonkeyPatch) ->
     monkeypatch.setenv("AGENT_MAX_TOOL_CALLS", "9")
     with pytest.raises(ValueError, match="less than or equal to 8"):
         Settings(_env_file=None)
+
+
+@pytest.mark.parametrize("commit", ["abc", "75067d", "main", "75067dbX"])
+def test_the_docs_commit_must_be_a_sha_of_at_least_7_characters(
+    monkeypatch: pytest.MonkeyPatch, commit: str
+) -> None:
+    monkeypatch.setenv("PAYFLOW_DOCS_COMMIT", commit)
+    with pytest.raises(ValueError, match="payflow_docs_commit"):
+        Settings(_env_file=None)
+
+
+def test_a_full_docs_commit_is_accepted(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("PAYFLOW_DOCS_COMMIT", "75067dbc4dc1" + "0" * 28)
+    assert len(Settings(_env_file=None).payflow_docs_commit) == 40

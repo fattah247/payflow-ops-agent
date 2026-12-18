@@ -43,3 +43,19 @@ class MemoryStore:
     ) -> int:
         self.rows[commit] = [(c, list(v)) for c, v in zip(chunks, vectors, strict=True)]
         return len(chunks)
+
+    def search(
+        self, commit_prefix: str, vector: Sequence[float], k: int
+    ) -> list[tuple[str, str, str, str, float]]:
+        """Cosine nearest neighbours, like the pgvector query (vectors are normalized)."""
+        scored = [
+            (sum(a * b for a, b in zip(vector, stored, strict=True)), chunk, commit)
+            for commit, rows in self.rows.items()
+            if commit.startswith(commit_prefix)
+            for chunk, stored in rows
+        ]
+        scored.sort(key=lambda item: item[0], reverse=True)
+        return [
+            (chunk.path, chunk.heading_path, chunk.text, commit, score)
+            for score, chunk, commit in scored[:k]
+        ]
