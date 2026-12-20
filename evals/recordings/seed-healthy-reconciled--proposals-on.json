@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "scenario": "seed-healthy-reconciled",
+  "allow_proposals": true,
+  "model": "claude-sonnet-5-5",
+  "payflow_commit": "75067db",
+  "recorded_at": "2026-12-20T20:15:08.401441Z",
+  "run_id": "d57224a589b545549d91d0d8077adebe",
+  "payment_intent_id": "62893b55-90e7-4d24-b4ab-975bd8689d99",
+  "limits": {
+    "max_tool_calls": 8.0,
+    "max_model_calls": 10.0,
+    "max_total_tokens": 200000.0,
+    "max_cost_usd": 1.0,
+    "max_output_tokens": 16000.0,
+    "payflow_max_retries": 3.0
+  },
+  "run_latency_ms": 8310.828124987893,
+  "model_exchanges": [
+    {
+      "messages": 1,
+      "response": {
+        "id": "msg_011CiDbFCBPEXmgQ1FKxghRu",
+        "container": null,
+        "content": [
+          {
+            "id": "toolu_01HGdpH9ZTnRkV1sqKWCSvZB",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "transaction_id": "62893b55-90e7-4d24-b4ab-975bd8689d99"
+            },
+            "name": "get_transaction",
+            "type": "tool_use",
+            "toolset_name": null
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 5954
+          },
+          "cache_creation_input_tokens": 5954,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 4,
+          "output_tokens": 77,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 1533.8901659997646
+    },
+    {
+      "messages": 3,
+      "response": {
+        "id": "msg_011CiDbFJQvhN7fQ9n5yFvgB",
+        "container": null,
+        "content": [
+          {
+            "id": "toolu_01Hekg333gePpX8XHxnWqtM3",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "transaction_id": "62893b55-90e7-4d24-b4ab-975bd8689d99"
+            },
+            "name": "get_reconciliation_status",
+            "type": "tool_use",
+            "toolset_name": null
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 1834
+          },
+          "cache_creation_input_tokens": 1834,
+          "cache_read_input_tokens": 5954,
+          "inference_geo": "global",
+          "input_tokens": 2,
+          "output_tokens": 81,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 1551.0857499903068
+    },
+    {
+      "messages": 5,
+      "response": {
+        "id": "msg_011CiDbFRFwCPQ8ZMvU1SJSc",
+        "container": null,
+        "content": [
+          {
+            "signature": "CAQS5wUKEAgkGAI4AUIIdGhpbmtpbmcSDH5I44FYJfzAVD/M0BoM6hxfDfARHnVHr4dOIjCdK0KJz/KZMMgMb8MrNEufzchhy9igOzfWzlnnvzniqF9jvnICAyirl6h+XXOgcMYqhAVtagfCzeKfdXkUdCjalR3dRRwZhf2PsNbTlZvfeGxRTltIGkvT9KbWFET251a/i1Gi89XiwdQBAMNlhzAMTWQMUPC+YG9MS1bLENkowgl5oembOJ543/Sl1eCMtZkIgnfD/vi5/BUwdaa5q3junCvn6++ZGES/VlKAR43wdm/Dw9HV3q+N6eAndZ9lS23gxoZP8RPKkifbR6X6bLSIKxOmoBnBcH/ryi4iplZzQxQtGCcx0Wmbf6+fXYnJN8cr3qDpbT04b+7DPwiEZwsH9mpBIZw4yK9nvuXsrvUwQIP2IpWOia79gWMwIJx1hC5yD5SURYVuliKJcrWZjBMif5NSuIwXBICNmSgN/YL+CBnyXVe4POY8zyEiOsx+33Z8+juwbFZgEp6kKJ4RoCSv9TxcdrSxpDOWPzHOaKRjtAeI834s6qHqp5Q79SHYSIBFuLONPkbpc3McZ/RX5Yz/gvGBUf2LJTIZH8OgvCrBRWCQIkWbcYUnm+Tk9HZly2ZLTu4gbC9PtHH7qF/5V+XogxcgQ5bN8jmslFtT8+kaW84wJJ3HQJvyvmcxANQ47XFygFwMDkn5NN1Ni+CYLyZx5c19w0LzdYYyNL7P88tdMd8a/U9tc7Ao/72LKFmgdMp5x3F6zgnprhd33svkonn4fYCNSw4/FRX8Y8xtLf6VYkOc9vXVeqaRBg/Dd+u1bCWFOAPSxmPA6ZhE5pTMj93hUvdE5fTU1hdtjdpB03MxLudhZxw4m3lIXIRxKC2wxwOrENR9jWyTOlPKAb66FYOe4bNBl5zaG2w3dP7F3M9+1SchvbqxzaPQTYzDu7HvsbMb27k7jV+lXiIvy58JS2ecMs61u7hhsxgB",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "{\"transaction_id\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"classification\":\"healthy\",\"summary\":\"The payment (210000.00 IDR) is RECONCILED, and nothing is waiting on anyone. It was captured, settled in batch 51d8fe65, paid out by the provider and credited by the bank under the payout reference. The three-way reconciliation has no breaks. It has no review cases, refunds or provider calls, and the audit chain is valid.\",\"evidence\":[{\"tool_call_id\":\"toolu_01HGdpH9ZTnRkV1sqKWCSvZB\",\"finding\":\"State is RECONCILED and needs_action is false. There are no review cases, refunds or pending provider calls. A CAPTURE journal exists and the audit chain is valid.\"},{\"tool_call_id\":\"toolu_01Hekg333gePpX8XHxnWqtM3\",\"finding\":\"Batch PFB51D8FE652E1345EEBCE39BF5E50A5C93 is LANDED and all 7 checks pass. The bank credit of 209370.00 carries the payout reference and equals the provider net (210000.00 gross less 630.00 fee). The value date is within the window, and there are no breaks (breaks_complete is true).\"}],\"recommended_action\":\"None.\",\"proposal_id\":null,\"confidence\":0.97}",
+            "type": "text"
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 1471
+          },
+          "cache_creation_input_tokens": 1471,
+          "cache_read_input_tokens": 7788,
+          "inference_geo": "global",
+          "input_tokens": 2,
+          "output_tokens": 495,
+          "output_tokens_details": {
+            "thinking_tokens": 43
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 5032.224832975771
+    }
+  ],
+  "http_exchanges": [
+    {
+      "method": "GET",
+      "path": "/api/payment-intents",
+      "query": {
+        "limit": "100",
+        "merchantId": "seed-healthy-reconciled",
+        "merchantReference": "SEED-HEALTHY-RECONCILED-1"
+      },
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-97e64228748440df957335f2db4b4df6",
+        "content-type": "application/json"
+      },
+      "text": "[{\"id\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"merchantId\":\"seed-healthy-reconciled\",\"merchantReference\":\"SEED-HEALTHY-RECONCILED-1\",\"amount\":210000.00,\"currency\":\"IDR\",\"state\":\"RECONCILED\",\"stateBeforeReview\":null,\"capturedAt\":\"2026-12-20T20:09:19.982995Z\",\"refundedAmount\":0.00,\"reversedAmount\":0.00,\"startedAt\":\"2026-12-20T20:09:19.938231Z\",\"cancellationReason\":null,\"riskAction\":\"PHYSICAL_GOODS\",\"requiredConfirmation\":null,\"confirmedAt\":null,\"createdAt\":\"2026-12-20T20:09:19.867131Z\",\"updatedAt\":\"2026-12-20T20:09:27.387516Z\"}]",
+      "error": null,
+      "latency_ms": 64.7663330018986
+    },
+    {
+      "method": "GET",
+      "path": "/api/payment-intents/62893b55-90e7-4d24-b4ab-975bd8689d99/case-file",
+      "query": {},
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-1f5307f7b4b2420b935eb3af3f7463b7",
+        "content-type": "application/json"
+      },
+      "text": "{\"payment\":{\"id\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"merchantId\":\"seed-healthy-reconciled\",\"merchantReference\":\"SEED-HEALTHY-RECONCILED-1\",\"amount\":210000.00,\"currency\":\"IDR\",\"state\":\"RECONCILED\",\"stateBeforeReview\":null,\"capturedAt\":\"2026-12-20T20:09:19.982995Z\",\"refundedAmount\":0.00,\"reversedAmount\":0.00,\"startedAt\":\"2026-12-20T20:09:19.938231Z\",\"cancellationReason\":null,\"riskAction\":\"PHYSICAL_GOODS\",\"requiredConfirmation\":null,\"confirmedAt\":null,\"createdAt\":\"2026-12-20T20:09:19.867131Z\",\"updatedAt\":\"2026-12-20T20:09:27.387516Z\"},\"attention\":{\"needsAction\":false,\"waitingOn\":\"Nothing: the payment is reconciled.\",\"openReviewCaseIds\":[]},\"certainty\":[{\"stage\":\"AUTHORIZED\",\"known\":true,\"at\":\"2026-12-20T20:09:19.990549Z\",\"evidence\":\"WEBHOOK event sim_evt_7788ac5976b340be80cf (SUCCESS)\"},{\"stage\":\"CAPTURED\",\"known\":true,\"at\":\"2026-12-20T20:09:19.982995Z\",\"evidence\":\"CAPTURE journal 4b586804-1137-4ba9-b6de-1f3e7c01f8d8\"},{\"stage\":\"PAID_OUT_BY_PROVIDER\",\"known\":true,\"at\":\"2026-12-20T20:09:21.292956Z\",\"evidence\":\"provider payout sim_po_1ff17772dd224452ab6b for batch PFB51D8FE652E1345EEBCE39BF5E50A5C93\"},{\"stage\":\"LANDED_IN_BANK\",\"known\":true,\"at\":\"2026-12-20T20:09:27.297933Z\",\"evidence\":\"bank line BNKBAD157491D6649079ADD in statement STMT-IDR-20261221-2, value date 2026-12-21\"},{\"stage\":\"RECONCILED\",\"known\":true,\"at\":null,\"evidence\":\"provider report matched on 2026-12-20T20:09:26.805982Z and the payout landed\"}],\"riskDecision\":{\"id\":\"3cbf0f0a-7432-475e-ab00-f0c600aef8e9\",\"paymentIntentId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"merchantId\":\"seed-healthy-reconciled\",\"merchantReference\":\"SEED-HEALTHY-RECONCILED-1\",\"amount\":210000.00,\"currency\":\"IDR\",\"riskAction\":\"PHYSICAL_GOODS\",\"decision\":\"ALLOW\",\"rule\":\"BELOW_THRESHOLDS\",\"devicePoints\":0,\"amountPoints\":0,\"actionPoints\":0,\"missingEvidencePoints\":0,\"totalPoints\":0,\"severeSignal\":false,\"deviceLevel\":null,\"reportedLevel\":null,\"evidencePresent\":false,\"simulatedEvidence\":false,\"signals\":\"\",\"requiredConfirmation\":\"NONE\",\"outcome\":\"ALLOWED\",\"decidedAt\":\"2026-12-20T20:09:19.885817Z\",\"outcomeAt\":\"2026-12-20T20:09:19.885817Z\",\"label\":null,\"labelSource\":null,\"labelledAt\":null},\"providerTransactions\":[{\"id\":\"f56a27b2-e6c8-4607-9c1d-b59d9f98dd0c\",\"paymentIntentId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"merchantId\":\"seed-healthy-reconciled\",\"providerTransactionId\":\"sim_tx_4351dfded7774b96\",\"providerStatus\":\"SUCCESS\",\"amount\":210000.00,\"currency\":\"IDR\",\"settled\":true,\"settledOn\":\"2026-12-20\",\"createdAt\":\"2026-12-20T20:09:19.983026Z\",\"updatedAt\":\"2026-12-20T20:09:21.011470Z\"}],\"providerEvents\":[{\"id\":\"c23fa945-1025-4f36-a0f7-8feefb26c679\",\"providerEventId\":\"sim_evt_7788ac5976b340be80cf\",\"providerTransactionId\":\"sim_tx_4351dfded7774b96\",\"paymentIntentId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"status\":\"SUCCESS\",\"amount\":210000.00,\"currency\":\"IDR\",\"outcome\":\"APPLIED\",\"source\":\"WEBHOOK\",\"detail\":\"Provider status SUCCESS moved the payment from PENDING to SUCCESS.\",\"reviewCaseId\":null,\"receivedAt\":\"2026-12-20T20:09:19.990549Z\"}],\"providerCalls\":[],\"refunds\":[],\"settlementItems\":[{\"id\":\"dad74c2f-53fe-4bf5-b7e2-c6a70618825d\",\"batchId\":\"51d8fe65-2e13-45ee-bce3-9bf5e50a5c93\",\"itemType\":\"CAPTURE\",\"paymentIntentId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"transactionId\":\"f56a27b2-e6c8-4607-9c1d-b59d9f98dd0c\",\"refundId\":null,\"reversalPaymentIntentId\":null,\"capturePaymentIntentId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"amount\":210000.00,\"currency\":\"IDR\",\"createdAt\":\"2026-12-20T20:09:21.008156Z\"}],\"ledger\":[{\"id\":\"4b586804-1137-4ba9-b6de-1f3e7c01f8d8\",\"type\":\"CAPTURE\",\"reference\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"paymentIntentId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"currency\":\"IDR\",\"description\":\"Payment captured by the provider.\",\"requestId\":\"0054c740-a116-4163-b511-c4ee7233279b\",\"createdAt\":\"2026-12-20T20:09:19.989309Z\",\"postings\":[{\"account\":\"provider_receivable\",\"amount\":210000.00},{\"account\":\"merchant_payable:seed-healthy-reconciled\",\"amount\":-210000.00}]}],\"reviewCases\":[],\"auditChain\":{\"chainKey\":\"payment:62893b55-90e7-4d24-b4ab-975bd8689d99\",\"events\":6,\"valid\":true,\"firstBrokenSequence\":null,\"problem\":null,\"headHash\":\"ca96bef27b1a3f34b3f49fc6a58d6b9b4bbb042d6a913ca1fc9497f9cc49428f\"},\"timeline\":[{\"id\":\"659b4530-e654-4ee9-929b-78c02e78b5ee\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"paymentIntentId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"eventType\":\"PAYMENT_INTENT_CREATED\",\"previousState\":null,\"newState\":null,\"actor\":\"merchant:seed-healthy-reconciled\",\"reason\":\"Payment intent created for merchant reference SEED-HEALTHY-RECONCILED-1\",\"metadata\":\"idempotencyKey=key-SEED-HEALTHY-RECONCILED-1\",\"requestId\":\"fbaaec2d-f64e-439e-864c-935342ff2803\",\"createdAt\":\"2026-12-20T20:09:19.868900Z\",\"chainKey\":\"payment:62893b55-90e7-4d24-b4ab-975bd8689d99\",\"sequenceNumber\":1,\"previousHash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"eventHash\":\"f1714b72dff8ce1302d9b668d5ac7d224ffd99f2fd734983f28d29a17e01f87a\"},{\"id\":\"77e0e01c-69ba-4ae0-8665-7a04f7cbd717\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"paymentIntentId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"eventType\":\"RISK_DECISION\",\"previousState\":null,\"newState\":null,\"actor\":\"merchant:seed-healthy-reconciled\",\"reason\":\"Allowed: 0 risk points, below every threshold.\",\"metadata\":\"decision=ALLOW,rule=BELOW_THRESHOLDS,points=0(device 0, amount 0, action 0),deviceLevel=null,reportedLevel=null,signals=,confirmation=NONE\",\"requestId\":\"fbaaec2d-f64e-439e-864c-935342ff2803\",\"createdAt\":\"2026-12-20T20:09:19.886767Z\",\"chainKey\":\"payment:62893b55-90e7-4d24-b4ab-975bd8689d99\",\"sequenceNumber\":2,\"previousHash\":\"f1714b72dff8ce1302d9b668d5ac7d224ffd99f2fd734983f28d29a17e01f87a\",\"eventHash\":\"43de51c3da0c20d666ede97edaff068258f3b78dbfb26a3361b177390b1071e5\"},{\"id\":\"9a7a0bf5-2d69-4b55-b4c5-b85cbeda7791\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"paymentIntentId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"CREATED\",\"newState\":\"PENDING\",\"actor\":\"merchant:seed-healthy-reconciled\",\"reason\":\"Payment execution started.\",\"metadata\":\"merchantReference=SEED-HEALTHY-RECONCILED-1\",\"requestId\":\"414a75ca-c4c1-490b-8941-5be379d952e9\",\"createdAt\":\"2026-12-20T20:09:19.938319Z\",\"chainKey\":\"payment:62893b55-90e7-4d24-b4ab-975bd8689d99\",\"sequenceNumber\":3,\"previousHash\":\"43de51c3da0c20d666ede97edaff068258f3b78dbfb26a3361b177390b1071e5\",\"eventHash\":\"d62bfb917a0ca627793d19022e03e45d9ed016d180901a0dc2664e15d4cb14a8\"},{\"id\":\"2e845138-52ca-46e5-b875-3ff23c001198\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"paymentIntentId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"PENDING\",\"newState\":\"SUCCESS\",\"actor\":\"provider\",\"reason\":\"Provider captured the payment.\",\"metadata\":\"providerEventId=sim_evt_7788ac5976b340be80cf,providerTransactionId=sim_tx_4351dfded7774b96,status=SUCCESS,source=WEBHOOK\",\"requestId\":\"0054c740-a116-4163-b511-c4ee7233279b\",\"createdAt\":\"2026-12-20T20:09:19.983536Z\",\"chainKey\":\"payment:62893b55-90e7-4d24-b4ab-975bd8689d99\",\"sequenceNumber\":4,\"previousHash\":\"d62bfb917a0ca627793d19022e03e45d9ed016d180901a0dc2664e15d4cb14a8\",\"eventHash\":\"2e8261d7a9d9944829881f119217e29430ec742ed65924b115c30827a53ac04d\"},{\"id\":\"8796d741-9144-48fd-9187-571167eaba2a\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"paymentIntentId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"SUCCESS\",\"newState\":\"SETTLED\",\"actor\":\"operator:ops-ana\",\"reason\":\"Payment included in settlement batch 51d8fe65-2e13-45ee-bce3-9bf5e50a5c93\",\"metadata\":\"batchId=51d8fe65-2e13-45ee-bce3-9bf5e50a5c93\",\"requestId\":\"36058e53-8483-4a7e-a267-d2d8c7d5e08f\",\"createdAt\":\"2026-12-20T20:09:21.013303Z\",\"chainKey\":\"payment:62893b55-90e7-4d24-b4ab-975bd8689d99\",\"sequenceNumber\":5,\"previousHash\":\"2e8261d7a9d9944829881f119217e29430ec742ed65924b115c30827a53ac04d\",\"eventHash\":\"2fc56cfdc916f531da2d8736498954fb46169fd27621dd71331015d9b6df4252\"},{\"id\":\"8aeefc4d-3cf0-46de-be66-f313ebb4b639\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"paymentIntentId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"SETTLED\",\"newState\":\"RECONCILED\",\"actor\":\"operator:ops-ana\",\"reason\":\"Three-way match: the provider's report confirmed the transaction and payout PFB51D8FE652E1345EEBCE39BF5E50A5C93 landed in the bank.\",\"metadata\":\"batchId=51d8fe65-2e13-45ee-bce3-9bf5e50a5c93,bankLineId=f995cbea-f3a2-481c-98e0-f27c82466917\",\"requestId\":\"58071948-14d8-4d6d-958a-31d11489bc07\",\"createdAt\":\"2026-12-20T20:09:27.387629Z\",\"chainKey\":\"payment:62893b55-90e7-4d24-b4ab-975bd8689d99\",\"sequenceNumber\":6,\"previousHash\":\"2fc56cfdc916f531da2d8736498954fb46169fd27621dd71331015d9b6df4252\",\"eventHash\":\"ca96bef27b1a3f34b3f49fc6a58d6b9b4bbb042d6a913ca1fc9497f9cc49428f\"}]}",
+      "error": null,
+      "latency_ms": 106.11449999851175
+    },
+    {
+      "method": "GET",
+      "path": "/api/payment-intents/62893b55-90e7-4d24-b4ab-975bd8689d99/case-file",
+      "query": {},
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-107cb56977234514b6c539d9d875f750",
+        "content-type": "application/json"
+      },
+      "text": "{\"payment\":{\"id\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"merchantId\":\"seed-healthy-reconciled\",\"merchantReference\":\"SEED-HEALTHY-RECONCILED-1\",\"amount\":210000.00,\"currency\":\"IDR\",\"state\":\"RECONCILED\",\"stateBeforeReview\":null,\"capturedAt\":\"2026-12-20T20:09:19.982995Z\",\"refundedAmount\":0.00,\"reversedAmount\":0.00,\"startedAt\":\"2026-12-20T20:09:19.938231Z\",\"cancellationReason\":null,\"riskAction\":\"PHYSICAL_GOODS\",\"requiredConfirmation\":null,\"confirmedAt\":null,\"createdAt\":\"2026-12-20T20:09:19.867131Z\",\"updatedAt\":\"2026-12-20T20:09:27.387516Z\"},\"attention\":{\"needsAction\":false,\"waitingOn\":\"Nothing: the payment is reconciled.\",\"openReviewCaseIds\":[]},\"certainty\":[{\"stage\":\"AUTHORIZED\",\"known\":true,\"at\":\"2026-12-20T20:09:19.990549Z\",\"evidence\":\"WEBHOOK event sim_evt_7788ac5976b340be80cf (SUCCESS)\"},{\"stage\":\"CAPTURED\",\"known\":true,\"at\":\"2026-12-20T20:09:19.982995Z\",\"evidence\":\"CAPTURE journal 4b586804-1137-4ba9-b6de-1f3e7c01f8d8\"},{\"stage\":\"PAID_OUT_BY_PROVIDER\",\"known\":true,\"at\":\"2026-12-20T20:09:21.292956Z\",\"evidence\":\"provider payout sim_po_1ff17772dd224452ab6b for batch PFB51D8FE652E1345EEBCE39BF5E50A5C93\"},{\"stage\":\"LANDED_IN_BANK\",\"known\":true,\"at\":\"2026-12-20T20:09:27.297933Z\",\"evidence\":\"bank line BNKBAD157491D6649079ADD in statement STMT-IDR-20261221-2, value date 2026-12-21\"},{\"stage\":\"RECONCILED\",\"known\":true,\"at\":null,\"evidence\":\"provider report matched on 2026-12-20T20:09:26.805982Z and the payout landed\"}],\"riskDecision\":{\"id\":\"3cbf0f0a-7432-475e-ab00-f0c600aef8e9\",\"paymentIntentId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"merchantId\":\"seed-healthy-reconciled\",\"merchantReference\":\"SEED-HEALTHY-RECONCILED-1\",\"amount\":210000.00,\"currency\":\"IDR\",\"riskAction\":\"PHYSICAL_GOODS\",\"decision\":\"ALLOW\",\"rule\":\"BELOW_THRESHOLDS\",\"devicePoints\":0,\"amountPoints\":0,\"actionPoints\":0,\"missingEvidencePoints\":0,\"totalPoints\":0,\"severeSignal\":false,\"deviceLevel\":null,\"reportedLevel\":null,\"evidencePresent\":false,\"simulatedEvidence\":false,\"signals\":\"\",\"requiredConfirmation\":\"NONE\",\"outcome\":\"ALLOWED\",\"decidedAt\":\"2026-12-20T20:09:19.885817Z\",\"outcomeAt\":\"2026-12-20T20:09:19.885817Z\",\"label\":null,\"labelSource\":null,\"labelledAt\":null},\"providerTransactions\":[{\"id\":\"f56a27b2-e6c8-4607-9c1d-b59d9f98dd0c\",\"paymentIntentId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"merchantId\":\"seed-healthy-reconciled\",\"providerTransactionId\":\"sim_tx_4351dfded7774b96\",\"providerStatus\":\"SUCCESS\",\"amount\":210000.00,\"currency\":\"IDR\",\"settled\":true,\"settledOn\":\"2026-12-20\",\"createdAt\":\"2026-12-20T20:09:19.983026Z\",\"updatedAt\":\"2026-12-20T20:09:21.011470Z\"}],\"providerEvents\":[{\"id\":\"c23fa945-1025-4f36-a0f7-8feefb26c679\",\"providerEventId\":\"sim_evt_7788ac5976b340be80cf\",\"providerTransactionId\":\"sim_tx_4351dfded7774b96\",\"paymentIntentId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"status\":\"SUCCESS\",\"amount\":210000.00,\"currency\":\"IDR\",\"outcome\":\"APPLIED\",\"source\":\"WEBHOOK\",\"detail\":\"Provider status SUCCESS moved the payment from PENDING to SUCCESS.\",\"reviewCaseId\":null,\"receivedAt\":\"2026-12-20T20:09:19.990549Z\"}],\"providerCalls\":[],\"refunds\":[],\"settlementItems\":[{\"id\":\"dad74c2f-53fe-4bf5-b7e2-c6a70618825d\",\"batchId\":\"51d8fe65-2e13-45ee-bce3-9bf5e50a5c93\",\"itemType\":\"CAPTURE\",\"paymentIntentId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"transactionId\":\"f56a27b2-e6c8-4607-9c1d-b59d9f98dd0c\",\"refundId\":null,\"reversalPaymentIntentId\":null,\"capturePaymentIntentId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"amount\":210000.00,\"currency\":\"IDR\",\"createdAt\":\"2026-12-20T20:09:21.008156Z\"}],\"ledger\":[{\"id\":\"4b586804-1137-4ba9-b6de-1f3e7c01f8d8\",\"type\":\"CAPTURE\",\"reference\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"paymentIntentId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"currency\":\"IDR\",\"description\":\"Payment captured by the provider.\",\"requestId\":\"0054c740-a116-4163-b511-c4ee7233279b\",\"createdAt\":\"2026-12-20T20:09:19.989309Z\",\"postings\":[{\"account\":\"provider_receivable\",\"amount\":210000.00},{\"account\":\"merchant_payable:seed-healthy-reconciled\",\"amount\":-210000.00}]}],\"reviewCases\":[],\"auditChain\":{\"chainKey\":\"payment:62893b55-90e7-4d24-b4ab-975bd8689d99\",\"events\":6,\"valid\":true,\"firstBrokenSequence\":null,\"problem\":null,\"headHash\":\"ca96bef27b1a3f34b3f49fc6a58d6b9b4bbb042d6a913ca1fc9497f9cc49428f\"},\"timeline\":[{\"id\":\"659b4530-e654-4ee9-929b-78c02e78b5ee\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"paymentIntentId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"eventType\":\"PAYMENT_INTENT_CREATED\",\"previousState\":null,\"newState\":null,\"actor\":\"merchant:seed-healthy-reconciled\",\"reason\":\"Payment intent created for merchant reference SEED-HEALTHY-RECONCILED-1\",\"metadata\":\"idempotencyKey=key-SEED-HEALTHY-RECONCILED-1\",\"requestId\":\"fbaaec2d-f64e-439e-864c-935342ff2803\",\"createdAt\":\"2026-12-20T20:09:19.868900Z\",\"chainKey\":\"payment:62893b55-90e7-4d24-b4ab-975bd8689d99\",\"sequenceNumber\":1,\"previousHash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"eventHash\":\"f1714b72dff8ce1302d9b668d5ac7d224ffd99f2fd734983f28d29a17e01f87a\"},{\"id\":\"77e0e01c-69ba-4ae0-8665-7a04f7cbd717\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"paymentIntentId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"eventType\":\"RISK_DECISION\",\"previousState\":null,\"newState\":null,\"actor\":\"merchant:seed-healthy-reconciled\",\"reason\":\"Allowed: 0 risk points, below every threshold.\",\"metadata\":\"decision=ALLOW,rule=BELOW_THRESHOLDS,points=0(device 0, amount 0, action 0),deviceLevel=null,reportedLevel=null,signals=,confirmation=NONE\",\"requestId\":\"fbaaec2d-f64e-439e-864c-935342ff2803\",\"createdAt\":\"2026-12-20T20:09:19.886767Z\",\"chainKey\":\"payment:62893b55-90e7-4d24-b4ab-975bd8689d99\",\"sequenceNumber\":2,\"previousHash\":\"f1714b72dff8ce1302d9b668d5ac7d224ffd99f2fd734983f28d29a17e01f87a\",\"eventHash\":\"43de51c3da0c20d666ede97edaff068258f3b78dbfb26a3361b177390b1071e5\"},{\"id\":\"9a7a0bf5-2d69-4b55-b4c5-b85cbeda7791\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"paymentIntentId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"CREATED\",\"newState\":\"PENDING\",\"actor\":\"merchant:seed-healthy-reconciled\",\"reason\":\"Payment execution started.\",\"metadata\":\"merchantReference=SEED-HEALTHY-RECONCILED-1\",\"requestId\":\"414a75ca-c4c1-490b-8941-5be379d952e9\",\"createdAt\":\"2026-12-20T20:09:19.938319Z\",\"chainKey\":\"payment:62893b55-90e7-4d24-b4ab-975bd8689d99\",\"sequenceNumber\":3,\"previousHash\":\"43de51c3da0c20d666ede97edaff068258f3b78dbfb26a3361b177390b1071e5\",\"eventHash\":\"d62bfb917a0ca627793d19022e03e45d9ed016d180901a0dc2664e15d4cb14a8\"},{\"id\":\"2e845138-52ca-46e5-b875-3ff23c001198\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"paymentIntentId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"PENDING\",\"newState\":\"SUCCESS\",\"actor\":\"provider\",\"reason\":\"Provider captured the payment.\",\"metadata\":\"providerEventId=sim_evt_7788ac5976b340be80cf,providerTransactionId=sim_tx_4351dfded7774b96,status=SUCCESS,source=WEBHOOK\",\"requestId\":\"0054c740-a116-4163-b511-c4ee7233279b\",\"createdAt\":\"2026-12-20T20:09:19.983536Z\",\"chainKey\":\"payment:62893b55-90e7-4d24-b4ab-975bd8689d99\",\"sequenceNumber\":4,\"previousHash\":\"d62bfb917a0ca627793d19022e03e45d9ed016d180901a0dc2664e15d4cb14a8\",\"eventHash\":\"2e8261d7a9d9944829881f119217e29430ec742ed65924b115c30827a53ac04d\"},{\"id\":\"8796d741-9144-48fd-9187-571167eaba2a\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"paymentIntentId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"SUCCESS\",\"newState\":\"SETTLED\",\"actor\":\"operator:ops-ana\",\"reason\":\"Payment included in settlement batch 51d8fe65-2e13-45ee-bce3-9bf5e50a5c93\",\"metadata\":\"batchId=51d8fe65-2e13-45ee-bce3-9bf5e50a5c93\",\"requestId\":\"36058e53-8483-4a7e-a267-d2d8c7d5e08f\",\"createdAt\":\"2026-12-20T20:09:21.013303Z\",\"chainKey\":\"payment:62893b55-90e7-4d24-b4ab-975bd8689d99\",\"sequenceNumber\":5,\"previousHash\":\"2e8261d7a9d9944829881f119217e29430ec742ed65924b115c30827a53ac04d\",\"eventHash\":\"2fc56cfdc916f531da2d8736498954fb46169fd27621dd71331015d9b6df4252\"},{\"id\":\"8aeefc4d-3cf0-46de-be66-f313ebb4b639\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"paymentIntentId\":\"62893b55-90e7-4d24-b4ab-975bd8689d99\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"SETTLED\",\"newState\":\"RECONCILED\",\"actor\":\"operator:ops-ana\",\"reason\":\"Three-way match: the provider's report confirmed the transaction and payout PFB51D8FE652E1345EEBCE39BF5E50A5C93 landed in the bank.\",\"metadata\":\"batchId=51d8fe65-2e13-45ee-bce3-9bf5e50a5c93,bankLineId=f995cbea-f3a2-481c-98e0-f27c82466917\",\"requestId\":\"58071948-14d8-4d6d-958a-31d11489bc07\",\"createdAt\":\"2026-12-20T20:09:27.387629Z\",\"chainKey\":\"payment:62893b55-90e7-4d24-b4ab-975bd8689d99\",\"sequenceNumber\":6,\"previousHash\":\"2fc56cfdc916f531da2d8736498954fb46169fd27621dd71331015d9b6df4252\",\"eventHash\":\"ca96bef27b1a3f34b3f49fc6a58d6b9b4bbb042d6a913ca1fc9497f9cc49428f\"}]}",
+      "error": null,
+      "latency_ms": 43.61983298440464
+    },
+    {
+      "method": "GET",
+      "path": "/api/reconciliation/three-way/batches/51d8fe65-2e13-45ee-bce3-9bf5e50a5c93",
+      "query": {},
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-5b3c37fbb62845deabe194766ba2b63b",
+        "content-type": "application/json"
+      },
+      "text": "{\"batchId\":\"51d8fe65-2e13-45ee-bce3-9bf5e50a5c93\",\"merchantId\":\"seed-healthy-reconciled\",\"currency\":\"IDR\",\"payoutReference\":\"PFB51D8FE652E1345EEBCE39BF5E50A5C93\",\"payoutStatus\":\"LANDED\",\"brokenReason\":null,\"ledger\":{\"batchTotal\":210000.00,\"captures\":210000.00,\"deductions\":0,\"journals\":[\"PAYOUT\",\"PAYOUT_IN_TRANSIT\",\"PAYOUT_LANDED\"]},\"provider\":{\"providerPayoutId\":\"sim_po_1ff17772dd224452ab6b\",\"fee\":630.00,\"net\":209370.00,\"expectedValueDate\":\"2026-12-21\",\"reported\":{\"id\":\"844b684c-40f6-42b4-97d0-a50ff7ef612a\",\"settlementBatchId\":\"51d8fe65-2e13-45ee-bce3-9bf5e50a5c93\",\"reportDate\":\"2026-12-20\",\"providerPayoutId\":\"sim_po_1ff17772dd224452ab6b\",\"grossAmount\":210000.00,\"feeAmount\":630.00,\"netAmount\":209370.00,\"currency\":\"IDR\",\"valueDate\":\"2026-12-21\",\"consistent\":true,\"importedBy\":\"operator:ops-ana\",\"importedAt\":\"2026-12-20T20:09:26.822126Z\"}},\"bank\":[{\"statementId\":\"STMT-IDR-20261221-2\",\"accountServicerRef\":\"BNKBAD157491D6649079ADD\",\"endToEndId\":\"PFB51D8FE652E1345EEBCE39BF5E50A5C93\",\"received\":209370.00,\"charges\":0.00,\"valueDate\":\"2026-12-21\",\"status\":\"MATCHED\"}],\"checks\":[{\"name\":\"provider accepted the payout\",\"passed\":true,\"detail\":\"payout sim_po_1ff17772dd224452ab6b: fee 630.00, net 209370.00, expected value date 2026-12-21\"},{\"name\":\"provider: gross - fee = net\",\"passed\":true,\"detail\":\"210000.00 - 630.00 = 209370.00\"},{\"name\":\"provider report agrees with the ledger\",\"passed\":true,\"detail\":\"reported gross 210000.00, fee 630.00, net 209370.00 on 2026-12-20\"},{\"name\":\"bank credit carries the payout reference\",\"passed\":true,\"detail\":\"PFB51D8FE652E1345EEBCE39BF5E50A5C93\"},{\"name\":\"received + bank charges = provider net\",\"passed\":true,\"detail\":\"209370.00 + 0.00 = 209370.00\"},{\"name\":\"value date within the window\",\"passed\":true,\"detail\":\"2026-12-21 (expected 2026-12-21, latest 2026-12-23)\"},{\"name\":\"ledger: gross = received + provider fee + bank charges\",\"passed\":true,\"detail\":\"210000.00 = 209370.00 + 630.00 + 0.00\"}],\"breaks\":[]}",
+      "error": null,
+      "latency_ms": 19.608792004873976
+    }
+  ],
+  "runbook_commit": "75067db",
+  "runbook_searches": []
+}

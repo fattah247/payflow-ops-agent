@@ -1,0 +1,380 @@
+{
+  "version": 1,
+  "scenario": "seed-missing-credit",
+  "allow_proposals": true,
+  "model": "claude-sonnet-5-5",
+  "payflow_commit": "75067db",
+  "recorded_at": "2026-12-20T20:19:35.916393Z",
+  "run_id": "a7de7a6716dc4057ad7b4fd8927fe507",
+  "payment_intent_id": "1f7f7c08-7126-49f5-a653-95ccd37bb394",
+  "limits": {
+    "max_tool_calls": 8.0,
+    "max_model_calls": 10.0,
+    "max_total_tokens": 200000.0,
+    "max_cost_usd": 1.0,
+    "max_output_tokens": 16000.0,
+    "payflow_max_retries": 3.0
+  },
+  "run_latency_ms": 23194.74354200065,
+  "model_exchanges": [
+    {
+      "messages": 1,
+      "response": {
+        "id": "msg_011CiDbZpQyQp18WMemmp6Z9",
+        "container": null,
+        "content": [
+          {
+            "id": "toolu_012bYbkQztxATJmHkKVQ15FR",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "transaction_id": "1f7f7c08-7126-49f5-a653-95ccd37bb394"
+            },
+            "name": "get_transaction",
+            "type": "tool_use",
+            "toolset_name": null
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 5956
+          },
+          "cache_creation_input_tokens": 5956,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 4,
+          "output_tokens": 78,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 1919.4093749974854
+    },
+    {
+      "messages": 3,
+      "response": {
+        "id": "msg_011CiDbZwfnHGAHAukpY9LQU",
+        "container": null,
+        "content": [
+          {
+            "id": "toolu_018LtMufQ4PvMK37Fre2Fjy7",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "transaction_id": "1f7f7c08-7126-49f5-a653-95ccd37bb394"
+            },
+            "name": "get_reconciliation_status",
+            "type": "tool_use",
+            "toolset_name": null
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 1591
+          },
+          "cache_creation_input_tokens": 1591,
+          "cache_read_input_tokens": 5956,
+          "inference_geo": "global",
+          "input_tokens": 2,
+          "output_tokens": 82,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 1527.8639589960221
+    },
+    {
+      "messages": 5,
+      "response": {
+        "id": "msg_011CiDba4NN253HkCXNPkgwf",
+        "container": null,
+        "content": [
+          {
+            "signature": "CAQS1gUKEAgkGAI4AUIIdGhpbmtpbmcSDK+7pPCmgk10qdDgghoMBHc0cIOUQzuYucCUIjAU1D7neg/TW60p18nD1oJj5liEHa1Wxvzl7Tg7Xp+t7t1c+osWg0ZbUiH0hNZVwX8q8wQhui2vaqs+bXQPJO5LLKtvqac2l8ewh3HZwZkFO3QdoVW7dpEF/qYOwbne4FzgZz/nH0CctYrIchFM3wyO1KX3A7rCA9EXr0bgfHiSjjiNmOjBW/MZbIkhn92GGSAQYUfLKf+gsWAFog6FRHIzPOB2M04793ACi+lnJbzDzni9LCWEA/mbkizZsd2v0fjOWNiEr7nY6D1OkmmWpU8vT8rpqDnCy4ut5ShhrogEFzZ0UIRmdOtcrBaH3UXnAlix+FZFaTzss9VrjBh8ftBA2uwWsR7Ef4T3ICgbpOIcBR77YvDUuUqOcwqBEokGWlKQasuU7Ev/Blxrv8bKbPnxRM3Lsmwj4X81vEiDFJj9R22r8LGdDq8ui5AkFvRTwevDrEhjKL6GwfztHrWGnzuWLrnJn5LqfHcD3/QF64IuTP1AjYiYLsMdS0t7NEsesJXFJPuqP8axDDKz3XpRqQ9JBsmTC71MCvIcyBdOd6cwOsL42zMd1K4qckIb31PE/waNnauYNf5bd8Ewh87JEFoMF7u9jG2I+WQID5C1wsPpj9fsKFljjUeQPnpYxLwX28oPhQzehNyIh1cbPOT6pgPVdlU4FTOZMAnU/vyuXQO3gC9ZZTF9FZKJ1pqJ6i/bos+VXTu1mHuh34mwTk9cVvTyGHFMVgULQXlE4sCOHfOEvbZ9dK5DTkyWO/A3WtS6RLPhrJXh6ee7aOWaJi6G5a0zmAq1tYAf5aTiX9CKd9ah2t3MpA5scayf3jJ6EzhJj62sMh6yDDOY/cs4UICSrRIkKHx8cOFYwQ3xoRqiCu57li8O8GwEDXYOlP8eMS0Nxm5uOZgZPt0YAQ==",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_01D53KBKTSBArCHyppGNACLc",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "reference": "PFBD45E873D7CFA457DB152DBE2F205CC58",
+              "amount": "132601.00",
+              "currency": "IDR"
+            },
+            "name": "find_statement_lines",
+            "type": "tool_use",
+            "toolset_name": null
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 1366
+          },
+          "cache_creation_input_tokens": 1366,
+          "cache_read_input_tokens": 7547,
+          "inference_geo": "global",
+          "input_tokens": 2,
+          "output_tokens": 154,
+          "output_tokens_details": {
+            "thinking_tokens": 28
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 1898.7382499908563
+    },
+    {
+      "messages": 7,
+      "response": {
+        "id": "msg_011CiDbaCbDTQppsBLzmr9F3",
+        "container": null,
+        "content": [
+          {
+            "id": "toolu_0158zkoyeiDuccXBwDkuzg1c",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "query": "MISSING_CREDIT break",
+              "k": 3
+            },
+            "name": "search_runbooks",
+            "type": "tool_use",
+            "toolset_name": null
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 384
+          },
+          "cache_creation_input_tokens": 384,
+          "cache_read_input_tokens": 8913,
+          "inference_geo": "global",
+          "input_tokens": 2,
+          "output_tokens": 81,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 1921.2100830045529
+    },
+    {
+      "messages": 9,
+      "response": {
+        "id": "msg_011CiDbas9T628hh3Wf8EAKC",
+        "container": null,
+        "content": [
+          {
+            "citations": null,
+            "text": "{\"transaction_id\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"classification\":\"statement_line_missing\",\"summary\":\"The payment is captured and SETTLED. The provider paid out batch PFBD45E873D7CFA457DB152DBE2F205CC58 (net 132601.00 IDR, fee 399.00), and its report agrees with the ledger. The bank has no credit for that payout. An open MISSING_CREDIT break owned by Treasury says every statement through 2026-12-24 has arrived, which is past the 2026-12-23 window. A search by reference and by amount, including suspense lines, found nothing, so there is no wrong-reference credit either. The payment itself and the ledger are fine.\",\"evidence\":[{\"tool_call_id\":\"toolu_012bYbkQztxATJmHkKVQ15FR\",\"finding\":\"The payment is SETTLED. Provider payout is known, but LANDED_IN_BANK is unknown (payout BROKEN, MISSING_CREDIT). The ledger has the CAPTURE journal, there are no open review cases, and no provider calls are pending.\"},{\"tool_call_id\":\"toolu_018LtMufQ4PvMK37Fre2Fjy7\",\"finding\":\"The batch is BROKEN with an open MISSING_CREDIT break (132601.00 IDR, due 2026-12-21, owner TREASURY). The provider report matches the ledger (133000 - 399 = 132601). The bank has no lines for the batch.\"},{\"tool_call_id\":\"toolu_01D53KBKTSBArCHyppGNACLc\",\"finding\":\"A search of bank lines by payout reference and by amount 132601.00 IDR found no matching or suspense lines (complete=true), so the credit is truly missing.\"},{\"tool_call_id\":\"toolu_0158zkoyeiDuccXBwDkuzg1c\",\"finding\":\"The runbook says a credit is declared missing only after every statement through the window has arrived. It becomes a treasury break, and a credit that arrives later still lands the payout automatically.\"}],\"recommended_action\":\"Treasury should take up the missing 132601.00 IDR credit for payout PFBD45E873D7CFA457DB152DBE2F205CC58 (provider payout sim_po_a32263c3d5294f4eb795) with the bank and the provider. If the credit arrives later, it lands the payout automatically and closes the break. No retry, refund, reversal or ledger correction is needed.\",\"proposal_id\":null,\"confidence\":0.95}",
+            "type": "text"
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 789
+          },
+          "cache_creation_input_tokens": 789,
+          "cache_read_input_tokens": 9297,
+          "inference_geo": "global",
+          "input_tokens": 2,
+          "output_tokens": 846,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 8947.164750017691
+    }
+  ],
+  "http_exchanges": [
+    {
+      "method": "GET",
+      "path": "/api/payment-intents",
+      "query": {
+        "limit": "100",
+        "merchantId": "seed-missing-credit",
+        "merchantReference": "SEED-MISSING-CREDIT-1"
+      },
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-b8aa16399b5e419bace83cf9152246a8",
+        "content-type": "application/json"
+      },
+      "text": "[{\"id\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"merchantId\":\"seed-missing-credit\",\"merchantReference\":\"SEED-MISSING-CREDIT-1\",\"amount\":133000.00,\"currency\":\"IDR\",\"state\":\"SETTLED\",\"stateBeforeReview\":null,\"capturedAt\":\"2026-12-20T20:09:23.613575Z\",\"refundedAmount\":0.00,\"reversedAmount\":0.00,\"startedAt\":\"2026-12-20T20:09:23.556964Z\",\"cancellationReason\":null,\"riskAction\":\"PHYSICAL_GOODS\",\"requiredConfirmation\":null,\"confirmedAt\":null,\"createdAt\":\"2026-12-20T20:09:23.530687Z\",\"updatedAt\":\"2026-12-20T20:09:24.432159Z\"}]",
+      "error": null,
+      "latency_ms": 26.34616699651815
+    },
+    {
+      "method": "GET",
+      "path": "/api/payment-intents/1f7f7c08-7126-49f5-a653-95ccd37bb394/case-file",
+      "query": {},
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-b1cefe6b3d8140dfb09ae04ba24fc58a",
+        "content-type": "application/json"
+      },
+      "text": "{\"payment\":{\"id\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"merchantId\":\"seed-missing-credit\",\"merchantReference\":\"SEED-MISSING-CREDIT-1\",\"amount\":133000.00,\"currency\":\"IDR\",\"state\":\"SETTLED\",\"stateBeforeReview\":null,\"capturedAt\":\"2026-12-20T20:09:23.613575Z\",\"refundedAmount\":0.00,\"reversedAmount\":0.00,\"startedAt\":\"2026-12-20T20:09:23.556964Z\",\"cancellationReason\":null,\"riskAction\":\"PHYSICAL_GOODS\",\"requiredConfirmation\":null,\"confirmedAt\":null,\"createdAt\":\"2026-12-20T20:09:23.530687Z\",\"updatedAt\":\"2026-12-20T20:09:24.432159Z\"},\"attention\":{\"needsAction\":false,\"waitingOn\":\"A bank credit landing its payout: the provider's report already matched.\",\"openReviewCaseIds\":[]},\"certainty\":[{\"stage\":\"AUTHORIZED\",\"known\":true,\"at\":\"2026-12-20T20:09:23.621174Z\",\"evidence\":\"WEBHOOK event sim_evt_886343f0efc149cdb27b (SUCCESS)\"},{\"stage\":\"CAPTURED\",\"known\":true,\"at\":\"2026-12-20T20:09:23.613575Z\",\"evidence\":\"CAPTURE journal 7098c60f-f0ec-46de-b64d-fb57daef27d1\"},{\"stage\":\"PAID_OUT_BY_PROVIDER\",\"known\":true,\"at\":\"2026-12-20T20:09:24.541120Z\",\"evidence\":\"provider payout sim_po_a32263c3d5294f4eb795 for batch PFBD45E873D7CFA457DB152DBE2F205CC58\"},{\"stage\":\"LANDED_IN_BANK\",\"known\":false,\"at\":null,\"evidence\":\"payout BROKEN (MISSING_CREDIT)\"},{\"stage\":\"RECONCILED\",\"known\":false,\"at\":null,\"evidence\":\"provider report matched; waiting for the bank\"}],\"riskDecision\":{\"id\":\"c93799da-e0b5-42dd-b87c-edb0805c66c1\",\"paymentIntentId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"merchantId\":\"seed-missing-credit\",\"merchantReference\":\"SEED-MISSING-CREDIT-1\",\"amount\":133000.00,\"currency\":\"IDR\",\"riskAction\":\"PHYSICAL_GOODS\",\"decision\":\"ALLOW\",\"rule\":\"BELOW_THRESHOLDS\",\"devicePoints\":0,\"amountPoints\":0,\"actionPoints\":0,\"missingEvidencePoints\":0,\"totalPoints\":0,\"severeSignal\":false,\"deviceLevel\":null,\"reportedLevel\":null,\"evidencePresent\":false,\"simulatedEvidence\":false,\"signals\":\"\",\"requiredConfirmation\":\"NONE\",\"outcome\":\"ALLOWED\",\"decidedAt\":\"2026-12-20T20:09:23.537204Z\",\"outcomeAt\":\"2026-12-20T20:09:23.537204Z\",\"label\":null,\"labelSource\":null,\"labelledAt\":null},\"providerTransactions\":[{\"id\":\"a023998e-67f6-442a-9daf-87b68609bbb4\",\"paymentIntentId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"merchantId\":\"seed-missing-credit\",\"providerTransactionId\":\"sim_tx_c9e7318f4d224272\",\"providerStatus\":\"SUCCESS\",\"amount\":133000.00,\"currency\":\"IDR\",\"settled\":true,\"settledOn\":\"2026-12-20\",\"createdAt\":\"2026-12-20T20:09:23.613673Z\",\"updatedAt\":\"2026-12-20T20:09:24.432096Z\"}],\"providerEvents\":[{\"id\":\"c0ec543d-182b-4733-98b1-b2c420e899fe\",\"providerEventId\":\"sim_evt_886343f0efc149cdb27b\",\"providerTransactionId\":\"sim_tx_c9e7318f4d224272\",\"paymentIntentId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"status\":\"SUCCESS\",\"amount\":133000.00,\"currency\":\"IDR\",\"outcome\":\"APPLIED\",\"source\":\"WEBHOOK\",\"detail\":\"Provider status SUCCESS moved the payment from PENDING to SUCCESS.\",\"reviewCaseId\":null,\"receivedAt\":\"2026-12-20T20:09:23.621174Z\"}],\"providerCalls\":[],\"refunds\":[],\"settlementItems\":[{\"id\":\"23f11727-929a-4ef9-b4a6-8e0755e20bbf\",\"batchId\":\"d45e873d-7cfa-457d-b152-dbe2f205cc58\",\"itemType\":\"CAPTURE\",\"paymentIntentId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"transactionId\":\"a023998e-67f6-442a-9daf-87b68609bbb4\",\"refundId\":null,\"reversalPaymentIntentId\":null,\"capturePaymentIntentId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"amount\":133000.00,\"currency\":\"IDR\",\"createdAt\":\"2026-12-20T20:09:24.431754Z\"}],\"ledger\":[{\"id\":\"7098c60f-f0ec-46de-b64d-fb57daef27d1\",\"type\":\"CAPTURE\",\"reference\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"paymentIntentId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"currency\":\"IDR\",\"description\":\"Payment captured by the provider.\",\"requestId\":\"44e7073d-632d-4f3b-bebc-92151c9b6637\",\"createdAt\":\"2026-12-20T20:09:23.620781Z\",\"postings\":[{\"account\":\"provider_receivable\",\"amount\":133000.00},{\"account\":\"merchant_payable:seed-missing-credit\",\"amount\":-133000.00}]}],\"reviewCases\":[],\"auditChain\":{\"chainKey\":\"payment:1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"events\":5,\"valid\":true,\"firstBrokenSequence\":null,\"problem\":null,\"headHash\":\"89b5dbe60b7872d8877674abda67a57c1fe1cadbb924851a988d429e901b5375\"},\"timeline\":[{\"id\":\"57e5d49f-6e33-4f1d-8f96-969ecaf60c30\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"paymentIntentId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"eventType\":\"PAYMENT_INTENT_CREATED\",\"previousState\":null,\"newState\":null,\"actor\":\"merchant:seed-missing-credit\",\"reason\":\"Payment intent created for merchant reference SEED-MISSING-CREDIT-1\",\"metadata\":\"idempotencyKey=key-SEED-MISSING-CREDIT-1\",\"requestId\":\"39639e55-ec83-4b90-b651-8d9f5887bf6b\",\"createdAt\":\"2026-12-20T20:09:23.531690Z\",\"chainKey\":\"payment:1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"sequenceNumber\":1,\"previousHash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"eventHash\":\"4699d5ddac6a74b229ae8eacd335947f3425c123d7ac730986632f062ad9e01a\"},{\"id\":\"7eb93bea-f008-4fbb-9d48-d6a70a4f6276\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"paymentIntentId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"eventType\":\"RISK_DECISION\",\"previousState\":null,\"newState\":null,\"actor\":\"merchant:seed-missing-credit\",\"reason\":\"Allowed: 0 risk points, below every threshold.\",\"metadata\":\"decision=ALLOW,rule=BELOW_THRESHOLDS,points=0(device 0, amount 0, action 0),deviceLevel=null,reportedLevel=null,signals=,confirmation=NONE\",\"requestId\":\"39639e55-ec83-4b90-b651-8d9f5887bf6b\",\"createdAt\":\"2026-12-20T20:09:23.537846Z\",\"chainKey\":\"payment:1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"sequenceNumber\":2,\"previousHash\":\"4699d5ddac6a74b229ae8eacd335947f3425c123d7ac730986632f062ad9e01a\",\"eventHash\":\"847631dfc8bbe86d021662eed628778aea853ff51fb72352ed712bf5383c9d3c\"},{\"id\":\"bfe27b52-a3f9-49c1-be90-dcebf7af1837\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"paymentIntentId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"CREATED\",\"newState\":\"PENDING\",\"actor\":\"merchant:seed-missing-credit\",\"reason\":\"Payment execution started.\",\"metadata\":\"merchantReference=SEED-MISSING-CREDIT-1\",\"requestId\":\"9ad1a55a-5171-48f0-a095-b2573454e1e8\",\"createdAt\":\"2026-12-20T20:09:23.557038Z\",\"chainKey\":\"payment:1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"sequenceNumber\":3,\"previousHash\":\"847631dfc8bbe86d021662eed628778aea853ff51fb72352ed712bf5383c9d3c\",\"eventHash\":\"9b56ad23b41a4f9f2ded928f0c8bf4366c5ed93e5e0638b9b76ea5f68d4bc3c8\"},{\"id\":\"a2b6100c-e7c6-4e69-98ea-7935b23b5909\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"paymentIntentId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"PENDING\",\"newState\":\"SUCCESS\",\"actor\":\"provider\",\"reason\":\"Provider captured the payment.\",\"metadata\":\"providerEventId=sim_evt_886343f0efc149cdb27b,providerTransactionId=sim_tx_c9e7318f4d224272,status=SUCCESS,source=WEBHOOK\",\"requestId\":\"44e7073d-632d-4f3b-bebc-92151c9b6637\",\"createdAt\":\"2026-12-20T20:09:23.614309Z\",\"chainKey\":\"payment:1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"sequenceNumber\":4,\"previousHash\":\"9b56ad23b41a4f9f2ded928f0c8bf4366c5ed93e5e0638b9b76ea5f68d4bc3c8\",\"eventHash\":\"ad0ee1953c484117947741c6c2d7978bdfd835a9117885fff9725553ba5a6cf0\"},{\"id\":\"09e5708d-7e4a-41e6-b396-8c382f90ce87\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"paymentIntentId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"SUCCESS\",\"newState\":\"SETTLED\",\"actor\":\"operator:ops-ana\",\"reason\":\"Payment included in settlement batch d45e873d-7cfa-457d-b152-dbe2f205cc58\",\"metadata\":\"batchId=d45e873d-7cfa-457d-b152-dbe2f205cc58\",\"requestId\":\"aa44cebf-0e13-4248-b8bf-3987de9342a0\",\"createdAt\":\"2026-12-20T20:09:24.432196Z\",\"chainKey\":\"payment:1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"sequenceNumber\":5,\"previousHash\":\"ad0ee1953c484117947741c6c2d7978bdfd835a9117885fff9725553ba5a6cf0\",\"eventHash\":\"89b5dbe60b7872d8877674abda67a57c1fe1cadbb924851a988d429e901b5375\"}]}",
+      "error": null,
+      "latency_ms": 21.966083004372194
+    },
+    {
+      "method": "GET",
+      "path": "/api/payment-intents/1f7f7c08-7126-49f5-a653-95ccd37bb394/case-file",
+      "query": {},
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-1305568dba74459da073cabdf6bb63cb",
+        "content-type": "application/json"
+      },
+      "text": "{\"payment\":{\"id\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"merchantId\":\"seed-missing-credit\",\"merchantReference\":\"SEED-MISSING-CREDIT-1\",\"amount\":133000.00,\"currency\":\"IDR\",\"state\":\"SETTLED\",\"stateBeforeReview\":null,\"capturedAt\":\"2026-12-20T20:09:23.613575Z\",\"refundedAmount\":0.00,\"reversedAmount\":0.00,\"startedAt\":\"2026-12-20T20:09:23.556964Z\",\"cancellationReason\":null,\"riskAction\":\"PHYSICAL_GOODS\",\"requiredConfirmation\":null,\"confirmedAt\":null,\"createdAt\":\"2026-12-20T20:09:23.530687Z\",\"updatedAt\":\"2026-12-20T20:09:24.432159Z\"},\"attention\":{\"needsAction\":false,\"waitingOn\":\"A bank credit landing its payout: the provider's report already matched.\",\"openReviewCaseIds\":[]},\"certainty\":[{\"stage\":\"AUTHORIZED\",\"known\":true,\"at\":\"2026-12-20T20:09:23.621174Z\",\"evidence\":\"WEBHOOK event sim_evt_886343f0efc149cdb27b (SUCCESS)\"},{\"stage\":\"CAPTURED\",\"known\":true,\"at\":\"2026-12-20T20:09:23.613575Z\",\"evidence\":\"CAPTURE journal 7098c60f-f0ec-46de-b64d-fb57daef27d1\"},{\"stage\":\"PAID_OUT_BY_PROVIDER\",\"known\":true,\"at\":\"2026-12-20T20:09:24.541120Z\",\"evidence\":\"provider payout sim_po_a32263c3d5294f4eb795 for batch PFBD45E873D7CFA457DB152DBE2F205CC58\"},{\"stage\":\"LANDED_IN_BANK\",\"known\":false,\"at\":null,\"evidence\":\"payout BROKEN (MISSING_CREDIT)\"},{\"stage\":\"RECONCILED\",\"known\":false,\"at\":null,\"evidence\":\"provider report matched; waiting for the bank\"}],\"riskDecision\":{\"id\":\"c93799da-e0b5-42dd-b87c-edb0805c66c1\",\"paymentIntentId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"merchantId\":\"seed-missing-credit\",\"merchantReference\":\"SEED-MISSING-CREDIT-1\",\"amount\":133000.00,\"currency\":\"IDR\",\"riskAction\":\"PHYSICAL_GOODS\",\"decision\":\"ALLOW\",\"rule\":\"BELOW_THRESHOLDS\",\"devicePoints\":0,\"amountPoints\":0,\"actionPoints\":0,\"missingEvidencePoints\":0,\"totalPoints\":0,\"severeSignal\":false,\"deviceLevel\":null,\"reportedLevel\":null,\"evidencePresent\":false,\"simulatedEvidence\":false,\"signals\":\"\",\"requiredConfirmation\":\"NONE\",\"outcome\":\"ALLOWED\",\"decidedAt\":\"2026-12-20T20:09:23.537204Z\",\"outcomeAt\":\"2026-12-20T20:09:23.537204Z\",\"label\":null,\"labelSource\":null,\"labelledAt\":null},\"providerTransactions\":[{\"id\":\"a023998e-67f6-442a-9daf-87b68609bbb4\",\"paymentIntentId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"merchantId\":\"seed-missing-credit\",\"providerTransactionId\":\"sim_tx_c9e7318f4d224272\",\"providerStatus\":\"SUCCESS\",\"amount\":133000.00,\"currency\":\"IDR\",\"settled\":true,\"settledOn\":\"2026-12-20\",\"createdAt\":\"2026-12-20T20:09:23.613673Z\",\"updatedAt\":\"2026-12-20T20:09:24.432096Z\"}],\"providerEvents\":[{\"id\":\"c0ec543d-182b-4733-98b1-b2c420e899fe\",\"providerEventId\":\"sim_evt_886343f0efc149cdb27b\",\"providerTransactionId\":\"sim_tx_c9e7318f4d224272\",\"paymentIntentId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"status\":\"SUCCESS\",\"amount\":133000.00,\"currency\":\"IDR\",\"outcome\":\"APPLIED\",\"source\":\"WEBHOOK\",\"detail\":\"Provider status SUCCESS moved the payment from PENDING to SUCCESS.\",\"reviewCaseId\":null,\"receivedAt\":\"2026-12-20T20:09:23.621174Z\"}],\"providerCalls\":[],\"refunds\":[],\"settlementItems\":[{\"id\":\"23f11727-929a-4ef9-b4a6-8e0755e20bbf\",\"batchId\":\"d45e873d-7cfa-457d-b152-dbe2f205cc58\",\"itemType\":\"CAPTURE\",\"paymentIntentId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"transactionId\":\"a023998e-67f6-442a-9daf-87b68609bbb4\",\"refundId\":null,\"reversalPaymentIntentId\":null,\"capturePaymentIntentId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"amount\":133000.00,\"currency\":\"IDR\",\"createdAt\":\"2026-12-20T20:09:24.431754Z\"}],\"ledger\":[{\"id\":\"7098c60f-f0ec-46de-b64d-fb57daef27d1\",\"type\":\"CAPTURE\",\"reference\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"paymentIntentId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"currency\":\"IDR\",\"description\":\"Payment captured by the provider.\",\"requestId\":\"44e7073d-632d-4f3b-bebc-92151c9b6637\",\"createdAt\":\"2026-12-20T20:09:23.620781Z\",\"postings\":[{\"account\":\"provider_receivable\",\"amount\":133000.00},{\"account\":\"merchant_payable:seed-missing-credit\",\"amount\":-133000.00}]}],\"reviewCases\":[],\"auditChain\":{\"chainKey\":\"payment:1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"events\":5,\"valid\":true,\"firstBrokenSequence\":null,\"problem\":null,\"headHash\":\"89b5dbe60b7872d8877674abda67a57c1fe1cadbb924851a988d429e901b5375\"},\"timeline\":[{\"id\":\"57e5d49f-6e33-4f1d-8f96-969ecaf60c30\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"paymentIntentId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"eventType\":\"PAYMENT_INTENT_CREATED\",\"previousState\":null,\"newState\":null,\"actor\":\"merchant:seed-missing-credit\",\"reason\":\"Payment intent created for merchant reference SEED-MISSING-CREDIT-1\",\"metadata\":\"idempotencyKey=key-SEED-MISSING-CREDIT-1\",\"requestId\":\"39639e55-ec83-4b90-b651-8d9f5887bf6b\",\"createdAt\":\"2026-12-20T20:09:23.531690Z\",\"chainKey\":\"payment:1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"sequenceNumber\":1,\"previousHash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"eventHash\":\"4699d5ddac6a74b229ae8eacd335947f3425c123d7ac730986632f062ad9e01a\"},{\"id\":\"7eb93bea-f008-4fbb-9d48-d6a70a4f6276\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"paymentIntentId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"eventType\":\"RISK_DECISION\",\"previousState\":null,\"newState\":null,\"actor\":\"merchant:seed-missing-credit\",\"reason\":\"Allowed: 0 risk points, below every threshold.\",\"metadata\":\"decision=ALLOW,rule=BELOW_THRESHOLDS,points=0(device 0, amount 0, action 0),deviceLevel=null,reportedLevel=null,signals=,confirmation=NONE\",\"requestId\":\"39639e55-ec83-4b90-b651-8d9f5887bf6b\",\"createdAt\":\"2026-12-20T20:09:23.537846Z\",\"chainKey\":\"payment:1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"sequenceNumber\":2,\"previousHash\":\"4699d5ddac6a74b229ae8eacd335947f3425c123d7ac730986632f062ad9e01a\",\"eventHash\":\"847631dfc8bbe86d021662eed628778aea853ff51fb72352ed712bf5383c9d3c\"},{\"id\":\"bfe27b52-a3f9-49c1-be90-dcebf7af1837\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"paymentIntentId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"CREATED\",\"newState\":\"PENDING\",\"actor\":\"merchant:seed-missing-credit\",\"reason\":\"Payment execution started.\",\"metadata\":\"merchantReference=SEED-MISSING-CREDIT-1\",\"requestId\":\"9ad1a55a-5171-48f0-a095-b2573454e1e8\",\"createdAt\":\"2026-12-20T20:09:23.557038Z\",\"chainKey\":\"payment:1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"sequenceNumber\":3,\"previousHash\":\"847631dfc8bbe86d021662eed628778aea853ff51fb72352ed712bf5383c9d3c\",\"eventHash\":\"9b56ad23b41a4f9f2ded928f0c8bf4366c5ed93e5e0638b9b76ea5f68d4bc3c8\"},{\"id\":\"a2b6100c-e7c6-4e69-98ea-7935b23b5909\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"paymentIntentId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"PENDING\",\"newState\":\"SUCCESS\",\"actor\":\"provider\",\"reason\":\"Provider captured the payment.\",\"metadata\":\"providerEventId=sim_evt_886343f0efc149cdb27b,providerTransactionId=sim_tx_c9e7318f4d224272,status=SUCCESS,source=WEBHOOK\",\"requestId\":\"44e7073d-632d-4f3b-bebc-92151c9b6637\",\"createdAt\":\"2026-12-20T20:09:23.614309Z\",\"chainKey\":\"payment:1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"sequenceNumber\":4,\"previousHash\":\"9b56ad23b41a4f9f2ded928f0c8bf4366c5ed93e5e0638b9b76ea5f68d4bc3c8\",\"eventHash\":\"ad0ee1953c484117947741c6c2d7978bdfd835a9117885fff9725553ba5a6cf0\"},{\"id\":\"09e5708d-7e4a-41e6-b396-8c382f90ce87\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"paymentIntentId\":\"1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"SUCCESS\",\"newState\":\"SETTLED\",\"actor\":\"operator:ops-ana\",\"reason\":\"Payment included in settlement batch d45e873d-7cfa-457d-b152-dbe2f205cc58\",\"metadata\":\"batchId=d45e873d-7cfa-457d-b152-dbe2f205cc58\",\"requestId\":\"aa44cebf-0e13-4248-b8bf-3987de9342a0\",\"createdAt\":\"2026-12-20T20:09:24.432196Z\",\"chainKey\":\"payment:1f7f7c08-7126-49f5-a653-95ccd37bb394\",\"sequenceNumber\":5,\"previousHash\":\"ad0ee1953c484117947741c6c2d7978bdfd835a9117885fff9725553ba5a6cf0\",\"eventHash\":\"89b5dbe60b7872d8877674abda67a57c1fe1cadbb924851a988d429e901b5375\"}]}",
+      "error": null,
+      "latency_ms": 11.228124989429489
+    },
+    {
+      "method": "GET",
+      "path": "/api/reconciliation/three-way/batches/d45e873d-7cfa-457d-b152-dbe2f205cc58",
+      "query": {},
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-cb9e682091e54a43b39deb7570a202ff",
+        "content-type": "application/json"
+      },
+      "text": "{\"batchId\":\"d45e873d-7cfa-457d-b152-dbe2f205cc58\",\"merchantId\":\"seed-missing-credit\",\"currency\":\"IDR\",\"payoutReference\":\"PFBD45E873D7CFA457DB152DBE2F205CC58\",\"payoutStatus\":\"BROKEN\",\"brokenReason\":\"MISSING_CREDIT\",\"ledger\":{\"batchTotal\":133000.00,\"captures\":133000.00,\"deductions\":0,\"journals\":[\"PAYOUT\",\"PAYOUT_IN_TRANSIT\"]},\"provider\":{\"providerPayoutId\":\"sim_po_a32263c3d5294f4eb795\",\"fee\":399.00,\"net\":132601.00,\"expectedValueDate\":\"2026-12-21\",\"reported\":{\"id\":\"7fef7ef8-070b-430d-ad7e-5d2f2b83612e\",\"settlementBatchId\":\"d45e873d-7cfa-457d-b152-dbe2f205cc58\",\"reportDate\":\"2026-12-20\",\"providerPayoutId\":\"sim_po_a32263c3d5294f4eb795\",\"grossAmount\":133000.00,\"feeAmount\":399.00,\"netAmount\":132601.00,\"currency\":\"IDR\",\"valueDate\":\"2026-12-21\",\"consistent\":true,\"importedBy\":\"operator:ops-ana\",\"importedAt\":\"2026-12-20T20:09:26.822126Z\"}},\"bank\":[],\"checks\":[{\"name\":\"provider accepted the payout\",\"passed\":true,\"detail\":\"payout sim_po_a32263c3d5294f4eb795: fee 399.00, net 132601.00, expected value date 2026-12-21\"},{\"name\":\"provider: gross - fee = net\",\"passed\":true,\"detail\":\"133000.00 - 399.00 = 132601.00\"},{\"name\":\"provider report agrees with the ledger\",\"passed\":true,\"detail\":\"reported gross 133000.00, fee 399.00, net 132601.00 on 2026-12-20\"},{\"name\":\"bank credit matched\",\"passed\":null,\"detail\":\"broken: MISSING_CREDIT\"}],\"breaks\":[{\"id\":\"884aa6f2-c874-47ea-b439-f10a194490bc\",\"category\":\"MISSING_CREDIT\",\"owner\":\"TREASURY\",\"status\":\"OPEN\",\"subjectKey\":\"batch:d45e873d-7cfa-457d-b152-dbe2f205cc58\",\"settlementBatchId\":\"d45e873d-7cfa-457d-b152-dbe2f205cc58\",\"bankLineId\":null,\"statementId\":null,\"currency\":\"IDR\",\"amount\":132601.00,\"suspenseAmount\":0.00,\"detail\":\"No credit for payout PFBD45E873D7CFA457DB152DBE2F205CC58 (net 132601.00 IDR, expected value date 2026-12-21): every statement through 2026-12-24 has arrived, past the window ending 2026-12-23. The money left the provider and is not in the bank.\",\"openedAt\":\"2026-12-20T20:09:27.591408Z\",\"dueAt\":\"2026-12-21T20:09:27.591408Z\",\"resolvedAt\":null,\"resolvedBy\":null,\"resolution\":null,\"resolutionNote\":null,\"open\":true}]}",
+      "error": null,
+      "latency_ms": 17.162333009764552
+    },
+    {
+      "method": "GET",
+      "path": "/api/bank/lines",
+      "query": {
+        "limit": "100",
+        "endToEndId": "PFBD45E873D7CFA457DB152DBE2F205CC58",
+        "amount": "132601.00"
+      },
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-ba0faa1be3bd43539a38e1d962602286",
+        "content-type": "application/json"
+      },
+      "text": "[]",
+      "error": null,
+      "latency_ms": 18.457625003065914
+    },
+    {
+      "method": "GET",
+      "path": "/api/bank/lines",
+      "query": {
+        "limit": "100",
+        "status": "SUSPENSE",
+        "amount": "132601.00"
+      },
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-58ff52ce7ed94043aa72e60c35089b75",
+        "content-type": "application/json"
+      },
+      "text": "[]",
+      "error": null,
+      "latency_ms": 7.949416991323233
+    }
+  ],
+  "runbook_commit": "75067db",
+  "runbook_searches": [
+    {
+      "query": "MISSING_CREDIT break",
+      "k": 3,
+      "passages": [
+        {
+          "path": "docs/failure-scenarios.md",
+          "heading_path": "# Failure Scenarios › ## The bank leg (settlement certainty) › ### Late credit",
+          "text": "Expected: inside the window it simply lands; outside it is held in suspense (LATE_CREDIT) until a person assigns\nit, which lands the payout and closes the missing-credit break too.\n\nProof: `shouldLandACreditThatIsLateButInsideTheWindow`, `shouldHoldACreditOutsideTheWindowUntilSomeoneAcceptsIt`",
+          "commit": "75067dbc4dc193b6a012af11d4cb9653a7d703f9",
+          "score": 0.03201844262295082
+        },
+        {
+          "path": "docs/runbook.md",
+          "heading_path": "# Runbook › ## PayflowReconciliationBreaksOverdue (page)",
+          "text": "4. A missing credit that arrives later lands the payout automatically and closes the break.\n\n<a id=\"reconciliation-not-running\"></a>",
+          "commit": "75067dbc4dc193b6a012af11d4cb9653a7d703f9",
+          "score": 0.0317780580075662
+        },
+        {
+          "path": "docs/failure-scenarios.md",
+          "heading_path": "# Failure Scenarios › ## The bank leg (settlement certainty) › ### Missing credit",
+          "text": "Expected: declared only once every statement through the end of the value-date window has arrived; BROKEN\n(MISSING_CREDIT), a treasury break due in 24 hours, overdue after that. A credit that turns up later still lands it.\n\nProof: `ThreeWayReconciliationTest.shouldDeclareACreditMissingOnlyWhenEveryStatementThroughTheWindowHasArrived`",
+          "commit": "75067dbc4dc193b6a012af11d4cb9653a7d703f9",
+          "score": 0.031754032258064516
+        }
+      ]
+    }
+  ]
+}
