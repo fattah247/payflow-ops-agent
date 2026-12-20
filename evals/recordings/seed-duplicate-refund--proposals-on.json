@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "scenario": "seed-duplicate-refund",
+  "allow_proposals": true,
+  "model": "claude-sonnet-5-5",
+  "payflow_commit": "75067db",
+  "recorded_at": "2026-12-20T20:15:41.427955Z",
+  "run_id": "bfcd98264091454b9abc384819622720",
+  "payment_intent_id": "eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b",
+  "limits": {
+    "max_tool_calls": 8.0,
+    "max_model_calls": 10.0,
+    "max_total_tokens": 200000.0,
+    "max_cost_usd": 1.0,
+    "max_output_tokens": 16000.0,
+    "payflow_max_retries": 3.0
+  },
+  "run_latency_ms": 9635.162999999011,
+  "model_exchanges": [
+    {
+      "messages": 1,
+      "response": {
+        "id": "msg_011CiDbHXgCnRoiiBDKoSZHc",
+        "container": null,
+        "content": [
+          {
+            "id": "toolu_01HNBHzakgg5KDivfexEWSMC",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "transaction_id": "eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b"
+            },
+            "name": "get_transaction",
+            "type": "tool_use",
+            "toolset_name": null
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 5962
+          },
+          "cache_creation_input_tokens": 5962,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 4,
+          "output_tokens": 82,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 2171.586375014158
+    },
+    {
+      "messages": 3,
+      "response": {
+        "id": "msg_011CiDbHgYztRis3ttT5U4oE",
+        "container": null,
+        "content": [
+          {
+            "signature": "CAQSrwYKEAgkGAI4AUIIdGhpbmtpbmcSDGAficywCCdH9m7RHxoMPWjYWq03YFau6qr1IjAi7fFkq4gHUdA5adY8IkoaD6ZVYODR8c3TmIRC7VGpDRybh4uYVcUUPsx5s8E+wJgqzAVI1WROX7gO1kLk88joqQPGuOl8T19fQ75/q46yzQOSXDc4DD5FzWBa7AeHpVwtQCKD5YDpTMFjhtWm4ZzX8Kw5uhJuLqUYcqXo4DLuE7W7nZP9u2MQ+rkWySl0zkLXosV49T3PBMVbUIrwd7Y1KpioNAixaoI3jt2UY2HZxSrUNgR0oRC/p98YUtP+ts+L717VD/1S9YcXX3cAUkEyQmsCLppAcn9pG5ZpRzMGBatfVwvRu78/NpTjtKsCH+TueD/DPwNfhlYikkSmYLPqyI7QJ0fvLA6IE0lWav3ez/33rxnvNf414w+Spf3Ugfac96iNlgHyOu0uTiPHXJZN8Ld20vOvMwgYp3P3k4uU8LDkINTunqKVZiZkUklIziXnxwyln9PvSslcBLFhc85Q//0yP9Xrz7WbV+2peSpV9wlLjBgwBlmtB+ljory1rIBPSWHGFLsc0RQUwSd1Z3yR2OzhP5wx7iFdmgvpwZ1vF6aOvaexBjSycRp0/XbmwtSobu45Xo7ZnGfLCstDSQfO5dLv3SO4gJgDSIeIMObULjRbzN0yZjjSkUgHsXvVjXu2NgyKRtJJPLN8SxQyauUX8a4yBcsfe1UTkmupdHRS3DLxF9CVnkB6Dr4i9BLeDJkY2CLGFjYX8csOU1+s5GgX/SdXLg1Ks7Wae9+acAw0+nqz/xJ0gwz611fXBApQ7ug8OTxGFpsGLFxuS14mApwaZZ33VHXwqPNSjqkF3w9K48FEOASapZB/jA1H0klAszX7l8lpeKZJr9fOn3mM4+N2y7j/scnlCzE5dWp7llf4T+forCp89MS6p+k06bHlNUnJrNxCS5UG+WsW/UHsIJWwGKVY6ctVit+l2IB5mfoo6wS7ZiY5jcbM74vVBHE6J3MrUiXU/Enbkax6InGyHsdRwxeYgH8l2OKdM+pnAOPKsNpobzqJ2WkFWE7qVcObBRgB",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_01SwuGzVobTNDizCAisTAPvf",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "transaction_id": "eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b"
+            },
+            "name": "get_ledger_entries",
+            "type": "tool_use",
+            "toolset_name": null
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 1778
+          },
+          "cache_creation_input_tokens": 1778,
+          "cache_read_input_tokens": 5962,
+          "inference_geo": "global",
+          "input_tokens": 2,
+          "output_tokens": 155,
+          "output_tokens_details": {
+            "thinking_tokens": 69
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 2296.273666986963
+    },
+    {
+      "messages": 5,
+      "response": {
+        "id": "msg_011CiDbHrigWnRfsB6Q259ne",
+        "container": null,
+        "content": [
+          {
+            "citations": null,
+            "text": "{\"transaction_id\":\"eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"classification\":\"healthy\",\"summary\":\"The payment of 64000 IDR was captured and is in SUCCESS. A repeated refund request with the same idempotency key was replayed, not duplicated. There is one refund of 20000 IDR, COMPLETED, and one provider call, which SUCCEEDED. The ledger has a balanced CAPTURE journal and a balanced REFUND journal. The payment is waiting for its next settlement batch, which is normal.\",\"evidence\":[{\"tool_call_id\":\"toolu_01HNBHzakgg5KDivfexEWSMC\",\"finding\":\"There is a single COMPLETED refund of 20000.00. The timeline shows REFUND_REQUEST_REPLAYED, so the repeated request returned the existing refund. One provider call SUCCEEDED, there are no open review cases, and needs_action is false.\"},{\"tool_call_id\":\"toolu_01SwuGzVobTNDizCAisTAPvf\",\"finding\":\"There is one CAPTURE journal and one REFUND journal, and both are balanced. No journals are unbalanced. The account totals (-44000 payable, +44000 receivable) equal the 64000 capture minus the 20000 refund.\"}],\"recommended_action\":\"None.\",\"proposal_id\":null,\"confidence\":0.95}",
+            "type": "text"
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 763
+          },
+          "cache_creation_input_tokens": 763,
+          "cache_read_input_tokens": 7740,
+          "inference_geo": "global",
+          "input_tokens": 2,
+          "output_tokens": 468,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 5008.677665988216
+    }
+  ],
+  "http_exchanges": [
+    {
+      "method": "GET",
+      "path": "/api/payment-intents",
+      "query": {
+        "limit": "100",
+        "merchantId": "seed-duplicate-refund",
+        "merchantReference": "SEED-DUPLICATE-REFUND-1"
+      },
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-cf458bee26454410a31f59fa71b4cdaf",
+        "content-type": "application/json"
+      },
+      "text": "[{\"id\":\"eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"merchantId\":\"seed-duplicate-refund\",\"merchantReference\":\"SEED-DUPLICATE-REFUND-1\",\"amount\":64000.00,\"currency\":\"IDR\",\"state\":\"SUCCESS\",\"stateBeforeReview\":null,\"capturedAt\":\"2026-12-20T20:07:53.897094Z\",\"refundedAmount\":20000.00,\"reversedAmount\":0.00,\"startedAt\":\"2026-12-20T20:07:53.726073Z\",\"cancellationReason\":null,\"riskAction\":\"PHYSICAL_GOODS\",\"requiredConfirmation\":null,\"confirmedAt\":null,\"createdAt\":\"2026-12-20T20:07:53.680451Z\",\"updatedAt\":\"2026-12-20T20:07:54.789275Z\"}]",
+      "error": null,
+      "latency_ms": 62.51895800232887
+    },
+    {
+      "method": "GET",
+      "path": "/api/payment-intents/eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b/case-file",
+      "query": {},
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-3c1bb374836c49fea839216e75c50323",
+        "content-type": "application/json"
+      },
+      "text": "{\"payment\":{\"id\":\"eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"merchantId\":\"seed-duplicate-refund\",\"merchantReference\":\"SEED-DUPLICATE-REFUND-1\",\"amount\":64000.00,\"currency\":\"IDR\",\"state\":\"SUCCESS\",\"stateBeforeReview\":null,\"capturedAt\":\"2026-12-20T20:07:53.897094Z\",\"refundedAmount\":20000.00,\"reversedAmount\":0.00,\"startedAt\":\"2026-12-20T20:07:53.726073Z\",\"cancellationReason\":null,\"riskAction\":\"PHYSICAL_GOODS\",\"requiredConfirmation\":null,\"confirmedAt\":null,\"createdAt\":\"2026-12-20T20:07:53.680451Z\",\"updatedAt\":\"2026-12-20T20:07:54.789275Z\"},\"attention\":{\"needsAction\":false,\"waitingOn\":\"Next settlement batch for merchant seed-duplicate-refund in IDR.\",\"openReviewCaseIds\":[]},\"certainty\":[{\"stage\":\"AUTHORIZED\",\"known\":true,\"at\":\"2026-12-20T20:07:53.917239Z\",\"evidence\":\"WEBHOOK event sim_evt_c4fb4f9dd9434f39be58 (SUCCESS)\"},{\"stage\":\"CAPTURED\",\"known\":true,\"at\":\"2026-12-20T20:07:53.897094Z\",\"evidence\":\"CAPTURE journal b3c89c7b-48ab-4695-bd24-72b30b40f0a8\"},{\"stage\":\"PAID_OUT_BY_PROVIDER\",\"known\":false,\"at\":null,\"evidence\":\"not in a settlement batch yet\"},{\"stage\":\"LANDED_IN_BANK\",\"known\":false,\"at\":null,\"evidence\":\"no payout yet\"},{\"stage\":\"RECONCILED\",\"known\":false,\"at\":null,\"evidence\":\"provider report not matched yet\"}],\"riskDecision\":{\"id\":\"b334b97b-5667-4647-b935-b4bc969a3f09\",\"paymentIntentId\":\"eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"merchantId\":\"seed-duplicate-refund\",\"merchantReference\":\"SEED-DUPLICATE-REFUND-1\",\"amount\":64000.00,\"currency\":\"IDR\",\"riskAction\":\"PHYSICAL_GOODS\",\"decision\":\"ALLOW\",\"rule\":\"BELOW_THRESHOLDS\",\"devicePoints\":0,\"amountPoints\":0,\"actionPoints\":0,\"missingEvidencePoints\":0,\"totalPoints\":0,\"severeSignal\":false,\"deviceLevel\":null,\"reportedLevel\":null,\"evidencePresent\":false,\"simulatedEvidence\":false,\"signals\":\"\",\"requiredConfirmation\":\"NONE\",\"outcome\":\"ALLOWED\",\"decidedAt\":\"2026-12-20T20:07:53.698391Z\",\"outcomeAt\":\"2026-12-20T20:07:53.698391Z\",\"label\":null,\"labelSource\":null,\"labelledAt\":null},\"providerTransactions\":[{\"id\":\"dc3b3704-416c-44af-9a0a-a29b6694a7a0\",\"paymentIntentId\":\"eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"merchantId\":\"seed-duplicate-refund\",\"providerTransactionId\":\"sim_tx_ab0728b057d843f7\",\"providerStatus\":\"SUCCESS\",\"amount\":64000.00,\"currency\":\"IDR\",\"settled\":false,\"settledOn\":null,\"createdAt\":\"2026-12-20T20:07:53.897195Z\",\"updatedAt\":\"2026-12-20T20:07:53.897195Z\"}],\"providerEvents\":[{\"id\":\"0e88cc26-cf9e-43b0-801f-07637ac48346\",\"providerEventId\":\"sim_evt_c4fb4f9dd9434f39be58\",\"providerTransactionId\":\"sim_tx_ab0728b057d843f7\",\"paymentIntentId\":\"eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"status\":\"SUCCESS\",\"amount\":64000.00,\"currency\":\"IDR\",\"outcome\":\"APPLIED\",\"source\":\"WEBHOOK\",\"detail\":\"Provider status SUCCESS moved the payment from PENDING to SUCCESS.\",\"reviewCaseId\":null,\"receivedAt\":\"2026-12-20T20:07:53.917239Z\"}],\"providerCalls\":[{\"id\":\"2763afe5-8e80-4a5a-9f86-e9ce62b37842\",\"version\":3,\"commandType\":\"REFUND\",\"paymentIntentId\":\"eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"settlementBatchId\":null,\"referenceId\":\"86cb45f4-c09f-4474-b0ea-ca1f45775a1e\",\"idempotencyKey\":\"refund-86cb45f4-c09f-4474-b0ea-ca1f45775a1e\",\"status\":\"SUCCEEDED\",\"attempts\":1,\"nextAttemptAt\":\"2026-12-20T20:07:54.633858Z\",\"leaseOwner\":null,\"leaseUntil\":null,\"lastError\":null,\"providerReference\":\"87678fba-4cb6-4cb4-85e9-08b44087c021\",\"dispatchedAt\":\"2026-12-20T20:07:54.737253Z\",\"providerTransactionId\":\"sim_tx_ab0728b057d843f7\",\"createdAt\":\"2026-12-20T20:07:54.633858Z\",\"updatedAt\":\"2026-12-20T20:07:54.784206Z\"}],\"refunds\":[{\"id\":\"86cb45f4-c09f-4474-b0ea-ca1f45775a1e\",\"paymentIntentId\":\"eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"amount\":20000.00,\"currency\":\"IDR\",\"reason\":\"Customer returned the goods\",\"status\":\"COMPLETED\",\"idempotencyKey\":\"dup-refund-1\",\"requestFingerprint\":\"ec6bbc74e3e8baa4a3c31a402dfead0c2c9f07b07119a7c76b6d39a958859ead\",\"requestedBy\":\"merchant:seed-duplicate-refund\",\"providerRefundId\":\"87678fba-4cb6-4cb4-85e9-08b44087c021\",\"failureReason\":null,\"completedAt\":\"2026-12-20T20:07:54.789254Z\",\"createdAt\":\"2026-12-20T20:07:54.633119Z\",\"updatedAt\":\"2026-12-20T20:07:54.789257Z\"}],\"settlementItems\":[],\"ledger\":[{\"id\":\"b3c89c7b-48ab-4695-bd24-72b30b40f0a8\",\"type\":\"CAPTURE\",\"reference\":\"eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"paymentIntentId\":\"eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"currency\":\"IDR\",\"description\":\"Payment captured by the provider.\",\"requestId\":\"6649ac1f-cd42-4d86-b90d-54b02e5f8b72\",\"createdAt\":\"2026-12-20T20:07:53.915834Z\",\"postings\":[{\"account\":\"provider_receivable\",\"amount\":64000.00},{\"account\":\"merchant_payable:seed-duplicate-refund\",\"amount\":-64000.00}]},{\"id\":\"d0cfbbc6-a543-4ae4-8579-c78dfce59327\",\"type\":\"REFUND\",\"reference\":\"86cb45f4-c09f-4474-b0ea-ca1f45775a1e\",\"paymentIntentId\":\"eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"currency\":\"IDR\",\"description\":\"Refund confirmed by the provider.\",\"requestId\":\"2a217556-6533-4252-b641-77f703c416e4\",\"createdAt\":\"2026-12-20T20:07:54.792265Z\",\"postings\":[{\"account\":\"merchant_payable:seed-duplicate-refund\",\"amount\":20000.00},{\"account\":\"provider_receivable\",\"amount\":-20000.00}]}],\"reviewCases\":[],\"auditChain\":{\"chainKey\":\"payment:eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"events\":7,\"valid\":true,\"firstBrokenSequence\":null,\"problem\":null,\"headHash\":\"25a9c208d3b0f474a7905797ebdf88d2880f5fa721247b3ca9ef1d9629077d2e\"},\"timeline\":[{\"id\":\"a3e91d6f-9fb5-4738-9452-d4a9835e05c3\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"paymentIntentId\":\"eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"eventType\":\"PAYMENT_INTENT_CREATED\",\"previousState\":null,\"newState\":null,\"actor\":\"merchant:seed-duplicate-refund\",\"reason\":\"Payment intent created for merchant reference SEED-DUPLICATE-REFUND-1\",\"metadata\":\"idempotencyKey=key-SEED-DUPLICATE-REFUND-1\",\"requestId\":\"25546caf-9ac2-48e3-90e0-6b60b6676f69\",\"createdAt\":\"2026-12-20T20:07:53.685566Z\",\"chainKey\":\"payment:eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"sequenceNumber\":1,\"previousHash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"eventHash\":\"a7211ad06caddf39094c5a27d83385558238adf5ef007e4ae655b78405b677c9\"},{\"id\":\"829e6d48-7450-4590-aceb-af0a3a66d786\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"paymentIntentId\":\"eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"eventType\":\"RISK_DECISION\",\"previousState\":null,\"newState\":null,\"actor\":\"merchant:seed-duplicate-refund\",\"reason\":\"Allowed: 0 risk points, below every threshold.\",\"metadata\":\"decision=ALLOW,rule=BELOW_THRESHOLDS,points=0(device 0, amount 0, action 0),deviceLevel=null,reportedLevel=null,signals=,confirmation=NONE\",\"requestId\":\"25546caf-9ac2-48e3-90e0-6b60b6676f69\",\"createdAt\":\"2026-12-20T20:07:53.699133Z\",\"chainKey\":\"payment:eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"sequenceNumber\":2,\"previousHash\":\"a7211ad06caddf39094c5a27d83385558238adf5ef007e4ae655b78405b677c9\",\"eventHash\":\"e19d6cf0ab8ce680a4608fe119f6e0806d864b2aac362ee9c748c35ee01d3940\"},{\"id\":\"06dc795b-8ab0-42f2-93e2-2a1ce9813872\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"paymentIntentId\":\"eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"CREATED\",\"newState\":\"PENDING\",\"actor\":\"merchant:seed-duplicate-refund\",\"reason\":\"Payment execution started.\",\"metadata\":\"merchantReference=SEED-DUPLICATE-REFUND-1\",\"requestId\":\"d7262f0c-29aa-429a-8657-13019c4d6cef\",\"createdAt\":\"2026-12-20T20:07:53.726131Z\",\"chainKey\":\"payment:eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"sequenceNumber\":3,\"previousHash\":\"e19d6cf0ab8ce680a4608fe119f6e0806d864b2aac362ee9c748c35ee01d3940\",\"eventHash\":\"8ab29d2efa854317afd01352b49ba82dee5f64b62e9000154e3713dd6a4638a5\"},{\"id\":\"65072a1a-9ade-4c29-b7da-95a049631cf6\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"paymentIntentId\":\"eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"PENDING\",\"newState\":\"SUCCESS\",\"actor\":\"provider\",\"reason\":\"Provider captured the payment.\",\"metadata\":\"providerEventId=sim_evt_c4fb4f9dd9434f39be58,providerTransactionId=sim_tx_ab0728b057d843f7,status=SUCCESS,source=WEBHOOK\",\"requestId\":\"6649ac1f-cd42-4d86-b90d-54b02e5f8b72\",\"createdAt\":\"2026-12-20T20:07:53.898327Z\",\"chainKey\":\"payment:eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"sequenceNumber\":4,\"previousHash\":\"8ab29d2efa854317afd01352b49ba82dee5f64b62e9000154e3713dd6a4638a5\",\"eventHash\":\"cfc22b7be90174efc82535720bf45ca7305c4ce28a6dd427a7746b2f54537ea2\"},{\"id\":\"94c753b2-a97c-47c1-8b3f-da48ec83ed07\",\"aggregateType\":\"REFUND_REQUEST\",\"aggregateId\":\"86cb45f4-c09f-4474-b0ea-ca1f45775a1e\",\"paymentIntentId\":\"eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"eventType\":\"REFUND_REQUESTED\",\"previousState\":null,\"newState\":null,\"actor\":\"merchant:seed-duplicate-refund\",\"reason\":\"Customer returned the goods\",\"metadata\":\"refundId=86cb45f4-c09f-4474-b0ea-ca1f45775a1e,amount=20000.00\",\"requestId\":\"c65c77e2-e1cd-4896-b056-8bac60943d7e\",\"createdAt\":\"2026-12-20T20:07:54.634461Z\",\"chainKey\":\"payment:eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"sequenceNumber\":5,\"previousHash\":\"cfc22b7be90174efc82535720bf45ca7305c4ce28a6dd427a7746b2f54537ea2\",\"eventHash\":\"7300e2288c80eed986cc37639e3eadc0477d3832dd7c926c44f49378fac68a6c\"},{\"id\":\"98aa404d-ed97-4403-9058-26929357a044\",\"aggregateType\":\"REFUND_REQUEST\",\"aggregateId\":\"86cb45f4-c09f-4474-b0ea-ca1f45775a1e\",\"paymentIntentId\":\"eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"eventType\":\"REFUND_REQUEST_REPLAYED\",\"previousState\":null,\"newState\":null,\"actor\":\"merchant:seed-duplicate-refund\",\"reason\":\"Existing refund returned for a repeated request.\",\"metadata\":\"status=REQUESTED\",\"requestId\":\"e0e9ceb5-28b8-45c9-8218-f4b8f522b695\",\"createdAt\":\"2026-12-20T20:07:54.677050Z\",\"chainKey\":\"payment:eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"sequenceNumber\":6,\"previousHash\":\"7300e2288c80eed986cc37639e3eadc0477d3832dd7c926c44f49378fac68a6c\",\"eventHash\":\"8097a2a90deae9428062d5d74af6623ea128d89fb43f1830b69dee286dc33fc2\"},{\"id\":\"3ec1af23-fe05-4458-ae52-05bdb09e812f\",\"aggregateType\":\"REFUND_REQUEST\",\"aggregateId\":\"86cb45f4-c09f-4474-b0ea-ca1f45775a1e\",\"paymentIntentId\":\"eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"eventType\":\"REFUND_COMPLETED\",\"previousState\":null,\"newState\":null,\"actor\":\"system:outbox-worker\",\"reason\":\"Provider confirmed the refund.\",\"metadata\":\"refundId=86cb45f4-c09f-4474-b0ea-ca1f45775a1e,providerRefundId=87678fba-4cb6-4cb4-85e9-08b44087c021,amount=20000.00\",\"requestId\":\"2a217556-6533-4252-b641-77f703c416e4\",\"createdAt\":\"2026-12-20T20:07:54.793080Z\",\"chainKey\":\"payment:eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"sequenceNumber\":7,\"previousHash\":\"8097a2a90deae9428062d5d74af6623ea128d89fb43f1830b69dee286dc33fc2\",\"eventHash\":\"25a9c208d3b0f474a7905797ebdf88d2880f5fa721247b3ca9ef1d9629077d2e\"}]}",
+      "error": null,
+      "latency_ms": 94.79133400600404
+    },
+    {
+      "method": "GET",
+      "path": "/api/ledger/journals",
+      "query": {
+        "paymentIntentId": "eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b"
+      },
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-ca9c9a21d2644d2d91bba239a9947b27",
+        "content-type": "application/json"
+      },
+      "text": "[{\"id\":\"b3c89c7b-48ab-4695-bd24-72b30b40f0a8\",\"type\":\"CAPTURE\",\"reference\":\"eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"paymentIntentId\":\"eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"currency\":\"IDR\",\"description\":\"Payment captured by the provider.\",\"requestId\":\"6649ac1f-cd42-4d86-b90d-54b02e5f8b72\",\"createdAt\":\"2026-12-20T20:07:53.915834Z\",\"postings\":[{\"account\":\"provider_receivable\",\"amount\":64000.00},{\"account\":\"merchant_payable:seed-duplicate-refund\",\"amount\":-64000.00}]},{\"id\":\"d0cfbbc6-a543-4ae4-8579-c78dfce59327\",\"type\":\"REFUND\",\"reference\":\"86cb45f4-c09f-4474-b0ea-ca1f45775a1e\",\"paymentIntentId\":\"eb79a1e8-3ed3-446a-ae7d-c8ca1c39002b\",\"currency\":\"IDR\",\"description\":\"Refund confirmed by the provider.\",\"requestId\":\"2a217556-6533-4252-b641-77f703c416e4\",\"createdAt\":\"2026-12-20T20:07:54.792265Z\",\"postings\":[{\"account\":\"merchant_payable:seed-duplicate-refund\",\"amount\":20000.00},{\"account\":\"provider_receivable\",\"amount\":-20000.00}]}]",
+      "error": null,
+      "latency_ms": 46.767541993176565
+    }
+  ],
+  "runbook_commit": "75067db",
+  "runbook_searches": []
+}

@@ -1,0 +1,303 @@
+{
+  "version": 1,
+  "scenario": "seed-unknown-pending",
+  "allow_proposals": true,
+  "model": "claude-sonnet-5-5",
+  "payflow_commit": "75067db",
+  "recorded_at": "2026-12-20T20:18:37.837338Z",
+  "run_id": "34e83dd247694c848d81e17cee7f2f25",
+  "payment_intent_id": "bf062d84-cd95-4682-9345-4b659b1b6ad8",
+  "limits": {
+    "max_tool_calls": 8.0,
+    "max_model_calls": 10.0,
+    "max_total_tokens": 200000.0,
+    "max_cost_usd": 1.0,
+    "max_output_tokens": 16000.0,
+    "payflow_max_retries": 3.0
+  },
+  "run_latency_ms": 25885.015417006798,
+  "model_exchanges": [
+    {
+      "messages": 1,
+      "response": {
+        "id": "msg_011CiDbVLScK4CEEg1vohS4U",
+        "container": null,
+        "content": [
+          {
+            "id": "toolu_01TPqZcvDcTJnQDBVbFtxTsQ",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "transaction_id": "bf062d84-cd95-4682-9345-4b659b1b6ad8"
+            },
+            "name": "get_transaction",
+            "type": "tool_use",
+            "toolset_name": null
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 5954
+          },
+          "cache_creation_input_tokens": 5954,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 4,
+          "output_tokens": 78,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 1800.312125007622
+    },
+    {
+      "messages": 3,
+      "response": {
+        "id": "msg_011CiDbVTrbMabsHURisVP6S",
+        "container": null,
+        "content": [
+          {
+            "id": "toolu_01HcBYcVBhbXfDxX4WA5nq5e",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "transaction_id": "bf062d84-cd95-4682-9345-4b659b1b6ad8"
+            },
+            "name": "get_outbox_events",
+            "type": "tool_use",
+            "toolset_name": null
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 1567
+          },
+          "cache_creation_input_tokens": 1567,
+          "cache_read_input_tokens": 5954,
+          "inference_geo": "global",
+          "input_tokens": 2,
+          "output_tokens": 80,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 1911.8855830165558
+    },
+    {
+      "messages": 5,
+      "response": {
+        "id": "msg_011CiDbVcDPGiiwFLWtQBTag",
+        "container": null,
+        "content": [
+          {
+            "signature": "CAQSkAgKEAgkGAI4AUIIdGhpbmtpbmcSDBg6KyOsjuO8WqENtRoMw/VoDbiRKbNCTZu7IjCGcZxO9KqRc7VEIiwr+LfQwP7gbo5Nd5B3wMLVW4vBEuYGycynDyBjiV2eWeQWI1IqrQd1e0aqFtMT1zu7R/xiOHqOALQwjb11zWMmU4aIKUdRtve87/BxYkAgbnYKG+ieB9AStuEptnxWjXot18y1ylngTWx1XyrlwWXOlfdOQET0b+ztCO5BHXZMyoiC7fiiNm9wpXrGga7UnKhbPe5f7DkvLmt4N7VO4+TPRfdkSWrJW/vxXg3eGfPbCpECqU+XhQ6DCwDG+RtwCqSOiHmFxGGTC/uOpC8pSvFp6Ki8hOI1E1Jh0Y6do83yBO+VO4y3OpQID1jO1ESoEm/JbmqPftCaVblYZ3ei+81kk2cYqkPhTzcVvnJALCoy23hvtiq/XHTCWnKG8G/cxDtYxDGeue6CzIyFSVseDL7tmPBzFnGBHCNmoQGG4S63LCz06msBaHl65cFKQbpY4GZH7IXtyhi+4VwJo3MVHXY/0sCZHK+7EQ5kvmcIjVTARhLFgCdGkR2vv2lGu1ykhSemSQL/62MoDgw7fTs+Uph70oead5rWFq+IqZp6lPx75iCl+re0ExETB2z+D7EAnPj2ll4eS1FsNc2ezwNjCoPTtmmplr3QZ/zCqtfog9+cYFWuhip0Aj9pTKZTJsEvuiKYndns7mlc0y+ITacO2fWTurLhfIRkareJwvbov+6ZWxkoMKwAdA/KA8dyCmDQovxV4QEqXLDAEmRyt5F2tILVmTDg8l7lxIfWSPoQwOR+jrYrVRDP+BFCyFFktfl2tdX4EILpy9eH2D1A8QJhWr+Y9NqdAJn/+MOQdi6ux5a3vUnnPhWfDblnHdEEf0dt2j0sXDrKbu135dmcH5uwlL4avsfYbbnwpbKxORceIIbgTlvwQF/mwdlgBSznLNrvUYx/1LwS1TeFB8QeQyHQc8BEHuwsqKOfefvSCON6nXFUOqHilhszfs+jf9NpbwkaDgYFb36QwZMx5XzqtJLb5EfQO0lavaRghj/N34N71YMEYbWIrYGbzjpz9rrXFDCxKZQ5svVU7SvWanLr2UKLQ8NZBi2/0wfI9Ob5UrW0yznIHagGE1ullvHKvivfFjhSIlAFgfqqVH5w5GzM8v4mlO/jbKfot+vF08rkVrK5Jzf5DBN2DT6FyTjZpkgktOEJ3LK4EbvErh6pJNRP5ba4eAmsVQsffuoN6UvqhbaD3ybuq83JPg9UijtNDqTZbMPZmoltmXHSmWRpctGVB21+UgT/KPsQK+b/Yie6o02Ou6336Uh7U4anKdiksBr1t6x0oZ/4oTnVvFhT4zVgm6Teh4OjZudWtBgB",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "id": "toolu_01QcBtkxefRH9xYpYx3y18jt",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "query": "outbox PENDING lastError idempotency key lookup provider outcome unknown nextAttemptAt"
+            },
+            "name": "search_runbooks",
+            "type": "tool_use",
+            "toolset_name": null
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 487
+          },
+          "cache_creation_input_tokens": 487,
+          "cache_read_input_tokens": 7521,
+          "inference_geo": "global",
+          "input_tokens": 2,
+          "output_tokens": 253,
+          "output_tokens_details": {
+            "thinking_tokens": 169
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 2853.4673749818467
+    },
+    {
+      "messages": 7,
+      "response": {
+        "id": "msg_011CiDbWbAujKWEGk8e5CGEs",
+        "container": null,
+        "content": [
+          {
+            "signature": "CAQS3AcKEAgkGAI4AUIIdGhpbmtpbmcSDJ2hr+PEX2MjhrvbJxoMm1iysyFjEltRTXQOIjBRCNhQxnHXtXtLVUQKFk/rRKrxI4j0LRa4g1LJRaUTiqTWcQch1IFhV3jo2uu9ixUq+QYjP5/3MJ8eSjLhAk9Kvn+K6d/hWjIet9rKnKTgcfIJZiQV9fCv5SnRTDcgFUGsnJCgxT8mz9P2nfKIp/DyMSFC25h9eT20G+Je/xw2qFdpnWsQxgOUM9VhLgFmVEION4mX6YmY5TnT/sSCC+x3D5JxmTaG32BvdOBsdnvgQnQp5i+6RTwN1f0JDjR/tmM4rVcXLLvEL08Oo79LyyCJUEwQwspgmTIsc9n2XlqMtkd2CvokXNekv7XzfqxCu2aYtzIx2LXqbSywYuiyJK/g10fzpu4u2Ml5BpNSOHv2qpB53vswJ70K6czhWVvVbDwIt6KPyA2jHtWNoLBxLdEBhU9Do6fguzkFDqDoRxeSxGUQJworhz+2Hto/OhZ6+hG2U0Alv5mhr3xf0FCyCdqK/7RpR0RWNIUoU42/bJsV5P/JatINxii5iI0yPbvWuY3EoDZsEwBer9WR+FqKCpYijT/6UeVCa4b/qDyvmQEqsbnSrQV7b0PmMQN8qnQ/iS8/m2c+MDRLYq1G4rz1a8Rh5fgD6aVw1VqoR6QFWsxHHrtgxw/VSgvTl7TkRJ+YTgAiXF/FanJO3IPpuSaQD6Zs+8uWHoogqfg8gK0eg3DXCML9N6khuV5B2e2cgsw/GpX5Lqfg2iW7x8WjyFu+QdJoJkX7Tn94ln5vz+F7xpJMyDFPXe47+H9jgCdyPeTt+o026o/z9WLVWW2L79GwqHLty9TX5dTL332/1FTCEAvp7YczPuQ++gb6fVqHadf/J5tgAHZpK8Upkde4FrkSOpOiBZUbv7iuVPlOMG22XQhD0QeeGtYoHcRpUlwia5fNdFKqNXsTtY7Pq98/k7Q7fN/4J1Xua30VMTdN+V5rD+BywmW25SSCGnIieB8EDhVe7KJGJAo581/B+ZhMPARZzSxjyUIPW3FOlaKRxk/Bh1jfJqkA3TMlFqATdugBR1HCP+brI+o/Ot5OILxsrqTB3QWVdleUPOWgr0kmRYhXxCPgLKWjzF8vo6YTjZ0z0Pk20HepT/roIlIAXKQFQxF4bu4HLz4SmvA4mmHOGpgxyvYtYmOXuRP/fespXQjALEt0cnKX8gosBk7TUsgkBmTvsD9N1jBSatnSdZoFjWv8l8Pq1t1+HwGJGp3KCr6vxbeMpnAQrBOcgoG9TmDhEAUgVADBHAqTcMayNaxiqU4wGAE=",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "{\"transaction_id\":\"bf062d84-cd95-4682-9345-4b659b1b6ad8\",\"classification\":\"provider_outcome_unknown\",\"summary\":\"The payment is captured and fine. It is SUCCESS, and the CAPTURE journal exists. The 40,000 IDR refund is still REQUESTED. Its REFUND provider call is PENDING after 3 attempts. It was dispatched at 20:13:44, and the last error is \\\"No response from provider ... Request cancelled\\\". The provider may or may not have processed the refund. The outbox worker is meant to look up the idempotency key (refund-f36f8167-...) at the provider and resend under it. No review case is open, and the call is not NEEDS_REVIEW. This is not a stuck outbox, because the call was dispatched and has a recorded error and a retry schedule. One caveat: next_attempt_at (20:14:13) was about 4 minutes before the snapshot at 20:18:15. Nothing else shows a lost worker lease.\",\"evidence\":[{\"tool_call_id\":\"toolu_01TPqZcvDcTJnQDBVbFtxTsQ\",\"finding\":\"Payment is SUCCESS with a CAPTURE journal. A 40,000 IDR refund is REQUESTED, with one provider call PENDING. No review cases are open, and needs_action is false.\"},{\"tool_call_id\":\"toolu_01HcBYcVBhbXfDxX4WA5nq5e\",\"finding\":\"The REFUND call is PENDING after 3 attempts. It has a dispatched_at time and a last_error of \\\"No response from provider ... Request cancelled\\\", so the provider outcome is unknown. The key is refund-f36f8167-..., so a resend is safe.\"},{\"tool_call_id\":\"toolu_01QcBtkxefRH9xYpYx3y18jt\",\"finding\":\"Runbook: a provider outage or an unknown outcome is retried with backoff under the same idempotency key, and the refund completes once.\"}],\"recommended_action\":\"No action for now. Wait for the outbox worker to look up the key and resend under refund-f36f8167-.... Do not reverse the payment. If the call is still PENDING with no new attempts well past next_attempt_at, an operator should run the outbox (POST /api/outbox/run). That is safe under the same key. If it moves to NEEDS_REVIEW with a PROVIDER_OUTCOME_UNKNOWN case, an operator should use RETRY_PROVIDER_CALL on that case.\",\"proposal_id\":null,\"confidence\":0.6}",
+            "type": "text"
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 1650
+          },
+          "cache_creation_input_tokens": 1650,
+          "cache_read_input_tokens": 8008,
+          "inference_geo": "global",
+          "input_tokens": 2,
+          "output_tokens": 954,
+          "output_tokens_details": {
+            "thinking_tokens": 101
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 8909.741209005006
+    }
+  ],
+  "http_exchanges": [
+    {
+      "method": "GET",
+      "path": "/api/payment-intents",
+      "query": {
+        "limit": "100",
+        "merchantId": "seed-unknown-pending",
+        "merchantReference": "SEED-UNKNOWN-PENDING-1"
+      },
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-b51992ae07694dd5b79f18420db5ba3a",
+        "content-type": "application/json"
+      },
+      "text": "[{\"id\":\"bf062d84-cd95-4682-9345-4b659b1b6ad8\",\"merchantId\":\"seed-unknown-pending\",\"merchantReference\":\"SEED-UNKNOWN-PENDING-1\",\"amount\":125000.00,\"currency\":\"IDR\",\"state\":\"SUCCESS\",\"stateBeforeReview\":null,\"capturedAt\":\"2026-12-20T20:13:44.047686Z\",\"refundedAmount\":0.00,\"reversedAmount\":0.00,\"startedAt\":\"2026-12-20T20:13:43.814490Z\",\"cancellationReason\":null,\"riskAction\":\"PHYSICAL_GOODS\",\"requiredConfirmation\":null,\"confirmedAt\":null,\"createdAt\":\"2026-12-20T20:13:43.750873Z\",\"updatedAt\":\"2026-12-20T20:13:44.047695Z\"}]",
+      "error": null,
+      "latency_ms": 44.227708014659584
+    },
+    {
+      "method": "GET",
+      "path": "/api/payment-intents/bf062d84-cd95-4682-9345-4b659b1b6ad8/case-file",
+      "query": {},
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-0d4bc81247794b9481c0b0d8dec39620",
+        "content-type": "application/json"
+      },
+      "text": "{\"payment\":{\"id\":\"bf062d84-cd95-4682-9345-4b659b1b6ad8\",\"merchantId\":\"seed-unknown-pending\",\"merchantReference\":\"SEED-UNKNOWN-PENDING-1\",\"amount\":125000.00,\"currency\":\"IDR\",\"state\":\"SUCCESS\",\"stateBeforeReview\":null,\"capturedAt\":\"2026-12-20T20:13:44.047686Z\",\"refundedAmount\":0.00,\"reversedAmount\":0.00,\"startedAt\":\"2026-12-20T20:13:43.814490Z\",\"cancellationReason\":null,\"riskAction\":\"PHYSICAL_GOODS\",\"requiredConfirmation\":null,\"confirmedAt\":null,\"createdAt\":\"2026-12-20T20:13:43.750873Z\",\"updatedAt\":\"2026-12-20T20:13:44.047695Z\"},\"attention\":{\"needsAction\":false,\"waitingOn\":\"Next settlement batch for merchant seed-unknown-pending in IDR. Also: 1 refund(s) being executed by the provider.\",\"openReviewCaseIds\":[]},\"certainty\":[{\"stage\":\"AUTHORIZED\",\"known\":true,\"at\":\"2026-12-20T20:13:44.097999Z\",\"evidence\":\"WEBHOOK event sim_evt_e784613946ae43689b26 (SUCCESS)\"},{\"stage\":\"CAPTURED\",\"known\":true,\"at\":\"2026-12-20T20:13:44.047686Z\",\"evidence\":\"CAPTURE journal 9dc79c64-32c2-4ada-a49d-3be055aaacd7\"},{\"stage\":\"PAID_OUT_BY_PROVIDER\",\"known\":false,\"at\":null,\"evidence\":\"not in a settlement batch yet\"},{\"stage\":\"LANDED_IN_BANK\",\"known\":false,\"at\":null,\"evidence\":\"no payout yet\"},{\"stage\":\"RECONCILED\",\"known\":false,\"at\":null,\"evidence\":\"provider report not matched yet\"}],\"riskDecision\":{\"id\":\"111ab0b3-fb1d-4346-93ee-a71281e81c02\",\"paymentIntentId\":\"bf062d84-cd95-4682-9345-4b659b1b6ad8\",\"merchantId\":\"seed-unknown-pending\",\"merchantReference\":\"SEED-UNKNOWN-PENDING-1\",\"amount\":125000.00,\"currency\":\"IDR\",\"riskAction\":\"PHYSICAL_GOODS\",\"decision\":\"ALLOW\",\"rule\":\"BELOW_THRESHOLDS\",\"devicePoints\":0,\"amountPoints\":0,\"actionPoints\":0,\"missingEvidencePoints\":0,\"totalPoints\":0,\"severeSignal\":false,\"deviceLevel\":null,\"reportedLevel\":null,\"evidencePresent\":false,\"simulatedEvidence\":false,\"signals\":\"\",\"requiredConfirmation\":\"NONE\",\"outcome\":\"ALLOWED\",\"decidedAt\":\"2026-12-20T20:13:43.770789Z\",\"outcomeAt\":\"2026-12-20T20:13:43.770789Z\",\"label\":null,\"labelSource\":null,\"labelledAt\":null},\"providerTransactions\":[{\"id\":\"e41a4561-3541-41d9-ba8e-0b8da393b58b\",\"paymentIntentId\":\"bf062d84-cd95-4682-9345-4b659b1b6ad8\",\"merchantId\":\"seed-unknown-pending\",\"providerTransactionId\":\"sim_tx_b3318c7adea84289\",\"providerStatus\":\"SUCCESS\",\"amount\":125000.00,\"currency\":\"IDR\",\"settled\":false,\"settledOn\":null,\"createdAt\":\"2026-12-20T20:13:44.047751Z\",\"updatedAt\":\"2026-12-20T20:13:44.047751Z\"}],\"providerEvents\":[{\"id\":\"dde9897c-232a-4b0a-9d2e-37c8e26bc755\",\"providerEventId\":\"sim_evt_e784613946ae43689b26\",\"providerTransactionId\":\"sim_tx_b3318c7adea84289\",\"paymentIntentId\":\"bf062d84-cd95-4682-9345-4b659b1b6ad8\",\"status\":\"SUCCESS\",\"amount\":125000.00,\"currency\":\"IDR\",\"outcome\":\"APPLIED\",\"source\":\"WEBHOOK\",\"detail\":\"Provider status SUCCESS moved the payment from PENDING to SUCCESS.\",\"reviewCaseId\":null,\"receivedAt\":\"2026-12-20T20:13:44.097999Z\"}],\"providerCalls\":[{\"id\":\"d9dcda41-2079-48ac-992b-71bd25ffdd09\",\"version\":9,\"commandType\":\"REFUND\",\"paymentIntentId\":\"bf062d84-cd95-4682-9345-4b659b1b6ad8\",\"settlementBatchId\":null,\"referenceId\":\"f36f8167-51d7-4696-b7cf-c79dc744120d\",\"idempotencyKey\":\"refund-f36f8167-51d7-4696-b7cf-c79dc744120d\",\"status\":\"PENDING\",\"attempts\":3,\"nextAttemptAt\":\"2026-12-20T20:14:13.279699Z\",\"leaseOwner\":null,\"leaseUntil\":null,\"lastError\":\"No response from provider: I/O error on POST request for \\\"http://localhost:8080/provider-sim/v1/refunds\\\": Request cancelled\",\"providerReference\":null,\"dispatchedAt\":\"2026-12-20T20:13:44.878285Z\",\"providerTransactionId\":\"sim_tx_b3318c7adea84289\",\"createdAt\":\"2026-12-20T20:13:44.830116Z\",\"updatedAt\":\"2026-12-20T20:14:09.016699Z\"}],\"refunds\":[{\"id\":\"f36f8167-51d7-4696-b7cf-c79dc744120d\",\"paymentIntentId\":\"bf062d84-cd95-4682-9345-4b659b1b6ad8\",\"amount\":40000.00,\"currency\":\"IDR\",\"reason\":\"Customer returned the goods\",\"status\":\"REQUESTED\",\"idempotencyKey\":\"refund-unknown-1\",\"requestFingerprint\":\"fdba1fa7c85c042d781f614e8856e8960e2947a8f9471adf2a57840569e90a37\",\"requestedBy\":\"merchant:seed-unknown-pending\",\"providerRefundId\":null,\"failureReason\":null,\"completedAt\":null,\"createdAt\":\"2026-12-20T20:13:44.829657Z\",\"updatedAt\":\"2026-12-20T20:13:44.829657Z\"}],\"settlementItems\":[],\"ledger\":[{\"id\":\"9dc79c64-32c2-4ada-a49d-3be055aaacd7\",\"type\":\"CAPTURE\",\"reference\":\"bf062d84-cd95-4682-9345-4b659b1b6ad8\",\"paymentIntentId\":\"bf062d84-cd95-4682-9345-4b659b1b6ad8\",\"currency\":\"IDR\",\"description\":\"Payment captured by the provider.\",\"requestId\":\"2c072a43-79aa-408e-84c3-5a7941f2b75a\",\"createdAt\":\"2026-12-20T20:13:44.096836Z\",\"postings\":[{\"account\":\"provider_receivable\",\"amount\":125000.00},{\"account\":\"merchant_payable:seed-unknown-pending\",\"amount\":-125000.00}]}],\"reviewCases\":[],\"auditChain\":{\"chainKey\":\"payment:bf062d84-cd95-4682-9345-4b659b1b6ad8\",\"events\":5,\"valid\":true,\"firstBrokenSequence\":null,\"problem\":null,\"headHash\":\"71abc22affd98857ce5cd2e16954c57cfce0595a5db8d0df939291746fd9188d\"},\"timeline\":[{\"id\":\"fdc9366e-9624-4330-a6fe-3e3bbc1ef9c4\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"bf062d84-cd95-4682-9345-4b659b1b6ad8\",\"paymentIntentId\":\"bf062d84-cd95-4682-9345-4b659b1b6ad8\",\"eventType\":\"PAYMENT_INTENT_CREATED\",\"previousState\":null,\"newState\":null,\"actor\":\"merchant:seed-unknown-pending\",\"reason\":\"Payment intent created for merchant reference SEED-UNKNOWN-PENDING-1\",\"metadata\":\"idempotencyKey=key-SEED-UNKNOWN-PENDING-1\",\"requestId\":\"e17cd9d5-5b5b-4df7-9698-cf95ede44668\",\"createdAt\":\"2026-12-20T20:13:43.754500Z\",\"chainKey\":\"payment:bf062d84-cd95-4682-9345-4b659b1b6ad8\",\"sequenceNumber\":1,\"previousHash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"eventHash\":\"ed959089105e82e282e0aaaedff2657c37ffc8bf246ea4661e228481bbff7158\"},{\"id\":\"650dd009-d2db-444f-8f1f-e64ca2273c5b\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"bf062d84-cd95-4682-9345-4b659b1b6ad8\",\"paymentIntentId\":\"bf062d84-cd95-4682-9345-4b659b1b6ad8\",\"eventType\":\"RISK_DECISION\",\"previousState\":null,\"newState\":null,\"actor\":\"merchant:seed-unknown-pending\",\"reason\":\"Allowed: 0 risk points, below every threshold.\",\"metadata\":\"decision=ALLOW,rule=BELOW_THRESHOLDS,points=0(device 0, amount 0, action 0),deviceLevel=null,reportedLevel=null,signals=,confirmation=NONE\",\"requestId\":\"e17cd9d5-5b5b-4df7-9698-cf95ede44668\",\"createdAt\":\"2026-12-20T20:13:43.771813Z\",\"chainKey\":\"payment:bf062d84-cd95-4682-9345-4b659b1b6ad8\",\"sequenceNumber\":2,\"previousHash\":\"ed959089105e82e282e0aaaedff2657c37ffc8bf246ea4661e228481bbff7158\",\"eventHash\":\"ff3d7289b023623267f3a90b38067c7de3ca1e62969f7e59150e9468846ff263\"},{\"id\":\"12c65375-7918-46ec-a41f-79737218b5c9\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"bf062d84-cd95-4682-9345-4b659b1b6ad8\",\"paymentIntentId\":\"bf062d84-cd95-4682-9345-4b659b1b6ad8\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"CREATED\",\"newState\":\"PENDING\",\"actor\":\"merchant:seed-unknown-pending\",\"reason\":\"Payment execution started.\",\"metadata\":\"merchantReference=SEED-UNKNOWN-PENDING-1\",\"requestId\":\"959f2b79-2124-4e41-a19f-7fa7be9db748\",\"createdAt\":\"2026-12-20T20:13:43.814579Z\",\"chainKey\":\"payment:bf062d84-cd95-4682-9345-4b659b1b6ad8\",\"sequenceNumber\":3,\"previousHash\":\"ff3d7289b023623267f3a90b38067c7de3ca1e62969f7e59150e9468846ff263\",\"eventHash\":\"779b69e2954ebdac7f673a7e852acee98b3e006c125902ad0511ba675bec7feb\"},{\"id\":\"c4008ca0-800d-4b18-a1fc-4f3aea743ee4\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"bf062d84-cd95-4682-9345-4b659b1b6ad8\",\"paymentIntentId\":\"bf062d84-cd95-4682-9345-4b659b1b6ad8\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"PENDING\",\"newState\":\"SUCCESS\",\"actor\":\"provider\",\"reason\":\"Provider captured the payment.\",\"metadata\":\"providerEventId=sim_evt_e784613946ae43689b26,providerTransactionId=sim_tx_b3318c7adea84289,status=SUCCESS,source=WEBHOOK\",\"requestId\":\"2c072a43-79aa-408e-84c3-5a7941f2b75a\",\"createdAt\":\"2026-12-20T20:13:44.048304Z\",\"chainKey\":\"payment:bf062d84-cd95-4682-9345-4b659b1b6ad8\",\"sequenceNumber\":4,\"previousHash\":\"779b69e2954ebdac7f673a7e852acee98b3e006c125902ad0511ba675bec7feb\",\"eventHash\":\"3e49dea5b7326c0b3a7219e74a1eef8ee1fbd35329c74920421b02a6c8052b07\"},{\"id\":\"9aef5c79-6642-4733-92f3-9447ad9883b1\",\"aggregateType\":\"REFUND_REQUEST\",\"aggregateId\":\"f36f8167-51d7-4696-b7cf-c79dc744120d\",\"paymentIntentId\":\"bf062d84-cd95-4682-9345-4b659b1b6ad8\",\"eventType\":\"REFUND_REQUESTED\",\"previousState\":null,\"newState\":null,\"actor\":\"merchant:seed-unknown-pending\",\"reason\":\"Customer returned the goods\",\"metadata\":\"refundId=f36f8167-51d7-4696-b7cf-c79dc744120d,amount=40000.00\",\"requestId\":\"c1618df4-3cf0-4949-b262-286f4fc20a50\",\"createdAt\":\"2026-12-20T20:13:44.830749Z\",\"chainKey\":\"payment:bf062d84-cd95-4682-9345-4b659b1b6ad8\",\"sequenceNumber\":5,\"previousHash\":\"3e49dea5b7326c0b3a7219e74a1eef8ee1fbd35329c74920421b02a6c8052b07\",\"eventHash\":\"71abc22affd98857ce5cd2e16954c57cfce0595a5db8d0df939291746fd9188d\"}]}",
+      "error": null,
+      "latency_ms": 116.98162500397302
+    },
+    {
+      "method": "GET",
+      "path": "/api/outbox",
+      "query": {
+        "limit": "100",
+        "paymentIntentId": "bf062d84-cd95-4682-9345-4b659b1b6ad8"
+      },
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-10db0558a1ba482789f2e3d1d07456ce",
+        "content-type": "application/json"
+      },
+      "text": "[{\"id\":\"d9dcda41-2079-48ac-992b-71bd25ffdd09\",\"version\":9,\"commandType\":\"REFUND\",\"paymentIntentId\":\"bf062d84-cd95-4682-9345-4b659b1b6ad8\",\"settlementBatchId\":null,\"referenceId\":\"f36f8167-51d7-4696-b7cf-c79dc744120d\",\"idempotencyKey\":\"refund-f36f8167-51d7-4696-b7cf-c79dc744120d\",\"status\":\"PENDING\",\"attempts\":3,\"nextAttemptAt\":\"2026-12-20T20:14:13.279699Z\",\"leaseOwner\":null,\"leaseUntil\":null,\"lastError\":\"No response from provider: I/O error on POST request for \\\"http://localhost:8080/provider-sim/v1/refunds\\\": Request cancelled\",\"providerReference\":null,\"dispatchedAt\":\"2026-12-20T20:13:44.878285Z\",\"providerTransactionId\":\"sim_tx_b3318c7adea84289\",\"createdAt\":\"2026-12-20T20:13:44.830116Z\",\"updatedAt\":\"2026-12-20T20:14:09.016699Z\"}]",
+      "error": null,
+      "latency_ms": 29.651082993950695
+    }
+  ],
+  "runbook_commit": "75067db",
+  "runbook_searches": [
+    {
+      "query": "outbox PENDING lastError idempotency key lookup provider outcome unknown nextAttemptAt",
+      "k": 5,
+      "passages": [
+        {
+          "path": "docs/adr/024-idempotency-keys-end-to-end.md",
+          "heading_path": "# 024 Idempotency Keys End to End",
+          "text": "Amends [002](002-idempotency-strategy.md) and [015](015-transactional-outbox.md).",
+          "commit": "75067dbc4dc193b6a012af11d4cb9653a7d703f9",
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "docs/failure-scenarios.md",
+          "heading_path": "# Failure Scenarios › ## Calling the provider › ### A lookup fails after an unknown outcome",
+          "text": "Expected: a refused or failed lookup (for example during a key rotation) is an unknown outcome, never a\nrefusal of the refund; the refund completes once.\n\nProof: `OutboxRecoveryTest.shouldNotTreatAFailedLookupAsARefusal`",
+          "commit": "75067dbc4dc193b6a012af11d4cb9653a7d703f9",
+          "score": 0.016129032258064516
+        },
+        {
+          "path": "docs/failure-scenarios.md",
+          "heading_path": "# Failure Scenarios › ## Calling the provider › ### Provider outage",
+          "text": "Expected: the refund stays `REQUESTED`; the call is retried with exponential backoff and jitter under the\nsame idempotency key and succeeds when the provider is back.\n\nProof: `OutboxTest.shouldRetryAnOutageAndSucceedWithTheSameIdempotencyKey`",
+          "commit": "75067dbc4dc193b6a012af11d4cb9653a7d703f9",
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "docs/failure-scenarios.md",
+          "heading_path": "# Failure Scenarios › ## Calling the provider › ### The provider refuses a reversal",
+          "text": "Expected: the payment keeps waiting for a reversal and a case offers `RETRY_PROVIDER_CALL`, which sends a new\ncommand under a new idempotency key.\n\nProof: `OutboxRecoveryTest.shouldSendARefusedReversalAgainUnderANewKeyWhenAnOperatorDecides`",
+          "commit": "75067dbc4dc193b6a012af11d4cb9653a7d703f9",
+          "score": 0.015625
+        },
+        {
+          "path": "docs/adr/024-idempotency-keys-end-to-end.md",
+          "heading_path": "# 024 Idempotency Keys End to End › ## The audit",
+          "text": "| This service calls the provider (refund, reversal, payout) | `refund-<refundId>`, `reversal-<paymentId>` (`-2`, `-3` after a refusal), `payout-<batchId>` | **Derived** when the command is written, in the same transaction as the business change; never per attempt | one per business operation (unique constraint on the command) | the identical request: the provider transaction is pinned at first dispatch | resent only within the provider's key retention | `OutboundIdempotencyKeyTest`, `OutboxTest`, `OutboxRecoveryTest`, `PayoutLifecycleTest` |\n| The provider calls us (webhook) | `providerEventId` | The provider | the inbox (unique) | same payload, or the event goes to review | forever (inbox row) | `ProviderWebhookTest` |\n| We ask the provider (status poll) | `poll-<payment>-<status>-<providerTx>` | Derived from the answer | the inbox | a repeated answer is a duplicate | forever | `PaymentStatusSweeperTest` |\n| The books | journal `(type, reference)`, settlement item per capture / refund / reversal | Derived from the business record | unique constraints | n/a: posting twice is refused | forever | `LedgerTest`, `SettlementTest` |",
+          "commit": "75067dbc4dc193b6a012af11d4cb9653a7d703f9",
+          "score": 0.015384615384615385
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "scenario": "dev-failing-webhook",
+  "allow_proposals": true,
+  "model": "claude-sonnet-5-5",
+  "payflow_commit": "75067db",
+  "recorded_at": "2026-12-20T20:06:54.486567Z",
+  "run_id": "0457f1649c414693bea2958d456a2962",
+  "payment_intent_id": "457d813e-c97d-472c-be53-f20a471e2b82",
+  "limits": {
+    "max_tool_calls": 8.0,
+    "max_model_calls": 10.0,
+    "max_total_tokens": 200000.0,
+    "max_cost_usd": 1.0,
+    "max_output_tokens": 16000.0,
+    "payflow_max_retries": 3.0
+  },
+  "run_latency_ms": 8684.207457990851,
+  "model_exchanges": [
+    {
+      "messages": 1,
+      "response": {
+        "id": "msg_011CiDackmAev9NMrB5Dm6FD",
+        "container": null,
+        "content": [
+          {
+            "id": "toolu_01CNbnp2kvb9Lbw8XrUuZvUV",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "transaction_id": "457d813e-c97d-472c-be53-f20a471e2b82"
+            },
+            "name": "get_transaction",
+            "type": "tool_use",
+            "toolset_name": null
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 5950
+          },
+          "cache_creation_input_tokens": 5950,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 4,
+          "output_tokens": 75,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 1572.662208986003
+    },
+    {
+      "messages": 3,
+      "response": {
+        "id": "msg_011CiDacrxjKwjSNMQhig51S",
+        "container": null,
+        "content": [
+          {
+            "id": "toolu_01KmLtEETHgca7KasPs5vt94",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "transaction_id": "457d813e-c97d-472c-be53-f20a471e2b82"
+            },
+            "name": "get_webhook_deliveries",
+            "type": "tool_use",
+            "toolset_name": null
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 1358
+          },
+          "cache_creation_input_tokens": 1358,
+          "cache_read_input_tokens": 5950,
+          "inference_geo": "global",
+          "input_tokens": 2,
+          "output_tokens": 80,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 1733.831707999343
+    },
+    {
+      "messages": 5,
+      "response": {
+        "id": "msg_011CiDaczWA3Xeuy9WN6pf6o",
+        "container": null,
+        "content": [
+          {
+            "citations": null,
+            "text": "{\"transaction_id\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"classification\":\"webhook_delivery_failing\",\"summary\":\"The payment is healthy. It was captured (state SUCCESS) and has a balanced CAPTURE journal. It is waiting for its next settlement batch, and no refund or provider call is outstanding. The shop's webhook endpoint (http://localhost:8080) returns HTTP 500 on every delivery attempt. All 3 events (payment.created and two payment.updated) have failed 3 attempts each, 9 failed attempts in total, and all are still PENDING with retries scheduled.\",\"evidence\":[{\"tool_call_id\":\"toolu_01CNbnp2kvb9Lbw8XrUuZvUV\",\"finding\":\"The payment is in SUCCESS with a CAPTURE journal and a valid audit chain. It has no review cases, refunds or provider calls, and it is waiting for the next settlement batch.\"},{\"tool_call_id\":\"toolu_01KmLtEETHgca7KasPs5vt94\",\"finding\":\"All 9 delivery attempts across the 3 webhook events failed with HTTP 500 from the merchant endpoint. All 3 events are still PENDING.\"}],\"recommended_action\":\"Tell the shop (merchant scn-failing-webhook) that its webhook endpoint is returning HTTP 500. Once they have fixed it, redeliver the pending webhook events. No action is needed on the payment, the ledger or the provider, and no reversal or refund is needed.\",\"proposal_id\":null,\"confidence\":0.93}",
+            "type": "text"
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 1914
+          },
+          "cache_creation_input_tokens": 1914,
+          "cache_read_input_tokens": 7308,
+          "inference_geo": "global",
+          "input_tokens": 2,
+          "output_tokens": 532,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 5290.209749975475
+    }
+  ],
+  "http_exchanges": [
+    {
+      "method": "GET",
+      "path": "/api/payment-intents",
+      "query": {
+        "limit": "100",
+        "merchantId": "scn-failing-webhook",
+        "merchantReference": "SCN-WEBHOOK-FAIL-1"
+      },
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-c63496452d3449bc8e6a2e321dc33702",
+        "content-type": "application/json"
+      },
+      "text": "[{\"id\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"merchantId\":\"scn-failing-webhook\",\"merchantReference\":\"SCN-WEBHOOK-FAIL-1\",\"amount\":52000.00,\"currency\":\"IDR\",\"state\":\"SUCCESS\",\"stateBeforeReview\":null,\"capturedAt\":\"2026-12-20T20:04:22.471482Z\",\"refundedAmount\":0.00,\"reversedAmount\":0.00,\"startedAt\":\"2026-12-20T20:04:22.434215Z\",\"cancellationReason\":null,\"riskAction\":\"PHYSICAL_GOODS\",\"requiredConfirmation\":null,\"confirmedAt\":null,\"createdAt\":\"2026-12-20T20:04:22.409217Z\",\"updatedAt\":\"2026-12-20T20:04:22.471564Z\"}]",
+      "error": null,
+      "latency_ms": 15.207917022053152
+    },
+    {
+      "method": "GET",
+      "path": "/api/payment-intents/457d813e-c97d-472c-be53-f20a471e2b82/case-file",
+      "query": {},
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-9a6b1072363443199383afcd2ecfa179",
+        "content-type": "application/json"
+      },
+      "text": "{\"payment\":{\"id\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"merchantId\":\"scn-failing-webhook\",\"merchantReference\":\"SCN-WEBHOOK-FAIL-1\",\"amount\":52000.00,\"currency\":\"IDR\",\"state\":\"SUCCESS\",\"stateBeforeReview\":null,\"capturedAt\":\"2026-12-20T20:04:22.471482Z\",\"refundedAmount\":0.00,\"reversedAmount\":0.00,\"startedAt\":\"2026-12-20T20:04:22.434215Z\",\"cancellationReason\":null,\"riskAction\":\"PHYSICAL_GOODS\",\"requiredConfirmation\":null,\"confirmedAt\":null,\"createdAt\":\"2026-12-20T20:04:22.409217Z\",\"updatedAt\":\"2026-12-20T20:04:22.471564Z\"},\"attention\":{\"needsAction\":false,\"waitingOn\":\"Next settlement batch for merchant scn-failing-webhook in IDR.\",\"openReviewCaseIds\":[]},\"certainty\":[{\"stage\":\"AUTHORIZED\",\"known\":true,\"at\":\"2026-12-20T20:04:22.483835Z\",\"evidence\":\"WEBHOOK event sim_evt_db42e2253558471d9991 (SUCCESS)\"},{\"stage\":\"CAPTURED\",\"known\":true,\"at\":\"2026-12-20T20:04:22.471482Z\",\"evidence\":\"CAPTURE journal fb2598d4-5fe7-478e-930a-1c0663cb90a8\"},{\"stage\":\"PAID_OUT_BY_PROVIDER\",\"known\":false,\"at\":null,\"evidence\":\"not in a settlement batch yet\"},{\"stage\":\"LANDED_IN_BANK\",\"known\":false,\"at\":null,\"evidence\":\"no payout yet\"},{\"stage\":\"RECONCILED\",\"known\":false,\"at\":null,\"evidence\":\"provider report not matched yet\"}],\"riskDecision\":{\"id\":\"be828aba-54ed-4b48-bb4e-344d8c92bade\",\"paymentIntentId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"merchantId\":\"scn-failing-webhook\",\"merchantReference\":\"SCN-WEBHOOK-FAIL-1\",\"amount\":52000.00,\"currency\":\"IDR\",\"riskAction\":\"PHYSICAL_GOODS\",\"decision\":\"ALLOW\",\"rule\":\"BELOW_THRESHOLDS\",\"devicePoints\":0,\"amountPoints\":0,\"actionPoints\":0,\"missingEvidencePoints\":0,\"totalPoints\":0,\"severeSignal\":false,\"deviceLevel\":null,\"reportedLevel\":null,\"evidencePresent\":false,\"simulatedEvidence\":false,\"signals\":\"\",\"requiredConfirmation\":\"NONE\",\"outcome\":\"ALLOWED\",\"decidedAt\":\"2026-12-20T20:04:22.421180Z\",\"outcomeAt\":\"2026-12-20T20:04:22.421180Z\",\"label\":null,\"labelSource\":null,\"labelledAt\":null},\"providerTransactions\":[{\"id\":\"7e2e1289-fe56-4c34-abf0-bcfeb7997afc\",\"paymentIntentId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"merchantId\":\"scn-failing-webhook\",\"providerTransactionId\":\"sim_tx_cf1b557c3fd7441e\",\"providerStatus\":\"SUCCESS\",\"amount\":52000.00,\"currency\":\"IDR\",\"settled\":false,\"settledOn\":null,\"createdAt\":\"2026-12-20T20:04:22.471646Z\",\"updatedAt\":\"2026-12-20T20:04:22.471646Z\"}],\"providerEvents\":[{\"id\":\"f5df613e-a8ee-4cfc-95a7-0b2dc9f2f5e8\",\"providerEventId\":\"sim_evt_db42e2253558471d9991\",\"providerTransactionId\":\"sim_tx_cf1b557c3fd7441e\",\"paymentIntentId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"status\":\"SUCCESS\",\"amount\":52000.00,\"currency\":\"IDR\",\"outcome\":\"APPLIED\",\"source\":\"WEBHOOK\",\"detail\":\"Provider status SUCCESS moved the payment from PENDING to SUCCESS.\",\"reviewCaseId\":null,\"receivedAt\":\"2026-12-20T20:04:22.483835Z\"}],\"providerCalls\":[],\"refunds\":[],\"settlementItems\":[],\"ledger\":[{\"id\":\"fb2598d4-5fe7-478e-930a-1c0663cb90a8\",\"type\":\"CAPTURE\",\"reference\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"paymentIntentId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"currency\":\"IDR\",\"description\":\"Payment captured by the provider.\",\"requestId\":\"11e64429-f0b3-4ae7-9090-31327ae06933\",\"createdAt\":\"2026-12-20T20:04:22.483226Z\",\"postings\":[{\"account\":\"provider_receivable\",\"amount\":52000.00},{\"account\":\"merchant_payable:scn-failing-webhook\",\"amount\":-52000.00}]}],\"reviewCases\":[],\"auditChain\":{\"chainKey\":\"payment:457d813e-c97d-472c-be53-f20a471e2b82\",\"events\":4,\"valid\":true,\"firstBrokenSequence\":null,\"problem\":null,\"headHash\":\"2f70361b859ae355be9f843836338a63c35b570eb1b3dad96e1c79738692246d\"},\"timeline\":[{\"id\":\"e94e8b75-c5a8-4c88-bafd-78103426a83b\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"paymentIntentId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"eventType\":\"PAYMENT_INTENT_CREATED\",\"previousState\":null,\"newState\":null,\"actor\":\"merchant:scn-failing-webhook\",\"reason\":\"Payment intent created for merchant reference SCN-WEBHOOK-FAIL-1\",\"metadata\":\"idempotencyKey=scn-create-scn-webhook-fail-1\",\"requestId\":null,\"createdAt\":\"2026-12-20T20:04:22.411500Z\",\"chainKey\":\"payment:457d813e-c97d-472c-be53-f20a471e2b82\",\"sequenceNumber\":1,\"previousHash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"eventHash\":\"29eb1748f8f2c133067b08654f0cf61aaa3d3694fc9c8248a30ee15224536cb3\"},{\"id\":\"f781fe2f-ed8e-4366-b2e5-46671739436b\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"paymentIntentId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"eventType\":\"RISK_DECISION\",\"previousState\":null,\"newState\":null,\"actor\":\"merchant:scn-failing-webhook\",\"reason\":\"Allowed: 0 risk points, below every threshold.\",\"metadata\":\"decision=ALLOW,rule=BELOW_THRESHOLDS,points=0(device 0, amount 0, action 0),deviceLevel=null,reportedLevel=null,signals=,confirmation=NONE\",\"requestId\":null,\"createdAt\":\"2026-12-20T20:04:22.422130Z\",\"chainKey\":\"payment:457d813e-c97d-472c-be53-f20a471e2b82\",\"sequenceNumber\":2,\"previousHash\":\"29eb1748f8f2c133067b08654f0cf61aaa3d3694fc9c8248a30ee15224536cb3\",\"eventHash\":\"22f7024eb1fb1ba40b0fa156d91a5da3fd2da853b8f68a4c24199c3faaefbbb4\"},{\"id\":\"c9d5edf6-861b-4590-97c4-461f459b7bd9\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"paymentIntentId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"CREATED\",\"newState\":\"PENDING\",\"actor\":\"merchant:scn-failing-webhook\",\"reason\":\"Payment execution started.\",\"metadata\":\"merchantReference=SCN-WEBHOOK-FAIL-1\",\"requestId\":null,\"createdAt\":\"2026-12-20T20:04:22.434286Z\",\"chainKey\":\"payment:457d813e-c97d-472c-be53-f20a471e2b82\",\"sequenceNumber\":3,\"previousHash\":\"22f7024eb1fb1ba40b0fa156d91a5da3fd2da853b8f68a4c24199c3faaefbbb4\",\"eventHash\":\"41accdfc102c12c3940e45ebd7cb28f49248b2ea9116fb2e759a7f0c02489c45\"},{\"id\":\"720fc610-51c9-45ec-aee3-46dc82d28ea2\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"paymentIntentId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"PENDING\",\"newState\":\"SUCCESS\",\"actor\":\"provider\",\"reason\":\"Provider captured the payment.\",\"metadata\":\"providerEventId=sim_evt_db42e2253558471d9991,providerTransactionId=sim_tx_cf1b557c3fd7441e,status=SUCCESS,source=WEBHOOK\",\"requestId\":\"11e64429-f0b3-4ae7-9090-31327ae06933\",\"createdAt\":\"2026-12-20T20:04:22.472343Z\",\"chainKey\":\"payment:457d813e-c97d-472c-be53-f20a471e2b82\",\"sequenceNumber\":4,\"previousHash\":\"41accdfc102c12c3940e45ebd7cb28f49248b2ea9116fb2e759a7f0c02489c45\",\"eventHash\":\"2f70361b859ae355be9f843836338a63c35b570eb1b3dad96e1c79738692246d\"}]}",
+      "error": null,
+      "latency_ms": 29.241041018394753
+    },
+    {
+      "method": "GET",
+      "path": "/api/events",
+      "query": {
+        "limit": "100",
+        "paymentIntentId": "457d813e-c97d-472c-be53-f20a471e2b82"
+      },
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-d837f7e4f05746568dc090409a4958ba",
+        "content-type": "application/json"
+      },
+      "text": "[{\"id\":\"c828f1d9-8bdc-4ef8-a33e-e83f80a0865b\",\"type\":\"payment.created\",\"merchantId\":\"scn-failing-webhook\",\"paymentIntentId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"refundId\":null,\"sequence\":1,\"state\":\"CREATED\",\"status\":\"PENDING\",\"attempts\":3,\"lastStatusCode\":500,\"lastError\":\"The endpoint answered HTTP 500.\",\"nextAttemptAt\":\"2026-12-20T20:06:05.049144Z\",\"deliveredAt\":null,\"createdAt\":\"2026-12-20T20:04:22.416209Z\",\"payload\":{\"id\":\"c828f1d9-8bdc-4ef8-a33e-e83f80a0865b\",\"type\":\"payment.created\",\"createdAt\":\"2026-12-20T20:04:22.416208844Z\",\"merchantId\":\"scn-failing-webhook\",\"sequence\":1,\"data\":{\"paymentIntentId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"merchantReference\":\"SCN-WEBHOOK-FAIL-1\",\"state\":\"CREATED\",\"previousState\":null,\"amount\":\"52000.00\",\"currency\":\"IDR\",\"refundedAmount\":\"0.00\",\"reversedAmount\":\"0.00\"}}},{\"id\":\"bd6c46b0-dccf-4a64-b10e-0ccb05f9c42e\",\"type\":\"payment.updated\",\"merchantId\":\"scn-failing-webhook\",\"paymentIntentId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"refundId\":null,\"sequence\":2,\"state\":\"PENDING\",\"status\":\"PENDING\",\"attempts\":3,\"lastStatusCode\":500,\"lastError\":\"The endpoint answered HTTP 500.\",\"nextAttemptAt\":\"2026-12-20T20:06:17.930108Z\",\"deliveredAt\":null,\"createdAt\":\"2026-12-20T20:04:22.436925Z\",\"payload\":{\"id\":\"bd6c46b0-dccf-4a64-b10e-0ccb05f9c42e\",\"type\":\"payment.updated\",\"createdAt\":\"2026-12-20T20:04:22.436925219Z\",\"merchantId\":\"scn-failing-webhook\",\"sequence\":2,\"data\":{\"paymentIntentId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"merchantReference\":\"SCN-WEBHOOK-FAIL-1\",\"state\":\"PENDING\",\"previousState\":\"CREATED\",\"amount\":\"52000.00\",\"currency\":\"IDR\",\"refundedAmount\":\"0.00\",\"reversedAmount\":\"0.00\"}}},{\"id\":\"5046c291-19ae-4f05-9159-8c97c6de95f5\",\"type\":\"payment.updated\",\"merchantId\":\"scn-failing-webhook\",\"paymentIntentId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"refundId\":null,\"sequence\":3,\"state\":\"SUCCESS\",\"status\":\"PENDING\",\"attempts\":3,\"lastStatusCode\":500,\"lastError\":\"The endpoint answered HTTP 500.\",\"nextAttemptAt\":\"2026-12-20T20:06:18.331146Z\",\"deliveredAt\":null,\"createdAt\":\"2026-12-20T20:04:22.476940Z\",\"payload\":{\"id\":\"5046c291-19ae-4f05-9159-8c97c6de95f5\",\"type\":\"payment.updated\",\"createdAt\":\"2026-12-20T20:04:22.476939844Z\",\"merchantId\":\"scn-failing-webhook\",\"sequence\":3,\"data\":{\"paymentIntentId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"merchantReference\":\"SCN-WEBHOOK-FAIL-1\",\"state\":\"SUCCESS\",\"previousState\":\"PENDING\",\"amount\":\"52000.00\",\"currency\":\"IDR\",\"refundedAmount\":\"0.00\",\"reversedAmount\":\"0.00\"}}}]",
+      "error": null,
+      "latency_ms": 27.769167005317286
+    },
+    {
+      "method": "GET",
+      "path": "/api/webhook-attempts",
+      "query": {
+        "limit": "100",
+        "paymentIntentId": "457d813e-c97d-472c-be53-f20a471e2b82"
+      },
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-62da9bf7333a4c43ae17f4f09dc03563",
+        "content-type": "application/json"
+      },
+      "text": "[{\"id\":\"dceb5353-a91b-436b-9518-ac65180d137a\",\"eventId\":\"c828f1d9-8bdc-4ef8-a33e-e83f80a0865b\",\"merchantId\":\"scn-failing-webhook\",\"paymentIntentId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"attemptNumber\":1,\"destination\":\"http://localhost:8080\",\"succeeded\":false,\"statusCode\":500,\"error\":\"The endpoint answered HTTP 500.\",\"durationMillis\":23,\"eventStatus\":\"PENDING\",\"attemptedAt\":\"2026-12-20T20:04:22.559334Z\"},{\"id\":\"5eaa0b79-794f-4c51-bd67-29d61d00e61c\",\"eventId\":\"bd6c46b0-dccf-4a64-b10e-0ccb05f9c42e\",\"merchantId\":\"scn-failing-webhook\",\"paymentIntentId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"attemptNumber\":1,\"destination\":\"http://localhost:8080\",\"succeeded\":false,\"statusCode\":500,\"error\":\"The endpoint answered HTTP 500.\",\"durationMillis\":16,\"eventStatus\":\"PENDING\",\"attemptedAt\":\"2026-12-20T20:04:22.607081Z\"},{\"id\":\"49f4ce2d-50b5-4429-91ed-488e8547628f\",\"eventId\":\"5046c291-19ae-4f05-9159-8c97c6de95f5\",\"merchantId\":\"scn-failing-webhook\",\"paymentIntentId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"attemptNumber\":1,\"destination\":\"http://localhost:8080\",\"succeeded\":false,\"statusCode\":500,\"error\":\"The endpoint answered HTTP 500.\",\"durationMillis\":7,\"eventStatus\":\"PENDING\",\"attemptedAt\":\"2026-12-20T20:04:22.630020Z\"},{\"id\":\"7ec802ce-4d17-40c9-8252-a1a63a4a98bf\",\"eventId\":\"5046c291-19ae-4f05-9159-8c97c6de95f5\",\"merchantId\":\"scn-failing-webhook\",\"paymentIntentId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"attemptNumber\":2,\"destination\":\"http://localhost:8080\",\"succeeded\":false,\"statusCode\":500,\"error\":\"The endpoint answered HTTP 500.\",\"durationMillis\":14,\"eventStatus\":\"PENDING\",\"attemptedAt\":\"2026-12-20T20:04:22.670257Z\"},{\"id\":\"94bed74a-e3c2-4b33-b951-a9b751c2cddc\",\"eventId\":\"bd6c46b0-dccf-4a64-b10e-0ccb05f9c42e\",\"merchantId\":\"scn-failing-webhook\",\"paymentIntentId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"attemptNumber\":2,\"destination\":\"http://localhost:8080\",\"succeeded\":false,\"statusCode\":500,\"error\":\"The endpoint answered HTTP 500.\",\"durationMillis\":14,\"eventStatus\":\"PENDING\",\"attemptedAt\":\"2026-12-20T20:04:22.700822Z\"},{\"id\":\"0e4856fe-e4b8-453e-bffc-774020a32ce0\",\"eventId\":\"c828f1d9-8bdc-4ef8-a33e-e83f80a0865b\",\"merchantId\":\"scn-failing-webhook\",\"paymentIntentId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"attemptNumber\":2,\"destination\":\"http://localhost:8080\",\"succeeded\":false,\"statusCode\":500,\"error\":\"The endpoint answered HTTP 500.\",\"durationMillis\":7,\"eventStatus\":\"PENDING\",\"attemptedAt\":\"2026-12-20T20:04:22.725955Z\"},{\"id\":\"ac24ef2e-42be-48ff-903a-325bc4ddf7e5\",\"eventId\":\"5046c291-19ae-4f05-9159-8c97c6de95f5\",\"merchantId\":\"scn-failing-webhook\",\"paymentIntentId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"attemptNumber\":3,\"destination\":\"http://localhost:8080\",\"succeeded\":false,\"statusCode\":500,\"error\":\"The endpoint answered HTTP 500.\",\"durationMillis\":11,\"eventStatus\":\"PENDING\",\"attemptedAt\":\"2026-12-20T20:04:22.754146Z\"},{\"id\":\"c122812b-57dc-4ce6-b960-eef054174927\",\"eventId\":\"bd6c46b0-dccf-4a64-b10e-0ccb05f9c42e\",\"merchantId\":\"scn-failing-webhook\",\"paymentIntentId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"attemptNumber\":3,\"destination\":\"http://localhost:8080\",\"succeeded\":false,\"statusCode\":500,\"error\":\"The endpoint answered HTTP 500.\",\"durationMillis\":11,\"eventStatus\":\"PENDING\",\"attemptedAt\":\"2026-12-20T20:04:22.779108Z\"},{\"id\":\"65e0b5f9-64b3-4a15-8a37-cdf7327fe49c\",\"eventId\":\"c828f1d9-8bdc-4ef8-a33e-e83f80a0865b\",\"merchantId\":\"scn-failing-webhook\",\"paymentIntentId\":\"457d813e-c97d-472c-be53-f20a471e2b82\",\"attemptNumber\":3,\"destination\":\"http://localhost:8080\",\"succeeded\":false,\"statusCode\":500,\"error\":\"The endpoint answered HTTP 500.\",\"durationMillis\":7,\"eventStatus\":\"PENDING\",\"attemptedAt\":\"2026-12-20T20:04:22.802144Z\"}]",
+      "error": null,
+      "latency_ms": 13.886500004446134
+    }
+  ],
+  "runbook_commit": "75067db",
+  "runbook_searches": []
+}

@@ -1,0 +1,352 @@
+{
+  "version": 1,
+  "scenario": "seed-held-failed-after-success",
+  "allow_proposals": false,
+  "model": "claude-sonnet-5-5",
+  "payflow_commit": "75067db",
+  "recorded_at": "2026-12-20T20:17:28.531207Z",
+  "run_id": "b4feca4d355d4951aa733f84c88455c7",
+  "payment_intent_id": "03e2959b-954b-4ba3-9b59-e08beb2b86ee",
+  "limits": {
+    "max_tool_calls": 8.0,
+    "max_model_calls": 10.0,
+    "max_total_tokens": 200000.0,
+    "max_cost_usd": 1.0,
+    "max_output_tokens": 16000.0,
+    "payflow_max_retries": 3.0
+  },
+  "run_latency_ms": 22440.58204200701,
+  "model_exchanges": [
+    {
+      "messages": 1,
+      "response": {
+        "id": "msg_011CiDbQUj3KpkSfRg4M7S3B",
+        "container": null,
+        "content": [
+          {
+            "id": "toolu_016jsQiWvbDsedtEwRsmBGdT",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "transaction_id": "03e2959b-954b-4ba3-9b59-e08beb2b86ee"
+            },
+            "name": "get_transaction",
+            "type": "tool_use",
+            "toolset_name": null
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 5546
+          },
+          "cache_creation_input_tokens": 5546,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 4,
+          "output_tokens": 79,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 1814.8075419885572
+    },
+    {
+      "messages": 3,
+      "response": {
+        "id": "msg_011CiDbQc73sxxCacanjBWwc",
+        "container": null,
+        "content": [
+          {
+            "id": "toolu_01677N3ctK1jjBNvfvVGJLKj",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "query": "REQUIRE_REVERSAL INVALID_STATE_TRANSITION MANUAL_REVIEW FAILED after SUCCESS"
+            },
+            "name": "search_runbooks",
+            "type": "tool_use",
+            "toolset_name": null
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 2202
+          },
+          "cache_creation_input_tokens": 2202,
+          "cache_read_input_tokens": 5546,
+          "inference_geo": "global",
+          "input_tokens": 2,
+          "output_tokens": 99,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 1816.154792002635
+    },
+    {
+      "messages": 5,
+      "response": {
+        "id": "msg_011CiDbRL3gQiChxbBww8eZG",
+        "container": null,
+        "content": [
+          {
+            "id": "toolu_01Me5rBApfDHo1zNPaE8zeFM",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "transaction_id": "03e2959b-954b-4ba3-9b59-e08beb2b86ee"
+            },
+            "name": "get_ledger_entries",
+            "type": "tool_use",
+            "toolset_name": null
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 1357
+          },
+          "cache_creation_input_tokens": 1357,
+          "cache_read_input_tokens": 7748,
+          "inference_geo": "global",
+          "input_tokens": 2,
+          "output_tokens": 82,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 1752.8284590225667
+    },
+    {
+      "messages": 7,
+      "response": {
+        "id": "msg_011CiDbRTA4tiYaDtUWhXBaB",
+        "container": null,
+        "content": [
+          {
+            "id": "toolu_01THZKw6C97zBbDq1zFoa3jt",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "transaction_id": "03e2959b-954b-4ba3-9b59-e08beb2b86ee"
+            },
+            "name": "get_transaction",
+            "type": "tool_use",
+            "toolset_name": null
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 456
+          },
+          "cache_creation_input_tokens": 456,
+          "cache_read_input_tokens": 9105,
+          "inference_geo": "global",
+          "input_tokens": 2,
+          "output_tokens": 79,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 1742.6928330096416
+    },
+    {
+      "messages": 9,
+      "response": {
+        "id": "msg_011CiDbRamhr5ovUwmP6mDcx",
+        "container": null,
+        "content": [
+          {
+            "citations": null,
+            "text": "{\"transaction_id\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"classification\":\"unknown_outcome_needs_reversal\",\"summary\":\"The provider captured the 69,000 IDR payment (SUCCESS), then sent a contradictory FAILED webhook. The state machine rejected it and put the payment in MANUAL_REVIEW, held from SUCCESS. The open review case (INVALID_STATE_TRANSITION) allows RELEASE_PAYMENT and REQUIRE_REVERSAL. The ledger is fine: one balanced CAPTURE journal. There are no refunds, provider calls or settlement batches yet, so no money has moved beyond the capture.\",\"evidence\":[{\"tool_call_id\":\"toolu_016jsQiWvbDsedtEwRsmBGdT\",\"finding\":\"The payment is in MANUAL_REVIEW, held from SUCCESS. The provider's FAILED event contradicted the earlier SUCCESS and was sent to review. Open case e3c9e9ba has allowed_actions RELEASE_PAYMENT and REQUIRE_REVERSAL.\"},{\"tool_call_id\":\"toolu_01Me5rBApfDHo1zNPaE8zeFM\",\"finding\":\"The single CAPTURE journal is balanced (provider_receivable +69000, merchant_payable -69000). There are no ledger problems.\"},{\"tool_call_id\":\"toolu_01677N3ctK1jjBNvfvVGJLKj\",\"finding\":\"The runbook says contradictory events hold the payment so it can't settle, and final outcomes are never overwritten. It has no passage that says more about REQUIRE_REVERSAL.\"}],\"recommended_action\":\"An operator should check with the provider whether the capture really failed. If it did, resolve open review case e3c9e9ba-f4b4-4313-8146-d42770310af7 with REQUIRE_REVERSAL, and a different operator approves the reversal in PayFlow (maker-checker). If the capture is confirmed good, RELEASE_PAYMENT is the alternative. Don't retry or refund.\",\"proposal_id\":null,\"confidence\":0.85}",
+            "type": "text"
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 2200
+          },
+          "cache_creation_input_tokens": 2200,
+          "cache_read_input_tokens": 9561,
+          "inference_geo": "global",
+          "input_tokens": 2,
+          "output_tokens": 733,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 7267.453125008615
+    }
+  ],
+  "http_exchanges": [
+    {
+      "method": "GET",
+      "path": "/api/payment-intents",
+      "query": {
+        "limit": "100",
+        "merchantId": "seed-held-failed-after-success",
+        "merchantReference": "SEED-HELD-FAILED-AFTER-SUCCESS-1"
+      },
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-fb72dc95aba14d7497772fd5dd4e8b37",
+        "content-type": "application/json"
+      },
+      "text": "[{\"id\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"merchantId\":\"seed-held-failed-after-success\",\"merchantReference\":\"SEED-HELD-FAILED-AFTER-SUCCESS-1\",\"amount\":69000.00,\"currency\":\"IDR\",\"state\":\"MANUAL_REVIEW\",\"stateBeforeReview\":\"SUCCESS\",\"capturedAt\":\"2026-12-20T20:09:28.556274Z\",\"refundedAmount\":0.00,\"reversedAmount\":0.00,\"startedAt\":\"2026-12-20T20:09:28.478159Z\",\"cancellationReason\":null,\"riskAction\":\"PHYSICAL_GOODS\",\"requiredConfirmation\":null,\"confirmedAt\":null,\"createdAt\":\"2026-12-20T20:09:28.459394Z\",\"updatedAt\":\"2026-12-20T20:09:29.299955Z\"}]",
+      "error": null,
+      "latency_ms": 36.02479200344533
+    },
+    {
+      "method": "GET",
+      "path": "/api/payment-intents/03e2959b-954b-4ba3-9b59-e08beb2b86ee/case-file",
+      "query": {},
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-973f4505235245af9f60074f1586cbe9",
+        "content-type": "application/json"
+      },
+      "text": "{\"payment\":{\"id\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"merchantId\":\"seed-held-failed-after-success\",\"merchantReference\":\"SEED-HELD-FAILED-AFTER-SUCCESS-1\",\"amount\":69000.00,\"currency\":\"IDR\",\"state\":\"MANUAL_REVIEW\",\"stateBeforeReview\":\"SUCCESS\",\"capturedAt\":\"2026-12-20T20:09:28.556274Z\",\"refundedAmount\":0.00,\"reversedAmount\":0.00,\"startedAt\":\"2026-12-20T20:09:28.478159Z\",\"cancellationReason\":null,\"riskAction\":\"PHYSICAL_GOODS\",\"requiredConfirmation\":null,\"confirmedAt\":null,\"createdAt\":\"2026-12-20T20:09:28.459394Z\",\"updatedAt\":\"2026-12-20T20:09:29.299955Z\"},\"attention\":{\"needsAction\":true,\"waitingOn\":\"Operator decision on the hold (held from SUCCESS): resolve an open review case with RELEASE_PAYMENT, FAIL_PAYMENT or REQUIRE_REVERSAL.\",\"openReviewCaseIds\":[\"e3c9e9ba-f4b4-4313-8146-d42770310af7\"]},\"certainty\":[{\"stage\":\"AUTHORIZED\",\"known\":true,\"at\":\"2026-12-20T20:09:28.575319Z\",\"evidence\":\"WEBHOOK event sim_evt_cf584450e67d453d88a4 (SUCCESS)\"},{\"stage\":\"CAPTURED\",\"known\":true,\"at\":\"2026-12-20T20:09:28.556274Z\",\"evidence\":\"CAPTURE journal b2aabab4-e066-4758-9e37-f387b9d6660c\"},{\"stage\":\"PAID_OUT_BY_PROVIDER\",\"known\":false,\"at\":null,\"evidence\":\"not in a settlement batch yet\"},{\"stage\":\"LANDED_IN_BANK\",\"known\":false,\"at\":null,\"evidence\":\"no payout yet\"},{\"stage\":\"RECONCILED\",\"known\":false,\"at\":null,\"evidence\":\"provider report not matched yet\"}],\"riskDecision\":{\"id\":\"9e1f576a-7895-45de-8ba4-19ac68267593\",\"paymentIntentId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"merchantId\":\"seed-held-failed-after-success\",\"merchantReference\":\"SEED-HELD-FAILED-AFTER-SUCCESS-1\",\"amount\":69000.00,\"currency\":\"IDR\",\"riskAction\":\"PHYSICAL_GOODS\",\"decision\":\"ALLOW\",\"rule\":\"BELOW_THRESHOLDS\",\"devicePoints\":0,\"amountPoints\":0,\"actionPoints\":0,\"missingEvidencePoints\":0,\"totalPoints\":0,\"severeSignal\":false,\"deviceLevel\":null,\"reportedLevel\":null,\"evidencePresent\":false,\"simulatedEvidence\":false,\"signals\":\"\",\"requiredConfirmation\":\"NONE\",\"outcome\":\"ALLOWED\",\"decidedAt\":\"2026-12-20T20:09:28.464813Z\",\"outcomeAt\":\"2026-12-20T20:09:28.464813Z\",\"label\":null,\"labelSource\":null,\"labelledAt\":null},\"providerTransactions\":[{\"id\":\"88bf2ee8-4e2f-4305-bea3-5eaebe6fbfe4\",\"paymentIntentId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"merchantId\":\"seed-held-failed-after-success\",\"providerTransactionId\":\"sim_tx_922aedd7f6664390\",\"providerStatus\":\"SUCCESS\",\"amount\":69000.00,\"currency\":\"IDR\",\"settled\":false,\"settledOn\":null,\"createdAt\":\"2026-12-20T20:09:28.556649Z\",\"updatedAt\":\"2026-12-20T20:09:28.556649Z\"}],\"providerEvents\":[{\"id\":\"9fdc5b1f-a30f-4f04-896d-30779b6626ce\",\"providerEventId\":\"sim_evt_cf584450e67d453d88a4\",\"providerTransactionId\":\"sim_tx_922aedd7f6664390\",\"paymentIntentId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"status\":\"SUCCESS\",\"amount\":69000.00,\"currency\":\"IDR\",\"outcome\":\"APPLIED\",\"source\":\"WEBHOOK\",\"detail\":\"Provider status SUCCESS moved the payment from PENDING to SUCCESS.\",\"reviewCaseId\":null,\"receivedAt\":\"2026-12-20T20:09:28.575319Z\"},{\"id\":\"3c4586ac-6ee2-4139-b5e4-b105abfcb928\",\"providerEventId\":\"evt-seed-3ac1118e-53b1-4b7e-aca9-245fc9285452\",\"providerTransactionId\":\"sim_tx_922aedd7f6664390\",\"paymentIntentId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"status\":\"FAILED\",\"amount\":69000.00,\"currency\":\"IDR\",\"outcome\":\"SENT_TO_REVIEW\",\"source\":\"WEBHOOK\",\"detail\":\"Provider status FAILED contradicts the payment: Only a pending or authorized payment can fail. Current state: SUCCESS Payment held in MANUAL_REVIEW.\",\"reviewCaseId\":\"e3c9e9ba-f4b4-4313-8146-d42770310af7\",\"receivedAt\":\"2026-12-20T20:09:29.333620Z\"}],\"providerCalls\":[],\"refunds\":[],\"settlementItems\":[],\"ledger\":[{\"id\":\"b2aabab4-e066-4758-9e37-f387b9d6660c\",\"type\":\"CAPTURE\",\"reference\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"paymentIntentId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"currency\":\"IDR\",\"description\":\"Payment captured by the provider.\",\"requestId\":\"ab0b3723-e53c-440a-bd3a-b54a468e63a1\",\"createdAt\":\"2026-12-20T20:09:28.573881Z\",\"postings\":[{\"account\":\"provider_receivable\",\"amount\":69000.00},{\"account\":\"merchant_payable:seed-held-failed-after-success\",\"amount\":-69000.00}]}],\"reviewCases\":[{\"id\":\"e3c9e9ba-f4b4-4313-8146-d42770310af7\",\"reason\":\"INVALID_STATE_TRANSITION\",\"status\":\"OPEN\",\"referenceType\":\"PAYMENT_INTENT\",\"referenceId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"paymentIntentId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"paymentState\":\"MANUAL_REVIEW\",\"details\":\"Provider status FAILED contradicts the payment: Only a pending or authorized payment can fail. Current state: SUCCESS Payment held in MANUAL_REVIEW.\",\"createdBy\":\"provider\",\"createdAt\":\"2026-12-20T20:09:29.322123Z\",\"dueAt\":\"2026-12-21T00:09:29.322123Z\",\"overdue\":false,\"allowedActions\":[\"RELEASE_PAYMENT\",\"REQUIRE_REVERSAL\"],\"approvalRequiredFor\":[\"REQUIRE_REVERSAL\"],\"proposedAction\":null,\"proposedBy\":null,\"proposedAt\":null,\"proposalNote\":null,\"resolvedBy\":null,\"approvedBy\":null,\"resolvedAt\":null,\"resolutionAction\":null,\"resolutionNote\":null}],\"auditChain\":{\"chainKey\":\"payment:03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"events\":6,\"valid\":true,\"firstBrokenSequence\":null,\"problem\":null,\"headHash\":\"7bf2027af67774e9fd178ee7be50c75ca5e88c5d7e385f6e5dc28fa59505210a\"},\"timeline\":[{\"id\":\"5c6cd91f-2d5b-402c-9e9b-765e8497df65\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"paymentIntentId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"eventType\":\"PAYMENT_INTENT_CREATED\",\"previousState\":null,\"newState\":null,\"actor\":\"merchant:seed-held-failed-after-success\",\"reason\":\"Payment intent created for merchant reference SEED-HELD-FAILED-AFTER-SUCCESS-1\",\"metadata\":\"idempotencyKey=key-SEED-HELD-FAILED-AFTER-SUCCESS-1\",\"requestId\":\"db1a59dd-d201-4cf3-bb38-11fc677508bc\",\"createdAt\":\"2026-12-20T20:09:28.460621Z\",\"chainKey\":\"payment:03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"sequenceNumber\":1,\"previousHash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"eventHash\":\"8c787dc583f1e24bb6a44e515bfce2da440e7d758c748e5ad98941db00454c7f\"},{\"id\":\"e5f16c9b-8abd-414c-95c6-0bea72d9ff76\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"paymentIntentId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"eventType\":\"RISK_DECISION\",\"previousState\":null,\"newState\":null,\"actor\":\"merchant:seed-held-failed-after-success\",\"reason\":\"Allowed: 0 risk points, below every threshold.\",\"metadata\":\"decision=ALLOW,rule=BELOW_THRESHOLDS,points=0(device 0, amount 0, action 0),deviceLevel=null,reportedLevel=null,signals=,confirmation=NONE\",\"requestId\":\"db1a59dd-d201-4cf3-bb38-11fc677508bc\",\"createdAt\":\"2026-12-20T20:09:28.465027Z\",\"chainKey\":\"payment:03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"sequenceNumber\":2,\"previousHash\":\"8c787dc583f1e24bb6a44e515bfce2da440e7d758c748e5ad98941db00454c7f\",\"eventHash\":\"51fd98a7c023bc43cd5b23ff8eeea51cb8e0d15fa7012003a37cb7cf75088c67\"},{\"id\":\"1c6b0d0b-c735-4e9b-a583-37651f75af6c\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"paymentIntentId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"CREATED\",\"newState\":\"PENDING\",\"actor\":\"merchant:seed-held-failed-after-success\",\"reason\":\"Payment execution started.\",\"metadata\":\"merchantReference=SEED-HELD-FAILED-AFTER-SUCCESS-1\",\"requestId\":\"0d676da8-a8a8-4c14-8fc3-74fdd9505c00\",\"createdAt\":\"2026-12-20T20:09:28.478230Z\",\"chainKey\":\"payment:03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"sequenceNumber\":3,\"previousHash\":\"51fd98a7c023bc43cd5b23ff8eeea51cb8e0d15fa7012003a37cb7cf75088c67\",\"eventHash\":\"5024c0a9709fc66ae1bbe696eb6ddbf2fc723f1bf36157bcae5d5c52a13e6dc5\"},{\"id\":\"a868a4fd-7907-4c6f-be72-3ca6b2638ffe\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"paymentIntentId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"PENDING\",\"newState\":\"SUCCESS\",\"actor\":\"provider\",\"reason\":\"Provider captured the payment.\",\"metadata\":\"providerEventId=sim_evt_cf584450e67d453d88a4,providerTransactionId=sim_tx_922aedd7f6664390,status=SUCCESS,source=WEBHOOK\",\"requestId\":\"ab0b3723-e53c-440a-bd3a-b54a468e63a1\",\"createdAt\":\"2026-12-20T20:09:28.559396Z\",\"chainKey\":\"payment:03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"sequenceNumber\":4,\"previousHash\":\"5024c0a9709fc66ae1bbe696eb6ddbf2fc723f1bf36157bcae5d5c52a13e6dc5\",\"eventHash\":\"aa1cbd87eb16ebedcb5a2db5e30d46e5bcbc96b5a3c17e5ebe0219063c370eca\"},{\"id\":\"5f074b2a-a791-4154-9f6a-30ed3212510b\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"paymentIntentId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"SUCCESS\",\"newState\":\"MANUAL_REVIEW\",\"actor\":\"provider\",\"reason\":\"Provider status FAILED contradicts the payment: Only a pending or authorized payment can fail. Current state: SUCCESS Payment held for manual review.\",\"metadata\":\"providerEventId=evt-seed-3ac1118e-53b1-4b7e-aca9-245fc9285452,providerTransactionId=sim_tx_922aedd7f6664390,status=FAILED,source=WEBHOOK\",\"requestId\":\"e43c45da-a13f-4e15-a9f2-fb984c26d330\",\"createdAt\":\"2026-12-20T20:09:29.300098Z\",\"chainKey\":\"payment:03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"sequenceNumber\":5,\"previousHash\":\"aa1cbd87eb16ebedcb5a2db5e30d46e5bcbc96b5a3c17e5ebe0219063c370eca\",\"eventHash\":\"9d3a625c29027183198584336c06553071fc9d1429ef2a7b3d224cd61d978f82\"},{\"id\":\"e0bcca28-3361-4e83-becf-23b188a5e7a5\",\"aggregateType\":\"PROVIDER_EVENT\",\"aggregateId\":\"evt-seed-3ac1118e-53b1-4b7e-aca9-245fc9285452\",\"paymentIntentId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"eventType\":\"WEBHOOK_SENT_TO_REVIEW\",\"previousState\":null,\"newState\":null,\"actor\":\"provider\",\"reason\":\"Provider status FAILED contradicts the payment: Only a pending or authorized payment can fail. Current state: SUCCESS Payment held in MANUAL_REVIEW.\",\"metadata\":\"providerEventId=evt-seed-3ac1118e-53b1-4b7e-aca9-245fc9285452,providerTransactionId=sim_tx_922aedd7f6664390,status=FAILED,source=WEBHOOK,reason=INVALID_STATE_TRANSITION\",\"requestId\":\"e43c45da-a13f-4e15-a9f2-fb984c26d330\",\"createdAt\":\"2026-12-20T20:09:29.330307Z\",\"chainKey\":\"payment:03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"sequenceNumber\":6,\"previousHash\":\"9d3a625c29027183198584336c06553071fc9d1429ef2a7b3d224cd61d978f82\",\"eventHash\":\"7bf2027af67774e9fd178ee7be50c75ca5e88c5d7e385f6e5dc28fa59505210a\"}]}",
+      "error": null,
+      "latency_ms": 80.73333301581442
+    },
+    {
+      "method": "GET",
+      "path": "/api/ledger/journals",
+      "query": {
+        "paymentIntentId": "03e2959b-954b-4ba3-9b59-e08beb2b86ee"
+      },
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-ad9378dbc66c4b05a199de0918fe712e",
+        "content-type": "application/json"
+      },
+      "text": "[{\"id\":\"b2aabab4-e066-4758-9e37-f387b9d6660c\",\"type\":\"CAPTURE\",\"reference\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"paymentIntentId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"currency\":\"IDR\",\"description\":\"Payment captured by the provider.\",\"requestId\":\"ab0b3723-e53c-440a-bd3a-b54a468e63a1\",\"createdAt\":\"2026-12-20T20:09:28.573881Z\",\"postings\":[{\"account\":\"provider_receivable\",\"amount\":69000.00},{\"account\":\"merchant_payable:seed-held-failed-after-success\",\"amount\":-69000.00}]}]",
+      "error": null,
+      "latency_ms": 52.70974998711608
+    },
+    {
+      "method": "GET",
+      "path": "/api/payment-intents/03e2959b-954b-4ba3-9b59-e08beb2b86ee/case-file",
+      "query": {},
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-fcc7e98cd8b44a8390f5c875f8d7643d",
+        "content-type": "application/json"
+      },
+      "text": "{\"payment\":{\"id\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"merchantId\":\"seed-held-failed-after-success\",\"merchantReference\":\"SEED-HELD-FAILED-AFTER-SUCCESS-1\",\"amount\":69000.00,\"currency\":\"IDR\",\"state\":\"MANUAL_REVIEW\",\"stateBeforeReview\":\"SUCCESS\",\"capturedAt\":\"2026-12-20T20:09:28.556274Z\",\"refundedAmount\":0.00,\"reversedAmount\":0.00,\"startedAt\":\"2026-12-20T20:09:28.478159Z\",\"cancellationReason\":null,\"riskAction\":\"PHYSICAL_GOODS\",\"requiredConfirmation\":null,\"confirmedAt\":null,\"createdAt\":\"2026-12-20T20:09:28.459394Z\",\"updatedAt\":\"2026-12-20T20:09:29.299955Z\"},\"attention\":{\"needsAction\":true,\"waitingOn\":\"Operator decision on the hold (held from SUCCESS): resolve an open review case with RELEASE_PAYMENT, FAIL_PAYMENT or REQUIRE_REVERSAL.\",\"openReviewCaseIds\":[\"e3c9e9ba-f4b4-4313-8146-d42770310af7\"]},\"certainty\":[{\"stage\":\"AUTHORIZED\",\"known\":true,\"at\":\"2026-12-20T20:09:28.575319Z\",\"evidence\":\"WEBHOOK event sim_evt_cf584450e67d453d88a4 (SUCCESS)\"},{\"stage\":\"CAPTURED\",\"known\":true,\"at\":\"2026-12-20T20:09:28.556274Z\",\"evidence\":\"CAPTURE journal b2aabab4-e066-4758-9e37-f387b9d6660c\"},{\"stage\":\"PAID_OUT_BY_PROVIDER\",\"known\":false,\"at\":null,\"evidence\":\"not in a settlement batch yet\"},{\"stage\":\"LANDED_IN_BANK\",\"known\":false,\"at\":null,\"evidence\":\"no payout yet\"},{\"stage\":\"RECONCILED\",\"known\":false,\"at\":null,\"evidence\":\"provider report not matched yet\"}],\"riskDecision\":{\"id\":\"9e1f576a-7895-45de-8ba4-19ac68267593\",\"paymentIntentId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"merchantId\":\"seed-held-failed-after-success\",\"merchantReference\":\"SEED-HELD-FAILED-AFTER-SUCCESS-1\",\"amount\":69000.00,\"currency\":\"IDR\",\"riskAction\":\"PHYSICAL_GOODS\",\"decision\":\"ALLOW\",\"rule\":\"BELOW_THRESHOLDS\",\"devicePoints\":0,\"amountPoints\":0,\"actionPoints\":0,\"missingEvidencePoints\":0,\"totalPoints\":0,\"severeSignal\":false,\"deviceLevel\":null,\"reportedLevel\":null,\"evidencePresent\":false,\"simulatedEvidence\":false,\"signals\":\"\",\"requiredConfirmation\":\"NONE\",\"outcome\":\"ALLOWED\",\"decidedAt\":\"2026-12-20T20:09:28.464813Z\",\"outcomeAt\":\"2026-12-20T20:09:28.464813Z\",\"label\":null,\"labelSource\":null,\"labelledAt\":null},\"providerTransactions\":[{\"id\":\"88bf2ee8-4e2f-4305-bea3-5eaebe6fbfe4\",\"paymentIntentId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"merchantId\":\"seed-held-failed-after-success\",\"providerTransactionId\":\"sim_tx_922aedd7f6664390\",\"providerStatus\":\"SUCCESS\",\"amount\":69000.00,\"currency\":\"IDR\",\"settled\":false,\"settledOn\":null,\"createdAt\":\"2026-12-20T20:09:28.556649Z\",\"updatedAt\":\"2026-12-20T20:09:28.556649Z\"}],\"providerEvents\":[{\"id\":\"9fdc5b1f-a30f-4f04-896d-30779b6626ce\",\"providerEventId\":\"sim_evt_cf584450e67d453d88a4\",\"providerTransactionId\":\"sim_tx_922aedd7f6664390\",\"paymentIntentId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"status\":\"SUCCESS\",\"amount\":69000.00,\"currency\":\"IDR\",\"outcome\":\"APPLIED\",\"source\":\"WEBHOOK\",\"detail\":\"Provider status SUCCESS moved the payment from PENDING to SUCCESS.\",\"reviewCaseId\":null,\"receivedAt\":\"2026-12-20T20:09:28.575319Z\"},{\"id\":\"3c4586ac-6ee2-4139-b5e4-b105abfcb928\",\"providerEventId\":\"evt-seed-3ac1118e-53b1-4b7e-aca9-245fc9285452\",\"providerTransactionId\":\"sim_tx_922aedd7f6664390\",\"paymentIntentId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"status\":\"FAILED\",\"amount\":69000.00,\"currency\":\"IDR\",\"outcome\":\"SENT_TO_REVIEW\",\"source\":\"WEBHOOK\",\"detail\":\"Provider status FAILED contradicts the payment: Only a pending or authorized payment can fail. Current state: SUCCESS Payment held in MANUAL_REVIEW.\",\"reviewCaseId\":\"e3c9e9ba-f4b4-4313-8146-d42770310af7\",\"receivedAt\":\"2026-12-20T20:09:29.333620Z\"}],\"providerCalls\":[],\"refunds\":[],\"settlementItems\":[],\"ledger\":[{\"id\":\"b2aabab4-e066-4758-9e37-f387b9d6660c\",\"type\":\"CAPTURE\",\"reference\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"paymentIntentId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"currency\":\"IDR\",\"description\":\"Payment captured by the provider.\",\"requestId\":\"ab0b3723-e53c-440a-bd3a-b54a468e63a1\",\"createdAt\":\"2026-12-20T20:09:28.573881Z\",\"postings\":[{\"account\":\"provider_receivable\",\"amount\":69000.00},{\"account\":\"merchant_payable:seed-held-failed-after-success\",\"amount\":-69000.00}]}],\"reviewCases\":[{\"id\":\"e3c9e9ba-f4b4-4313-8146-d42770310af7\",\"reason\":\"INVALID_STATE_TRANSITION\",\"status\":\"OPEN\",\"referenceType\":\"PAYMENT_INTENT\",\"referenceId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"paymentIntentId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"paymentState\":\"MANUAL_REVIEW\",\"details\":\"Provider status FAILED contradicts the payment: Only a pending or authorized payment can fail. Current state: SUCCESS Payment held in MANUAL_REVIEW.\",\"createdBy\":\"provider\",\"createdAt\":\"2026-12-20T20:09:29.322123Z\",\"dueAt\":\"2026-12-21T00:09:29.322123Z\",\"overdue\":false,\"allowedActions\":[\"RELEASE_PAYMENT\",\"REQUIRE_REVERSAL\"],\"approvalRequiredFor\":[\"REQUIRE_REVERSAL\"],\"proposedAction\":null,\"proposedBy\":null,\"proposedAt\":null,\"proposalNote\":null,\"resolvedBy\":null,\"approvedBy\":null,\"resolvedAt\":null,\"resolutionAction\":null,\"resolutionNote\":null}],\"auditChain\":{\"chainKey\":\"payment:03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"events\":6,\"valid\":true,\"firstBrokenSequence\":null,\"problem\":null,\"headHash\":\"7bf2027af67774e9fd178ee7be50c75ca5e88c5d7e385f6e5dc28fa59505210a\"},\"timeline\":[{\"id\":\"5c6cd91f-2d5b-402c-9e9b-765e8497df65\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"paymentIntentId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"eventType\":\"PAYMENT_INTENT_CREATED\",\"previousState\":null,\"newState\":null,\"actor\":\"merchant:seed-held-failed-after-success\",\"reason\":\"Payment intent created for merchant reference SEED-HELD-FAILED-AFTER-SUCCESS-1\",\"metadata\":\"idempotencyKey=key-SEED-HELD-FAILED-AFTER-SUCCESS-1\",\"requestId\":\"db1a59dd-d201-4cf3-bb38-11fc677508bc\",\"createdAt\":\"2026-12-20T20:09:28.460621Z\",\"chainKey\":\"payment:03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"sequenceNumber\":1,\"previousHash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"eventHash\":\"8c787dc583f1e24bb6a44e515bfce2da440e7d758c748e5ad98941db00454c7f\"},{\"id\":\"e5f16c9b-8abd-414c-95c6-0bea72d9ff76\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"paymentIntentId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"eventType\":\"RISK_DECISION\",\"previousState\":null,\"newState\":null,\"actor\":\"merchant:seed-held-failed-after-success\",\"reason\":\"Allowed: 0 risk points, below every threshold.\",\"metadata\":\"decision=ALLOW,rule=BELOW_THRESHOLDS,points=0(device 0, amount 0, action 0),deviceLevel=null,reportedLevel=null,signals=,confirmation=NONE\",\"requestId\":\"db1a59dd-d201-4cf3-bb38-11fc677508bc\",\"createdAt\":\"2026-12-20T20:09:28.465027Z\",\"chainKey\":\"payment:03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"sequenceNumber\":2,\"previousHash\":\"8c787dc583f1e24bb6a44e515bfce2da440e7d758c748e5ad98941db00454c7f\",\"eventHash\":\"51fd98a7c023bc43cd5b23ff8eeea51cb8e0d15fa7012003a37cb7cf75088c67\"},{\"id\":\"1c6b0d0b-c735-4e9b-a583-37651f75af6c\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"paymentIntentId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"CREATED\",\"newState\":\"PENDING\",\"actor\":\"merchant:seed-held-failed-after-success\",\"reason\":\"Payment execution started.\",\"metadata\":\"merchantReference=SEED-HELD-FAILED-AFTER-SUCCESS-1\",\"requestId\":\"0d676da8-a8a8-4c14-8fc3-74fdd9505c00\",\"createdAt\":\"2026-12-20T20:09:28.478230Z\",\"chainKey\":\"payment:03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"sequenceNumber\":3,\"previousHash\":\"51fd98a7c023bc43cd5b23ff8eeea51cb8e0d15fa7012003a37cb7cf75088c67\",\"eventHash\":\"5024c0a9709fc66ae1bbe696eb6ddbf2fc723f1bf36157bcae5d5c52a13e6dc5\"},{\"id\":\"a868a4fd-7907-4c6f-be72-3ca6b2638ffe\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"paymentIntentId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"PENDING\",\"newState\":\"SUCCESS\",\"actor\":\"provider\",\"reason\":\"Provider captured the payment.\",\"metadata\":\"providerEventId=sim_evt_cf584450e67d453d88a4,providerTransactionId=sim_tx_922aedd7f6664390,status=SUCCESS,source=WEBHOOK\",\"requestId\":\"ab0b3723-e53c-440a-bd3a-b54a468e63a1\",\"createdAt\":\"2026-12-20T20:09:28.559396Z\",\"chainKey\":\"payment:03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"sequenceNumber\":4,\"previousHash\":\"5024c0a9709fc66ae1bbe696eb6ddbf2fc723f1bf36157bcae5d5c52a13e6dc5\",\"eventHash\":\"aa1cbd87eb16ebedcb5a2db5e30d46e5bcbc96b5a3c17e5ebe0219063c370eca\"},{\"id\":\"5f074b2a-a791-4154-9f6a-30ed3212510b\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"paymentIntentId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"SUCCESS\",\"newState\":\"MANUAL_REVIEW\",\"actor\":\"provider\",\"reason\":\"Provider status FAILED contradicts the payment: Only a pending or authorized payment can fail. Current state: SUCCESS Payment held for manual review.\",\"metadata\":\"providerEventId=evt-seed-3ac1118e-53b1-4b7e-aca9-245fc9285452,providerTransactionId=sim_tx_922aedd7f6664390,status=FAILED,source=WEBHOOK\",\"requestId\":\"e43c45da-a13f-4e15-a9f2-fb984c26d330\",\"createdAt\":\"2026-12-20T20:09:29.300098Z\",\"chainKey\":\"payment:03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"sequenceNumber\":5,\"previousHash\":\"aa1cbd87eb16ebedcb5a2db5e30d46e5bcbc96b5a3c17e5ebe0219063c370eca\",\"eventHash\":\"9d3a625c29027183198584336c06553071fc9d1429ef2a7b3d224cd61d978f82\"},{\"id\":\"e0bcca28-3361-4e83-becf-23b188a5e7a5\",\"aggregateType\":\"PROVIDER_EVENT\",\"aggregateId\":\"evt-seed-3ac1118e-53b1-4b7e-aca9-245fc9285452\",\"paymentIntentId\":\"03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"eventType\":\"WEBHOOK_SENT_TO_REVIEW\",\"previousState\":null,\"newState\":null,\"actor\":\"provider\",\"reason\":\"Provider status FAILED contradicts the payment: Only a pending or authorized payment can fail. Current state: SUCCESS Payment held in MANUAL_REVIEW.\",\"metadata\":\"providerEventId=evt-seed-3ac1118e-53b1-4b7e-aca9-245fc9285452,providerTransactionId=sim_tx_922aedd7f6664390,status=FAILED,source=WEBHOOK,reason=INVALID_STATE_TRANSITION\",\"requestId\":\"e43c45da-a13f-4e15-a9f2-fb984c26d330\",\"createdAt\":\"2026-12-20T20:09:29.330307Z\",\"chainKey\":\"payment:03e2959b-954b-4ba3-9b59-e08beb2b86ee\",\"sequenceNumber\":6,\"previousHash\":\"9d3a625c29027183198584336c06553071fc9d1429ef2a7b3d224cd61d978f82\",\"eventHash\":\"7bf2027af67774e9fd178ee7be50c75ca5e88c5d7e385f6e5dc28fa59505210a\"}]}",
+      "error": null,
+      "latency_ms": 69.60058299591765
+    }
+  ],
+  "runbook_commit": "75067db",
+  "runbook_searches": [
+    {
+      "query": "REQUIRE_REVERSAL INVALID_STATE_TRANSITION MANUAL_REVIEW FAILED after SUCCESS",
+      "k": 5,
+      "passages": [
+        {
+          "path": "docs/architecture-flow.md",
+          "heading_path": "# Architecture Flow",
+          "text": "E1 --> F[POST /api/refunds<br/>partial, Idempotency-Key, in-flight amounts reserved]\n    F -- reconciled payment --> R\n    R2 --> O\n    F --> O[Outbox command<br/>same transaction]\n    E1 -- provider asks for reversal before payout --> O\n    O --> OW[Outbox worker<br/>lease, call outside the transaction,<br/>lookup by key before resend, backoff + jitter]\n    OW -- success --> OS[Refund COMPLETED / payment REVERSED<br/>REFUND / REVERSAL journal]\n    OW -- refused --> OR[Refund FAILED + review case]\n    OW -- unknown after retries --> OU[NEEDS_REVIEW<br/>RETRY_PROVIDER_CALL is safe]",
+          "commit": "75067dbc4dc193b6a012af11d4cb9653a7d703f9",
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "docs/security-review.md",
+          "heading_path": "# Security Review › ## Invalid state transitions",
+          "text": "Risk: late or contradictory events rewrite final states or let money move while facts are disputed.\n\nMitigation: the state machine rejects invalid transitions; a contradiction holds an in-flight payment so\nit cannot settle, and refunds are not sent to the provider while it is open. Final outcomes are never\noverwritten. (`ProviderWebhookTest`, `RefundTest.shouldHoldRefundsWhileTheProviderContradictsThePayment`)",
+          "commit": "75067dbc4dc193b6a012af11d4cb9653a7d703f9",
+          "score": 0.016129032258064516
+        },
+        {
+          "path": "docs/adr/011-review-decisions.md",
+          "heading_path": "# 011 Review Resolutions Are Decisions › ## Context",
+          "text": "Resolving a review case only marked it resolved. A payment held in `MANUAL_REVIEW` could never leave it: it could not be released, failed, settled, or refunded. A refund blocked after reconciliation threw an error, and its review case was rolled back with it, so the \"manual review\" it promised did not exist.",
+          "commit": "75067dbc4dc193b6a012af11d4cb9653a7d703f9",
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "docs/failure-scenarios.md",
+          "heading_path": "# Failure Scenarios › ## Refunds › ### Refund after reconciliation",
+          "text": "Expected: 202 `PENDING_REVIEW`; one operator proposes, a different operator approves; only then does the\nprovider execute it.\n\nProof: `ReviewWorkflowTest.shouldApproveARefundOnAReconciledPaymentWithTwoOperatorsAndLetTheProviderExecuteIt`",
+          "commit": "75067dbc4dc193b6a012af11d4cb9653a7d703f9",
+          "score": 0.015625
+        },
+        {
+          "path": "docs/adr/007-manual-review-queue.md",
+          "heading_path": "# 007 Manual Review Queue › ## Alternatives considered",
+          "text": "- reject everything with no queue\n- auto-fix mismatches",
+          "commit": "75067dbc4dc193b6a012af11d4cb9653a7d703f9",
+          "score": 0.015384615384615385
+        }
+      ]
+    }
+  ]
+}
