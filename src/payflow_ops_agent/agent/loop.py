@@ -16,13 +16,13 @@ from payflow_ops_agent.agent.limits import Limits
 from payflow_ops_agent.agent.model import Model
 from payflow_ops_agent.agent.prompt import (
     answer_schema,
+    blocks_healthy,
     over_budget_text,
     system_prompt,
     task_message,
     tool_result_text,
 )
 from payflow_ops_agent.diagnosis import (
-    UNREAD_KINDS,
     Diagnosis,
     PossibleProposal,
     RawAnswer,
@@ -34,7 +34,6 @@ from payflow_ops_agent.diagnosis import (
     with_possible_proposal,
 )
 from payflow_ops_agent.tools.registry import ToolBox, ToolOutcome
-from payflow_ops_agent.tools.runbook_tool import SEARCH_RUNBOOKS
 from payflow_ops_agent.tools.write_tools import ProposalResult, propose_reversal_tool
 from payflow_ops_agent.tracing import TraceRecorder, Usage
 from payflow_ops_agent.tracing.recorder import Clock, utc_now
@@ -235,8 +234,7 @@ class _Run:
             self.track_proposal(output)
         if outcome.ok or (outcome.error and outcome.error.kind in EVIDENCE_ERROR_KINDS):
             self.evidence_ids.add(tool_call_id)
-        # A runbook outage doesn't stop PayFlow from being read; only PayFlow reads count here.
-        if outcome.error and outcome.error.kind in UNREAD_KINDS and name != SEARCH_RUNBOOKS:
+        if outcome.error and blocks_healthy(name, outcome.error.kind):
             self.unread.append(UnreadCall(tool_call_id, name, outcome.error.kind))
         self.trace.tool_call(
             step=self.trace.model_calls,
