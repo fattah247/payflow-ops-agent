@@ -294,6 +294,52 @@ def value_date(batch_id: str) -> dt.date:
     return dt.date.fromisoformat(view["provider"]["expectedValueDate"])
 
 
+def settled_batches(merchants: list[Merchant], batch_ids: list[str]) -> list[dict[str, Any]]:
+    """The settlement batches these merchants just paid out, as PayFlow records them."""
+    rows: list[dict[str, Any]] = []
+    for merchant in merchants:
+        listed = expect(
+            call("GET", "/api/settlements/batches", query={"merchantId": merchant.id}), 200
+        )
+        rows += [batch for batch in listed if batch["id"] in batch_ids]
+    return rows
+
+
+def utc_today() -> dt.date:
+    return dt.datetime.now(dt.UTC).date()
+
+
+def report_days(
+    settled: list[dict[str, Any]], today: Callable[[], dt.date] = utc_today
+) -> list[dt.date]:
+    """The days the provider's settlement reports cover these payouts, one report per day.
+
+    The simulator files a payout under the UTC date it made it, so the seeder's local date is the
+    wrong day for hours on end east or west of UTC (00:00-07:00 in Jakarta).
+    """
+    days = set()
+    for batch in settled:
+        stamp = batch.get("inTransitAt") or batch.get("createdAt")
+        if stamp:
+            days.add(dt.datetime.fromisoformat(stamp).astimezone(dt.UTC).date())
+    return sorted(days) or [today()]
+
+
+def import_settlement_reports(merchants: list[Merchant], batch_ids: list[str]) -> None:
+    """Fetch the provider's report for each day these batches were paid out, and import it."""
+    for day in report_days(settled_batches(merchants, batch_ids)):
+        report = expect(
+            call(
+                "GET",
+                "/provider-sim/v1/reports/settlement",
+                role="provider",
+                query={"date": day.isoformat()},
+            ),
+            200,
+        )
+        expect(call("POST", "/api/reconciliation/reports", body=report), 200, 201)
+
+
 def signed_provider_webhook(payment: str, status: str, amount: int) -> Response:
     transaction = case_file(payment)["providerTransactions"][0]["providerTransactionId"]
     body = json.dumps(
@@ -488,16 +534,7 @@ def main() -> None:
     )
     batches.append(misrouted.settle())
 
-    report = expect(
-        call(
-            "GET",
-            "/provider-sim/v1/reports/settlement",
-            role="provider",
-            query={"date": dt.date.today().isoformat()},
-        ),
-        200,
-    )
-    expect(call("POST", "/api/reconciliation/reports", body=report), 200, 201)
+    import_settlement_reports([clean, held, dropped, misrouted], batches)
     # Close the bank's days past the value-date window, so the dropped credit is declared missing.
     through = max(value_date(batch) for batch in batches) + dt.timedelta(days=3)
     expect(
