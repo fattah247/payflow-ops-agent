@@ -14,7 +14,11 @@ from payflow_ops_agent.settings import Settings
 from payflow_ops_agent.tools.payflow_api import PayFlowApi
 from payflow_ops_agent.tools.read_tools import READ_TOOLS
 from payflow_ops_agent.tools.registry import ToolBox
-from payflow_ops_agent.tools.runbook_tool import RunbookResults, search_runbooks_tool
+from payflow_ops_agent.tools.runbook_tool import (
+    QUERY_GUIDANCE,
+    RunbookResults,
+    search_runbooks_tool,
+)
 
 from ..agent.scripted_model import ScriptedModel, answer, calls, tool_results, tool_use
 from .fakes import FakeEmbedder, MemoryStore
@@ -169,3 +173,13 @@ def test_an_unavailable_search_can_never_be_cited(api: PayFlowApi, tmp_path: Pat
         "'toolu_1' is not a tool call of this run" in model.requests[2]["messages"][-1]["content"]
     )
     assert result.outcome == "fell_back"
+
+
+def test_the_description_asks_for_payflows_own_terms() -> None:
+    tool = search_runbooks_tool(RunbookSearcher(FakeEmbedder(), MemoryStore(), PIN))
+    definition = tool.definition()
+    assert QUERY_GUIDANCE in definition["description"]
+    for term in ("MISSING_CREDIT", "PayflowLedgerInvariantViolated", "NEEDS_REVIEW", "error code"):
+        assert term in definition["description"]
+    assert "not a paraphrase" in definition["description"]
+    assert "MISSING_CREDIT" in definition["input_schema"]["properties"]["query"]["description"]
