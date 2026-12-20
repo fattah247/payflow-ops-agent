@@ -30,7 +30,8 @@ class RunbookPassage(ToolOutput):
     text: str
 
     def summary(self) -> str:
-        return f"{self.path} {self.heading_path} ({self.score:.2f})"
+        # Fused reciprocal-rank scores sit around 0.01 to 0.05: two places would hide them.
+        return f"{self.path} {self.heading_path} (score {self.score:.4f})"
 
 
 class RunbookResults(ToolOutput):
