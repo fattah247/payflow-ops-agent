@@ -87,7 +87,7 @@ def test_rejects_bad_searches(box: ToolBox, arguments: dict[str, Any]) -> None:
 )
 def test_a_missing_backend_is_unavailable_not_a_crash(api: PayFlowApi, error: Exception) -> None:
     class Broken:
-        def search(self, *args: Any) -> list[tuple[str, str, str, str, float]]:
+        def search(self, *args: Any, **kwargs: Any) -> list[tuple[str, str, str, str, float]]:
             raise error
 
     tool = search_runbooks_tool(RunbookSearcher(FakeEmbedder(), Broken(), PIN))
@@ -144,7 +144,7 @@ def test_an_unavailable_search_can_never_be_cited(api: PayFlowApi, tmp_path: Pat
     assert "unavailable" in NOT_RUN
 
     class Down:
-        def search(self, *args: Any) -> list[tuple[str, str, str, str, float]]:
+        def search(self, *args: Any, **kwargs: Any) -> list[tuple[str, str, str, str, float]]:
             raise StoreUnavailableError("database down")
 
     payment = "00000000-0000-4000-8000-000000000001"

@@ -1,11 +1,17 @@
 """The pgvector store. The integration test runs only when PGVECTOR_TEST_URL names a database."""
 
 import os
+from collections.abc import Iterator
 
 import pytest
 
-from payflow_ops_agent.retrieval.chunker import chunk_markdown
-from payflow_ops_agent.retrieval.store import RunbookStore, StoreUnavailableError, vector_literal
+from payflow_ops_agent.retrieval.chunker import HEADING_SEPARATOR, chunk_markdown
+from payflow_ops_agent.retrieval.store import (
+    RunbookStore,
+    StoreUnavailableError,
+    alert_names,
+    vector_literal,
+)
 
 from .fakes import FakeEmbedder
 
@@ -17,6 +23,12 @@ CHUNKS = chunk_markdown(
     path="docs/adr/022.md",
     commit="test-commit",
 )
+
+
+def test_alert_names_are_camelcase_words_of_three_humps() -> None:
+    query = "PayflowLedgerInvariantViolated fired; see PayflowLedgerInvariantViolated and PayFlow"
+    assert alert_names(query) == ["PayflowLedgerInvariantViolated"]
+    assert alert_names("the ledger is wrong") == []
 
 
 def test_vector_literal() -> None:
@@ -65,7 +77,9 @@ def test_replaces_a_commit_and_searches_by_cosine() -> None:
         indexes = connection.execute(
             "SELECT indexdef FROM pg_indexes WHERE tablename = 'runbook_chunks'"
         ).fetchall()
-        found = store.search("test-", embedder.embed(["Poll the provider."])[0], k=1)
+        found = store.search(
+            "test-", embedder.embed(["Poll the provider."])[0], k=1, query="Poll the provider."
+        )
         connection.execute(
             "DELETE FROM runbook_chunks WHERE commit IN ('test-commit', 'other-commit')"
         )
@@ -79,3 +93,74 @@ def test_replaces_a_commit_and_searches_by_cosine() -> None:
     )
     assert 0 < score <= 1
     assert any("hnsw" in row[0] and "vector_cosine_ops" in row[0] for row in indexes)
+
+    assert any("gin" in row[0] and "search_text" in row[0] for row in indexes)
+
+
+RUNBOOK = chunk_markdown(
+    "# Runbook\n\n"
+    "## PayflowLedgerInvariantViolated (page)\n\nDo. Post a correcting journal entry.\n\n"
+    "## PayflowPaymentsStuck (ticket)\n\nDo. Run the provider-call outbox.\n",
+    path="docs/runbook.md",
+    commit="hybrid-commit",
+)
+
+
+def unit(axis: int) -> list[float]:
+    vector = [0.0] * 384
+    vector[axis] = 1.0
+    return vector
+
+
+@pytest.fixture
+def hybrid_store() -> Iterator[RunbookStore]:
+    """Two runbook sections whose vectors point at different axes, so tests pick the vector rank."""
+    if TEST_DATABASE is None:
+        pytest.skip("set PGVECTOR_TEST_URL to a pgvector database")
+    store = RunbookStore(TEST_DATABASE)
+    [ledger, stuck] = [c for c in RUNBOOK if c.heading_path.count(HEADING_SEPARATOR)]
+    store.replace_commit("hybrid-commit", [ledger, stuck], [unit(0), unit(1)])
+    yield store
+    store.replace_commit("hybrid-commit", [], [])
+
+
+def headings(rows: list[tuple[str, str, str, str, float]]) -> list[str]:
+    return [row[1].split(HEADING_SEPARATOR)[-1] for row in rows]
+
+
+@pytest.mark.skipif(TEST_DATABASE is None and not REQUIRED, reason="needs PGVECTOR_TEST_URL")
+def test_an_exact_alert_name_wins_over_the_vector(hybrid_store: RunbookStore) -> None:
+    # The vector points at the stuck-payments section; the query names the ledger alert.
+    rows = hybrid_store.search("hybrid", unit(1), 2, query="PayflowLedgerInvariantViolated")
+    assert headings(rows)[0] == "## PayflowLedgerInvariantViolated (page)"
+
+
+@pytest.mark.skipif(TEST_DATABASE is None and not REQUIRED, reason="needs PGVECTOR_TEST_URL")
+def test_matching_words_lift_a_passage_the_vector_ranks_second(hybrid_store: RunbookStore) -> None:
+    rows = hybrid_store.search("hybrid", unit(1), 2, query="post a correcting journal")
+    assert headings(rows)[0] == "## PayflowLedgerInvariantViolated (page)"
+    # Without matching words or names, the vector order stands.
+    rows = hybrid_store.search("hybrid", unit(1), 2, query="zebra")
+    assert headings(rows) == [
+        "## PayflowPaymentsStuck (ticket)",
+        "## PayflowLedgerInvariantViolated (page)",
+    ]
+
+
+@pytest.mark.skipif(TEST_DATABASE is None and not REQUIRED, reason="needs PGVECTOR_TEST_URL")
+def test_an_older_table_gets_the_full_text_column_filled_in_place(
+    hybrid_store: RunbookStore,
+) -> None:
+    import psycopg
+
+    assert TEST_DATABASE is not None
+    with psycopg.connect(TEST_DATABASE) as connection:
+        connection.execute("DROP INDEX IF EXISTS runbook_chunks_search_text")
+        connection.execute("ALTER TABLE runbook_chunks DROP COLUMN IF EXISTS search_text")
+    # Searching an index made before full-text search says to re-index; it never alters the table.
+    with pytest.raises(StoreUnavailableError, match="ops-agent index-runbooks"):
+        hybrid_store.search("hybrid", unit(1), 2, query="correcting journal")
+    # Indexing (or counting) adds the column back, and PostgreSQL fills it for the rows it has.
+    assert hybrid_store.count("hybrid-commit") == 2
+    rows = hybrid_store.search("hybrid", unit(1), 2, query="correcting journal")
+    assert headings(rows)[0] == "## PayflowLedgerInvariantViolated (page)"

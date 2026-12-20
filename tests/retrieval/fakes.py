@@ -45,9 +45,9 @@ class MemoryStore:
         return len(chunks)
 
     def search(
-        self, commit_prefix: str, vector: Sequence[float], k: int
+        self, commit_prefix: str, vector: Sequence[float], k: int, *, query: str = ""
     ) -> list[tuple[str, str, str, str, float]]:
-        """Cosine nearest neighbours, like the pgvector query (vectors are normalized)."""
+        """Cosine nearest neighbours only; the full-text half is tested against PostgreSQL."""
         scored = [
             (sum(a * b for a, b in zip(vector, stored, strict=True)), chunk, commit)
             for commit, rows in self.rows.items()
