@@ -308,6 +308,25 @@ Five cases are few, so read these as which kind of query works, not as a precise
 
 ---
 
+## Screenshots
+
+Each one is the unedited output of the command on its first line, rendered with its colours by `scripts/render_terminal.py`, so it can be reproduced. That script refuses to write an image whose text holds anything shaped like a key or this machine's home path.
+
+| Screenshot | What it shows | Reproduce |
+|---|---|---|
+| Tests | ruff, mypy in strict mode and the test suite, with no key and no running PayFlow | `make check` |
+| CI passing | The last runs on `develop`: tests, replayed evals, pgvector, the Docker image | `gh run list --branch develop` |
+
+### Tests
+
+![make check: lint, types and tests passing](docs/screenshots/01-tests.svg)
+
+### CI passing
+
+![CI runs on develop, all passing](docs/screenshots/02-ci-passing.svg)
+
+---
+
 ## Limitations
 
 - **One ledger case.** `ledger_mismatch` has only PayFlow's own scenario. PayFlow's ledger is tamper-protected, and this repository never breaks it in SQL to make more.
