@@ -132,6 +132,22 @@ def diagnosis_schema() -> dict[str, Any]:
 RawAnswer = Mapping[str, object] | str
 
 
+# Tool error kinds meaning PayFlow couldn't be read: never evidence, and no `healthy` verdict.
+UNREAD_KINDS = frozenset({"unavailable", "auth_error"})
+
+
+@dataclass(frozen=True)
+class UnreadCall:
+    """A PayFlow read that got no answer about the payment."""
+
+    tool_call_id: str
+    tool: str
+    kind: str
+
+    def describe(self) -> str:
+        return f"{self.tool} [{_clip(self.tool_call_id, QUOTE_MAX_LENGTH)}] ({self.kind})"
+
+
 @dataclass(frozen=True)
 class RunFacts:
     """What actually happened in the run, the ground truth a diagnosis is checked against."""
@@ -139,6 +155,7 @@ class RunFacts:
     transaction_id: str
     tool_call_ids: frozenset[str]
     proposal_ids: frozenset[str] = frozenset()
+    unread: tuple[UnreadCall, ...] = ()
 
 
 class DiagnosisRejectedError(Exception):
@@ -191,7 +208,27 @@ def _grounding_problems(diagnosis: Diagnosis, facts: RunFacts) -> list[str]:
             f"transaction_id {_quote(diagnosis.transaction_id)} is not the payment asked about "
             f"({_quote(facts.transaction_id)})"
         )
+    if diagnosis.classification is Classification.HEALTHY and facts.unread:
+        problems.append(
+            f"{Classification.HEALTHY.value} needs every PayFlow read to succeed; these didn't:"
+            f" {_unread_list(facts.unread)}"
+        )
     return problems + _proposal_problems(diagnosis, facts)
+
+
+def _unread_list(unread: tuple[UnreadCall, ...]) -> str:
+    return ", ".join(call.describe() for call in unread)
+
+
+def unread_reason(unread: tuple[UnreadCall, ...]) -> str | None:
+    """What the run couldn't read from PayFlow, for a person to follow up."""
+    return f"PayFlow could not be read: {_unread_list(unread)}" if unread else None
+
+
+def unread_action(unread: tuple[UnreadCall, ...]) -> str | None:
+    if any(call.kind == "auth_error" for call in unread):
+        return "Check PAYFLOW_API_KEY: PayFlow refused the agent's key."
+    return None
 
 
 def _proposal_problems(diagnosis: Diagnosis, facts: RunFacts) -> list[str]:
@@ -246,9 +283,15 @@ def with_possible_proposal(diagnosis: Diagnosis, possible: PossibleProposal) -> 
 
 
 def needs_human_review(
-    transaction_id: str, reason: str, *, proposal_id: str | None = None
+    transaction_id: str,
+    reason: str,
+    *,
+    proposal_id: str | None = None,
+    unread: tuple[UnreadCall, ...] = (),
 ) -> Diagnosis:
     # The fallback must not fail, so text that may come from the model is clipped to fit.
+    reasons = [reason, unread_reason(unread)]
+    reason = "; ".join(part for part in reasons if part)
     summary = f"No diagnosis backed by this run's tool calls: {_clip(reason, REASON_MAX_LENGTH)}"
     action = "Investigate the payment's case file in PayFlow."
     if proposal_id is not None:
@@ -259,6 +302,9 @@ def needs_human_review(
             f"Investigate the case file, then approve or reject the reversal proposal on review"
             f" case {case} in PayFlow."
         )
+    check_key = unread_action(unread)
+    if check_key is not None:
+        action = f"{check_key} {action}"
     return Diagnosis(
         transaction_id=_clip(transaction_id, ID_MAX_LENGTH),
         classification=Classification.NEEDS_HUMAN_REVIEW,
@@ -316,5 +362,7 @@ def _fallback(
 ) -> SettledDiagnosis:
     reason = f"the answer was rejected ({last.problems[0]})"
     proposal = min(facts.proposal_ids) if facts.proposal_ids else None
-    fallback = needs_human_review(facts.transaction_id, reason, proposal_id=proposal)
+    fallback = needs_human_review(
+        facts.transaction_id, reason, proposal_id=proposal, unread=facts.unread
+    )
     return SettledDiagnosis(fallback, attempts, rejections)

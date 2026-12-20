@@ -6,9 +6,15 @@ import pytest
 from pydantic import SecretStr
 
 from payflow_ops_agent.payflow_client import (
+    PayFlowAuthError,
     PayFlowClient,
+    PayFlowClientError,
+    PayFlowConnectionError,
+    PayFlowError,
     PayFlowNotFoundError,
+    PayFlowProtocolError,
     PayFlowServerError,
+    PayFlowTimeoutError,
 )
 from payflow_ops_agent.tools.base import Tool, ToolInput, ToolOutput
 from payflow_ops_agent.tools.payflow_api import PayFlowApi, PayFlowGapError
@@ -112,12 +118,27 @@ def test_bad_arguments_are_reported_not_raised(api: PayFlowApi, arguments: dict[
     assert outcome.content() == {"error": outcome.error.model_dump()}
 
 
+def _err(
+    cls: type[PayFlowError], status: int | None = None, code: str | None = None
+) -> PayFlowError:
+    return cls("failed", method="GET", path="/api/x", status=status, code=code)
+
+
 @pytest.mark.parametrize(
     ("error", "kind"),
     [
-        (PayFlowNotFoundError("missing", method="GET", path="/api/x", status=404), "not_found"),
-        (PayFlowServerError("down", method="GET", path="/api/x", status=503), "payflow_error"),
+        # Definite PayFlow answers about the request: evidence.
+        (_err(PayFlowNotFoundError, 404), "not_found"),
+        (_err(PayFlowClientError, 409, "REVERSAL_ALREADY_PROPOSED"), "payflow_error"),
+        (_err(PayFlowClientError, 422, "REVERSAL_NOT_APPLICABLE"), "payflow_error"),
         (PayFlowGapError("PAYFLOW GAP 2: no attempt log"), "payflow_gap"),
+        # PayFlow said nothing about the payment: not evidence.
+        (_err(PayFlowServerError, 503), "unavailable"),
+        (_err(PayFlowConnectionError), "unavailable"),
+        (_err(PayFlowTimeoutError), "unavailable"),
+        (_err(PayFlowProtocolError, 200), "unavailable"),
+        (_err(PayFlowAuthError, 401), "auth_error"),
+        (_err(PayFlowAuthError, 403, "FORBIDDEN"), "auth_error"),
     ],
 )
 def test_payflow_failures_become_tool_errors(api: PayFlowApi, error: Exception, kind: str) -> None:
@@ -125,3 +146,10 @@ def test_payflow_failures_become_tool_errors(api: PayFlowApi, error: Exception, 
     assert outcome.error is not None
     assert outcome.error.kind == kind
     assert outcome.summary().startswith(f"error ({kind})")
+
+
+def test_an_auth_error_says_to_check_the_key(api: PayFlowApi) -> None:
+    outcome = toolbox(api, raising(_err(PayFlowAuthError, 401))).run("boom", {"transaction_id": TX})
+    assert outcome.error is not None
+    assert "-> 401" in outcome.error.message
+    assert "check PAYFLOW_API_KEY" in outcome.error.message
