@@ -9,7 +9,8 @@ from types import ModuleType
 import pytest
 
 SCRIPT = Path(__file__).parents[1] / "scripts" / "render_terminal.py"
-PYTHON = sys.executable
+# Called by name: the absolute interpreter path would hold the home folder, which is refused.
+PYTHON = "python3"
 
 
 @pytest.fixture
@@ -83,3 +84,15 @@ def test_the_command_is_the_first_line(render: ModuleType) -> None:
     svg = render.render_svg(["make", "check"], "ok", title="t")
     assert svg.index("$&#160;make&#160;check") < svg.index(">ok<")
     assert "Generated with" not in svg
+
+
+def test_this_machines_home_path_is_refused(render: ModuleType, tmp_path: Path) -> None:
+    home = "/Users/someone"
+    assert render.find_secret("see /Users/someone/project/.venv/x.py:10", home) == (
+        "this machine's home path"
+    )
+    assert render.find_secret("see /Users/other/x.py", home) is None
+    out = tmp_path / "shot.svg"
+    code = "import pathlib; print(pathlib.Path.home() / 'project')"
+    assert render.main([str(out), "--", PYTHON, "-c", code]) == 2
+    assert not out.exists()

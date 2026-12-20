@@ -1,7 +1,7 @@
 """Run a command and render its real output, colours kept, to an SVG for the README.
 
 The command is shown on the first line as `$ <command>`, so a screenshot says how to reproduce
-it. Nothing is written if the text holds anything shaped like a key.
+it. Nothing is written if the text holds anything shaped like a key, or this machine's home path.
 
     uv run python scripts/render_terminal.py docs/screenshots/01-tests.svg -- make check
 """
@@ -29,10 +29,15 @@ class SecretInOutputError(Exception):
     """The output holds something shaped like a key, so it must not be published."""
 
 
-def find_secret(text: str) -> str | None:
-    """The first key-shaped piece of `text`, cut short so the refusal doesn't print the key."""
+def find_secret(text: str, home: str | None = None) -> str | None:
+    """What in `text` must not be published: a key shape, cut short, or this machine's home path."""
     match = SECRET.search(text)
-    return None if match is None else match.group(0)[:8] + "…"
+    if match is not None:
+        return match.group(0)[:8] + "…"
+    home = home if home is not None else str(Path.home())
+    if len(home) > 1 and home in text:
+        return "this machine's home path"
+    return None
 
 
 def run(command: Sequence[str]) -> tuple[str, int]:
@@ -48,7 +53,7 @@ def render_svg(command: Sequence[str], output: str, *, title: str, width: int = 
     shown = "$ " + shlex.join(command)
     found = find_secret(shown + "\n" + output)
     if found is not None:
-        raise SecretInOutputError(f"the output holds a key-shaped value ({found}); nothing written")
+        raise SecretInOutputError(f"the output holds {found}; nothing written")
     console = Console(
         file=io.StringIO(), record=True, width=width, force_terminal=True, color_system="truecolor"
     )
