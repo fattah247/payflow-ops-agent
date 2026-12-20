@@ -363,7 +363,7 @@ def _serve(args: argparse.Namespace) -> int:
     port = settings.ops_agent_api_port if args.port is None else args.port
     if not 1 <= port <= 65535:
         return _usage_error(f"--port {port} is not a port")
-    if not _is_loopback(host):
+    if not _is_loopback(host) and not settings.ops_agent_in_container:
         print(
             f"ops-agent serve: listening on {host}, not just this machine; anyone who can reach"
             " it and has the key can run paid diagnoses.",

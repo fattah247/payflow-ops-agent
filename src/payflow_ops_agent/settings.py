@@ -36,6 +36,8 @@ class Settings(BaseSettings):
     ops_agent_api_allow_proposals: bool = False
     ops_agent_api_host: str = "127.0.0.1"
     ops_agent_api_port: int = Field(default=8000, ge=1, le=65535)
+    # Set by the Docker image, where binding 0.0.0.0 is intended: the host decides what's published.
+    ops_agent_in_container: bool = False
 
     # `ops-agent mcp`: the client's model drives the session, so it gets its own call limit.
     mcp_max_tool_calls: int = Field(default=50, ge=1, le=1000)
