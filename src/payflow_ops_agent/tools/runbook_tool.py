@@ -10,14 +10,21 @@ from payflow_ops_agent.tools.payflow_api import PayFlowApi
 
 SEARCH_RUNBOOKS = "search_runbooks"
 MAX_K = 8
+# Search matches words and alert names as well as meaning, and PayFlow's own terms are what the
+# runbook uses: a paraphrase loses them (P3-RECALL, ADR 005).
+QUERY_GUIDANCE = (
+    "Search with PayFlow's own terms from what you read, such as a break category"
+    " (MISSING_CREDIT), an alert name (PayflowLedgerInvariantViolated), a status (NEEDS_REVIEW)"
+    " or an error code, not a paraphrase of them."
+)
 
 
 class SearchInput(ToolInput):
     query: str = Field(
         min_length=3,
         max_length=500,
-        description="What to look up, e.g. 'provider call outcome unknown, what should an"
-        " operator do'.",
+        description="PayFlow's own terms from what you read, e.g. 'MISSING_CREDIT break"
+        " PayflowReconciliationBreaksOverdue' or 'PROVIDER_OUTCOME_UNKNOWN NEEDS_REVIEW'.",
     )
     k: int = Field(default=5, ge=1, le=MAX_K, description="How many passages to return.")
 
@@ -69,9 +76,9 @@ def search_runbooks_tool(searcher: Searcher) -> Tool[SearchInput, RunbookResults
     return Tool(
         SEARCH_RUNBOOKS,
         "Search PayFlow's ADRs and operational runbooks for passages about a situation, e.g."
-        " what an alert means or what an operator should do next. Returns passages with their"
-        " file, heading and score. Cite this call as evidence when a passage supports the"
-        " recommended action.",
+        " what an alert means or what an operator should do next. " + QUERY_GUIDANCE + " Returns"
+        " passages with their file, heading and score. Cite this call as evidence when a"
+        " passage supports the recommended action.",
         SearchInput,
         handler,
     )

@@ -9,7 +9,7 @@ You can run it three ways: as a command (`ops-agent diagnose`), as an HTTP API (
 > **Demo GIF placeholder:** a diagnosis of PayFlow's unknown-outcome scenario, from the command to the reversal proposal waiting in PayFlow's review queue.
 
 - What PayFlow serves, and what the agent uses: [docs/payflow-gaps.md](docs/payflow-gaps.md)
-- Why it's built this way: [propose only](docs/adr/001-propose-only.md), [a hard step and cost budget](docs/adr/002-step-and-cost-budget.md), [diagnoses that cite their evidence](docs/adr/003-evidence-cited-diagnoses.md), [runbook search in PostgreSQL with pgvector](docs/adr/004-pgvector-for-runbooks.md)
+- Why it's built this way: [propose only](docs/adr/001-propose-only.md), [a hard step and cost budget](docs/adr/002-step-and-cost-budget.md), [diagnoses that cite their evidence](docs/adr/003-evidence-cited-diagnoses.md), [runbook search in PostgreSQL with pgvector](docs/adr/004-pgvector-for-runbooks.md), [matching words and alert names too](docs/adr/005-hybrid-runbook-search.md)
 
 ## How it fits together
 
@@ -132,7 +132,7 @@ That's 23 cases across seven classes. Each world starts from compose (`--profile
 
 ## Runbook index
 
-The agent can search PayFlow's ADRs and operational docs (the runbook, failure scenarios, dev scenarios and others). They're read through git at the pinned PayFlow commit, split at their `##` and `###` headings, embedded on CPU with a local sentence-transformers model, and stored in this repository's own PostgreSQL with pgvector.
+The agent can search PayFlow's ADRs and operational docs (the runbook, failure scenarios, dev scenarios and others). They're read through git at the pinned PayFlow commit, split at their `##` and `###` headings, embedded on CPU with a local sentence-transformers model, and stored in this repository's own PostgreSQL with pgvector. A search ranks passages by meaning, by matching words and by exact alert names together ([ADR 005](docs/adr/005-hybrid-runbook-search.md)).
 
 ```bash
 uv sync --extra retrieval
@@ -140,7 +140,11 @@ docker compose up -d runbooks-db
 uv run ops-agent index-runbooks
 ```
 
-Settings: `PAYFLOW_DOCS_DIR`, `PAYFLOW_DOCS_COMMIT`, `RUNBOOK_DATABASE_URL` and `EMBEDDING_MODEL` in `.env.example`. Re-indexing a commit replaces its rows in one transaction. The `retrieval` extra pulls in torch, several GB, so the agent's Docker image leaves it out unless built with `WITH_RETRIEVAL=1`. Without it, `search_runbooks` isn't offered.
+Settings: `PAYFLOW_DOCS_DIR`, `PAYFLOW_DOCS_COMMIT`, `RUNBOOK_DATABASE_URL` and `EMBEDDING_MODEL` in `.env.example`. Re-indexing a commit replaces its rows in one transaction.
+
+**After upgrading to word and alert-name search,** run `uv run ops-agent index-runbooks` once. It adds the new full-text column to an existing index, and PostgreSQL fills it for the rows already there. Until then, a search reports `unavailable` and says to re-index. It never changes the table itself.
+
+`uv run python scripts/runbook_recall.py` measures how often a search finds the runbook section each golden diagnosis should cite (recall@5, for three kinds of query). It needs the `retrieval` extra and an index at the golden set's commit. The `retrieval` extra pulls in torch, several GB, so the agent's Docker image leaves it out unless built with `WITH_RETRIEVAL=1`. Without it, `search_runbooks` isn't offered.
 
 ## Limitations
 

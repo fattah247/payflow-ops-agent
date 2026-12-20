@@ -1,4 +1,4 @@
-"""Searches the runbook index at one PayFlow commit: embed the query, take the nearest chunks."""
+"""Searches the runbook index at one PayFlow commit, by meaning and by words together."""
 
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -9,7 +9,7 @@ from payflow_ops_agent.retrieval.embedder import Embedder
 
 class SearchStore(Protocol):
     def search(
-        self, commit_prefix: str, vector: Sequence[float], k: int
+        self, commit_prefix: str, vector: Sequence[float], k: int, *, query: str
     ) -> list[tuple[str, str, str, str, float]]: ...
 
 
@@ -39,5 +39,5 @@ class RunbookSearcher:
 
     def search(self, query: str, k: int) -> list[Passage]:
         [vector] = self.embedder.embed([query])
-        rows = self.store.search(self.commit, vector, k)
+        rows = self.store.search(self.commit, vector, k, query=query)
         return [Passage(*row) for row in rows]
