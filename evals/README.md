@@ -46,6 +46,9 @@ database, remove only its volume: `docker volume rm payflow-ops-stack_payflow-de
 `payflow-ops-stack_payflow-seeded-data`. `down -v` removes every world's database and the
 runbook index, whatever `--profile` says.
 
+The seeder asks the provider simulator for settlement reports by UTC day, so it assumes PayFlow's
+JVM runs in UTC. The compose image does; a PayFlow run on the host needs `TZ=UTC`.
+
 `dev` only reads; `seeded` refuses a database that holds PayFlow's dev scenarios or was seeded
 before. Each run replaces its own world's rows in `scenarios.json`: every case's lookup, expected
 class and proposal, and that seed's payment ids for reference only. Evals find payments by
