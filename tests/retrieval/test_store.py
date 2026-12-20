@@ -116,6 +116,8 @@ def unit(axis: int) -> list[float]:
 def hybrid_store() -> Iterator[RunbookStore]:
     """Two runbook sections whose vectors point at different axes, so tests pick the vector rank."""
     if TEST_DATABASE is None:
+        if REQUIRED:
+            pytest.fail("PGVECTOR_REQUIRED=1 but PGVECTOR_TEST_URL is unset")
         pytest.skip("set PGVECTOR_TEST_URL to a pgvector database")
     store = RunbookStore(TEST_DATABASE)
     [ledger, stuck] = [c for c in RUNBOOK if c.heading_path.count(HEADING_SEPARATOR)]
