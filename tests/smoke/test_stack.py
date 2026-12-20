@@ -346,10 +346,6 @@ def test_cli_diagnoses_and_shows_its_trace(
     assert "get_transaction" in shown.stdout
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="FIX-NO-MODEL-KEY: with no key the CLI runs, the SDK fails at the first call, exit 1",
-)
 def test_cli_without_a_model_key_exits_2(stack: Stack, tmp_path: Path) -> None:
     done = run_cli(["diagnose", str(uuid.uuid4())], tmp_path, stack, ANTHROPIC_API_KEY="")
     assert done.returncode == 2
@@ -369,10 +365,6 @@ class _SlowPayFlow(BaseHTTPRequestHandler):
         return
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="FIX-EVIDENCE-ON-OUTAGE: a failed PayFlow call counts as evidence, so `healthy` passes",
-)
 @pytest.mark.parametrize(
     "failure",
     [
