@@ -16,6 +16,7 @@ from payflow_ops_agent.agent.limits import Limits
 from payflow_ops_agent.agent.model import Model
 from payflow_ops_agent.agent.prompt import (
     answer_schema,
+    blocks_healthy,
     over_budget_text,
     system_prompt,
     task_message,
@@ -27,6 +28,7 @@ from payflow_ops_agent.diagnosis import (
     RawAnswer,
     RunFacts,
     SettledDiagnosis,
+    UnreadCall,
     needs_human_review,
     settle_diagnosis,
     with_possible_proposal,
@@ -38,8 +40,8 @@ from payflow_ops_agent.tracing.recorder import Clock, utc_now
 
 ANSWER_STOP_REASONS = frozenset({"end_turn", "max_tokens", "stop_sequence"})
 
-# Errors that come from PayFlow are evidence ("this payment does not exist"); errors the run
-# made itself (a tool it may not use, bad arguments) are not.
+# PayFlow's definite answers are evidence ("this payment does not exist"). Errors the run made
+# itself (a tool it may not use, bad arguments) and unread calls (outage, refused key) are not.
 EVIDENCE_ERROR_KINDS = frozenset({"not_found", "payflow_error", "payflow_gap"})
 
 
@@ -126,6 +128,7 @@ class _Run:
         self.tool_calls = 0
         self.refused_calls = 0
         self.evidence_ids: set[str] = set()
+        self.unread: list[UnreadCall] = []
         self.started = agent.timer()
         # Prompt size of the last call as measured, and text added since, for budget estimates.
         self.measured_prompt: int | None = None
@@ -231,6 +234,8 @@ class _Run:
             self.track_proposal(output)
         if outcome.ok or (outcome.error and outcome.error.kind in EVIDENCE_ERROR_KINDS):
             self.evidence_ids.add(tool_call_id)
+        if outcome.error and blocks_healthy(name, outcome.error.kind):
+            self.unread.append(UnreadCall(tool_call_id, name, outcome.error.kind))
         self.trace.tool_call(
             step=self.trace.model_calls,
             tool_call_id=tool_call_id,
@@ -287,7 +292,10 @@ class _Run:
 
     def settle(self, first_answer: str) -> RunResult:
         facts = RunFacts(
-            self.transaction_id, frozenset(self.evidence_ids), frozenset(self.proposal_ids)
+            self.transaction_id,
+            frozenset(self.evidence_ids),
+            frozenset(self.proposal_ids),
+            tuple(self.unread),
         )
         settled = settle_diagnosis(first_answer, facts, self.ask_again)
         if settled.fell_back:
@@ -296,7 +304,9 @@ class _Run:
 
     def give_up(self, outcome: str, reason: str) -> RunResult:
         proposal = min(self.proposal_ids) if self.proposal_ids else None
-        fallback = needs_human_review(self.transaction_id, reason, proposal_id=proposal)
+        fallback = needs_human_review(
+            self.transaction_id, reason, proposal_id=proposal, unread=tuple(self.unread)
+        )
         settled = SettledDiagnosis(fallback, attempts=0)
         return self.finish(settled, outcome, reason)
 
