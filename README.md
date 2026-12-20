@@ -8,6 +8,8 @@ Every claim in that answer points at a tool call the agent made in the same run,
 
 It runs three ways: as a command (`ops-agent diagnose`), as an HTTP API (`POST /diagnoses`), and as MCP tools for a client such as Claude Desktop (`ops-agent mcp`). The model is Claude, through the Anthropic API, and it's only ever named in `.env`.
 
+> This is a public-safe educational project built on common payment-operations patterns. It does not use proprietary employer code, architecture, data, naming, business rules, logs, screenshots or internal workflows. It works only against a local PayFlow Reliability, and it never moves money.
+
 > **Demo:** a diagnosis of PayFlow's unknown-outcome scenario, from the command to the reversal proposal waiting in PayFlow's review queue. A recording goes here once the first live run is in.
 
 ---
@@ -64,13 +66,14 @@ It runs three ways: as a command (`ops-agent diagnose`), as an HTTP API (`POST /
 flowchart LR
     cli["ops-agent diagnose"] --> loop
     api["POST /diagnoses<br/>(ops-agent serve)"] --> loop
-    loop["Agent loop<br/>step and cost budget,<br/>evidence check"] <--> model["Anthropic API<br/>(ANTHROPIC_MODEL)"]
+    loop["Agent loop<br/>step and cost budget,<br/>evidence check"] -->|request| model["Anthropic API<br/>(ANTHROPIC_MODEL)"]
+    model -->|reply| loop
     loop --> tools
-    mcp["ops-agent mcp<br/>(the client's model drives)"] --> tools
+    mcp["ops-agent mcp<br/>(the client model drives)"] --> tools
     tools["Tool box<br/>allowlist, results as data"] -->|"reads, AGENT key"| payflow["PayFlow Reliability"]
     tools -->|"propose_reversal,<br/>only when allowed"| payflow
     tools --> runbooks[("Runbook store<br/>PostgreSQL + pgvector")]
-    loop --> traces[("traces/*.jsonl")]
+    loop --> traces[("JSONL traces")]
     payflow --> checker["A different operator<br/>approves or rejects"]
 ```
 
