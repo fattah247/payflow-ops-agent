@@ -100,6 +100,32 @@ def test_warns_when_listening_beyond_this_machine(
     assert "not just this machine" in capsys.readouterr().err
 
 
+def test_no_bind_warning_inside_the_container(
+    started: Started, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setenv("OPS_AGENT_IN_CONTAINER", "true")
+    monkeypatch.setenv("OPS_AGENT_API_ALLOW_PROPOSALS", "true")
+    assert cli.main(["serve", "--host", "0.0.0.0"]) == 0
+    assert started.servers[0][1] == "0.0.0.0"
+    err = capsys.readouterr().err
+    assert "not just this machine" not in err
+    # Only the bind warning is the container's to drop; the proposals notice stays.
+    assert "requests may ask for proposals" in err
+
+
+def test_an_explicit_false_flag_still_warns(
+    started: Started, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setenv("OPS_AGENT_IN_CONTAINER", "false")
+    assert cli.main(["serve", "--host", "0.0.0.0"]) == 0
+    assert "not just this machine" in capsys.readouterr().err
+
+
+def test_the_image_sets_the_container_flag() -> None:
+    dockerfile = Path(__file__).parents[2] / "Dockerfile"
+    assert "OPS_AGENT_IN_CONTAINER=true" in dockerfile.read_text()
+
+
 @pytest.mark.parametrize("host", ["localhost", "::1", "127.0.0.2"])
 def test_loopback_hosts_need_no_warning(
     started: Started, host: str, capsys: pytest.CaptureFixture[str]
