@@ -30,6 +30,7 @@ dev = [
     "mypy>=1.13",
     "psycopg[binary]>=3.2",
     "pytest>=8.3",
+    "rich>=15.0.0",
     "ruff>=0.8",
     "types-pyyaml>=6.0",
 ]
