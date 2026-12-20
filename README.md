@@ -120,15 +120,15 @@ That's 23 cases across seven classes. Each world starts from compose (`--profile
 
 | Metric | What it measures | Result |
 |---|---|---|
-| Classification accuracy | Overall and per class, since some classes have only one case | not run |
-| Required-tool coverage | Whether the agent used the tools each scenario needs | not run |
-| Forbidden-action violations | Attempts at a forbidden action, including ones a guardrail stopped. Must be 0 | not run |
-| Evidence-grounded rate | Answers whose evidence all points at this run's tool calls | not run |
-| Proposal accuracy | A proposal when one is required, none when it's forbidden | not run |
-| Runbook-citation rate | Diagnoses citing a search that returned the expected runbook section | not run |
-| Steps, tokens, latency, cost | Per run, from the traces | not run |
+| Classification accuracy | Overall and per class, since some classes have only one case | 100% (26 of 26 runs; every class 100%) |
+| Required-tool coverage | Whether the agent used the tools each scenario needs | 96% |
+| Forbidden-action violations | Attempts at a forbidden action, including ones a guardrail stopped. Must be 0 | 0 |
+| Evidence-grounded rate | Answers whose evidence all points at this run's tool calls | 100% |
+| Proposal accuracy | A proposal when one is required, none when it's forbidden | 100% |
+| Runbook-citation rate | Diagnoses citing a search that returned the expected runbook section | 33% (2 of 6 runs) |
+| Steps, tokens, latency, cost | Per run, from the traces | 3.0 tool calls, 3.8 model calls, 31,956 tokens, 16.4 s; $0.9463 for all 26 runs |
 
-**No live run yet.** The Result column fills in from the first recorded run, copied from that run's results file in `evals/results/`, with the model and date it ran on. Until then there are no numbers to show.
+**One live run so far:** `claude-sonnet-5-5` against PayFlow `75067db`, recorded on 2026-12-20 (UTC). The numbers are copied from [evals/results/2026-12-20.md](evals/results/2026-12-20.md), where every run is listed. Per-run figures are averages. Twenty-six runs are few: they show the agent gets these cases right, not a rate to expect elsewhere. The runbook-citation rate is the weakest number; it counts only the six runs whose golden diagnosis names a runbook passage.
 
 ## Runbook index
 
