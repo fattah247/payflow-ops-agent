@@ -13,6 +13,9 @@ from payflow_ops_agent.tools.registry import ToolBox
 
 from .tools.fake_payflow import NOW, FakePayFlow
 
+# tests/smoke runs against a live stack, only through `make smoke` (OPS_SMOKE=1).
+collect_ignore_glob = [] if os.environ.get("OPS_SMOKE") == "1" else ["smoke/*"]
+
 
 @pytest.fixture(autouse=True)
 def clean_environment(monkeypatch: pytest.MonkeyPatch) -> None:
