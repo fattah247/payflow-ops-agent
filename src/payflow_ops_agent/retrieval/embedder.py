@@ -38,7 +38,10 @@ class SentenceTransformerEmbedder:
 
     @property
     def dimensions(self) -> int:
-        dimensions: int = self._load().get_sentence_embedding_dimension()
+        model = self._load()
+        # sentence-transformers 6.3 renamed the method; older releases have only the old name.
+        size = getattr(model, "get_embedding_dimension", None)
+        dimensions: int = (size or model.get_sentence_embedding_dimension)()
         return dimensions
 
     def embed(self, texts: Sequence[str]) -> list[list[float]]:

@@ -31,3 +31,23 @@ def test_the_fake_is_deterministic_and_normalized() -> None:
     assert first == again
     assert first != other
     assert abs(sum(value * value for value in first) - 1.0) < 1e-9
+
+
+class NewModel:
+    def get_embedding_dimension(self) -> int:
+        return 384
+
+    def get_sentence_embedding_dimension(self) -> int:
+        raise AssertionError("the renamed method is preferred")
+
+
+class OldModel:
+    def get_sentence_embedding_dimension(self) -> int:
+        return 768
+
+
+@pytest.mark.parametrize(("model", "size"), [(NewModel(), 384), (OldModel(), 768)])
+def test_dimensions_use_the_new_name_and_fall_back_to_the_old(model: object, size: int) -> None:
+    embedder = SentenceTransformerEmbedder()
+    embedder._model = model
+    assert embedder.dimensions == size
