@@ -45,7 +45,7 @@ from payflow_ops_agent.tracing.recorder import Clock, utc_now
 
 ANSWER_STOP_REASONS = frozenset({"end_turn", "max_tokens", "stop_sequence"})
 
-# Asked once when a diagnosis that has a next step cites no runbook passage (FIX-RUNBOOK-STEP).
+# Asked once when a diagnosis that has a next step cites no runbook passage.
 RUNBOOK_STEP_REQUEST = (
     "Search the runbooks for the next step and cite it: call search_runbooks with PayFlow's own"
     " terms from what you read, then answer again with that call in your evidence."
