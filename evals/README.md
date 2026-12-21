@@ -69,6 +69,8 @@ done
 
 Replay (`make eval`) is the same for both worlds: cassettes hold every PayFlow answer.
 
+A cassette keeps each model call's response and how many messages its request sent, not the messages' text. So a prompt the agent added mid-run, such as the runbook-step ask, can't be found by searching the cassettes. To count how often one happened, replay with that code path instrumented.
+
 ## Coverage limits
 
 - **Missing ledger entry** (`ledger_mismatch`): one case only, PayFlow's `dev-missing-ledger`.
