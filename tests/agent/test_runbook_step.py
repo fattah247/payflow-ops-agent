@@ -218,3 +218,69 @@ def test_off_for_replaying_older_recordings(
     )
     assert not asked_for_the_step(model)
     assert len(model.requests) == 2
+
+
+HELD: str = scenario("agent")["paymentIntentId"]
+CASE: str = recorded("agent", "reversal_request_accepted")["response"]["body"]["id"]
+REASON = "The provider reported FAILED after the capture; reverse the payment."
+
+
+def held_verdict(*cited: str) -> dict[str, Any]:
+    return {**verdict("unknown_outcome_needs_reversal", *cited), "transaction_id": HELD}
+
+
+def proposing_run(api: PayFlowApi, payflow: FakePayFlow, tmp_path: Path, *steps: Any) -> Any:
+    payflow.replay(recorded("agent", "case_file"))
+    payflow.replay(recorded("agent", "reversal_request_accepted"))
+    tools = ToolBox(api, [*READ_TOOLS, search_runbooks_tool(runbook_searcher())])
+    agent = Agent(
+        ScriptedModel(*steps), "claude-opus-5-5", tools, Limits(), tmp_path, allow_proposals=True
+    )
+    return agent.diagnose(HELD)
+
+
+def read_held() -> Any:
+    return calls(tool_use("toolu_1", "get_transaction", transaction_id=HELD))
+
+
+def propose_in_retry() -> Any:
+    return calls(tool_use("toolu_2", "propose_reversal", transaction_id=HELD, reason=REASON))
+
+
+def assert_falls_back_showing(result: Any) -> None:
+    assert result.outcome == "fell_back"
+    assert result.diagnosis.classification is Classification.NEEDS_HUMAN_REVIEW
+    assert result.diagnosis.proposal_id == CASE
+    assert f"review case {CASE}" in result.diagnosis.summary
+
+
+def test_a_proposal_in_the_retry_then_a_rejected_answer_falls_back_showing_it(
+    api: PayFlowApi, payflow: FakePayFlow, tmp_path: Path
+) -> None:
+    result = proposing_run(
+        api,
+        payflow,
+        tmp_path,
+        read_held(),
+        answer(held_verdict("toolu_1")),
+        propose_in_retry(),
+        answer(held_verdict("toolu_99")),
+    )
+    # The first answer named no proposal, so it can't stand once the retry made one.
+    assert_falls_back_showing(result)
+
+
+def test_a_proposal_in_the_retry_then_a_stop_falls_back_showing_it(
+    api: PayFlowApi, payflow: FakePayFlow, tmp_path: Path
+) -> None:
+    refusal = message({"type": "text", "text": "I can't continue."}, stop_reason="refusal")
+    result = proposing_run(
+        api,
+        payflow,
+        tmp_path,
+        read_held(),
+        answer(held_verdict("toolu_1")),
+        propose_in_retry(),
+        refusal,
+    )
+    assert_falls_back_showing(result)
