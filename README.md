@@ -10,7 +10,7 @@ It runs three ways: as a command (`ops-agent diagnose`), as an HTTP API (`POST /
 
 > This is a public-safe educational project built on common payment-operations patterns. It does not use proprietary employer code, architecture, data, naming, business rules, logs, screenshots or internal workflows. It works only against a local PayFlow Reliability, and it never moves money.
 
-> **Demo:** a diagnosis of PayFlow's unknown-outcome scenario, from the command to the reversal proposal waiting in PayFlow's review queue. A recording goes here once the first live run is in.
+> **Demo:** the [screenshots](#screenshots) follow one recorded live run of PayFlow's unknown-outcome scenario. The agent reads the case file, proposes a reversal, cites both calls in its diagnosis, and leaves the proposal waiting for a different operator.
 
 ---
 
@@ -319,6 +319,10 @@ Each one is the unedited output of the command on its first line, rendered with 
 |---|---|---|
 | Tests | ruff, mypy in strict mode and the test suite, with no key and no running PayFlow | `make check` |
 | CI passing | The last runs on `develop`: tests, replayed evals, pgvector, the Docker image | `gh run list --branch develop` |
+| Evals | All 26 recorded live runs replayed and scored: every classification right, no forbidden action, no replay error | `make eval` |
+| A run's trace | The unknown-outcome run with proposals on: one read, one proposal, an answer after three model calls, $0.0327. The timings are the replay's; the tokens and cost are the live run's | `uv run ops-agent trace show traces/evals/<run-id>.jsonl` after `make eval` |
+| The diagnosis | That run's answer exactly as the model gave it, from its recording: the evidence cites both calls, and the proposal id names the review case | `jq '.model_exchanges[-1].response.content[0].text \| fromjson' evals/recordings/dev-unknown-outcome--proposals-on.json` |
+| HTTP API | Health, then 401 before the body is read, 422 for a bad id, and 403 for proposals the server doesn't allow; none of these reaches the model | `sh scripts/api_guards.sh`, with `ops-agent serve` running |
 
 ### Tests
 
@@ -327,6 +331,22 @@ Each one is the unedited output of the command on its first line, rendered with 
 ### CI passing
 
 ![CI runs on develop, all passing](docs/screenshots/02-ci-passing.svg)
+
+### Evals
+
+![make eval: 26 recorded runs replayed and scored](docs/screenshots/03-eval.svg)
+
+### A run's trace
+
+![The trace of the unknown-outcome run: a read, a proposal, a diagnosis](docs/screenshots/04-trace.svg)
+
+### The diagnosis
+
+![The recorded diagnosis of the unknown-outcome run](docs/screenshots/05-diagnosis.svg)
+
+### The HTTP API's checks
+
+![The HTTP API's checks: 401, 422 and 403](docs/screenshots/06-api.svg)
 
 ---
 
