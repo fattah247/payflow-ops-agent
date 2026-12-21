@@ -96,3 +96,14 @@ def test_this_machines_home_path_is_refused(render: ModuleType, tmp_path: Path) 
     code = "import pathlib; print(pathlib.Path.home() / 'project')"
     assert render.main([str(out), "--", PYTHON, "-c", code]) == 2
     assert not out.exists()
+
+
+@pytest.mark.parametrize("title", ["key pf_a_local_ops-agent", "built in {home}/project"])
+def test_a_key_or_home_path_in_the_title_writes_nothing(
+    render: ModuleType, tmp_path: Path, title: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    out = tmp_path / "shot.svg"
+    shown_title = title.format(home=Path.home())
+    assert render.main([str(out), "--title", shown_title, "--", PYTHON, "-c", "print('ok')"]) == 2
+    assert not out.exists()
+    assert "pf_a_local_ops-agent" not in capsys.readouterr().err

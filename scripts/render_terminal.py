@@ -41,7 +41,7 @@ def find_secret(text: str, home: str | None = None) -> str | None:
 
 
 def run(command: Sequence[str]) -> tuple[str, int]:
-    """The command's stdout and stderr together, as a terminal would show them."""
+    """The command's stdout, then its stderr (not interleaved), and its exit status."""
     env = {**os.environ, "FORCE_COLOR": "1", "PY_COLORS": "1", "COLUMNS": "100"}
     done = subprocess.run(
         list(command), capture_output=True, text=True, env=env, check=False, stdin=None
@@ -51,7 +51,8 @@ def run(command: Sequence[str]) -> tuple[str, int]:
 
 def render_svg(command: Sequence[str], output: str, *, title: str, width: int = 100) -> str:
     shown = "$ " + shlex.join(command)
-    found = find_secret(shown + "\n" + output)
+    # The title is printed in the window bar, so it's checked like the rest.
+    found = find_secret("\n".join((title, shown, output)))
     if found is not None:
         raise SecretInOutputError(f"the output holds {found}; nothing written")
     console = Console(
