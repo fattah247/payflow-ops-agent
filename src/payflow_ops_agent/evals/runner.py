@@ -125,6 +125,7 @@ def replay_run(run: PlannedRun, cassette: Cassette, trace_dir: Path) -> RunScore
                 _limits(cassette),
                 trace_dir,
                 allow_proposals=run.allow_proposals,
+                runbook_step_retry=cassette.runbook_step_retry,
             )
             result = agent.diagnose(
                 payment.id, run.scenario.task_for(payment.id), run_id=cassette.run_id
@@ -204,6 +205,7 @@ def record_run(
         http_exchanges=recording.exchanges,
         runbook_commit=None if searches is None else searches.commit,
         runbook_searches=[] if searches is None else searches.searches,
+        runbook_step_retry=agent.runbook_step_retry,
     )
     cassette.save(cassettes / run.cassette)
     return cassette

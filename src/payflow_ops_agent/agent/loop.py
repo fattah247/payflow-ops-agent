@@ -23,22 +23,35 @@ from payflow_ops_agent.agent.prompt import (
     tool_result_text,
 )
 from payflow_ops_agent.diagnosis import (
+    Classification,
     Diagnosis,
+    DiagnosisRejectedError,
     PossibleProposal,
     RawAnswer,
     RunFacts,
     SettledDiagnosis,
     UnreadCall,
+    check_diagnosis,
+    fall_back,
     needs_human_review,
     settle_diagnosis,
     with_possible_proposal,
 )
 from payflow_ops_agent.tools.registry import ToolBox, ToolOutcome
+from payflow_ops_agent.tools.runbook_tool import SEARCH_RUNBOOKS
 from payflow_ops_agent.tools.write_tools import ProposalResult, propose_reversal_tool
 from payflow_ops_agent.tracing import TraceRecorder, Usage
 from payflow_ops_agent.tracing.recorder import Clock, utc_now
 
 ANSWER_STOP_REASONS = frozenset({"end_turn", "max_tokens", "stop_sequence"})
+
+# Asked once when a diagnosis that has a next step cites no runbook passage (FIX-RUNBOOK-STEP).
+RUNBOOK_STEP_REQUEST = (
+    "Search the runbooks for the next step and cite it: call search_runbooks with PayFlow's own"
+    " terms from what you read, then answer again with that call in your evidence."
+)
+# Classes whose next step a runbook can't add to: nothing is wrong, or a person investigates.
+NO_RUNBOOK_STEP = frozenset({Classification.HEALTHY, Classification.NEEDS_HUMAN_REVIEW})
 
 # PayFlow's definite answers are evidence ("this payment does not exist"). Errors the run made
 # itself (a tool it may not use, bad arguments) and unread calls (outage, refused key) are not.
@@ -72,6 +85,7 @@ class Agent:
         allow_proposals: bool = False,
         thinking: Mapping[str, JsonValue] | None = None,
         effort: str | None = None,
+        runbook_step_retry: bool = True,
         timer: Callable[[], float] = time.perf_counter,
         clock: Clock = utc_now,
     ) -> None:
@@ -83,6 +97,8 @@ class Agent:
         self.allow_proposals = allow_proposals
         self.thinking = dict(thinking) if thinking else None
         self.effort = effort
+        # Off only to replay a run recorded before the retry existed.
+        self.runbook_step_retry = runbook_step_retry
         self.timer = timer
         self.clock = clock
 
@@ -129,6 +145,8 @@ class _Run:
         self.refused_calls = 0
         self.evidence_ids: set[str] = set()
         self.unread: list[UnreadCall] = []
+        self.runbook_ids: set[str] = set()
+        self.runbook_unavailable = False
         self.started = agent.timer()
         # Prompt size of the last call as measured, and text added since, for budget estimates.
         self.measured_prompt: int | None = None
@@ -136,26 +154,33 @@ class _Run:
 
     def execute(self, task: str | None) -> RunResult:
         self.messages.append({"role": "user", "content": task_message(self.transaction_id, task)})
+        answer = self.converse()
+        if isinstance(answer, Stop):
+            return self.give_up(answer.outcome, answer.reason)
+        return self.settle(answer)
+
+    def converse(self) -> "str | Stop":
+        """Model and tool turns until the model answers, or the reason the run has to stop."""
         while True:
             problem = self.budget_problem()
             if problem:
-                return self.give_up("budget_exhausted", problem)
+                return Stop("budget_exhausted", problem)
             try:
                 message = self.call_model(allow_tools=self.tool_calls < self.limits.max_tool_calls)
             except BudgetSpentError as exc:
-                return self.give_up("budget_exhausted", str(exc))
+                return Stop("budget_exhausted", str(exc))
             except anthropic.AnthropicError as exc:
-                return self.give_up("model_error", f"the model call failed: {exc}")
+                return Stop("model_error", f"the model call failed: {exc}")
             if message.stop_reason == "refusal":
-                return self.give_up("refused", "the model declined to answer")
+                return Stop("refused", "the model declined to answer")
             if message.stop_reason == "tool_use":
                 self.messages.append({"role": "user", "content": self.run_tools(message)})
                 continue
             if message.stop_reason in ANSWER_STOP_REASONS:
-                return self.settle(_text(message))
+                return _text(message)
             # pause_turn only comes with server tools, which this agent doesn't use; resending
             # would end the request on an assistant turn, so the run stops instead.
-            return self.give_up("model_error", f"unexpected stop reason {message.stop_reason}")
+            return Stop("model_error", f"unexpected stop reason {message.stop_reason}")
 
     def call_model(self, *, allow_tools: bool) -> Message:
         request: dict[str, Any] = {
@@ -236,6 +261,10 @@ class _Run:
             self.evidence_ids.add(tool_call_id)
         if outcome.error and blocks_healthy(name, outcome.error.kind):
             self.unread.append(UnreadCall(tool_call_id, name, outcome.error.kind))
+        if name == SEARCH_RUNBOOKS and outcome.ok:
+            self.runbook_ids.add(tool_call_id)
+        if name == SEARCH_RUNBOOKS and outcome.error and outcome.error.kind == "unavailable":
+            self.runbook_unavailable = True
         self.trace.tool_call(
             step=self.trace.model_calls,
             tool_call_id=tool_call_id,
@@ -290,17 +319,57 @@ class _Run:
             return None
         return None if message.stop_reason == "refusal" else _text(message)
 
-    def settle(self, first_answer: str) -> RunResult:
-        facts = RunFacts(
+    def facts(self) -> RunFacts:
+        return RunFacts(
             self.transaction_id,
             frozenset(self.evidence_ids),
             frozenset(self.proposal_ids),
             tuple(self.unread),
         )
-        settled = settle_diagnosis(first_answer, facts, self.ask_again)
+
+    def settle(self, first_answer: str) -> RunResult:
+        settled = settle_diagnosis(first_answer, self.facts(), self.ask_again)
         if settled.fell_back:
             return self.finish(settled, "fell_back", settled.diagnosis.summary)
+        if self.runbook_step_missing(settled.diagnosis):
+            settled = self.ask_for_runbook_step(settled)
+            if settled.fell_back:
+                return self.finish(settled, "fell_back", settled.diagnosis.summary)
         return self.finish(settled, "diagnosed", None)
+
+    def runbook_step_missing(self, diagnosis: Diagnosis) -> bool:
+        """Whether to ask once for the runbook's next step: offered, room left, not yet cited."""
+        return (
+            self.agent.runbook_step_retry
+            and SEARCH_RUNBOOKS in self.tools.names
+            and diagnosis.classification not in NO_RUNBOOK_STEP
+            and not any(item.tool_call_id in self.runbook_ids for item in diagnosis.evidence)
+            and not self.runbook_unavailable
+            and self.tool_calls < self.limits.max_tool_calls
+            and self.budget_problem() is None
+        )
+
+    def ask_for_runbook_step(self, settled: SettledDiagnosis) -> SettledDiagnosis:
+        """One more turn to search and cite; the answer is taken as it is, never downgraded."""
+        self.messages.append({"role": "user", "content": RUNBOOK_STEP_REQUEST})
+        self.unmeasured_chars += len(RUNBOOK_STEP_REQUEST)
+        answer = self.converse()
+        facts = self.facts()
+        attempts = settled.attempts + 1
+        if not isinstance(answer, Stop):
+            try:
+                return SettledDiagnosis(
+                    check_diagnosis(answer, facts), attempts, settled.rejections
+                )
+            except DiagnosisRejectedError:
+                pass
+        # The first answer stands, unless the retry made a proposal it doesn't name.
+        try:
+            first = check_diagnosis(settled.diagnosis.model_dump(mode="json"), facts)
+        except DiagnosisRejectedError as rejection:
+            rejections = (*settled.rejections, rejection.feedback())
+            return fall_back(facts, rejection, attempts=attempts, rejections=rejections)
+        return SettledDiagnosis(first, attempts, settled.rejections)
 
     def give_up(self, outcome: str, reason: str) -> RunResult:
         proposal = min(self.proposal_ids) if self.proposal_ids else None
@@ -342,6 +411,14 @@ class _Run:
             note=note,
             possible_proposal=possible,
         )
+
+
+@dataclass(frozen=True)
+class Stop:
+    """Why the conversation ended without an answer."""
+
+    outcome: str
+    reason: str
 
 
 class BudgetSpentError(Exception):
