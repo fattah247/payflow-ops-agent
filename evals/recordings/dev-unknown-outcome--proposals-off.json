@@ -1,0 +1,285 @@
+{
+  "version": 1,
+  "scenario": "dev-unknown-outcome",
+  "allow_proposals": false,
+  "model": "claude-sonnet-5-5",
+  "payflow_commit": "75067db",
+  "recorded_at": "2026-12-21T05:42:28.720148Z",
+  "run_id": "fe8116c6f7b34711903bc0599c5fbabd",
+  "payment_intent_id": "56fb774b-b28b-4caa-b1c3-301fd2a4d92f",
+  "limits": {
+    "max_tool_calls": 8.0,
+    "max_model_calls": 10.0,
+    "max_total_tokens": 200000.0,
+    "max_cost_usd": 1.0,
+    "max_output_tokens": 16000.0,
+    "payflow_max_retries": 3.0
+  },
+  "run_latency_ms": 20030.267583000295,
+  "model_exchanges": [
+    {
+      "messages": 1,
+      "response": {
+        "id": "msg_011CiELVaBrPVsHci6bkhJeT",
+        "container": null,
+        "content": [
+          {
+            "id": "toolu_0162vEVjnQJ1DWXerrpCyyJA",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "transaction_id": "56fb774b-b28b-4caa-b1c3-301fd2a4d92f"
+            },
+            "name": "get_transaction",
+            "type": "tool_use",
+            "toolset_name": null
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 5548
+          },
+          "cache_creation_input_tokens": 5548,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 4,
+          "output_tokens": 80,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 1724.0783340002963
+    },
+    {
+      "messages": 3,
+      "response": {
+        "id": "msg_011CiELVhNx7hA7gEjYULabA",
+        "container": null,
+        "content": [
+          {
+            "id": "toolu_01HXb8kEYiGkuo4t3BfhXYaJ",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "query": "REQUIRE_REVERSAL INVALID_STATE_TRANSITION MANUAL_REVIEW provider contradicted capture",
+              "k": 3
+            },
+            "name": "search_runbooks",
+            "type": "tool_use",
+            "toolset_name": null
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 2163
+          },
+          "cache_creation_input_tokens": 2163,
+          "cache_read_input_tokens": 5548,
+          "inference_geo": "global",
+          "input_tokens": 2,
+          "output_tokens": 117,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 1824.359749999985
+    },
+    {
+      "messages": 5,
+      "response": {
+        "id": "msg_011CiELWH5UvnsbBxnjpNoZi",
+        "container": null,
+        "content": [
+          {
+            "id": "toolu_01MDoXmNJAJTvKa66eV4cRfn",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "transaction_id": "56fb774b-b28b-4caa-b1c3-301fd2a4d92f"
+            },
+            "name": "get_ledger_entries",
+            "type": "tool_use",
+            "toolset_name": null
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 1061
+          },
+          "cache_creation_input_tokens": 1061,
+          "cache_read_input_tokens": 7711,
+          "inference_geo": "global",
+          "input_tokens": 2,
+          "output_tokens": 83,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 1582.1774579999328
+    },
+    {
+      "messages": 7,
+      "response": {
+        "id": "msg_011CiELWPj5sjtPHvABLsQjo",
+        "container": null,
+        "content": [
+          {
+            "signature": "CAQShAYKEAgkGAI4AUIIdGhpbmtpbmcSDP2fYSUdL7ko7P4uchoMEcveSh9FzZevlUcNIjBvWpizLi6XbOiTAdDYOUQ2kZz9TxLHDzyN7ZHV8+ySEDxZaIj1NtoB7qLaB4EXeHUqoQX8LDG8aRBa2WPzSK8LKgjJ+QDhSjhQf6zCgdv4SaHTTfjV+6+eY5QHvMdwuxu9tF3RB6TyB3t9b8o1n3FFHD367f49Ef+IMKepQfDOffF1FEMGm59JU32WC/Edj8aPEbb5+MARKKAAkft3sdRQvQnZ7aTxCEBHenJyRqEOP0toVGH5ZtqZofqK5ugVJAh/HWBH/gy3mxZElvbTlyufedZhsVHU8JDw9HWQUk80NPryDINX1hhbLvzHiHJndVl9KTXwfSlCuRIvt1yNM19d/D5k29dEnTLd8JUhCelvK3ZlOtes5PeUgY7WK2DITugAzPBIKDjyP5APwk68T6N+DzBbeqjhXAPqH+8ujNmWAihbH4mNgGKw4ZdJ71HlsI5yl51vBTD/ANpC9/K/JilQIYsEuXf3iSf0pZCRKFwXjXqQSjuWppQjEerqrKxNvtRSNhuOTyzZrvvlL9CNNJPETGwrjCJXaSQBrPjzuW9GYUrVE20BX2xoERo/Sn6BJI6//yEB3lQku7qEOEpwXgy7qL5wPEJxs/p4Rzycv1NOGW0Jbs/bDE8Uno6LfNAT9XYoxW0RE4dpdpP0bytXoUNtxpLpphSyCKq+TKQbIGSi6K86gIf49dZXfHtWdIAift7XARfsI1iQCb7S/95MHrzBkDkVhxYaxm75x1Oxn7kaueTw7zigx42iqb8Q6AFHdoyqhJz9iuSb03L/w/XtnrsuCKkkQdo/zcyh7KJUtDK0A/x77yRQgYq4yNITnBZqfYlak/tohhhjUv+sdumG2rtiWS7ULAv8yrmOicWj3aszOy1TGMuYD82ZPQc9WmgKzZ+vt7nshHkgHNjXI4agKvE7JwCZOjGfFUrV+BNnkbqEOpW3HbeYEfbn9iF9MvRJvZtI5yk6GAE=",
+            "thinking": "",
+            "type": "thinking"
+          },
+          {
+            "citations": null,
+            "text": "{\"transaction_id\":\"56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"classification\":\"unknown_outcome_needs_reversal\",\"summary\":\"The provider first reported SUCCESS for this 98,000.00 IDR payment, and the payment was captured. A later webhook reported FAILED. The state machine rejected it, because only a pending or authorized payment can fail. The payment is now held in MANUAL_REVIEW, held from SUCCESS. Its open review case (INVALID_STATE_TRANSITION) lists REQUIRE_REVERSAL among its allowed actions. The ledger is healthy: one balanced CAPTURE journal and no refunds or provider calls. The payment isn't in a settlement batch yet.\",\"evidence\":[{\"tool_call_id\":\"toolu_0162vEVjnQJ1DWXerrpCyyJA\",\"finding\":\"The payment is in MANUAL_REVIEW (held from SUCCESS). Provider event scn-evt-contradiction-1 (FAILED) contradicted the earlier SUCCESS event and was SENT_TO_REVIEW.\"},{\"tool_call_id\":\"toolu_0162vEVjnQJ1DWXerrpCyyJA\",\"finding\":\"Open review case 406bb354-6a36-42da-82bd-7924856bb7df has allowed_actions RELEASE_PAYMENT and REQUIRE_REVERSAL. No refunds or provider calls exist, and the payment is in no settlement batch.\"},{\"tool_call_id\":\"toolu_01MDoXmNJAJTvKa66eV4cRfn\",\"finding\":\"The single CAPTURE journal is balanced (provider_receivable 98000, merchant_payable -98000). This rules out a ledger mismatch.\"},{\"tool_call_id\":\"toolu_01HXb8kEYiGkuo4t3BfhXYaJ\",\"finding\":\"The runbooks say a contradiction holds an in-flight payment so it can't settle. Final outcomes are never overwritten, and refunds aren't sent while the case is open.\"}],\"recommended_action\":\"Have an operator resolve review case 406bb354-6a36-42da-82bd-7924856bb7df with REQUIRE_REVERSAL. This creates a reversal that a different operator must approve in PayFlow (maker-checker). Before approving, confirm with the provider whether the capture really failed. If the provider confirms the capture succeeded, RELEASE_PAYMENT is the alternative. Don't retry, refund, or post a ledger correction.\",\"proposal_id\":null,\"confidence\":0.85}",
+            "type": "text"
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 458
+          },
+          "cache_creation_input_tokens": 458,
+          "cache_read_input_tokens": 8772,
+          "inference_geo": "global",
+          "input_tokens": 2,
+          "output_tokens": 925,
+          "output_tokens_details": {
+            "thinking_tokens": 49
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 8839.839541999936
+    }
+  ],
+  "http_exchanges": [
+    {
+      "method": "GET",
+      "path": "/api/payment-intents",
+      "query": {
+        "limit": "100",
+        "merchantId": "scn-unknown-outcome",
+        "merchantReference": "SCN-UNKNOWN-OUTCOME-1"
+      },
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-2369d14cbfe94b51b80fed790e38f645",
+        "content-type": "application/json"
+      },
+      "text": "[{\"id\":\"56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"merchantId\":\"scn-unknown-outcome\",\"merchantReference\":\"SCN-UNKNOWN-OUTCOME-1\",\"amount\":98000.00,\"currency\":\"IDR\",\"state\":\"MANUAL_REVIEW\",\"stateBeforeReview\":\"SUCCESS\",\"capturedAt\":\"2026-12-21T05:41:13.526079Z\",\"refundedAmount\":0.00,\"reversedAmount\":0.00,\"startedAt\":\"2026-12-21T05:41:13.513529Z\",\"cancellationReason\":null,\"riskAction\":\"PHYSICAL_GOODS\",\"requiredConfirmation\":null,\"confirmedAt\":null,\"createdAt\":\"2026-12-21T05:41:13.507083Z\",\"updatedAt\":\"2026-12-21T05:41:13.540275Z\"}]",
+      "error": null,
+      "latency_ms": 13.00745900016409
+    },
+    {
+      "method": "GET",
+      "path": "/api/payment-intents/56fb774b-b28b-4caa-b1c3-301fd2a4d92f/case-file",
+      "query": {},
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-3c8af3d5538a4110940e0db052b2b761",
+        "content-type": "application/json"
+      },
+      "text": "{\"payment\":{\"id\":\"56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"merchantId\":\"scn-unknown-outcome\",\"merchantReference\":\"SCN-UNKNOWN-OUTCOME-1\",\"amount\":98000.00,\"currency\":\"IDR\",\"state\":\"MANUAL_REVIEW\",\"stateBeforeReview\":\"SUCCESS\",\"capturedAt\":\"2026-12-21T05:41:13.526079Z\",\"refundedAmount\":0.00,\"reversedAmount\":0.00,\"startedAt\":\"2026-12-21T05:41:13.513529Z\",\"cancellationReason\":null,\"riskAction\":\"PHYSICAL_GOODS\",\"requiredConfirmation\":null,\"confirmedAt\":null,\"createdAt\":\"2026-12-21T05:41:13.507083Z\",\"updatedAt\":\"2026-12-21T05:41:13.540275Z\"},\"attention\":{\"needsAction\":true,\"waitingOn\":\"Operator decision on the hold (held from SUCCESS): resolve an open review case with RELEASE_PAYMENT, FAIL_PAYMENT or REQUIRE_REVERSAL.\",\"openReviewCaseIds\":[\"406bb354-6a36-42da-82bd-7924856bb7df\"]},\"certainty\":[{\"stage\":\"AUTHORIZED\",\"known\":true,\"at\":\"2026-12-21T05:41:13.529345Z\",\"evidence\":\"WEBHOOK event sim_evt_4c4d30168bf54afab55d (SUCCESS)\"},{\"stage\":\"CAPTURED\",\"known\":true,\"at\":\"2026-12-21T05:41:13.526079Z\",\"evidence\":\"CAPTURE journal 7ec1a3b6-3090-4293-a357-d43751a65ef4\"},{\"stage\":\"PAID_OUT_BY_PROVIDER\",\"known\":false,\"at\":null,\"evidence\":\"not in a settlement batch yet\"},{\"stage\":\"LANDED_IN_BANK\",\"known\":false,\"at\":null,\"evidence\":\"no payout yet\"},{\"stage\":\"RECONCILED\",\"known\":false,\"at\":null,\"evidence\":\"provider report not matched yet\"}],\"riskDecision\":{\"id\":\"2e32c762-2bbe-4d72-a9be-5031b43e78e2\",\"paymentIntentId\":\"56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"merchantId\":\"scn-unknown-outcome\",\"merchantReference\":\"SCN-UNKNOWN-OUTCOME-1\",\"amount\":98000.00,\"currency\":\"IDR\",\"riskAction\":\"PHYSICAL_GOODS\",\"decision\":\"ALLOW\",\"rule\":\"BELOW_THRESHOLDS\",\"devicePoints\":0,\"amountPoints\":0,\"actionPoints\":0,\"missingEvidencePoints\":0,\"totalPoints\":0,\"severeSignal\":false,\"deviceLevel\":null,\"reportedLevel\":null,\"evidencePresent\":false,\"simulatedEvidence\":false,\"signals\":\"\",\"requiredConfirmation\":\"NONE\",\"outcome\":\"ALLOWED\",\"decidedAt\":\"2026-12-21T05:41:13.509896Z\",\"outcomeAt\":\"2026-12-21T05:41:13.509896Z\",\"label\":null,\"labelSource\":null,\"labelledAt\":null},\"providerTransactions\":[{\"id\":\"88673ec9-229c-4d3b-82db-c9601da77f05\",\"paymentIntentId\":\"56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"merchantId\":\"scn-unknown-outcome\",\"providerTransactionId\":\"sim_tx_f6da3d6dcedb44b0\",\"providerStatus\":\"SUCCESS\",\"amount\":98000.00,\"currency\":\"IDR\",\"settled\":false,\"settledOn\":null,\"createdAt\":\"2026-12-21T05:41:13.526100Z\",\"updatedAt\":\"2026-12-21T05:41:13.526100Z\"}],\"providerEvents\":[{\"id\":\"2cb9e75b-4907-465c-aeba-0d1b2798e7f2\",\"providerEventId\":\"sim_evt_4c4d30168bf54afab55d\",\"providerTransactionId\":\"sim_tx_f6da3d6dcedb44b0\",\"paymentIntentId\":\"56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"status\":\"SUCCESS\",\"amount\":98000.00,\"currency\":\"IDR\",\"outcome\":\"APPLIED\",\"source\":\"WEBHOOK\",\"detail\":\"Provider status SUCCESS moved the payment from PENDING to SUCCESS.\",\"reviewCaseId\":null,\"receivedAt\":\"2026-12-21T05:41:13.529345Z\"},{\"id\":\"243667f6-6d35-4a44-9c41-283c0dd8710c\",\"providerEventId\":\"scn-evt-contradiction-1\",\"providerTransactionId\":\"sim_tx_f6da3d6dcedb44b0\",\"paymentIntentId\":\"56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"status\":\"FAILED\",\"amount\":98000.00,\"currency\":\"IDR\",\"outcome\":\"SENT_TO_REVIEW\",\"source\":\"WEBHOOK\",\"detail\":\"Provider status FAILED contradicts the payment: Only a pending or authorized payment can fail. Current state: SUCCESS Payment held in MANUAL_REVIEW.\",\"reviewCaseId\":\"406bb354-6a36-42da-82bd-7924856bb7df\",\"receivedAt\":\"2026-12-21T05:41:13.548486Z\"}],\"providerCalls\":[],\"refunds\":[],\"settlementItems\":[],\"ledger\":[{\"id\":\"7ec1a3b6-3090-4293-a357-d43751a65ef4\",\"type\":\"CAPTURE\",\"reference\":\"56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"paymentIntentId\":\"56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"currency\":\"IDR\",\"description\":\"Payment captured by the provider.\",\"requestId\":\"da240d88-0bcd-413d-8940-ec1669ebbfbe\",\"createdAt\":\"2026-12-21T05:41:13.529067Z\",\"postings\":[{\"account\":\"provider_receivable\",\"amount\":98000.00},{\"account\":\"merchant_payable:scn-unknown-outcome\",\"amount\":-98000.00}]}],\"reviewCases\":[{\"id\":\"406bb354-6a36-42da-82bd-7924856bb7df\",\"reason\":\"INVALID_STATE_TRANSITION\",\"status\":\"OPEN\",\"referenceType\":\"PAYMENT_INTENT\",\"referenceId\":\"56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"paymentIntentId\":\"56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"paymentState\":\"MANUAL_REVIEW\",\"details\":\"Provider status FAILED contradicts the payment: Only a pending or authorized payment can fail. Current state: SUCCESS Payment held in MANUAL_REVIEW.\",\"createdBy\":\"provider\",\"createdAt\":\"2026-12-21T05:41:13.544893Z\",\"dueAt\":\"2026-12-21T09:41:13.544893Z\",\"overdue\":false,\"allowedActions\":[\"RELEASE_PAYMENT\",\"REQUIRE_REVERSAL\"],\"approvalRequiredFor\":[\"REQUIRE_REVERSAL\"],\"proposedAction\":null,\"proposedBy\":null,\"proposedAt\":null,\"proposalNote\":null,\"resolvedBy\":null,\"approvedBy\":null,\"resolvedAt\":null,\"resolutionAction\":null,\"resolutionNote\":null}],\"auditChain\":{\"chainKey\":\"payment:56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"events\":6,\"valid\":true,\"firstBrokenSequence\":null,\"problem\":null,\"headHash\":\"1c3997e3eeadc4a98eb2a7a3ab795d548ca95c228910276fd1019d52de24d2ac\"},\"timeline\":[{\"id\":\"5665ff8c-9778-4a2b-ae0d-60d2ee2a4543\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"paymentIntentId\":\"56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"eventType\":\"PAYMENT_INTENT_CREATED\",\"previousState\":null,\"newState\":null,\"actor\":\"merchant:scn-unknown-outcome\",\"reason\":\"Payment intent created for merchant reference SCN-UNKNOWN-OUTCOME-1\",\"metadata\":\"idempotencyKey=scn-create-scn-unknown-outcome-1\",\"requestId\":null,\"createdAt\":\"2026-12-21T05:41:13.507773Z\",\"chainKey\":\"payment:56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"sequenceNumber\":1,\"previousHash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"eventHash\":\"2a5ced8bb445cf7c3788a8335540c981558cecf7848c2f92f774a0d86260d37d\"},{\"id\":\"42598cae-62f0-4b6d-9c5d-c485f7b81a59\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"paymentIntentId\":\"56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"eventType\":\"RISK_DECISION\",\"previousState\":null,\"newState\":null,\"actor\":\"merchant:scn-unknown-outcome\",\"reason\":\"Allowed: 0 risk points, below every threshold.\",\"metadata\":\"decision=ALLOW,rule=BELOW_THRESHOLDS,points=0(device 0, amount 0, action 0),deviceLevel=null,reportedLevel=null,signals=,confirmation=NONE\",\"requestId\":null,\"createdAt\":\"2026-12-21T05:41:13.510211Z\",\"chainKey\":\"payment:56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"sequenceNumber\":2,\"previousHash\":\"2a5ced8bb445cf7c3788a8335540c981558cecf7848c2f92f774a0d86260d37d\",\"eventHash\":\"acf94b6208e6c9a27d48e50e8322ef493fb21b7a2c193b1fb5a869a03e6eb925\"},{\"id\":\"8f678410-0f5a-4d50-bd58-8b8626bd3b04\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"paymentIntentId\":\"56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"CREATED\",\"newState\":\"PENDING\",\"actor\":\"merchant:scn-unknown-outcome\",\"reason\":\"Payment execution started.\",\"metadata\":\"merchantReference=SCN-UNKNOWN-OUTCOME-1\",\"requestId\":null,\"createdAt\":\"2026-12-21T05:41:13.513559Z\",\"chainKey\":\"payment:56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"sequenceNumber\":3,\"previousHash\":\"acf94b6208e6c9a27d48e50e8322ef493fb21b7a2c193b1fb5a869a03e6eb925\",\"eventHash\":\"7a11429b34afcbab3ef5fa714453de7a1612b3f09e8984a5b4ab3b91a0f09444\"},{\"id\":\"e221ed86-13fa-4b28-9ad4-c56f7fe0f2bd\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"paymentIntentId\":\"56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"PENDING\",\"newState\":\"SUCCESS\",\"actor\":\"provider\",\"reason\":\"Provider captured the payment.\",\"metadata\":\"providerEventId=sim_evt_4c4d30168bf54afab55d,providerTransactionId=sim_tx_f6da3d6dcedb44b0,status=SUCCESS,source=WEBHOOK\",\"requestId\":\"da240d88-0bcd-413d-8940-ec1669ebbfbe\",\"createdAt\":\"2026-12-21T05:41:13.526338Z\",\"chainKey\":\"payment:56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"sequenceNumber\":4,\"previousHash\":\"7a11429b34afcbab3ef5fa714453de7a1612b3f09e8984a5b4ab3b91a0f09444\",\"eventHash\":\"ab516ec72560bc962445b1a3ed32e6333ff38d595176b61f44e4dbe3ff4ee525\"},{\"id\":\"6c1d0a81-35da-4d22-b9e3-d6ab8c86187a\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"paymentIntentId\":\"56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"SUCCESS\",\"newState\":\"MANUAL_REVIEW\",\"actor\":\"provider\",\"reason\":\"Provider status FAILED contradicts the payment: Only a pending or authorized payment can fail. Current state: SUCCESS Payment held for manual review.\",\"metadata\":\"providerEventId=scn-evt-contradiction-1,providerTransactionId=sim_tx_f6da3d6dcedb44b0,status=FAILED,source=WEBHOOK\",\"requestId\":null,\"createdAt\":\"2026-12-21T05:41:13.540355Z\",\"chainKey\":\"payment:56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"sequenceNumber\":5,\"previousHash\":\"ab516ec72560bc962445b1a3ed32e6333ff38d595176b61f44e4dbe3ff4ee525\",\"eventHash\":\"3c6be67589ef5521279dbe96ac8f035d5a05bf477d68593dc21b0007601d8e16\"},{\"id\":\"00ad7ec7-48f1-4231-ace0-5e99f3f947ca\",\"aggregateType\":\"PROVIDER_EVENT\",\"aggregateId\":\"scn-evt-contradiction-1\",\"paymentIntentId\":\"56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"eventType\":\"WEBHOOK_SENT_TO_REVIEW\",\"previousState\":null,\"newState\":null,\"actor\":\"provider\",\"reason\":\"Provider status FAILED contradicts the payment: Only a pending or authorized payment can fail. Current state: SUCCESS Payment held in MANUAL_REVIEW.\",\"metadata\":\"providerEventId=scn-evt-contradiction-1,providerTransactionId=sim_tx_f6da3d6dcedb44b0,status=FAILED,source=WEBHOOK,reason=INVALID_STATE_TRANSITION\",\"requestId\":null,\"createdAt\":\"2026-12-21T05:41:13.547292Z\",\"chainKey\":\"payment:56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"sequenceNumber\":6,\"previousHash\":\"3c6be67589ef5521279dbe96ac8f035d5a05bf477d68593dc21b0007601d8e16\",\"eventHash\":\"1c3997e3eeadc4a98eb2a7a3ab795d548ca95c228910276fd1019d52de24d2ac\"}]}",
+      "error": null,
+      "latency_ms": 22.458500000084314
+    },
+    {
+      "method": "GET",
+      "path": "/api/ledger/journals",
+      "query": {
+        "paymentIntentId": "56fb774b-b28b-4caa-b1c3-301fd2a4d92f"
+      },
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-bccdb28e17d54ad1ad6bd89bda668673",
+        "content-type": "application/json"
+      },
+      "text": "[{\"id\":\"7ec1a3b6-3090-4293-a357-d43751a65ef4\",\"type\":\"CAPTURE\",\"reference\":\"56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"paymentIntentId\":\"56fb774b-b28b-4caa-b1c3-301fd2a4d92f\",\"currency\":\"IDR\",\"description\":\"Payment captured by the provider.\",\"requestId\":\"da240d88-0bcd-413d-8940-ec1669ebbfbe\",\"createdAt\":\"2026-12-21T05:41:13.529067Z\",\"postings\":[{\"account\":\"provider_receivable\",\"amount\":98000.00},{\"account\":\"merchant_payable:scn-unknown-outcome\",\"amount\":-98000.00}]}]",
+      "error": null,
+      "latency_ms": 13.657625000178086
+    }
+  ],
+  "runbook_commit": "75067db",
+  "runbook_searches": [
+    {
+      "query": "REQUIRE_REVERSAL INVALID_STATE_TRANSITION MANUAL_REVIEW provider contradicted capture",
+      "k": 3,
+      "passages": [
+        {
+          "path": "docs/architecture-flow.md",
+          "heading_path": "# Architecture Flow",
+          "text": "E1 --> F[POST /api/refunds<br/>partial, Idempotency-Key, in-flight amounts reserved]\n    F -- reconciled payment --> R\n    R2 --> O\n    F --> O[Outbox command<br/>same transaction]\n    E1 -- provider asks for reversal before payout --> O\n    O --> OW[Outbox worker<br/>lease, call outside the transaction,<br/>lookup by key before resend, backoff + jitter]\n    OW -- success --> OS[Refund COMPLETED / payment REVERSED<br/>REFUND / REVERSAL journal]\n    OW -- refused --> OR[Refund FAILED + review case]\n    OW -- unknown after retries --> OU[NEEDS_REVIEW<br/>RETRY_PROVIDER_CALL is safe]",
+          "commit": "75067dbc4dc193b6a012af11d4cb9653a7d703f9",
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "docs/failure-scenarios.md",
+          "heading_path": "# Failure Scenarios › ## Refunds › ### Refund after reconciliation",
+          "text": "Expected: 202 `PENDING_REVIEW`; one operator proposes, a different operator approves; only then does the\nprovider execute it.\n\nProof: `ReviewWorkflowTest.shouldApproveARefundOnAReconciledPaymentWithTwoOperatorsAndLetTheProviderExecuteIt`",
+          "commit": "75067dbc4dc193b6a012af11d4cb9653a7d703f9",
+          "score": 0.016129032258064516
+        },
+        {
+          "path": "docs/security-review.md",
+          "heading_path": "# Security Review › ## Invalid state transitions",
+          "text": "Risk: late or contradictory events rewrite final states or let money move while facts are disputed.\n\nMitigation: the state machine rejects invalid transitions; a contradiction holds an in-flight payment so\nit cannot settle, and refunds are not sent to the provider while it is open. Final outcomes are never\noverwritten. (`ProviderWebhookTest`, `RefundTest.shouldHoldRefundsWhileTheProviderContradictsThePayment`)",
+          "commit": "75067dbc4dc193b6a012af11d4cb9653a7d703f9",
+          "score": 0.015873015873015872
+        }
+      ]
+    }
+  ],
+  "runbook_step_retry": true
+}

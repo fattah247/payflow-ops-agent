@@ -1,0 +1,78 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/reconciliation/three-way/batches/a3ac186d-8d73-4702-ba05-538533f1843f",
+    "query": {},
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "fdd44af8-a1b4-4c56-9d17-b2bd8a71c893"
+    },
+    "body": {
+      "batchId": "a3ac186d-8d73-4702-ba05-538533f1843f",
+      "merchantId": "fx-suspense-20261218164125",
+      "currency": "IDR",
+      "payoutReference": "PFBA3AC186D8D734702BA05538533F1843F",
+      "payoutStatus": "IN_TRANSIT",
+      "brokenReason": null,
+      "ledger": {
+        "batchTotal": 175000.00,
+        "captures": 175000.00,
+        "deductions": 0,
+        "journals": [
+          "PAYOUT",
+          "PAYOUT_IN_TRANSIT"
+        ]
+      },
+      "provider": {
+        "providerPayoutId": "sim_po_3cfe02a720f7449aaf00",
+        "fee": 525.00,
+        "net": 174475.00,
+        "expectedValueDate": "2026-12-19",
+        "reported": {
+          "id": "f5afe4f2-1934-4c61-9556-85406f4452a4",
+          "settlementBatchId": "a3ac186d-8d73-4702-ba05-538533f1843f",
+          "reportDate": "2026-12-18",
+          "providerPayoutId": "sim_po_3cfe02a720f7449aaf00",
+          "grossAmount": 175000.00,
+          "feeAmount": 525.00,
+          "netAmount": 174475.00,
+          "currency": "IDR",
+          "valueDate": "2026-12-19",
+          "consistent": true,
+          "importedBy": "operator:ops-ana",
+          "importedAt": "2026-12-18T09:41:28.820716Z"
+        }
+      },
+      "bank": [],
+      "checks": [
+        {
+          "name": "provider accepted the payout",
+          "passed": true,
+          "detail": "payout sim_po_3cfe02a720f7449aaf00: fee 525.00, net 174475.00, expected value date 2026-12-19"
+        },
+        {
+          "name": "provider: gross - fee = net",
+          "passed": true,
+          "detail": "175000.00 - 525.00 = 174475.00"
+        },
+        {
+          "name": "provider report agrees with the ledger",
+          "passed": true,
+          "detail": "reported gross 175000.00, fee 525.00, net 174475.00 on 2026-12-18"
+        },
+        {
+          "name": "bank credit matched",
+          "passed": null,
+          "detail": "no matching credit yet"
+        }
+      ],
+      "breaks": []
+    }
+  }
+}

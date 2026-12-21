@@ -1,0 +1,31 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/review-cases/71ed5c7f-89da-4699-9089-5b89444cc0af/resolve",
+    "query": {},
+    "caller": "operator",
+    "headers": {
+      "Idempotency-Key": "propose-42a920c0-1981-4dc3-ad8c-219ff5d15eee"
+    },
+    "body": {
+      "action": "REQUIRE_REVERSAL",
+      "note": "Chargeback evidence is valid"
+    }
+  },
+  "response": {
+    "status": 422,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "ab102d60-ae01-4351-a55f-531089e74228"
+    },
+    "body": {
+      "timestamp": "2026-12-18T09:42:11.888605960Z",
+      "status": 422,
+      "error": "Unprocessable Entity",
+      "code": "RESOLUTION_ACTION_NOT_APPLICABLE",
+      "message": "REQUIRE_REVERSAL proposed by operator:ops-ana is awaiting approval. Approve it or reject the proposal first.",
+      "retryable": false,
+      "requestId": "ab102d60-ae01-4351-a55f-531089e74228"
+    }
+  }
+}

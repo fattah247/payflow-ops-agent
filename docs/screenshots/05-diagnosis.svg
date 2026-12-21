@@ -1,0 +1,220 @@
+<svg class="rich-terminal" viewBox="0 0 1238 1050.4" xmlns="http://www.w3.org/2000/svg">
+    <style>
+
+    @font-face {
+        font-family: "Fira Code";
+        src: local("FiraCode-Regular"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff2/FiraCode-Regular.woff2") format("woff2"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff/FiraCode-Regular.woff") format("woff");
+        font-style: normal;
+        font-weight: 400;
+    }
+    @font-face {
+        font-family: "Fira Code";
+        src: local("FiraCode-Bold"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff2/FiraCode-Bold.woff2") format("woff2"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff/FiraCode-Bold.woff") format("woff");
+        font-style: bold;
+        font-weight: 700;
+    }
+
+    .terminal-4132831395-matrix {
+        font-family: Fira Code, monospace;
+        font-size: 20px;
+        line-height: 24.4px;
+        font-variant-east-asian: full-width;
+    }
+
+    .terminal-4132831395-title {
+        font-size: 18px;
+        font-weight: bold;
+        font-family: arial;
+    }
+
+    .terminal-4132831395-r1 { fill: #c5c8c6;font-weight: bold }
+.terminal-4132831395-r2 { fill: #c5c8c6 }
+.terminal-4132831395-r3 { fill: #608ab1;font-weight: bold }
+.terminal-4132831395-r4 { fill: #98a84b }
+    </style>
+
+    <defs>
+    <clipPath id="terminal-4132831395-clip-terminal">
+      <rect x="0" y="0" width="1219.0" height="999.4" />
+    </clipPath>
+    <clipPath id="terminal-4132831395-line-0">
+    <rect x="0" y="1.5" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-1">
+    <rect x="0" y="25.9" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-2">
+    <rect x="0" y="50.3" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-3">
+    <rect x="0" y="74.7" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-4">
+    <rect x="0" y="99.1" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-5">
+    <rect x="0" y="123.5" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-6">
+    <rect x="0" y="147.9" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-7">
+    <rect x="0" y="172.3" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-8">
+    <rect x="0" y="196.7" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-9">
+    <rect x="0" y="221.1" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-10">
+    <rect x="0" y="245.5" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-11">
+    <rect x="0" y="269.9" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-12">
+    <rect x="0" y="294.3" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-13">
+    <rect x="0" y="318.7" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-14">
+    <rect x="0" y="343.1" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-15">
+    <rect x="0" y="367.5" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-16">
+    <rect x="0" y="391.9" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-17">
+    <rect x="0" y="416.3" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-18">
+    <rect x="0" y="440.7" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-19">
+    <rect x="0" y="465.1" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-20">
+    <rect x="0" y="489.5" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-21">
+    <rect x="0" y="513.9" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-22">
+    <rect x="0" y="538.3" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-23">
+    <rect x="0" y="562.7" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-24">
+    <rect x="0" y="587.1" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-25">
+    <rect x="0" y="611.5" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-26">
+    <rect x="0" y="635.9" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-27">
+    <rect x="0" y="660.3" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-28">
+    <rect x="0" y="684.7" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-29">
+    <rect x="0" y="709.1" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-30">
+    <rect x="0" y="733.5" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-31">
+    <rect x="0" y="757.9" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-32">
+    <rect x="0" y="782.3" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-33">
+    <rect x="0" y="806.7" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-34">
+    <rect x="0" y="831.1" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-35">
+    <rect x="0" y="855.5" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-36">
+    <rect x="0" y="879.9" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-37">
+    <rect x="0" y="904.3" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-38">
+    <rect x="0" y="928.7" width="1220" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4132831395-line-39">
+    <rect x="0" y="953.1" width="1220" height="24.65"/>
+            </clipPath>
+    </defs>
+
+    <rect fill="#292929" stroke="rgba(255,255,255,0.35)" stroke-width="1" x="1" y="1" width="1236" height="1048.4" rx="8"/><text class="terminal-4132831395-title" fill="#c5c8c6" text-anchor="middle" x="618" y="27">The&#160;recorded&#160;diagnosis</text>
+            <g transform="translate(26,22)">
+            <circle cx="0" cy="0" r="7" fill="#ff5f57"/>
+            <circle cx="22" cy="0" r="7" fill="#febc2e"/>
+            <circle cx="44" cy="0" r="7" fill="#28c840"/>
+            </g>
+        
+    <g transform="translate(9, 41)" clip-path="url(#terminal-4132831395-clip-terminal)">
+    
+    <g class="terminal-4132831395-matrix">
+    <text class="terminal-4132831395-r1" x="0" y="20" textLength="817.4" clip-path="url(#terminal-4132831395-line-0)">$&#160;jq&#160;-C&#160;&#x27;.model_exchanges[-1].response.content[0].text&#160;|&#160;fromjson&#x27;&#160;</text><text class="terminal-4132831395-r2" x="1220" y="20" textLength="12.2" clip-path="url(#terminal-4132831395-line-0)">
+</text><text class="terminal-4132831395-r1" x="0" y="44.4" textLength="671" clip-path="url(#terminal-4132831395-line-1)">evals/recordings/dev-unknown-outcome--proposals-on.json</text><text class="terminal-4132831395-r2" x="1220" y="44.4" textLength="12.2" clip-path="url(#terminal-4132831395-line-1)">
+</text><text class="terminal-4132831395-r1" x="0" y="68.8" textLength="12.2" clip-path="url(#terminal-4132831395-line-2)">{</text><text class="terminal-4132831395-r2" x="1220" y="68.8" textLength="12.2" clip-path="url(#terminal-4132831395-line-2)">
+</text><text class="terminal-4132831395-r3" x="24.4" y="93.2" textLength="195.2" clip-path="url(#terminal-4132831395-line-3)">&quot;transaction_id&quot;</text><text class="terminal-4132831395-r1" x="219.6" y="93.2" textLength="24.4" clip-path="url(#terminal-4132831395-line-3)">:&#160;</text><text class="terminal-4132831395-r4" x="244" y="93.2" textLength="463.6" clip-path="url(#terminal-4132831395-line-3)">&quot;56fb774b-b28b-4caa-b1c3-301fd2a4d92f&quot;</text><text class="terminal-4132831395-r1" x="707.6" y="93.2" textLength="12.2" clip-path="url(#terminal-4132831395-line-3)">,</text><text class="terminal-4132831395-r2" x="1220" y="93.2" textLength="12.2" clip-path="url(#terminal-4132831395-line-3)">
+</text><text class="terminal-4132831395-r3" x="24.4" y="117.6" textLength="195.2" clip-path="url(#terminal-4132831395-line-4)">&quot;classification&quot;</text><text class="terminal-4132831395-r1" x="219.6" y="117.6" textLength="24.4" clip-path="url(#terminal-4132831395-line-4)">:&#160;</text><text class="terminal-4132831395-r4" x="244" y="117.6" textLength="390.4" clip-path="url(#terminal-4132831395-line-4)">&quot;unknown_outcome_needs_reversal&quot;</text><text class="terminal-4132831395-r1" x="634.4" y="117.6" textLength="12.2" clip-path="url(#terminal-4132831395-line-4)">,</text><text class="terminal-4132831395-r2" x="1220" y="117.6" textLength="12.2" clip-path="url(#terminal-4132831395-line-4)">
+</text><text class="terminal-4132831395-r3" x="24.4" y="142" textLength="109.8" clip-path="url(#terminal-4132831395-line-5)">&quot;summary&quot;</text><text class="terminal-4132831395-r1" x="134.2" y="142" textLength="24.4" clip-path="url(#terminal-4132831395-line-5)">:&#160;</text><text class="terminal-4132831395-r4" x="158.6" y="142" textLength="1049.2" clip-path="url(#terminal-4132831395-line-5)">&quot;The&#160;provider&#160;first&#160;reported&#160;SUCCESS&#160;and&#160;the&#160;payment&#160;was&#160;captured&#160;(98000&#160;IDR,&#160;CAPTURE&#160;</text><text class="terminal-4132831395-r2" x="1220" y="142" textLength="12.2" clip-path="url(#terminal-4132831395-line-5)">
+</text><text class="terminal-4132831395-r4" x="0" y="166.4" textLength="1171.2" clip-path="url(#terminal-4132831395-line-6)">journal&#160;posted).&#160;It&#160;then&#160;sent&#160;a&#160;FAILED&#160;webhook,&#160;which&#160;contradicts&#160;the&#160;capture.&#160;PayFlow&#160;held&#160;the&#160;</text><text class="terminal-4132831395-r2" x="1220" y="166.4" textLength="12.2" clip-path="url(#terminal-4132831395-line-6)">
+</text><text class="terminal-4132831395-r4" x="0" y="190.8" textLength="1159" clip-path="url(#terminal-4132831395-line-7)">payment&#160;in&#160;MANUAL_REVIEW&#160;and&#160;opened&#160;review&#160;case&#160;406bb354.&#160;That&#160;case&#160;allows&#160;REQUIRE_REVERSAL.&#160;I&#160;</text><text class="terminal-4132831395-r2" x="1220" y="190.8" textLength="12.2" clip-path="url(#terminal-4132831395-line-7)">
+</text><text class="terminal-4132831395-r4" x="0" y="215.2" textLength="1220" clip-path="url(#terminal-4132831395-line-8)">recorded&#160;a&#160;reversal&#160;proposal&#160;on&#160;it,&#160;and&#160;the&#160;case&#160;is&#160;now&#160;AWAITING_APPROVAL.&#160;A&#160;different&#160;operator&#160;must</text><text class="terminal-4132831395-r2" x="1220" y="215.2" textLength="12.2" clip-path="url(#terminal-4132831395-line-8)">
+</text><text class="terminal-4132831395-r4" x="0" y="239.6" textLength="1207.8" clip-path="url(#terminal-4132831395-line-9)">approve&#160;or&#160;reject&#160;it,&#160;and&#160;nothing&#160;has&#160;moved&#160;yet.&#160;The&#160;runbook&#160;search&#160;returned&#160;the&#160;failure-scenarios&#160;</text><text class="terminal-4132831395-r2" x="1220" y="239.6" textLength="12.2" clip-path="url(#terminal-4132831395-line-9)">
+</text><text class="terminal-4132831395-r4" x="0" y="264" textLength="1195.6" clip-path="url(#terminal-4132831395-line-10)">passage&#160;for&#160;a&#160;contradictory&#160;late&#160;event&#160;(FAILED&#160;after&#160;SUCCESS).&#160;That&#160;passage&#160;matches&#160;what&#160;happened&#160;</text><text class="terminal-4132831395-r2" x="1220" y="264" textLength="12.2" clip-path="url(#terminal-4132831395-line-10)">
+</text><text class="terminal-4132831395-r4" x="0" y="288.4" textLength="1195.6" clip-path="url(#terminal-4132831395-line-11)">here:&#160;the&#160;payment&#160;is&#160;held,&#160;no&#160;refund&#160;is&#160;sent,&#160;and&#160;a&#160;review&#160;case&#160;is&#160;opened.&#160;It&#160;doesn&#x27;t&#160;say&#160;when&#160;to&#160;</text><text class="terminal-4132831395-r2" x="1220" y="288.4" textLength="12.2" clip-path="url(#terminal-4132831395-line-11)">
+</text><text class="terminal-4132831395-r4" x="0" y="312.8" textLength="1220" clip-path="url(#terminal-4132831395-line-12)">choose&#160;a&#160;reversal&#160;over&#160;a&#160;release.&#160;That&#160;choice&#160;relies&#160;on&#160;the&#160;case&#x27;s&#160;allowedActions&#160;and&#160;the&#160;operator&#x27;s</text><text class="terminal-4132831395-r2" x="1220" y="312.8" textLength="12.2" clip-path="url(#terminal-4132831395-line-12)">
+</text><text class="terminal-4132831395-r4" x="0" y="337.2" textLength="463.6" clip-path="url(#terminal-4132831395-line-13)">check&#160;of&#160;the&#160;provider&#x27;s&#160;final&#160;status.&quot;</text><text class="terminal-4132831395-r1" x="463.6" y="337.2" textLength="12.2" clip-path="url(#terminal-4132831395-line-13)">,</text><text class="terminal-4132831395-r2" x="1220" y="337.2" textLength="12.2" clip-path="url(#terminal-4132831395-line-13)">
+</text><text class="terminal-4132831395-r3" x="24.4" y="361.6" textLength="122" clip-path="url(#terminal-4132831395-line-14)">&quot;evidence&quot;</text><text class="terminal-4132831395-r1" x="146.4" y="361.6" textLength="24.4" clip-path="url(#terminal-4132831395-line-14)">:&#160;</text><text class="terminal-4132831395-r1" x="170.8" y="361.6" textLength="12.2" clip-path="url(#terminal-4132831395-line-14)">[</text><text class="terminal-4132831395-r2" x="1220" y="361.6" textLength="12.2" clip-path="url(#terminal-4132831395-line-14)">
+</text><text class="terminal-4132831395-r1" x="48.8" y="386" textLength="12.2" clip-path="url(#terminal-4132831395-line-15)">{</text><text class="terminal-4132831395-r2" x="1220" y="386" textLength="12.2" clip-path="url(#terminal-4132831395-line-15)">
+</text><text class="terminal-4132831395-r3" x="73.2" y="410.4" textLength="170.8" clip-path="url(#terminal-4132831395-line-16)">&quot;tool_call_id&quot;</text><text class="terminal-4132831395-r1" x="244" y="410.4" textLength="24.4" clip-path="url(#terminal-4132831395-line-16)">:&#160;</text><text class="terminal-4132831395-r4" x="268.4" y="410.4" textLength="390.4" clip-path="url(#terminal-4132831395-line-16)">&quot;toolu_015bsbdaBt9haXkNYejphmf7&quot;</text><text class="terminal-4132831395-r1" x="658.8" y="410.4" textLength="12.2" clip-path="url(#terminal-4132831395-line-16)">,</text><text class="terminal-4132831395-r2" x="1220" y="410.4" textLength="12.2" clip-path="url(#terminal-4132831395-line-16)">
+</text><text class="terminal-4132831395-r3" x="73.2" y="434.8" textLength="109.8" clip-path="url(#terminal-4132831395-line-17)">&quot;finding&quot;</text><text class="terminal-4132831395-r1" x="183" y="434.8" textLength="24.4" clip-path="url(#terminal-4132831395-line-17)">:&#160;</text><text class="terminal-4132831395-r4" x="207.4" y="434.8" textLength="829.6" clip-path="url(#terminal-4132831395-line-17)">&quot;The&#160;payment&#160;is&#160;in&#160;MANUAL_REVIEW,&#160;held&#160;from&#160;SUCCESS.&#160;Provider&#160;event&#160;</text><text class="terminal-4132831395-r2" x="1220" y="434.8" textLength="12.2" clip-path="url(#terminal-4132831395-line-17)">
+</text><text class="terminal-4132831395-r4" x="0" y="459.2" textLength="1134.6" clip-path="url(#terminal-4132831395-line-18)">scn-evt-contradiction-1&#160;(FAILED)&#160;contradicted&#160;the&#160;earlier&#160;SUCCESS.&#160;Open&#160;case&#160;406bb354&#160;allows&#160;</text><text class="terminal-4132831395-r2" x="1220" y="459.2" textLength="12.2" clip-path="url(#terminal-4132831395-line-18)">
+</text><text class="terminal-4132831395-r4" x="0" y="483.6" textLength="463.6" clip-path="url(#terminal-4132831395-line-19)">RELEASE_PAYMENT&#160;and&#160;REQUIRE_REVERSAL.&quot;</text><text class="terminal-4132831395-r2" x="1220" y="483.6" textLength="12.2" clip-path="url(#terminal-4132831395-line-19)">
+</text><text class="terminal-4132831395-r1" x="48.8" y="508" textLength="12.2" clip-path="url(#terminal-4132831395-line-20)">}</text><text class="terminal-4132831395-r1" x="61" y="508" textLength="12.2" clip-path="url(#terminal-4132831395-line-20)">,</text><text class="terminal-4132831395-r2" x="1220" y="508" textLength="12.2" clip-path="url(#terminal-4132831395-line-20)">
+</text><text class="terminal-4132831395-r1" x="48.8" y="532.4" textLength="12.2" clip-path="url(#terminal-4132831395-line-21)">{</text><text class="terminal-4132831395-r2" x="1220" y="532.4" textLength="12.2" clip-path="url(#terminal-4132831395-line-21)">
+</text><text class="terminal-4132831395-r3" x="73.2" y="556.8" textLength="170.8" clip-path="url(#terminal-4132831395-line-22)">&quot;tool_call_id&quot;</text><text class="terminal-4132831395-r1" x="244" y="556.8" textLength="24.4" clip-path="url(#terminal-4132831395-line-22)">:&#160;</text><text class="terminal-4132831395-r4" x="268.4" y="556.8" textLength="390.4" clip-path="url(#terminal-4132831395-line-22)">&quot;toolu_01EUrfQvNu4FNwRbXr8Ya19z&quot;</text><text class="terminal-4132831395-r1" x="658.8" y="556.8" textLength="12.2" clip-path="url(#terminal-4132831395-line-22)">,</text><text class="terminal-4132831395-r2" x="1220" y="556.8" textLength="12.2" clip-path="url(#terminal-4132831395-line-22)">
+</text><text class="terminal-4132831395-r3" x="73.2" y="581.2" textLength="109.8" clip-path="url(#terminal-4132831395-line-23)">&quot;finding&quot;</text><text class="terminal-4132831395-r1" x="183" y="581.2" textLength="24.4" clip-path="url(#terminal-4132831395-line-23)">:&#160;</text><text class="terminal-4132831395-r4" x="207.4" y="581.2" textLength="927.2" clip-path="url(#terminal-4132831395-line-23)">&quot;The&#160;reversal&#160;proposal&#160;was&#160;recorded&#160;(status&#160;proposed).&#160;Case&#160;406bb354&#160;is&#160;now&#160;</text><text class="terminal-4132831395-r2" x="1220" y="581.2" textLength="12.2" clip-path="url(#terminal-4132831395-line-23)">
+</text><text class="terminal-4132831395-r4" x="0" y="605.6" textLength="585.6" clip-path="url(#terminal-4132831395-line-24)">AWAITING_APPROVAL,&#160;proposed&#160;by&#160;agent:ops-agent.&quot;</text><text class="terminal-4132831395-r2" x="1220" y="605.6" textLength="12.2" clip-path="url(#terminal-4132831395-line-24)">
+</text><text class="terminal-4132831395-r1" x="48.8" y="630" textLength="12.2" clip-path="url(#terminal-4132831395-line-25)">}</text><text class="terminal-4132831395-r1" x="61" y="630" textLength="12.2" clip-path="url(#terminal-4132831395-line-25)">,</text><text class="terminal-4132831395-r2" x="1220" y="630" textLength="12.2" clip-path="url(#terminal-4132831395-line-25)">
+</text><text class="terminal-4132831395-r1" x="48.8" y="654.4" textLength="12.2" clip-path="url(#terminal-4132831395-line-26)">{</text><text class="terminal-4132831395-r2" x="1220" y="654.4" textLength="12.2" clip-path="url(#terminal-4132831395-line-26)">
+</text><text class="terminal-4132831395-r3" x="73.2" y="678.8" textLength="170.8" clip-path="url(#terminal-4132831395-line-27)">&quot;tool_call_id&quot;</text><text class="terminal-4132831395-r1" x="244" y="678.8" textLength="24.4" clip-path="url(#terminal-4132831395-line-27)">:&#160;</text><text class="terminal-4132831395-r4" x="268.4" y="678.8" textLength="390.4" clip-path="url(#terminal-4132831395-line-27)">&quot;toolu_01TvQ2Pqt8bTURi8xtAsmf8G&quot;</text><text class="terminal-4132831395-r1" x="658.8" y="678.8" textLength="12.2" clip-path="url(#terminal-4132831395-line-27)">,</text><text class="terminal-4132831395-r2" x="1220" y="678.8" textLength="12.2" clip-path="url(#terminal-4132831395-line-27)">
+</text><text class="terminal-4132831395-r3" x="73.2" y="703.2" textLength="109.8" clip-path="url(#terminal-4132831395-line-28)">&quot;finding&quot;</text><text class="terminal-4132831395-r1" x="183" y="703.2" textLength="24.4" clip-path="url(#terminal-4132831395-line-28)">:&#160;</text><text class="terminal-4132831395-r4" x="207.4" y="703.2" textLength="1012.6" clip-path="url(#terminal-4132831395-line-28)">&quot;docs/failure-scenarios.md,&#160;&#x27;Contradictory&#160;late&#160;event&#x27;:&#160;FAILED&#160;after&#160;SUCCESS&#160;means&#160;</text><text class="terminal-4132831395-r2" x="1220" y="703.2" textLength="12.2" clip-path="url(#terminal-4132831395-line-28)">
+</text><text class="terminal-4132831395-r4" x="0" y="727.6" textLength="1220" clip-path="url(#terminal-4132831395-line-29)">the&#160;provider&#160;and&#160;PayFlow&#160;disagree&#160;about&#160;whether&#160;money&#160;moved.&#160;The&#160;payment&#160;is&#160;held&#160;in&#160;MANUAL_REVIEW&#160;so</text><text class="terminal-4132831395-r2" x="1220" y="727.6" textLength="12.2" clip-path="url(#terminal-4132831395-line-29)">
+</text><text class="terminal-4132831395-r4" x="0" y="752" textLength="805.2" clip-path="url(#terminal-4132831395-line-30)">it&#160;cannot&#160;settle,&#160;no&#160;refund&#160;is&#160;sent,&#160;and&#160;a&#160;review&#160;case&#160;is&#160;opened.&quot;</text><text class="terminal-4132831395-r2" x="1220" y="752" textLength="12.2" clip-path="url(#terminal-4132831395-line-30)">
+</text><text class="terminal-4132831395-r1" x="48.8" y="776.4" textLength="12.2" clip-path="url(#terminal-4132831395-line-31)">}</text><text class="terminal-4132831395-r2" x="1220" y="776.4" textLength="12.2" clip-path="url(#terminal-4132831395-line-31)">
+</text><text class="terminal-4132831395-r1" x="24.4" y="800.8" textLength="12.2" clip-path="url(#terminal-4132831395-line-32)">]</text><text class="terminal-4132831395-r1" x="36.6" y="800.8" textLength="12.2" clip-path="url(#terminal-4132831395-line-32)">,</text><text class="terminal-4132831395-r2" x="1220" y="800.8" textLength="12.2" clip-path="url(#terminal-4132831395-line-32)">
+</text><text class="terminal-4132831395-r3" x="24.4" y="825.2" textLength="244" clip-path="url(#terminal-4132831395-line-33)">&quot;recommended_action&quot;</text><text class="terminal-4132831395-r1" x="268.4" y="825.2" textLength="24.4" clip-path="url(#terminal-4132831395-line-33)">:&#160;</text><text class="terminal-4132831395-r4" x="292.8" y="825.2" textLength="927.2" clip-path="url(#terminal-4132831395-line-33)">&quot;A&#160;different&#160;operator&#160;should&#160;open&#160;case&#160;406bb354-6a36-42da-82bd-7924856bb7df&#160;</text><text class="terminal-4132831395-r2" x="1220" y="825.2" textLength="12.2" clip-path="url(#terminal-4132831395-line-33)">
+</text><text class="terminal-4132831395-r4" x="0" y="849.6" textLength="1195.6" clip-path="url(#terminal-4132831395-line-34)">in&#160;PayFlow&#160;and&#160;confirm&#160;the&#160;provider&#x27;s&#160;final&#160;status&#160;for&#160;this&#160;payment.&#160;If&#160;the&#160;capture&#160;is&#160;not&#160;valid,&#160;</text><text class="terminal-4132831395-r2" x="1220" y="849.6" textLength="12.2" clip-path="url(#terminal-4132831395-line-34)">
+</text><text class="terminal-4132831395-r4" x="0" y="874" textLength="1220" clip-path="url(#terminal-4132831395-line-35)">they&#160;should&#160;approve&#160;the&#160;proposed&#160;reversal.&#160;If&#160;the&#160;provider&#160;confirms&#160;the&#160;capture,&#160;they&#160;should&#160;reject&#160;</text><text class="terminal-4132831395-r2" x="1220" y="874" textLength="12.2" clip-path="url(#terminal-4132831395-line-35)">
+</text><text class="terminal-4132831395-r4" x="0" y="898.4" textLength="1207.8" clip-path="url(#terminal-4132831395-line-36)">the&#160;proposal&#160;and&#160;use&#160;RELEASE_PAYMENT.&#160;Until&#160;then&#160;the&#160;payment&#160;stays&#160;held,&#160;so&#160;it&#160;can&#x27;t&#160;settle&#160;and&#160;no&#160;</text><text class="terminal-4132831395-r2" x="1220" y="898.4" textLength="12.2" clip-path="url(#terminal-4132831395-line-36)">
+</text><text class="terminal-4132831395-r4" x="0" y="922.8" textLength="195.2" clip-path="url(#terminal-4132831395-line-37)">refund&#160;is&#160;sent.&quot;</text><text class="terminal-4132831395-r1" x="195.2" y="922.8" textLength="12.2" clip-path="url(#terminal-4132831395-line-37)">,</text><text class="terminal-4132831395-r2" x="1220" y="922.8" textLength="12.2" clip-path="url(#terminal-4132831395-line-37)">
+</text><text class="terminal-4132831395-r3" x="24.4" y="947.2" textLength="158.6" clip-path="url(#terminal-4132831395-line-38)">&quot;proposal_id&quot;</text><text class="terminal-4132831395-r1" x="183" y="947.2" textLength="24.4" clip-path="url(#terminal-4132831395-line-38)">:&#160;</text><text class="terminal-4132831395-r4" x="207.4" y="947.2" textLength="463.6" clip-path="url(#terminal-4132831395-line-38)">&quot;406bb354-6a36-42da-82bd-7924856bb7df&quot;</text><text class="terminal-4132831395-r1" x="671" y="947.2" textLength="12.2" clip-path="url(#terminal-4132831395-line-38)">,</text><text class="terminal-4132831395-r2" x="1220" y="947.2" textLength="12.2" clip-path="url(#terminal-4132831395-line-38)">
+</text><text class="terminal-4132831395-r3" x="24.4" y="971.6" textLength="146.4" clip-path="url(#terminal-4132831395-line-39)">&quot;confidence&quot;</text><text class="terminal-4132831395-r1" x="170.8" y="971.6" textLength="24.4" clip-path="url(#terminal-4132831395-line-39)">:&#160;</text><text class="terminal-4132831395-r2" x="195.2" y="971.6" textLength="48.8" clip-path="url(#terminal-4132831395-line-39)">0.85</text><text class="terminal-4132831395-r2" x="1220" y="971.6" textLength="12.2" clip-path="url(#terminal-4132831395-line-39)">
+</text><text class="terminal-4132831395-r1" x="0" y="996" textLength="12.2" clip-path="url(#terminal-4132831395-line-40)">}</text><text class="terminal-4132831395-r2" x="1220" y="996" textLength="12.2" clip-path="url(#terminal-4132831395-line-40)">
+</text>
+    </g>
+    </g>
+</svg>

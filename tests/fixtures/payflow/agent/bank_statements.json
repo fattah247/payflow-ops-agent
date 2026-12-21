@@ -1,0 +1,33 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/bank/statements",
+    "query": {
+      "limit": 1
+    },
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "link": "<http://localhost:8080/api/bank/statements?limit=1&after=MTc5NzU4Njg4OS41MTA0NzAwMC4xZTJkOTgyOS04NTU4LTRjNjQtODIxOS1lNjAyZjRkMDMwNjc>; rel=\"next\"",
+      "x-next-after": "MTc5NzU4Njg4OS41MTA0NzAwMC4xZTJkOTgyOS04NTU4LTRjNjQtODIxOS1lNjAyZjRkMDMwNjc",
+      "x-request-id": "59d1dc37-091b-421c-8502-d57f8213a312"
+    },
+    "body": [
+      {
+        "statementDate": "2026-12-19",
+        "entryCount": 2,
+        "openingBalance": 0.00,
+        "closingBalance": 423725.00,
+        "accountId": "PAYFLOW-SETTLE-IDR",
+        "importedAt": "2026-12-18T09:41:29.051047Z",
+        "statementId": "STMT-IDR-20261219-2",
+        "sequenceNumber": 2
+      }
+    ]
+  }
+}

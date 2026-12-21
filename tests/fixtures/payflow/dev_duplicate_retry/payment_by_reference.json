@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/payment-intents",
+    "query": {
+      "merchantId": "scn-duplicate-retry",
+      "merchantReference": "SCN-DUP-RETRY-1"
+    },
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "d675f8ff-486f-4883-920d-2ad6dc734f5d"
+    },
+    "body": [
+      {
+        "id": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+        "merchantId": "scn-duplicate-retry",
+        "merchantReference": "SCN-DUP-RETRY-1",
+        "amount": 75000.00,
+        "currency": "IDR",
+        "state": "SUCCESS",
+        "stateBeforeReview": null,
+        "capturedAt": "2026-12-18T09:41:00.044411Z",
+        "refundedAmount": 25000.00,
+        "reversedAmount": 0.00,
+        "startedAt": "2026-12-18T09:41:00.029704Z",
+        "cancellationReason": null,
+        "riskAction": "PHYSICAL_GOODS",
+        "requiredConfirmation": null,
+        "confirmedAt": null,
+        "createdAt": "2026-12-18T09:41:00.015912Z",
+        "updatedAt": "2026-12-18T09:41:00.101189Z"
+      }
+    ]
+  }
+}

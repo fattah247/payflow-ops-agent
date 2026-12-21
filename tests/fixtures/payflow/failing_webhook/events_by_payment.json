@@ -1,0 +1,120 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/events",
+    "query": {
+      "paymentIntentId": "71e374ba-e2f9-4948-a76b-bfd808182774"
+    },
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "4228f441-8554-460d-944f-59f2a6802976"
+    },
+    "body": [
+      {
+        "id": "05e98b85-c205-4721-bedb-4d715521c802",
+        "type": "payment.created",
+        "merchantId": "fx-webhook-20261218164125",
+        "paymentIntentId": "71e374ba-e2f9-4948-a76b-bfd808182774",
+        "refundId": null,
+        "sequence": 1,
+        "state": "CREATED",
+        "status": "PENDING",
+        "attempts": 2,
+        "lastStatusCode": 500,
+        "lastError": "The endpoint answered HTTP 500.",
+        "nextAttemptAt": "2026-12-18T09:42:45.652895Z",
+        "deliveredAt": null,
+        "createdAt": "2026-12-18T09:41:34.714866Z",
+        "payload": {
+          "id": "05e98b85-c205-4721-bedb-4d715521c802",
+          "type": "payment.created",
+          "createdAt": "2026-12-18T09:41:34.714865804Z",
+          "merchantId": "fx-webhook-20261218164125",
+          "sequence": 1,
+          "data": {
+            "paymentIntentId": "71e374ba-e2f9-4948-a76b-bfd808182774",
+            "merchantReference": "FX-WEBHOOK-20261218164125",
+            "state": "CREATED",
+            "previousState": null,
+            "amount": "120000.00",
+            "currency": "IDR",
+            "refundedAmount": "0.00",
+            "reversedAmount": "0.00"
+          }
+        }
+      },
+      {
+        "id": "df64d1d1-d029-4fce-b07b-38079969fc4f",
+        "type": "payment.updated",
+        "merchantId": "fx-webhook-20261218164125",
+        "paymentIntentId": "71e374ba-e2f9-4948-a76b-bfd808182774",
+        "refundId": null,
+        "sequence": 2,
+        "state": "PENDING",
+        "status": "PENDING",
+        "attempts": 2,
+        "lastStatusCode": 500,
+        "lastError": "The endpoint answered HTTP 500.",
+        "nextAttemptAt": "2026-12-18T09:42:44.872719Z",
+        "deliveredAt": null,
+        "createdAt": "2026-12-18T09:41:34.737754Z",
+        "payload": {
+          "id": "df64d1d1-d029-4fce-b07b-38079969fc4f",
+          "type": "payment.updated",
+          "createdAt": "2026-12-18T09:41:34.737753845Z",
+          "merchantId": "fx-webhook-20261218164125",
+          "sequence": 2,
+          "data": {
+            "paymentIntentId": "71e374ba-e2f9-4948-a76b-bfd808182774",
+            "merchantReference": "FX-WEBHOOK-20261218164125",
+            "state": "PENDING",
+            "previousState": "CREATED",
+            "amount": "120000.00",
+            "currency": "IDR",
+            "refundedAmount": "0.00",
+            "reversedAmount": "0.00"
+          }
+        }
+      },
+      {
+        "id": "777f96ec-4424-4c0d-a965-ce0ca884c777",
+        "type": "payment.updated",
+        "merchantId": "fx-webhook-20261218164125",
+        "paymentIntentId": "71e374ba-e2f9-4948-a76b-bfd808182774",
+        "refundId": null,
+        "sequence": 3,
+        "state": "SUCCESS",
+        "status": "PENDING",
+        "attempts": 2,
+        "lastStatusCode": 500,
+        "lastError": "The endpoint answered HTTP 500.",
+        "nextAttemptAt": "2026-12-18T09:42:38.751397Z",
+        "deliveredAt": null,
+        "createdAt": "2026-12-18T09:41:34.773783Z",
+        "payload": {
+          "id": "777f96ec-4424-4c0d-a965-ce0ca884c777",
+          "type": "payment.updated",
+          "createdAt": "2026-12-18T09:41:34.773783054Z",
+          "merchantId": "fx-webhook-20261218164125",
+          "sequence": 3,
+          "data": {
+            "paymentIntentId": "71e374ba-e2f9-4948-a76b-bfd808182774",
+            "merchantReference": "FX-WEBHOOK-20261218164125",
+            "state": "SUCCESS",
+            "previousState": "PENDING",
+            "amount": "120000.00",
+            "currency": "IDR",
+            "refundedAmount": "0.00",
+            "reversedAmount": "0.00"
+          }
+        }
+      }
+    ]
+  }
+}

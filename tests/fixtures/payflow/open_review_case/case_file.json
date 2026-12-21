@@ -1,0 +1,358 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/payment-intents/cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9/case-file",
+    "query": {},
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "275c956f-d315-4e36-92d5-303e37fb3362"
+    },
+    "body": {
+      "payment": {
+        "id": "cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+        "merchantId": "fx-review-20261218164125",
+        "merchantReference": "FX-REVIEW-20261218164125",
+        "amount": 90000.00,
+        "currency": "IDR",
+        "state": "MANUAL_REVIEW",
+        "stateBeforeReview": "SETTLED",
+        "capturedAt": "2026-12-18T09:41:29.187617Z",
+        "refundedAmount": 0.00,
+        "reversedAmount": 0.00,
+        "startedAt": "2026-12-18T09:41:29.158535Z",
+        "cancellationReason": null,
+        "riskAction": "PHYSICAL_GOODS",
+        "requiredConfirmation": null,
+        "confirmedAt": null,
+        "createdAt": "2026-12-18T09:41:29.142778Z",
+        "updatedAt": "2026-12-18T09:41:30.437321Z"
+      },
+      "attention": {
+        "needsAction": true,
+        "waitingOn": "Operator decision on the hold (held from SETTLED): resolve an open review case with RELEASE_PAYMENT, FAIL_PAYMENT or REQUIRE_REVERSAL.",
+        "openReviewCaseIds": [
+          "6b18aaf0-219f-4893-9c73-eb5d8d3ec3d5"
+        ]
+      },
+      "certainty": [
+        {
+          "stage": "AUTHORIZED",
+          "known": true,
+          "at": "2026-12-18T09:41:29.191393Z",
+          "evidence": "WEBHOOK event sim_evt_881a7ecb91a541fcb235 (SUCCESS)"
+        },
+        {
+          "stage": "CAPTURED",
+          "known": true,
+          "at": "2026-12-18T09:41:29.187617Z",
+          "evidence": "CAPTURE journal b301fac4-68a5-4e80-9027-dd2ff1ac5171"
+        },
+        {
+          "stage": "PAID_OUT_BY_PROVIDER",
+          "known": true,
+          "at": "2026-12-18T09:41:29.850875Z",
+          "evidence": "provider payout sim_po_f2360e5cdbed4e91bc54 for batch PFBE2B02592E32B488E896D7FAC7C52E228"
+        },
+        {
+          "stage": "LANDED_IN_BANK",
+          "known": false,
+          "at": null,
+          "evidence": "payout IN_TRANSIT"
+        },
+        {
+          "stage": "RECONCILED",
+          "known": false,
+          "at": null,
+          "evidence": "provider report not matched yet"
+        }
+      ],
+      "riskDecision": {
+        "id": "9d792695-dfa5-499e-b1eb-24fddaa9027c",
+        "paymentIntentId": "cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+        "merchantId": "fx-review-20261218164125",
+        "merchantReference": "FX-REVIEW-20261218164125",
+        "amount": 90000.00,
+        "currency": "IDR",
+        "riskAction": "PHYSICAL_GOODS",
+        "decision": "ALLOW",
+        "rule": "BELOW_THRESHOLDS",
+        "devicePoints": 0,
+        "amountPoints": 0,
+        "actionPoints": 0,
+        "missingEvidencePoints": 0,
+        "totalPoints": 0,
+        "severeSignal": false,
+        "deviceLevel": null,
+        "reportedLevel": null,
+        "evidencePresent": false,
+        "simulatedEvidence": false,
+        "signals": "",
+        "requiredConfirmation": "NONE",
+        "outcome": "ALLOWED",
+        "decidedAt": "2026-12-18T09:41:29.147165Z",
+        "outcomeAt": "2026-12-18T09:41:29.147165Z",
+        "label": null,
+        "labelSource": null,
+        "labelledAt": null
+      },
+      "providerTransactions": [
+        {
+          "id": "0df56747-ad2c-491d-b5c1-910a464f6dc8",
+          "paymentIntentId": "cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "merchantId": "fx-review-20261218164125",
+          "providerTransactionId": "sim_tx_e29f11f327e7436e",
+          "providerStatus": "SUCCESS",
+          "amount": 90000.00,
+          "currency": "IDR",
+          "settled": true,
+          "settledOn": "2026-12-18",
+          "createdAt": "2026-12-18T09:41:29.187641Z",
+          "updatedAt": "2026-12-18T09:41:29.801643Z"
+        }
+      ],
+      "providerEvents": [
+        {
+          "id": "2c7efb2a-b92e-4519-81f9-319932b851ff",
+          "providerEventId": "sim_evt_881a7ecb91a541fcb235",
+          "providerTransactionId": "sim_tx_e29f11f327e7436e",
+          "paymentIntentId": "cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "status": "SUCCESS",
+          "amount": 90000.00,
+          "currency": "IDR",
+          "outcome": "APPLIED",
+          "source": "WEBHOOK",
+          "detail": "Provider status SUCCESS moved the payment from PENDING to SUCCESS.",
+          "reviewCaseId": null,
+          "receivedAt": "2026-12-18T09:41:29.191393Z"
+        },
+        {
+          "id": "0b46e16e-b04e-4bed-87bd-1798676f2f09",
+          "providerEventId": "sim_evt_c385975aa51e41e5981f",
+          "providerTransactionId": "sim_tx_e29f11f327e7436e",
+          "paymentIntentId": "cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "status": "REVERSAL_REQUIRED",
+          "amount": 90000.00,
+          "currency": "IDR",
+          "outcome": "SENT_TO_REVIEW",
+          "source": "WEBHOOK",
+          "detail": "Provider status REVERSAL_REQUIRED contradicts the payment: Only an authorized or successful payment can require reversal. Current state: SETTLED Payment held in MANUAL_REVIEW.",
+          "reviewCaseId": "6b18aaf0-219f-4893-9c73-eb5d8d3ec3d5",
+          "receivedAt": "2026-12-18T09:41:30.451764Z"
+        }
+      ],
+      "providerCalls": [],
+      "refunds": [],
+      "settlementItems": [
+        {
+          "id": "a7d1c0ab-d91c-4e85-91b4-8a6865cd1357",
+          "batchId": "e2b02592-e32b-488e-896d-7fac7c52e228",
+          "itemType": "CAPTURE",
+          "paymentIntentId": "cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "transactionId": "0df56747-ad2c-491d-b5c1-910a464f6dc8",
+          "refundId": null,
+          "reversalPaymentIntentId": null,
+          "capturePaymentIntentId": "cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "amount": 90000.00,
+          "currency": "IDR",
+          "createdAt": "2026-12-18T09:41:29.801362Z"
+        }
+      ],
+      "ledger": [
+        {
+          "id": "b301fac4-68a5-4e80-9027-dd2ff1ac5171",
+          "type": "CAPTURE",
+          "reference": "cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "paymentIntentId": "cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "currency": "IDR",
+          "description": "Payment captured by the provider.",
+          "requestId": "09b698b0-04f3-4dc6-95e9-2f064bb61d0c",
+          "createdAt": "2026-12-18T09:41:29.191067Z",
+          "postings": [
+            {
+              "account": "provider_receivable",
+              "amount": 90000.00
+            },
+            {
+              "account": "merchant_payable:fx-review-20261218164125",
+              "amount": -90000.00
+            }
+          ]
+        }
+      ],
+      "reviewCases": [
+        {
+          "id": "6b18aaf0-219f-4893-9c73-eb5d8d3ec3d5",
+          "reason": "INVALID_STATE_TRANSITION",
+          "status": "OPEN",
+          "referenceType": "PAYMENT_INTENT",
+          "referenceId": "cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "paymentIntentId": "cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "paymentState": "MANUAL_REVIEW",
+          "details": "Provider status REVERSAL_REQUIRED contradicts the payment: Only an authorized or successful payment can require reversal. Current state: SETTLED Payment held in MANUAL_REVIEW.",
+          "createdBy": "provider",
+          "createdAt": "2026-12-18T09:41:30.443393Z",
+          "dueAt": "2026-12-18T13:41:30.443393Z",
+          "overdue": false,
+          "allowedActions": [
+            "RELEASE_PAYMENT",
+            "REQUIRE_REVERSAL"
+          ],
+          "approvalRequiredFor": [
+            "REQUIRE_REVERSAL"
+          ],
+          "proposedAction": null,
+          "proposedBy": null,
+          "proposedAt": null,
+          "proposalNote": null,
+          "resolvedBy": null,
+          "approvedBy": null,
+          "resolvedAt": null,
+          "resolutionAction": null,
+          "resolutionNote": null
+        }
+      ],
+      "auditChain": {
+        "chainKey": "payment:cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+        "events": 7,
+        "valid": true,
+        "firstBrokenSequence": null,
+        "problem": null,
+        "headHash": "017a252ff84014a1e439c9cf9f39a8610ae13ef9670d6c20a5e14a1289e035cd"
+      },
+      "timeline": [
+        {
+          "id": "8045f9f4-b552-4949-a7d8-22072ac720c9",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "paymentIntentId": "cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "eventType": "PAYMENT_INTENT_CREATED",
+          "previousState": null,
+          "newState": null,
+          "actor": "merchant:fx-review-20261218164125",
+          "reason": "Payment intent created for merchant reference FX-REVIEW-20261218164125",
+          "metadata": "idempotencyKey=key-FX-REVIEW-20261218164125",
+          "requestId": "8d589921-5856-4f12-ad48-4c6dc7110dba",
+          "createdAt": "2026-12-18T09:41:29.143957Z",
+          "chainKey": "payment:cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "sequenceNumber": 1,
+          "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "eventHash": "759e7f09764ff64447ba6f6ec9660a2a923dadf8620575ab64bd9601d69bdc1d"
+        },
+        {
+          "id": "979d1388-4ad7-4beb-a521-75a4b71e8c9c",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "paymentIntentId": "cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "eventType": "RISK_DECISION",
+          "previousState": null,
+          "newState": null,
+          "actor": "merchant:fx-review-20261218164125",
+          "reason": "Allowed: 0 risk points, below every threshold.",
+          "metadata": "decision=ALLOW,rule=BELOW_THRESHOLDS,points=0(device 0, amount 0, action 0),deviceLevel=null,reportedLevel=null,signals=,confirmation=NONE",
+          "requestId": "8d589921-5856-4f12-ad48-4c6dc7110dba",
+          "createdAt": "2026-12-18T09:41:29.147396Z",
+          "chainKey": "payment:cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "sequenceNumber": 2,
+          "previousHash": "759e7f09764ff64447ba6f6ec9660a2a923dadf8620575ab64bd9601d69bdc1d",
+          "eventHash": "8ef5b1b8de4f468addde1a2dfc94b7483abfdfc4f6a7c399a89f81b622d1aa31"
+        },
+        {
+          "id": "9ec030fb-ebcb-464e-94a5-1aea0960fde6",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "paymentIntentId": "cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "eventType": "TRANSACTION_STATE_CHANGED",
+          "previousState": "CREATED",
+          "newState": "PENDING",
+          "actor": "merchant:fx-review-20261218164125",
+          "reason": "Payment execution started.",
+          "metadata": "merchantReference=FX-REVIEW-20261218164125",
+          "requestId": "4421e26e-b91a-49c6-84bb-320a8e6060fc",
+          "createdAt": "2026-12-18T09:41:29.158570Z",
+          "chainKey": "payment:cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "sequenceNumber": 3,
+          "previousHash": "8ef5b1b8de4f468addde1a2dfc94b7483abfdfc4f6a7c399a89f81b622d1aa31",
+          "eventHash": "aa4e9687e8d71af7f851deadcfb794ab50c9c5bf463b55aa4dadc039bce6aa1c"
+        },
+        {
+          "id": "147da99d-e408-4253-bd92-afdeab795afc",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "paymentIntentId": "cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "eventType": "TRANSACTION_STATE_CHANGED",
+          "previousState": "PENDING",
+          "newState": "SUCCESS",
+          "actor": "provider",
+          "reason": "Provider captured the payment.",
+          "metadata": "providerEventId=sim_evt_881a7ecb91a541fcb235,providerTransactionId=sim_tx_e29f11f327e7436e,status=SUCCESS,source=WEBHOOK",
+          "requestId": "09b698b0-04f3-4dc6-95e9-2f064bb61d0c",
+          "createdAt": "2026-12-18T09:41:29.187921Z",
+          "chainKey": "payment:cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "sequenceNumber": 4,
+          "previousHash": "aa4e9687e8d71af7f851deadcfb794ab50c9c5bf463b55aa4dadc039bce6aa1c",
+          "eventHash": "72a0d31e628f518701899f149d9eccf94d6884ba0101fd251c05139939b226fe"
+        },
+        {
+          "id": "63f7eb5b-6380-4551-b579-46a29f995b46",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "paymentIntentId": "cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "eventType": "TRANSACTION_STATE_CHANGED",
+          "previousState": "SUCCESS",
+          "newState": "SETTLED",
+          "actor": "operator:ops-ana",
+          "reason": "Payment included in settlement batch e2b02592-e32b-488e-896d-7fac7c52e228",
+          "metadata": "batchId=e2b02592-e32b-488e-896d-7fac7c52e228",
+          "requestId": "61338296-fda5-487d-a210-003f91a35e47",
+          "createdAt": "2026-12-18T09:41:29.801773Z",
+          "chainKey": "payment:cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "sequenceNumber": 5,
+          "previousHash": "72a0d31e628f518701899f149d9eccf94d6884ba0101fd251c05139939b226fe",
+          "eventHash": "14fc5ba3c532afdf9dd225611c4c1a77b31008244b728d66196f3e1d5bde4659"
+        },
+        {
+          "id": "784200b4-8a60-4d46-8585-4f5393d98d3f",
+          "aggregateType": "PAYMENT_INTENT",
+          "aggregateId": "cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "paymentIntentId": "cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "eventType": "TRANSACTION_STATE_CHANGED",
+          "previousState": "SETTLED",
+          "newState": "MANUAL_REVIEW",
+          "actor": "provider",
+          "reason": "Provider status REVERSAL_REQUIRED contradicts the payment: Only an authorized or successful payment can require reversal. Current state: SETTLED Payment held for manual review.",
+          "metadata": "providerEventId=sim_evt_c385975aa51e41e5981f,providerTransactionId=sim_tx_e29f11f327e7436e,status=REVERSAL_REQUIRED,source=WEBHOOK",
+          "requestId": "aeda9c38-4243-4fe3-94d9-149b158f97a3",
+          "createdAt": "2026-12-18T09:41:30.437398Z",
+          "chainKey": "payment:cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "sequenceNumber": 6,
+          "previousHash": "14fc5ba3c532afdf9dd225611c4c1a77b31008244b728d66196f3e1d5bde4659",
+          "eventHash": "923ddc38f3919070dd847532a83b1285c27ad3a887fe23d86b67e14c87586e39"
+        },
+        {
+          "id": "e73b52e6-8571-49a9-a6ed-ac7e4c0fb49e",
+          "aggregateType": "PROVIDER_EVENT",
+          "aggregateId": "sim_evt_c385975aa51e41e5981f",
+          "paymentIntentId": "cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "eventType": "WEBHOOK_SENT_TO_REVIEW",
+          "previousState": null,
+          "newState": null,
+          "actor": "provider",
+          "reason": "Provider status REVERSAL_REQUIRED contradicts the payment: Only an authorized or successful payment can require reversal. Current state: SETTLED Payment held in MANUAL_REVIEW.",
+          "metadata": "providerEventId=sim_evt_c385975aa51e41e5981f,providerTransactionId=sim_tx_e29f11f327e7436e,status=REVERSAL_REQUIRED,source=WEBHOOK,reason=INVALID_STATE_TRANSITION",
+          "requestId": "aeda9c38-4243-4fe3-94d9-149b158f97a3",
+          "createdAt": "2026-12-18T09:41:30.448267Z",
+          "chainKey": "payment:cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+          "sequenceNumber": 7,
+          "previousHash": "923ddc38f3919070dd847532a83b1285c27ad3a887fe23d86b67e14c87586e39",
+          "eventHash": "017a252ff84014a1e439c9cf9f39a8610ae13ef9670d6c20a5e14a1289e035cd"
+        }
+      ]
+    }
+  }
+}

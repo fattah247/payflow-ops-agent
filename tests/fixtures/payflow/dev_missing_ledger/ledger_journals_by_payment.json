@@ -1,0 +1,20 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/ledger/journals",
+    "query": {
+      "paymentIntentId": "6cef367f-2278-4546-892f-111eefb09a4b"
+    },
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "afb4b118-930c-40ca-86ab-fff31ff51ee6"
+    },
+    "body": []
+  }
+}

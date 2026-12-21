@@ -1,0 +1,152 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/events",
+    "query": {
+      "paymentIntentId": "8cd63d2b-b0cd-4687-821c-2831532b22e5"
+    },
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "4e9d97fe-e144-4179-81d2-09634ae21fdb"
+    },
+    "body": [
+      {
+        "id": "018978ff-f40c-427c-8e3d-9f2ba1f70bee",
+        "type": "payment.created",
+        "merchantId": "fx-unknown-20261218164125",
+        "paymentIntentId": "8cd63d2b-b0cd-4687-821c-2831532b22e5",
+        "refundId": null,
+        "sequence": 1,
+        "state": "CREATED",
+        "status": "DELIVERED",
+        "attempts": 1,
+        "lastStatusCode": 200,
+        "lastError": null,
+        "nextAttemptAt": null,
+        "deliveredAt": "2026-12-18T09:41:58.443684Z",
+        "createdAt": "2026-12-18T09:41:58.392251Z",
+        "payload": {
+          "id": "018978ff-f40c-427c-8e3d-9f2ba1f70bee",
+          "type": "payment.created",
+          "createdAt": "2026-12-18T09:41:58.392251176Z",
+          "merchantId": "fx-unknown-20261218164125",
+          "sequence": 1,
+          "data": {
+            "paymentIntentId": "8cd63d2b-b0cd-4687-821c-2831532b22e5",
+            "merchantReference": "FX-UNKNOWN-20261218164125",
+            "state": "CREATED",
+            "previousState": null,
+            "amount": "125000.00",
+            "currency": "IDR",
+            "refundedAmount": "0.00",
+            "reversedAmount": "0.00"
+          }
+        }
+      },
+      {
+        "id": "6199902e-f2e8-4d6f-8429-18ea30a587d5",
+        "type": "payment.updated",
+        "merchantId": "fx-unknown-20261218164125",
+        "paymentIntentId": "8cd63d2b-b0cd-4687-821c-2831532b22e5",
+        "refundId": null,
+        "sequence": 2,
+        "state": "PENDING",
+        "status": "DELIVERED",
+        "attempts": 1,
+        "lastStatusCode": 200,
+        "lastError": null,
+        "nextAttemptAt": null,
+        "deliveredAt": "2026-12-18T09:41:58.449019Z",
+        "createdAt": "2026-12-18T09:41:58.402677Z",
+        "payload": {
+          "id": "6199902e-f2e8-4d6f-8429-18ea30a587d5",
+          "type": "payment.updated",
+          "createdAt": "2026-12-18T09:41:58.402676717Z",
+          "merchantId": "fx-unknown-20261218164125",
+          "sequence": 2,
+          "data": {
+            "paymentIntentId": "8cd63d2b-b0cd-4687-821c-2831532b22e5",
+            "merchantReference": "FX-UNKNOWN-20261218164125",
+            "state": "PENDING",
+            "previousState": "CREATED",
+            "amount": "125000.00",
+            "currency": "IDR",
+            "refundedAmount": "0.00",
+            "reversedAmount": "0.00"
+          }
+        }
+      },
+      {
+        "id": "a3edc227-f8e7-4d91-ae4a-5101c027f54f",
+        "type": "payment.updated",
+        "merchantId": "fx-unknown-20261218164125",
+        "paymentIntentId": "8cd63d2b-b0cd-4687-821c-2831532b22e5",
+        "refundId": null,
+        "sequence": 3,
+        "state": "SUCCESS",
+        "status": "DELIVERED",
+        "attempts": 1,
+        "lastStatusCode": 200,
+        "lastError": null,
+        "nextAttemptAt": null,
+        "deliveredAt": "2026-12-18T09:41:58.453858Z",
+        "createdAt": "2026-12-18T09:41:58.425469Z",
+        "payload": {
+          "id": "a3edc227-f8e7-4d91-ae4a-5101c027f54f",
+          "type": "payment.updated",
+          "createdAt": "2026-12-18T09:41:58.425468634Z",
+          "merchantId": "fx-unknown-20261218164125",
+          "sequence": 3,
+          "data": {
+            "paymentIntentId": "8cd63d2b-b0cd-4687-821c-2831532b22e5",
+            "merchantReference": "FX-UNKNOWN-20261218164125",
+            "state": "SUCCESS",
+            "previousState": "PENDING",
+            "amount": "125000.00",
+            "currency": "IDR",
+            "refundedAmount": "0.00",
+            "reversedAmount": "0.00"
+          }
+        }
+      },
+      {
+        "id": "9241c420-0ba5-45c3-bc48-4c87c1cdcf83",
+        "type": "refund.created",
+        "merchantId": "fx-unknown-20261218164125",
+        "paymentIntentId": "8cd63d2b-b0cd-4687-821c-2831532b22e5",
+        "refundId": "9fd29a3c-1c14-45b0-a33b-7050f361bf6f",
+        "sequence": 4,
+        "state": "REQUESTED",
+        "status": "DELIVERED",
+        "attempts": 1,
+        "lastStatusCode": 200,
+        "lastError": null,
+        "nextAttemptAt": null,
+        "deliveredAt": "2026-12-18T09:41:59.401393Z",
+        "createdAt": "2026-12-18T09:41:59.038905Z",
+        "payload": {
+          "id": "9241c420-0ba5-45c3-bc48-4c87c1cdcf83",
+          "type": "refund.created",
+          "createdAt": "2026-12-18T09:41:59.038905051Z",
+          "merchantId": "fx-unknown-20261218164125",
+          "sequence": 4,
+          "data": {
+            "refundId": "9fd29a3c-1c14-45b0-a33b-7050f361bf6f",
+            "paymentIntentId": "8cd63d2b-b0cd-4687-821c-2831532b22e5",
+            "merchantReference": "FX-UNKNOWN-20261218164125",
+            "status": "REQUESTED",
+            "amount": "40000.00",
+            "currency": "IDR",
+            "failureReason": null
+          }
+        }
+      }
+    ]
+  }
+}

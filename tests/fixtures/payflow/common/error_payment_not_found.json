@@ -1,0 +1,26 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/payment-intents/34332740-9ba7-43a0-b56d-07b119f3381e",
+    "query": {},
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "2320ac2e-41f1-49cd-b39c-8da55dfdbc71"
+    },
+    "body": {
+      "timestamp": "2026-12-18T09:42:12.119259251Z",
+      "status": 404,
+      "error": "Not Found",
+      "code": "PAYMENT_INTENT_NOT_FOUND",
+      "message": "Payment intent not found: 34332740-9ba7-43a0-b56d-07b119f3381e",
+      "retryable": false,
+      "requestId": "2320ac2e-41f1-49cd-b39c-8da55dfdbc71"
+    }
+  }
+}

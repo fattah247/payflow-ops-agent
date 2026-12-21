@@ -1,0 +1,26 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/payment-intents/624cd17d-c757-4a48-ab83-5bd37684d530",
+    "query": {},
+    "caller": "anonymous",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "86051582-36aa-4492-bea2-e6180744e9f9"
+    },
+    "body": {
+      "timestamp": "2026-12-18T09:42:12.130753960Z",
+      "status": 401,
+      "error": "Unauthorized",
+      "code": "UNAUTHENTICATED",
+      "message": "Send a valid API key as 'Authorization: Bearer <key>'.",
+      "retryable": false,
+      "requestId": "86051582-36aa-4492-bea2-e6180744e9f9"
+    }
+  }
+}

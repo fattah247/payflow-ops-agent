@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/ledger/journals",
+    "query": {
+      "paymentIntentId": "f0704c32-12c4-4031-9267-cf8235d99909"
+    },
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "3fcd4ca3-6ba4-4c78-9cd4-e5e4a88c59a7"
+    },
+    "body": [
+      {
+        "id": "23e53c8a-724e-4596-bf1c-3bc4c22c2a2b",
+        "type": "CAPTURE",
+        "reference": "f0704c32-12c4-4031-9267-cf8235d99909",
+        "paymentIntentId": "f0704c32-12c4-4031-9267-cf8235d99909",
+        "currency": "IDR",
+        "description": "Payment captured by the provider.",
+        "requestId": "7800fb6f-3c2d-45e6-b9b2-ca03d0434e79",
+        "createdAt": "2026-12-18T09:40:59.435289Z",
+        "postings": [
+          {
+            "account": "provider_receivable",
+            "amount": 150000.00
+          },
+          {
+            "account": "merchant_payable:scn-healthy",
+            "amount": -150000.00
+          }
+        ]
+      }
+    ]
+  }
+}

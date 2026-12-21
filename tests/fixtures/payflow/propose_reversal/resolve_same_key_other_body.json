@@ -1,0 +1,31 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/review-cases/71ed5c7f-89da-4699-9089-5b89444cc0af/resolve",
+    "query": {},
+    "caller": "operator",
+    "headers": {
+      "Idempotency-Key": "propose-333f1b5c-ddfd-40f1-aba3-2edf636e4e59"
+    },
+    "body": {
+      "action": "REQUIRE_REVERSAL",
+      "note": "a different note"
+    }
+  },
+  "response": {
+    "status": 422,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "a97e904d-7874-425d-ad71-61b48535ef26"
+    },
+    "body": {
+      "timestamp": "2026-12-18T09:42:11.879157835Z",
+      "status": 422,
+      "error": "Unprocessable Entity",
+      "code": "IDEMPOTENCY_KEY_REUSED",
+      "message": "Idempotency-Key propose-333f1b5c-ddfd-40f1-aba3-2edf636e4e59 was already used for a different request (POST /api/review-cases/71ed5c7f-89da-4699-9089-5b89444cc0af/resolve).",
+      "retryable": false,
+      "requestId": "a97e904d-7874-425d-ad71-61b48535ef26"
+    }
+  }
+}

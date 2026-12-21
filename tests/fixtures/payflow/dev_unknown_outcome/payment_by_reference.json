@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/payment-intents",
+    "query": {
+      "merchantId": "scn-unknown-outcome",
+      "merchantReference": "SCN-UNKNOWN-OUTCOME-1"
+    },
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "8719de3a-2f32-4a69-9328-e08415249697"
+    },
+    "body": [
+      {
+        "id": "583b2096-ca37-4026-b692-8902715678df",
+        "merchantId": "scn-unknown-outcome",
+        "merchantReference": "SCN-UNKNOWN-OUTCOME-1",
+        "amount": 98000.00,
+        "currency": "IDR",
+        "state": "MANUAL_REVIEW",
+        "stateBeforeReview": "SUCCESS",
+        "capturedAt": "2026-12-18T09:41:00.130702Z",
+        "refundedAmount": 0.00,
+        "reversedAmount": 0.00,
+        "startedAt": "2026-12-18T09:41:00.117784Z",
+        "cancellationReason": null,
+        "riskAction": "PHYSICAL_GOODS",
+        "requiredConfirmation": null,
+        "confirmedAt": null,
+        "createdAt": "2026-12-18T09:41:00.110915Z",
+        "updatedAt": "2026-12-18T09:41:00.145410Z"
+      }
+    ]
+  }
+}

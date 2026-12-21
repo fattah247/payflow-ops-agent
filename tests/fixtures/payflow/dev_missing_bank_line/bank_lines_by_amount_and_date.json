@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/bank/lines",
+    "query": {
+      "amount": "119640.0",
+      "bookedFrom": "2026-12-19",
+      "bookedTo": "2026-12-19"
+    },
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "0913e123-6dbc-4734-9995-b7aed009103c"
+    },
+    "body": []
+  }
+}

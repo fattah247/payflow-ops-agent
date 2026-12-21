@@ -1,0 +1,106 @@
+<svg class="rich-terminal" viewBox="0 0 1604 367.2" xmlns="http://www.w3.org/2000/svg">
+    <style>
+
+    @font-face {
+        font-family: "Fira Code";
+        src: local("FiraCode-Regular"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff2/FiraCode-Regular.woff2") format("woff2"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff/FiraCode-Regular.woff") format("woff");
+        font-style: normal;
+        font-weight: 400;
+    }
+    @font-face {
+        font-family: "Fira Code";
+        src: local("FiraCode-Bold"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff2/FiraCode-Bold.woff2") format("woff2"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff/FiraCode-Bold.woff") format("woff");
+        font-style: bold;
+        font-weight: 700;
+    }
+
+    .terminal-4227150379-matrix {
+        font-family: Fira Code, monospace;
+        font-size: 20px;
+        line-height: 24.4px;
+        font-variant-east-asian: full-width;
+    }
+
+    .terminal-4227150379-title {
+        font-size: 18px;
+        font-weight: bold;
+        font-family: arial;
+    }
+
+    .terminal-4227150379-r1 { fill: #c5c8c6;font-weight: bold }
+.terminal-4227150379-r2 { fill: #c5c8c6 }
+    </style>
+
+    <defs>
+    <clipPath id="terminal-4227150379-clip-terminal">
+      <rect x="0" y="0" width="1585.0" height="316.2" />
+    </clipPath>
+    <clipPath id="terminal-4227150379-line-0">
+    <rect x="0" y="1.5" width="1586" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4227150379-line-1">
+    <rect x="0" y="25.9" width="1586" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4227150379-line-2">
+    <rect x="0" y="50.3" width="1586" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4227150379-line-3">
+    <rect x="0" y="74.7" width="1586" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4227150379-line-4">
+    <rect x="0" y="99.1" width="1586" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4227150379-line-5">
+    <rect x="0" y="123.5" width="1586" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4227150379-line-6">
+    <rect x="0" y="147.9" width="1586" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4227150379-line-7">
+    <rect x="0" y="172.3" width="1586" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4227150379-line-8">
+    <rect x="0" y="196.7" width="1586" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4227150379-line-9">
+    <rect x="0" y="221.1" width="1586" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4227150379-line-10">
+    <rect x="0" y="245.5" width="1586" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-4227150379-line-11">
+    <rect x="0" y="269.9" width="1586" height="24.65"/>
+            </clipPath>
+    </defs>
+
+    <rect fill="#292929" stroke="rgba(255,255,255,0.35)" stroke-width="1" x="1" y="1" width="1602" height="365.2" rx="8"/><text class="terminal-4227150379-title" fill="#c5c8c6" text-anchor="middle" x="801" y="27">The&#160;HTTP&#160;API&#x27;s&#160;guards</text>
+            <g transform="translate(26,22)">
+            <circle cx="0" cy="0" r="7" fill="#ff5f57"/>
+            <circle cx="22" cy="0" r="7" fill="#febc2e"/>
+            <circle cx="44" cy="0" r="7" fill="#28c840"/>
+            </g>
+        
+    <g transform="translate(9, 41)" clip-path="url(#terminal-4227150379-clip-terminal)">
+    
+    <g class="terminal-4227150379-matrix">
+    <text class="terminal-4227150379-r1" x="0" y="20" textLength="317.2" clip-path="url(#terminal-4227150379-line-0)">$&#160;sh&#160;scripts/api_guards.sh</text><text class="terminal-4227150379-r2" x="1586" y="20" textLength="12.2" clip-path="url(#terminal-4227150379-line-0)">
+</text><text class="terminal-4227150379-r2" x="0" y="44.4" textLength="280.6" clip-path="url(#terminal-4227150379-line-1)">#&#160;health,&#160;no&#160;key&#160;needed</text><text class="terminal-4227150379-r2" x="1586" y="44.4" textLength="12.2" clip-path="url(#terminal-4227150379-line-1)">
+</text><text class="terminal-4227150379-r2" x="0" y="68.8" textLength="402.6" clip-path="url(#terminal-4227150379-line-2)">{&quot;status&quot;:&quot;ok&quot;,&quot;version&quot;:&quot;0.1.0&quot;}</text><text class="terminal-4227150379-r2" x="1586" y="68.8" textLength="12.2" clip-path="url(#terminal-4227150379-line-2)">
+</text><text class="terminal-4227150379-r2" x="1586" y="93.2" textLength="12.2" clip-path="url(#terminal-4227150379-line-3)">
+</text><text class="terminal-4227150379-r2" x="0" y="117.6" textLength="854" clip-path="url(#terminal-4227150379-line-4)">#&#160;a&#160;diagnosis&#160;request&#160;without&#160;the&#160;key:&#160;refused&#160;before&#160;the&#160;body&#160;is&#160;read</text><text class="terminal-4227150379-r2" x="1586" y="117.6" textLength="12.2" clip-path="url(#terminal-4227150379-line-4)">
+</text><text class="terminal-4227150379-r2" x="0" y="142" textLength="561.2" clip-path="url(#terminal-4227150379-line-5)">{&quot;detail&quot;:&quot;missing&#160;or&#160;wrong&#160;X-API-Key&quot;}&#160;-&gt;&#160;401</text><text class="terminal-4227150379-r2" x="1586" y="142" textLength="12.2" clip-path="url(#terminal-4227150379-line-5)">
+</text><text class="terminal-4227150379-r2" x="1586" y="166.4" textLength="12.2" clip-path="url(#terminal-4227150379-line-6)">
+</text><text class="terminal-4227150379-r2" x="0" y="190.8" textLength="439.2" clip-path="url(#terminal-4227150379-line-7)">#&#160;with&#160;the&#160;key,&#160;but&#160;not&#160;a&#160;payment&#160;id</text><text class="terminal-4227150379-r2" x="1586" y="190.8" textLength="12.2" clip-path="url(#terminal-4227150379-line-7)">
+</text><text class="terminal-4227150379-r2" x="0" y="215.2" textLength="1561.6" clip-path="url(#terminal-4227150379-line-8)">{&quot;detail&quot;:[{&quot;type&quot;:&quot;uuid_parsing&quot;,&quot;loc&quot;:[&quot;body&quot;,&quot;transaction_id&quot;],&quot;msg&quot;:&quot;Input&#160;should&#160;be&#160;a&#160;valid&#160;UUID,&#160;invalid&#160;character:&#160;found&#160;</text><text class="terminal-4227150379-r2" x="1586" y="215.2" textLength="12.2" clip-path="url(#terminal-4227150379-line-8)">
+</text><text class="terminal-4227150379-r2" x="0" y="239.6" textLength="1122.4" clip-path="url(#terminal-4227150379-line-9)">`n`&#160;at&#160;0&quot;,&quot;input&quot;:&quot;not-a-uuid&quot;,&quot;ctx&quot;:{&quot;error&quot;:&quot;invalid&#160;character:&#160;found&#160;`n`&#160;at&#160;0&quot;}}]}&#160;-&gt;&#160;422</text><text class="terminal-4227150379-r2" x="1586" y="239.6" textLength="12.2" clip-path="url(#terminal-4227150379-line-9)">
+</text><text class="terminal-4227150379-r2" x="1586" y="264" textLength="12.2" clip-path="url(#terminal-4227150379-line-10)">
+</text><text class="terminal-4227150379-r2" x="0" y="288.4" textLength="719.8" clip-path="url(#terminal-4227150379-line-11)">#&#160;asking&#160;for&#160;proposals&#160;on&#160;a&#160;server&#160;that&#160;does&#160;not&#160;allow&#160;them</text><text class="terminal-4227150379-r2" x="1586" y="288.4" textLength="12.2" clip-path="url(#terminal-4227150379-line-11)">
+</text><text class="terminal-4227150379-r2" x="0" y="312.8" textLength="1061.4" clip-path="url(#terminal-4227150379-line-12)">{&quot;detail&quot;:&quot;this&#160;server&#160;doesn&#x27;t&#160;allow&#160;proposals&#160;(OPS_AGENT_API_ALLOW_PROPOSALS)&quot;}&#160;-&gt;&#160;403</text><text class="terminal-4227150379-r2" x="1586" y="312.8" textLength="12.2" clip-path="url(#terminal-4227150379-line-12)">
+</text>
+    </g>
+    </g>
+</svg>

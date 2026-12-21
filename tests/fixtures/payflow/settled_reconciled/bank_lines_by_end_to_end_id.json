@@ -1,0 +1,42 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/bank/lines",
+    "query": {
+      "endToEndId": "PFB6547F2C390804A3CAD941136A804D50E"
+    },
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "0504f6ad-686b-4161-bdf1-5c128df6e996"
+    },
+    "body": [
+      {
+        "id": "e55d7792-4911-461b-bf20-5e165b1256c5",
+        "statementId": "STMT-IDR-20261219-2",
+        "lineHash": "8355dc53777d0e9e11f28929c2b19ff959269fa58c170211293e8fa9ccf5e3a9",
+        "accountId": "PAYFLOW-SETTLE-IDR",
+        "currency": "IDR",
+        "amount": 249250.00,
+        "creditDebit": "CRDT",
+        "reversal": false,
+        "bookingDate": "2026-12-19",
+        "valueDate": "2026-12-19",
+        "accountServicerRef": "BNKD7089882F1924612BDCF",
+        "endToEndId": "PFB6547F2C390804A3CAD941136A804D50E",
+        "remittanceInfo": "PAYOUT PFB6547F2C390804A3CAD941136A804D50E fx-reconciled-20261218164125",
+        "instructedAmount": null,
+        "chargesAmount": null,
+        "matchStatus": "MATCHED",
+        "settlementBatchId": "6547f2c3-9080-4a3c-ad94-1136a804d50e",
+        "importedAt": "2026-12-18T09:41:29.051047Z",
+        "credit": true
+      }
+    ]
+  }
+}

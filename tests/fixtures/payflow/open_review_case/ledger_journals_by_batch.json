@@ -1,0 +1,61 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/ledger/journals",
+    "query": {
+      "reference": "e2b02592-e32b-488e-896d-7fac7c52e228"
+    },
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "c1cd4c7f-352a-42d2-a340-9f4550512461"
+    },
+    "body": [
+      {
+        "id": "39ece201-833a-410c-8231-bf9b45a9dcaf",
+        "type": "PAYOUT",
+        "reference": "e2b02592-e32b-488e-896d-7fac7c52e228",
+        "paymentIntentId": null,
+        "currency": "IDR",
+        "description": "Settlement batch committed to a payout to the merchant.",
+        "requestId": "61338296-fda5-487d-a210-003f91a35e47",
+        "createdAt": "2026-12-18T09:41:29.806431Z",
+        "postings": [
+          {
+            "account": "merchant_payable:fx-review-20261218164125",
+            "amount": 90000.00
+          },
+          {
+            "account": "payouts_due:fx-review-20261218164125",
+            "amount": -90000.00
+          }
+        ]
+      },
+      {
+        "id": "c24fd402-2044-4c41-b8ae-a90b5da0c37b",
+        "type": "PAYOUT_IN_TRANSIT",
+        "reference": "e2b02592-e32b-488e-896d-7fac7c52e228",
+        "paymentIntentId": null,
+        "currency": "IDR",
+        "description": "Provider accepted the payout; in transit to the settlement account.",
+        "requestId": "937ee8ee-dc53-4039-8997-3c6526200e52",
+        "createdAt": "2026-12-18T09:41:29.851631Z",
+        "postings": [
+          {
+            "account": "payouts_in_transit",
+            "amount": 90000.00
+          },
+          {
+            "account": "provider_receivable",
+            "amount": -90000.00
+          }
+        ]
+      }
+    ]
+  }
+}

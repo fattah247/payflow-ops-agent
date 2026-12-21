@@ -1,0 +1,26 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/review-cases/f7b354d2-c073-4126-970f-e0d6609a1a7b",
+    "query": {},
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "42046c3d-894d-40b1-b0bb-b4a83e79603d"
+    },
+    "body": {
+      "timestamp": "2026-12-18T09:42:12.169474543Z",
+      "status": 404,
+      "error": "Not Found",
+      "code": "REVIEW_CASE_NOT_FOUND",
+      "message": "Review case not found: f7b354d2-c073-4126-970f-e0d6609a1a7b",
+      "retryable": false,
+      "requestId": "42046c3d-894d-40b1-b0bb-b4a83e79603d"
+    }
+  }
+}

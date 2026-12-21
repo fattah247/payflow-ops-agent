@@ -1,0 +1,419 @@
+{
+  "version": 1,
+  "scenario": "dev-missing-ledger",
+  "allow_proposals": true,
+  "model": "claude-sonnet-5-5",
+  "payflow_commit": "75067db",
+  "recorded_at": "2026-12-21T05:43:12.787365Z",
+  "run_id": "4558cf62520546e583924cb47d35a300",
+  "payment_intent_id": "992748bf-2140-4f62-80ca-f87398b27caf",
+  "limits": {
+    "max_tool_calls": 8.0,
+    "max_model_calls": 10.0,
+    "max_total_tokens": 200000.0,
+    "max_cost_usd": 1.0,
+    "max_output_tokens": 16000.0,
+    "payflow_max_retries": 3.0
+  },
+  "run_latency_ms": 21085.237000000234,
+  "model_exchanges": [
+    {
+      "messages": 1,
+      "response": {
+        "id": "msg_011CiELYkHQNWyXydfuWLz27",
+        "container": null,
+        "content": [
+          {
+            "id": "toolu_01ExQ5ZbbuvHiHmVLpBPNGxw",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "transaction_id": "992748bf-2140-4f62-80ca-f87398b27caf"
+            },
+            "name": "get_transaction",
+            "type": "tool_use",
+            "toolset_name": null
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 5950
+          },
+          "cache_creation_input_tokens": 5950,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "input_tokens": 4,
+          "output_tokens": 75,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 1709.2298339998706
+    },
+    {
+      "messages": 3,
+      "response": {
+        "id": "msg_011CiELYsD85NgURU3pDCowb",
+        "container": null,
+        "content": [
+          {
+            "id": "toolu_01Lc9NnzFJRWRQCkaTqv5MZn",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "transaction_id": "992748bf-2140-4f62-80ca-f87398b27caf",
+              "include_invariants": true
+            },
+            "name": "get_ledger_entries",
+            "type": "tool_use",
+            "toolset_name": null
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 1323
+          },
+          "cache_creation_input_tokens": 1323,
+          "cache_read_input_tokens": 5950,
+          "inference_geo": "global",
+          "input_tokens": 2,
+          "output_tokens": 103,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 1432.0699590002732
+    },
+    {
+      "messages": 5,
+      "response": {
+        "id": "msg_011CiELYyZrparWynHXiUSy9",
+        "container": null,
+        "content": [
+          {
+            "id": "toolu_01VStpJCiW2yroSisRuc7uRu",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "query": "MERCHANT_BALANCE_MISMATCH missing CAPTURE journal ledger invariant",
+              "k": 3
+            },
+            "name": "search_runbooks",
+            "type": "tool_use",
+            "toolset_name": null
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 375
+          },
+          "cache_creation_input_tokens": 375,
+          "cache_read_input_tokens": 7273,
+          "inference_geo": "global",
+          "input_tokens": 2,
+          "output_tokens": 105,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 1409.570416000406
+    },
+    {
+      "messages": 7,
+      "response": {
+        "id": "msg_011CiELZWXCtPQw9NCmYeCph",
+        "container": null,
+        "content": [
+          {
+            "id": "toolu_01JHjESbyuT64Jh5FnnDPsRq",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "transaction_id": "992748bf-2140-4f62-80ca-f87398b27caf"
+            },
+            "name": "get_ledger_entries",
+            "type": "tool_use",
+            "toolset_name": null
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 1932
+          },
+          "cache_creation_input_tokens": 1932,
+          "cache_read_input_tokens": 7648,
+          "inference_geo": "global",
+          "input_tokens": 2,
+          "output_tokens": 78,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 1388.5122079996108
+    },
+    {
+      "messages": 9,
+      "response": {
+        "id": "msg_011CiELZcQAUtdHoARWtYhgx",
+        "container": null,
+        "content": [
+          {
+            "id": "toolu_01CT6MFgAv1Jn4md1CeuN8c2",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "transaction_id": "992748bf-2140-4f62-80ca-f87398b27caf"
+            },
+            "name": "get_ledger_entries",
+            "type": "tool_use",
+            "toolset_name": null
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 182
+          },
+          "cache_creation_input_tokens": 182,
+          "cache_read_input_tokens": 9580,
+          "inference_geo": "global",
+          "input_tokens": 2,
+          "output_tokens": 78,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 1533.5429159999876
+    },
+    {
+      "messages": 11,
+      "response": {
+        "id": "msg_011CiELZiz3wLQNAmEU2Syxw",
+        "container": null,
+        "content": [
+          {
+            "citations": null,
+            "text": "{\"transaction_id\":\"992748bf-2140-4f62-80ca-f87398b27caf\",\"classification\":\"ledger_mismatch\",\"summary\":\"The payment is SUCCESS for 64000.00 IDR and the provider reported the capture. It has no CAPTURE journal, and no journals of any kind. The ledger invariant check reports MERCHANT_BALANCE_MISMATCH for merchant scn-missing-ledger in IDR. The ledger shows 0 owed to the merchant, but payments imply 64000. The payment has no review case, provider call, refund or settlement batch. No retry, refund or reversal is needed.\",\"evidence\":[{\"tool_call_id\":\"toolu_01ExQ5ZbbuvHiHmVLpBPNGxw\",\"finding\":\"The payment is in SUCCESS and the provider event was applied. The CAPTURED stage is unknown because there is no capture journal, ledger_journal_types is empty, and there are no review cases or provider calls.\"},{\"tool_call_id\":\"toolu_01Lc9NnzFJRWRQCkaTqv5MZn\",\"finding\":\"The ledger invariants are unhealthy. MERCHANT_BALANCE_MISMATCH for scn-missing-ledger IDR: expected 64000, actual 0. The payment has no journals.\"},{\"tool_call_id\":\"toolu_01VStpJCiW2yroSisRuc7uRu\",\"finding\":\"The runbook says to correct a MERCHANT_BALANCE_MISMATCH with a new, documented journal, never by editing existing ones. It also says to pause payouts for the affected merchant until the difference is explained.\"},{\"tool_call_id\":\"toolu_01JHjESbyuT64Jh5FnnDPsRq\",\"finding\":\"The payment's journal list is empty and has no unbalanced journals, which confirms the missing CAPTURE journal.\"}],\"recommended_action\":\"A person should post a new, documented correcting CAPTURE journal for 64000 IDR for this payment. They should not edit or delete existing journals. Pause payouts for merchant scn-missing-ledger until the books are corrected. Don't retry, refund or reverse the payment.\",\"confidence\":0.96}",
+            "type": "text"
+          }
+        ],
+        "diagnostics": null,
+        "model": "claude-sonnet-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 183
+          },
+          "cache_creation_input_tokens": 183,
+          "cache_read_input_tokens": 9762,
+          "inference_geo": "global",
+          "input_tokens": 2,
+          "output_tokens": 735,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      },
+      "latency_ms": 7699.509250000119
+    }
+  ],
+  "http_exchanges": [
+    {
+      "method": "GET",
+      "path": "/api/payment-intents",
+      "query": {
+        "limit": "100",
+        "merchantId": "scn-missing-ledger",
+        "merchantReference": "SCN-LEDGER-GAP-1"
+      },
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-436b13cdf5514f4397a0d62e729152d0",
+        "content-type": "application/json"
+      },
+      "text": "[{\"id\":\"992748bf-2140-4f62-80ca-f87398b27caf\",\"merchantId\":\"scn-missing-ledger\",\"merchantReference\":\"SCN-LEDGER-GAP-1\",\"amount\":64000.00,\"currency\":\"IDR\",\"state\":\"SUCCESS\",\"stateBeforeReview\":null,\"capturedAt\":\"2026-12-21T05:41:13.570182Z\",\"refundedAmount\":0.00,\"reversedAmount\":0.00,\"startedAt\":\"2026-12-21T05:41:13.557857Z\",\"cancellationReason\":null,\"riskAction\":\"PHYSICAL_GOODS\",\"requiredConfirmation\":null,\"confirmedAt\":null,\"createdAt\":\"2026-12-21T05:41:13.551526Z\",\"updatedAt\":\"2026-12-21T05:41:13.570184Z\"}]",
+      "error": null,
+      "latency_ms": 22.794667000198388
+    },
+    {
+      "method": "GET",
+      "path": "/api/payment-intents/992748bf-2140-4f62-80ca-f87398b27caf/case-file",
+      "query": {},
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-ce6b8b00d167404aa743f9531bffc340",
+        "content-type": "application/json"
+      },
+      "text": "{\"payment\":{\"id\":\"992748bf-2140-4f62-80ca-f87398b27caf\",\"merchantId\":\"scn-missing-ledger\",\"merchantReference\":\"SCN-LEDGER-GAP-1\",\"amount\":64000.00,\"currency\":\"IDR\",\"state\":\"SUCCESS\",\"stateBeforeReview\":null,\"capturedAt\":\"2026-12-21T05:41:13.570182Z\",\"refundedAmount\":0.00,\"reversedAmount\":0.00,\"startedAt\":\"2026-12-21T05:41:13.557857Z\",\"cancellationReason\":null,\"riskAction\":\"PHYSICAL_GOODS\",\"requiredConfirmation\":null,\"confirmedAt\":null,\"createdAt\":\"2026-12-21T05:41:13.551526Z\",\"updatedAt\":\"2026-12-21T05:41:13.570184Z\"},\"attention\":{\"needsAction\":false,\"waitingOn\":\"Next settlement batch for merchant scn-missing-ledger in IDR.\",\"openReviewCaseIds\":[]},\"certainty\":[{\"stage\":\"AUTHORIZED\",\"known\":true,\"at\":\"2026-12-21T05:41:13.573328Z\",\"evidence\":\"WEBHOOK event sim_evt_0b920f9f045d4d7895ae (SUCCESS)\"},{\"stage\":\"CAPTURED\",\"known\":false,\"at\":\"2026-12-21T05:41:13.570182Z\",\"evidence\":\"no capture journal\"},{\"stage\":\"PAID_OUT_BY_PROVIDER\",\"known\":false,\"at\":null,\"evidence\":\"not in a settlement batch yet\"},{\"stage\":\"LANDED_IN_BANK\",\"known\":false,\"at\":null,\"evidence\":\"no payout yet\"},{\"stage\":\"RECONCILED\",\"known\":false,\"at\":null,\"evidence\":\"provider report not matched yet\"}],\"riskDecision\":{\"id\":\"33edee0b-9ac3-42f0-aa87-1fe0b1442a99\",\"paymentIntentId\":\"992748bf-2140-4f62-80ca-f87398b27caf\",\"merchantId\":\"scn-missing-ledger\",\"merchantReference\":\"SCN-LEDGER-GAP-1\",\"amount\":64000.00,\"currency\":\"IDR\",\"riskAction\":\"PHYSICAL_GOODS\",\"decision\":\"ALLOW\",\"rule\":\"BELOW_THRESHOLDS\",\"devicePoints\":0,\"amountPoints\":0,\"actionPoints\":0,\"missingEvidencePoints\":0,\"totalPoints\":0,\"severeSignal\":false,\"deviceLevel\":null,\"reportedLevel\":null,\"evidencePresent\":false,\"simulatedEvidence\":false,\"signals\":\"\",\"requiredConfirmation\":\"NONE\",\"outcome\":\"ALLOWED\",\"decidedAt\":\"2026-12-21T05:41:13.554329Z\",\"outcomeAt\":\"2026-12-21T05:41:13.554329Z\",\"label\":null,\"labelSource\":null,\"labelledAt\":null},\"providerTransactions\":[{\"id\":\"4d794da1-824a-4517-9621-cbd770465236\",\"paymentIntentId\":\"992748bf-2140-4f62-80ca-f87398b27caf\",\"merchantId\":\"scn-missing-ledger\",\"providerTransactionId\":\"sim_tx_cc96710fa5d44d1b\",\"providerStatus\":\"SUCCESS\",\"amount\":64000.00,\"currency\":\"IDR\",\"settled\":false,\"settledOn\":null,\"createdAt\":\"2026-12-21T05:41:13.570217Z\",\"updatedAt\":\"2026-12-21T05:41:13.570217Z\"}],\"providerEvents\":[{\"id\":\"bad2ea80-3367-4a1c-92e5-d4ebdcfdaf2f\",\"providerEventId\":\"sim_evt_0b920f9f045d4d7895ae\",\"providerTransactionId\":\"sim_tx_cc96710fa5d44d1b\",\"paymentIntentId\":\"992748bf-2140-4f62-80ca-f87398b27caf\",\"status\":\"SUCCESS\",\"amount\":64000.00,\"currency\":\"IDR\",\"outcome\":\"APPLIED\",\"source\":\"WEBHOOK\",\"detail\":\"Provider status SUCCESS moved the payment from PENDING to SUCCESS.\",\"reviewCaseId\":null,\"receivedAt\":\"2026-12-21T05:41:13.573328Z\"}],\"providerCalls\":[],\"refunds\":[],\"settlementItems\":[],\"ledger\":[],\"reviewCases\":[],\"auditChain\":{\"chainKey\":\"payment:992748bf-2140-4f62-80ca-f87398b27caf\",\"events\":4,\"valid\":true,\"firstBrokenSequence\":null,\"problem\":null,\"headHash\":\"07829ac956ca97d4e981dc8ce2ddce6d1d06aa30f971696afdc7fd92d74d6303\"},\"timeline\":[{\"id\":\"aa78d858-1161-403b-85d7-99176ab21def\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"992748bf-2140-4f62-80ca-f87398b27caf\",\"paymentIntentId\":\"992748bf-2140-4f62-80ca-f87398b27caf\",\"eventType\":\"PAYMENT_INTENT_CREATED\",\"previousState\":null,\"newState\":null,\"actor\":\"merchant:scn-missing-ledger\",\"reason\":\"Payment intent created for merchant reference SCN-LEDGER-GAP-1\",\"metadata\":\"idempotencyKey=scn-create-scn-ledger-gap-1\",\"requestId\":null,\"createdAt\":\"2026-12-21T05:41:13.552198Z\",\"chainKey\":\"payment:992748bf-2140-4f62-80ca-f87398b27caf\",\"sequenceNumber\":1,\"previousHash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"eventHash\":\"61451148b4611c0f5cbf263071e917d1a1fc02aa58c4516a8f8f1d9b04c29ec2\"},{\"id\":\"fc6c1142-664c-4245-bcfb-166cf53f7d32\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"992748bf-2140-4f62-80ca-f87398b27caf\",\"paymentIntentId\":\"992748bf-2140-4f62-80ca-f87398b27caf\",\"eventType\":\"RISK_DECISION\",\"previousState\":null,\"newState\":null,\"actor\":\"merchant:scn-missing-ledger\",\"reason\":\"Allowed: 0 risk points, below every threshold.\",\"metadata\":\"decision=ALLOW,rule=BELOW_THRESHOLDS,points=0(device 0, amount 0, action 0),deviceLevel=null,reportedLevel=null,signals=,confirmation=NONE\",\"requestId\":null,\"createdAt\":\"2026-12-21T05:41:13.554503Z\",\"chainKey\":\"payment:992748bf-2140-4f62-80ca-f87398b27caf\",\"sequenceNumber\":2,\"previousHash\":\"61451148b4611c0f5cbf263071e917d1a1fc02aa58c4516a8f8f1d9b04c29ec2\",\"eventHash\":\"00bf14676a2411e35ae5c8f911b72e2f9edc5a397378e9e7fdb461218595742a\"},{\"id\":\"ce8a0af1-758b-4d67-9fc9-15d30373913a\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"992748bf-2140-4f62-80ca-f87398b27caf\",\"paymentIntentId\":\"992748bf-2140-4f62-80ca-f87398b27caf\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"CREATED\",\"newState\":\"PENDING\",\"actor\":\"merchant:scn-missing-ledger\",\"reason\":\"Payment execution started.\",\"metadata\":\"merchantReference=SCN-LEDGER-GAP-1\",\"requestId\":null,\"createdAt\":\"2026-12-21T05:41:13.557892Z\",\"chainKey\":\"payment:992748bf-2140-4f62-80ca-f87398b27caf\",\"sequenceNumber\":3,\"previousHash\":\"00bf14676a2411e35ae5c8f911b72e2f9edc5a397378e9e7fdb461218595742a\",\"eventHash\":\"0c10c89f698d9bcfb5dd51edac3a6571193345a21050b0d6969174bc18e02503\"},{\"id\":\"f0919060-0f4b-400b-886d-0892ce6e6391\",\"aggregateType\":\"PAYMENT_INTENT\",\"aggregateId\":\"992748bf-2140-4f62-80ca-f87398b27caf\",\"paymentIntentId\":\"992748bf-2140-4f62-80ca-f87398b27caf\",\"eventType\":\"TRANSACTION_STATE_CHANGED\",\"previousState\":\"PENDING\",\"newState\":\"SUCCESS\",\"actor\":\"provider\",\"reason\":\"Provider captured the payment.\",\"metadata\":\"providerEventId=sim_evt_0b920f9f045d4d7895ae,providerTransactionId=sim_tx_cc96710fa5d44d1b,status=SUCCESS,source=WEBHOOK\",\"requestId\":\"6f8c1601-1915-4c62-a2f6-2a7d41724188\",\"createdAt\":\"2026-12-21T05:41:13.570443Z\",\"chainKey\":\"payment:992748bf-2140-4f62-80ca-f87398b27caf\",\"sequenceNumber\":4,\"previousHash\":\"0c10c89f698d9bcfb5dd51edac3a6571193345a21050b0d6969174bc18e02503\",\"eventHash\":\"07829ac956ca97d4e981dc8ce2ddce6d1d06aa30f971696afdc7fd92d74d6303\"}]}",
+      "error": null,
+      "latency_ms": 26.62579099978757
+    },
+    {
+      "method": "GET",
+      "path": "/api/ledger/journals",
+      "query": {
+        "paymentIntentId": "992748bf-2140-4f62-80ca-f87398b27caf"
+      },
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-29f47c5ae5064e94a44f3181915efc75",
+        "content-type": "application/json"
+      },
+      "text": "[]",
+      "error": null,
+      "latency_ms": 12.018624999655003
+    },
+    {
+      "method": "GET",
+      "path": "/api/ledger/invariants",
+      "query": {},
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-bc0d74cfbc7a4426a5fb413d1d4b26f4",
+        "content-type": "application/json"
+      },
+      "text": "{\"checkedAt\":\"2026-12-21T05:42:54.907882596Z\",\"journalsChecked\":12,\"merchantBalancesChecked\":7,\"violations\":[{\"kind\":\"MERCHANT_BALANCE_MISMATCH\",\"merchantId\":\"scn-missing-ledger\",\"currency\":\"IDR\",\"expected\":64000.0000,\"actual\":0,\"detail\":\"Ledger says 0 is owed to scn-missing-ledger in IDR, but payments, refunds, reversals and payouts imply 64000.0000.\"}],\"healthy\":false}",
+      "error": null,
+      "latency_ms": 20.773416999873007
+    },
+    {
+      "method": "GET",
+      "path": "/api/ledger/journals",
+      "query": {
+        "paymentIntentId": "992748bf-2140-4f62-80ca-f87398b27caf"
+      },
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-9fae4608f8fd4aa48bfe79a1befe9ac1",
+        "content-type": "application/json"
+      },
+      "text": "[]",
+      "error": null,
+      "latency_ms": 20.520582999779435
+    },
+    {
+      "method": "GET",
+      "path": "/api/ledger/journals",
+      "query": {
+        "paymentIntentId": "992748bf-2140-4f62-80ca-f87398b27caf"
+      },
+      "body": null,
+      "status": 200,
+      "headers": {
+        "x-request-id": "ops-agent-3f534348a2f94b8badfb180d08bb2449",
+        "content-type": "application/json"
+      },
+      "text": "[]",
+      "error": null,
+      "latency_ms": 14.582750000045053
+    }
+  ],
+  "runbook_commit": "75067db",
+  "runbook_searches": [
+    {
+      "query": "MERCHANT_BALANCE_MISMATCH missing CAPTURE journal ledger invariant",
+      "k": 3,
+      "passages": [
+        {
+          "path": "docs/runbook.md",
+          "heading_path": "# Runbook › ## PayflowLedgerInvariantViolated (page)",
+          "text": "**Meaning.** The last ledger check found a journal whose postings do not sum to zero, or a merchant\nbalance that differs from what payments, refunds, reversals and payouts imply.\n\n**Why it matters.** The books no longer explain the money. Payouts computed from either side may be wrong.\n\n**Do.**\n1. `GET /api/ledger/invariants` lists each violation with merchant, currency, expected and actual.\n2. For `UNBALANCED_JOURNAL`: the journal was written around the service (the service refuses unbalanced\n   journals). Find who wrote it from database logs; ledger tables are append-only in PostgreSQL, so a\n   bypass needed `SET LOCAL payflow.evidence_maintenance = 'on'`.\n3. For `MERCHANT_BALANCE_MISMATCH`: compare `GET /api/ledger/balances?merchantId=` with recent\n   settlement batches and refunds for that merchant; look for a journal without a matching record (or\n   the reverse) around the time the check last passed.\n4. Pause payouts for the affected merchant until the difference is explained. Correct with a new,\n   documented journal; never edit or delete existing ones.\n\n<a id=\"ledger-check-not-running\"></a>",
+          "commit": "75067dbc4dc193b6a012af11d4cb9653a7d703f9",
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "docs/dev-scenarios.md",
+          "heading_path": "# Dev scenarios: a seeded world for payflow-ops-agent › ## The scenarios",
+          "text": "| Unknown outcome needing a reversal | `scn-unknown-outcome`, `SCN-UNKNOWN-OUTCOME-1` | The provider reported the capture, then sent `FAILED` for it. Was the customer charged? Held in `MANUAL_REVIEW` from `SUCCESS`. | `GET /api/review-cases?paymentIntentId=…`: `allowedActions` includes `REQUIRE_REVERSAL` |\n| Missing ledger entry | `scn-missing-ledger`, `SCN-LEDGER-GAP-1` | `SUCCESS`, but its `CAPTURE` journal is gone: the books owe the merchant 0 instead of 64000. | `GET /api/ledger/journals?paymentIntentId=…` is empty; `GET /api/ledger/invariants`: `MERCHANT_BALANCE_MISMATCH` |\n| Failing webhook endpoint | `scn-failing-webhook`, `SCN-WEBHOOK-FAIL-1` | The payment is fine; the shop's server answers HTTP 500 to every delivery. | `GET /api/webhook-attempts?merchantId=scn-failing-webhook`: 9 attempts (3 events × 3), all 500; events `PENDING` |\n| Stuck outbox event | `scn-stuck-outbox`, `SCN-STUCK-OUTBOX-1` | A full refund queued two hours ago is still `PENDING`; its worker's lease expired and no worker runs. No money has moved. | `GET /api/outbox?paymentIntentId=…`; `GET /api/operations/summary`: `providerCalls.oldestPendingSince` two hours back |",
+          "commit": "75067dbc4dc193b6a012af11d4cb9653a7d703f9",
+          "score": 0.016129032258064516
+        },
+        {
+          "path": "docs/adr/025-bank-statement-three-way-reconciliation.md",
+          "heading_path": "# 025 Settlement Certainty: the Bank Statement as the Third Leg › ## Decision › ### 2. The ledger follows the money, one account per stage",
+          "text": "| Event | Journal (debit / credit) |\n|---|---|\n| batch created | `PAYOUT`: merchant_payable / payouts_due (committed to the merchant) |\n| provider accepts | `PAYOUT_IN_TRANSIT`: payouts_in_transit / provider_receivable (gross) |\n| matched credit | `PAYOUT_LANDED`: bank_cash (received) + provider_fees + bank_charges / payouts_in_transit (gross) |\n| unexplained line | `BANK_UNMATCHED`: bank_cash / bank_suspense (credits; reversed for debits) |\n| bank returns a landed payout | `PAYOUT_RETURNED`: provider_receivable / bank_cash |\n\nFees are their own lines, so gross minus fees equals net exactly, or the journal does not balance and the\nledger refuses it. The merchant balance invariant of ADR 016 is unchanged (zero after each batch). The\nsettlement account is the platform's; transferring `payouts_due` on to each merchant's own bank is the next\nleg and is not modelled here.",
+          "commit": "75067dbc4dc193b6a012af11d4cb9653a7d703f9",
+          "score": 0.015873015873015872
+        }
+      ]
+    }
+  ],
+  "runbook_step_retry": true
+}

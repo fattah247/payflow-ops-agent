@@ -1,0 +1,36 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/payment-intents/4cbe8b6f-7797-42e9-b575-8abaad9f1917",
+    "query": {},
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "9674364d-4fa4-4e4d-af6f-1b6a954fc572"
+    },
+    "body": {
+      "id": "4cbe8b6f-7797-42e9-b575-8abaad9f1917",
+      "merchantId": "scn-missing-bank-line",
+      "merchantReference": "SCN-NO-BANK-LINE-1",
+      "amount": 120000.00,
+      "currency": "IDR",
+      "state": "SETTLED",
+      "stateBeforeReview": null,
+      "capturedAt": "2026-12-18T09:40:59.520281Z",
+      "refundedAmount": 0.00,
+      "reversedAmount": 0.00,
+      "startedAt": "2026-12-18T09:40:59.502730Z",
+      "cancellationReason": null,
+      "riskAction": "PHYSICAL_GOODS",
+      "requiredConfirmation": null,
+      "confirmedAt": null,
+      "createdAt": "2026-12-18T09:40:59.492030Z",
+      "updatedAt": "2026-12-18T09:40:59.765362Z"
+    }
+  }
+}

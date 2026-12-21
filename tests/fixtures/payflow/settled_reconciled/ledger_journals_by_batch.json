@@ -1,0 +1,85 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/ledger/journals",
+    "query": {
+      "reference": "6547f2c3-9080-4a3c-ad94-1136a804d50e"
+    },
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "9ec89b58-15e6-4e8d-bf39-304df7deb394"
+    },
+    "body": [
+      {
+        "id": "57a25035-0f2f-4f84-8229-55c52ab5dc90",
+        "type": "PAYOUT",
+        "reference": "6547f2c3-9080-4a3c-ad94-1136a804d50e",
+        "paymentIntentId": null,
+        "currency": "IDR",
+        "description": "Settlement batch committed to a payout to the merchant.",
+        "requestId": "a480b4c3-b998-4a07-bbb5-9845998187dd",
+        "createdAt": "2026-12-18T09:41:27.961221Z",
+        "postings": [
+          {
+            "account": "merchant_payable:fx-reconciled-20261218164125",
+            "amount": 250000.00
+          },
+          {
+            "account": "payouts_due:fx-reconciled-20261218164125",
+            "amount": -250000.00
+          }
+        ]
+      },
+      {
+        "id": "ca8376a3-3d8b-43a7-a651-e3b7dfb01700",
+        "type": "PAYOUT_IN_TRANSIT",
+        "reference": "6547f2c3-9080-4a3c-ad94-1136a804d50e",
+        "paymentIntentId": null,
+        "currency": "IDR",
+        "description": "Provider accepted the payout; in transit to the settlement account.",
+        "requestId": "4046aaa4-02ea-4608-a628-d5145a952a8e",
+        "createdAt": "2026-12-18T09:41:28.068347Z",
+        "postings": [
+          {
+            "account": "payouts_in_transit",
+            "amount": 250000.00
+          },
+          {
+            "account": "provider_receivable",
+            "amount": -250000.00
+          }
+        ]
+      },
+      {
+        "id": "1e0ebf49-504d-4355-b0c0-c453426d81a7",
+        "type": "PAYOUT_LANDED",
+        "reference": "6547f2c3-9080-4a3c-ad94-1136a804d50e",
+        "paymentIntentId": null,
+        "currency": "IDR",
+        "description": "Bank credit matched the payout: net to cash, fees as their own lines.",
+        "requestId": "8d6f9df8-73d3-4264-a06b-f35b50fc0c33",
+        "createdAt": "2026-12-18T09:41:29.072711Z",
+        "postings": [
+          {
+            "account": "bank_cash",
+            "amount": 249250.00
+          },
+          {
+            "account": "provider_fees",
+            "amount": 750.00
+          },
+          {
+            "account": "payouts_in_transit",
+            "amount": -250000.00
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "passes": {
+    "dev-scenarios": {
+      "payflowCommit": "75067db",
+      "profile": "dev-scenarios",
+      "recordedAt": "2026-12-18T09:41:03+00:00"
+    },
+    "main": {
+      "payflowCommit": "75067db",
+      "profile": "default",
+      "recordedAt": "2026-12-18T09:41:25+00:00"
+    }
+  },
+  "scenarios": {
+    "agent": {
+      "merchantId": "fx-review-20261218164125",
+      "notHeldPaymentIntentId": "624cd17d-c757-4a48-ab83-5bd37684d530",
+      "pass": "main",
+      "paymentIntentId": "03eb88d4-cefe-418f-8b48-f0e4120cf7e8"
+    },
+    "dev_duplicate_retry": {
+      "batchIds": [],
+      "merchantId": "scn-duplicate-retry",
+      "merchantReference": "SCN-DUP-RETRY-1",
+      "openReviewCaseIds": [],
+      "pass": "dev-scenarios",
+      "paymentIntentId": "86ce8ec2-2551-4511-ab6a-ad0214f45291",
+      "state": "SUCCESS"
+    },
+    "dev_failing_webhook": {
+      "batchIds": [],
+      "merchantId": "scn-failing-webhook",
+      "merchantReference": "SCN-WEBHOOK-FAIL-1",
+      "openReviewCaseIds": [],
+      "pass": "dev-scenarios",
+      "paymentIntentId": "01fbe6df-34f4-4335-ba5a-36e81cff077a",
+      "state": "SUCCESS"
+    },
+    "dev_healthy_settled": {
+      "batchIds": [
+        "3b8f6574-701c-4256-b604-458d87e19b10"
+      ],
+      "merchantId": "scn-healthy",
+      "merchantReference": "SCN-HEALTHY-1",
+      "openReviewCaseIds": [],
+      "pass": "dev-scenarios",
+      "paymentIntentId": "f0704c32-12c4-4031-9267-cf8235d99909",
+      "state": "RECONCILED"
+    },
+    "dev_missing_bank_line": {
+      "batchIds": [
+        "a8dc7ef8-2833-48f5-bd1c-3bed767b1fa1"
+      ],
+      "merchantId": "scn-missing-bank-line",
+      "merchantReference": "SCN-NO-BANK-LINE-1",
+      "openReviewCaseIds": [],
+      "pass": "dev-scenarios",
+      "paymentIntentId": "4cbe8b6f-7797-42e9-b575-8abaad9f1917",
+      "state": "SETTLED"
+    },
+    "dev_missing_ledger": {
+      "batchIds": [],
+      "merchantId": "scn-missing-ledger",
+      "merchantReference": "SCN-LEDGER-GAP-1",
+      "openReviewCaseIds": [],
+      "pass": "dev-scenarios",
+      "paymentIntentId": "6cef367f-2278-4546-892f-111eefb09a4b",
+      "state": "SUCCESS"
+    },
+    "dev_stuck_outbox": {
+      "batchIds": [],
+      "merchantId": "scn-stuck-outbox",
+      "merchantReference": "SCN-STUCK-OUTBOX-1",
+      "openReviewCaseIds": [],
+      "pass": "dev-scenarios",
+      "paymentIntentId": "62e1754f-0f47-42a8-acba-440fb615ee0d",
+      "state": "SUCCESS"
+    },
+    "dev_unknown_outcome": {
+      "batchIds": [],
+      "merchantId": "scn-unknown-outcome",
+      "merchantReference": "SCN-UNKNOWN-OUTCOME-1",
+      "openReviewCaseIds": [
+        "2d30381a-0262-4430-9a42-7b76533bb3f6"
+      ],
+      "pass": "dev-scenarios",
+      "paymentIntentId": "583b2096-ca37-4026-b692-8902715678df",
+      "state": "MANUAL_REVIEW"
+    },
+    "failing_webhook": {
+      "merchantId": "fx-webhook-20261218164125",
+      "openReviewCaseIds": [],
+      "pass": "main",
+      "paymentIntentId": "71e374ba-e2f9-4948-a76b-bfd808182774",
+      "state": "SUCCESS"
+    },
+    "open_review_case": {
+      "batchId": "e2b02592-e32b-488e-896d-7fac7c52e228",
+      "merchantId": "fx-review-20261218164125",
+      "openReviewCaseIds": [
+        "6b18aaf0-219f-4893-9c73-eb5d8d3ec3d5"
+      ],
+      "pass": "main",
+      "paymentIntentId": "cdc72bf5-39a8-49ff-8b1e-6955e3e76ec9",
+      "state": "MANUAL_REVIEW"
+    },
+    "propose_reversal": {
+      "merchantId": "fx-review-20261218164125",
+      "pass": "main",
+      "paymentIntentId": "969318e4-1787-4e5c-8dcc-61e55b6ac8ab",
+      "reviewCaseId": "71ed5c7f-89da-4699-9089-5b89444cc0af"
+    },
+    "settled_reconciled": {
+      "batchId": "6547f2c3-9080-4a3c-ad94-1136a804d50e",
+      "merchantId": "fx-reconciled-20261218164125",
+      "openReviewCaseIds": [],
+      "pass": "main",
+      "paymentIntentId": "624cd17d-c757-4a48-ab83-5bd37684d530",
+      "state": "RECONCILED"
+    },
+    "unknown_outcome": {
+      "merchantId": "fx-unknown-20261218164125",
+      "openReviewCaseIds": [],
+      "pass": "main",
+      "paymentIntentId": "8cd63d2b-b0cd-4687-821c-2831532b22e5",
+      "refundId": "9fd29a3c-1c14-45b0-a33b-7050f361bf6f",
+      "state": "SUCCESS"
+    },
+    "unmatched_bank_line": {
+      "batchId": "a3ac186d-8d73-4702-ba05-538533f1843f",
+      "merchantId": "fx-suspense-20261218164125",
+      "openReviewCaseIds": [],
+      "pass": "main",
+      "paymentIntentId": "8b925b75-4994-4952-acee-8ef0bf071cab",
+      "state": "SETTLED",
+      "suspenseLineIds": [
+        "4e60cc7b-eb1d-4c22-83fb-c43a3b597223"
+      ]
+    }
+  }
+}

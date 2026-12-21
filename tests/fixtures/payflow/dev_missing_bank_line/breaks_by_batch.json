@@ -1,0 +1,46 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/reconciliation/breaks",
+    "query": {
+      "batchId": "a8dc7ef8-2833-48f5-bd1c-3bed767b1fa1"
+    },
+    "caller": "agent",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "f291db1e-f73d-4b0f-a597-957630bdda47"
+    },
+    "body": [
+      {
+        "id": "2d6cdf14-7b5f-43a6-af54-f437ebdfcd46",
+        "category": "MISSING_CREDIT",
+        "owner": "TREASURY",
+        "status": "OPEN",
+        "subjectKey": "batch:a8dc7ef8-2833-48f5-bd1c-3bed767b1fa1",
+        "settlementBatchId": "a8dc7ef8-2833-48f5-bd1c-3bed767b1fa1",
+        "bankLineId": null,
+        "statementId": null,
+        "currency": "IDR",
+        "amount": 119640.00,
+        "suspenseAmount": 0.00,
+        "detail": "No credit for payout PFBA8DC7EF8283348F5BD1C3BED767B1FA1 (net 119640.00 IDR, expected value date 2026-12-19): every statement through 2026-12-21 has arrived, past the window ending 2026-12-21. The money left the provider and is not in the bank.",
+        "openedAt": "2026-12-18T09:40:59.996546Z",
+        "dueAt": "2026-12-19T09:40:59.996546Z",
+        "ageSeconds": 3,
+        "overdue": false,
+        "resolvedAt": null,
+        "resolvedBy": null,
+        "resolution": null,
+        "resolutionNote": null,
+        "allowedActions": [
+          "ACKNOWLEDGE"
+        ]
+      }
+    ]
+  }
+}

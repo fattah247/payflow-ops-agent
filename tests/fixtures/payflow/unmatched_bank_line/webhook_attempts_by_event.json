@@ -1,0 +1,35 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/webhook-attempts",
+    "query": {
+      "eventId": "f0d09bd4-5e8f-478e-a91c-00f4d94af569"
+    },
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "b1496780-3bba-434c-842c-7ac3edced4b3"
+    },
+    "body": [
+      {
+        "id": "88375dc0-4c28-450c-80cf-33056419e7e9",
+        "eventId": "f0d09bd4-5e8f-478e-a91c-00f4d94af569",
+        "merchantId": "fx-suspense-20261218164125",
+        "paymentIntentId": "8b925b75-4994-4952-acee-8ef0bf071cab",
+        "attemptNumber": 1,
+        "destination": "http://localhost:8080",
+        "succeeded": true,
+        "statusCode": 200,
+        "error": null,
+        "durationMillis": 8,
+        "eventStatus": "DELIVERED",
+        "attemptedAt": "2026-12-18T09:41:25.798195Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/reconciliation/three-way/batches/e2b02592-e32b-488e-896d-7fac7c52e228",
+    "query": {},
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "8de3e40a-f0d5-486a-a2dd-d42652095205"
+    },
+    "body": {
+      "batchId": "e2b02592-e32b-488e-896d-7fac7c52e228",
+      "merchantId": "fx-review-20261218164125",
+      "currency": "IDR",
+      "payoutReference": "PFBE2B02592E32B488E896D7FAC7C52E228",
+      "payoutStatus": "IN_TRANSIT",
+      "brokenReason": null,
+      "ledger": {
+        "batchTotal": 90000.00,
+        "captures": 90000.00,
+        "deductions": 0,
+        "journals": [
+          "PAYOUT",
+          "PAYOUT_IN_TRANSIT"
+        ]
+      },
+      "provider": {
+        "providerPayoutId": "sim_po_f2360e5cdbed4e91bc54",
+        "fee": 270.00,
+        "net": 89730.00,
+        "expectedValueDate": "2026-12-21",
+        "reported": null
+      },
+      "bank": [],
+      "checks": [
+        {
+          "name": "provider accepted the payout",
+          "passed": true,
+          "detail": "payout sim_po_f2360e5cdbed4e91bc54: fee 270.00, net 89730.00, expected value date 2026-12-21"
+        },
+        {
+          "name": "provider: gross - fee = net",
+          "passed": true,
+          "detail": "90000.00 - 270.00 = 89730.00"
+        },
+        {
+          "name": "provider report agrees with the ledger",
+          "passed": null,
+          "detail": "not reported yet"
+        },
+        {
+          "name": "bank credit matched",
+          "passed": null,
+          "detail": "no matching credit yet"
+        }
+      ],
+      "breaks": []
+    }
+  }
+}

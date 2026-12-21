@@ -1,0 +1,26 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/outbox/da1ff532-6046-4e48-9db1-e9b5433ba73f",
+    "query": {},
+    "caller": "operator",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "21dc61e2-0d87-41f1-97c0-bd8620730c74"
+    },
+    "body": {
+      "timestamp": "2026-12-18T09:42:12.126778751Z",
+      "status": 404,
+      "error": "Not Found",
+      "code": "OUTBOX_COMMAND_NOT_FOUND",
+      "message": "Outbox command not found: da1ff532-6046-4e48-9db1-e9b5433ba73f",
+      "retryable": false,
+      "requestId": "21dc61e2-0d87-41f1-97c0-bd8620730c74"
+    }
+  }
+}
