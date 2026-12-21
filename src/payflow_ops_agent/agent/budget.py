@@ -11,13 +11,23 @@ from payflow_ops_agent.agent.limits import Limits
 from payflow_ops_agent.tracing import Usage
 from payflow_ops_agent.tracing.pricing import estimate_cost
 
-# Deliberately low (real text runs nearer 3-4 characters a token), so estimates err high.
+# The first prompt, estimated whole: the recorded runs' first prompts were 84-85% of this.
 CHARS_PER_TOKEN = 2
+# Text added since the last call (tool results, feedback), and the framing of a new turn. The
+# recorded runs used up to 0.588 tokens per added character (1.7 characters a token) plus a
+# fixed cost per turn; with these, none of their 74 later calls was underestimated.
+NEW_CHARS_PER_TOKEN = 1.5
+NEW_TURN_TOKENS = 100
 MIN_OUTPUT_TOKENS = 1024
 
 
 def estimate_tokens(chars: int) -> int:
     return math.ceil(chars / CHARS_PER_TOKEN)
+
+
+def estimate_new_tokens(chars: int) -> int:
+    """Tokens that text added since the last measured call brings to the next prompt."""
+    return math.ceil(chars / NEW_CHARS_PER_TOKEN) + NEW_TURN_TOKENS
 
 
 def total_tokens(usage: Usage) -> int:
