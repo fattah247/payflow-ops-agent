@@ -30,6 +30,7 @@ dev = [
     "mypy>=1.13",
     "psycopg[binary]>=3.2",
     "pytest>=8.3",
+    "rich>=15.0.0",
     "ruff>=0.8",
     "types-pyyaml>=6.0",
 ]
@@ -71,3 +72,7 @@ warn_required_dynamic_aliases = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra --strict-markers"
+filterwarnings = [
+    # FastAPI's own telemetry module imports a renamed opentelemetry module; nothing to fix here.
+    "ignore:The opentelemetry._logs module is deprecated:DeprecationWarning",
+]
