@@ -1,5 +1,6 @@
 """The prompt estimate is never below a recorded prompt's real size (ADR 002)."""
 
+import json
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -29,7 +30,12 @@ def test_no_recorded_prompt_is_underestimated(tmp_path: Path) -> None:
     summary = report.summary
     assert summary.replay_errors == 0
     estimates = [pair for run in report.runs for pair in run.prompt_estimates]
-    assert len(estimates) == 100
+    # One estimate per recorded model call, so no call goes unchecked.
+    recorded_calls = sum(
+        len(json.loads(path.read_text())["model_exchanges"])
+        for path in (ROOT / "evals" / "recordings").glob("*.json")
+    )
+    assert len(estimates) == recorded_calls
     assert summary.prompt_underestimates == 0
     # Erring high, but not wildly: within 20% of the real size on every call.
     assert max(pair.estimate / pair.actual for pair in estimates) < 1.2
