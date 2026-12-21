@@ -107,7 +107,9 @@ def test_a_search_the_diagnosis_does_not_cite_is_not_counted(
             "model_exchanges": [
                 *cassette.model_exchanges[:-1],
                 ModelExchange(messages=final.messages, response=message),
-            ]
+            ],
+            # As if recorded before the runbook-step retry: that run answered without asking again.
+            "runbook_step_retry": False,
         }
     )
     score = replay_run(run, edited, tmp_path / "replay")

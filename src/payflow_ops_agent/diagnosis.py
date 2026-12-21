@@ -345,15 +345,15 @@ def settle_diagnosis(
     feedback = first_rejection.feedback()
     second = ask_again(feedback)
     if second is None:
-        return _fallback(facts, first_rejection, attempts=1, rejections=(feedback,))
+        return fall_back(facts, first_rejection, attempts=1, rejections=(feedback,))
     try:
         return SettledDiagnosis(check_diagnosis(second, facts), 2, (feedback,))
     except DiagnosisRejectedError as second_rejection:
         rejections = (feedback, second_rejection.feedback())
-        return _fallback(facts, second_rejection, attempts=2, rejections=rejections)
+        return fall_back(facts, second_rejection, attempts=2, rejections=rejections)
 
 
-def _fallback(
+def fall_back(
     facts: RunFacts,
     last: DiagnosisRejectedError,
     *,

@@ -81,6 +81,9 @@ class Cassette(_CassetteModel):
     # The commit search_runbooks searched; None means the run didn't offer the tool.
     runbook_commit: str | None = None
     runbook_searches: list[RunbookSearch] = []
+    # Whether the run asked once for an uncited runbook step. Recordings made before that
+    # behaviour existed don't have the field, and replay them with it off, as they ran.
+    runbook_step_retry: bool = False
 
     def save(self, path: Path) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
