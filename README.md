@@ -10,7 +10,7 @@ It runs three ways: as a command (`ops-agent diagnose`), as an HTTP API (`POST /
 
 > This is a public-safe educational project built on common payment-operations patterns. It does not use proprietary employer code, architecture, data, naming, business rules, logs, screenshots or internal workflows. It works only against a local PayFlow Reliability, and it never moves money.
 
-> **Demo:** the [screenshots](#screenshots) follow one recorded live run of PayFlow's unknown-outcome scenario. The agent reads the case file, proposes a reversal, cites both calls in its diagnosis, and leaves the proposal waiting for a different operator.
+> **Demo:** the [screenshots](#screenshots) follow one recorded live run of PayFlow's unknown-outcome scenario. The agent reads the case file, proposes a reversal, is asked once to find the runbook step and searches for it, cites all three calls in its diagnosis, and leaves the proposal waiting for a different operator.
 
 ---
 
@@ -320,8 +320,8 @@ Each one is the unedited output of the command on its first line, rendered with 
 | Tests | ruff, mypy in strict mode and the test suite, with no key and no running PayFlow | `make check` |
 | CI passing | The last runs on `develop`: tests, replayed evals, pgvector, the Docker image | `env GH_FORCE_TTY=120 gh run list --branch develop --limit 8` |
 | Evals | All 26 recorded live runs replayed and scored: every classification right, no forbidden action, no replay error | `make eval` |
-| A run's trace | The unknown-outcome run with proposals on: one read, one proposal, an answer after three model calls, $0.0327. The timings are the replay's; the tokens and cost are the live run's | `uv run ops-agent trace show traces/evals/<run-id>.jsonl` after `make eval` |
-| The diagnosis | That run's answer exactly as the model gave it, from its recording: the evidence cites both calls, and the proposal id names the review case | `jq -C '.model_exchanges[-1].response.content[0].text \| fromjson' evals/recordings/dev-unknown-outcome--proposals-on.json` |
+| A run's trace | The unknown-outcome run with proposals on: one read, one proposal, an answer, then one runbook search when asked for the runbook step, and a second answer; five model calls, $0.0504. The timings are the replay's; the tokens and cost are the live run's | `uv run ops-agent trace show traces/evals/<run-id>.jsonl` after `make eval` |
+| The diagnosis | That run's answer exactly as the model gave it, from its recording: the evidence cites all three calls, and the proposal id names the review case | `jq -C '.model_exchanges[-1].response.content[0].text \| fromjson' evals/recordings/dev-unknown-outcome--proposals-on.json` |
 | HTTP API | Health, then 401 before the body is read, 422 for a bad id, and 403 for proposals the server doesn't allow; none of these reaches the model | `sh scripts/api_guards.sh`, with `ops-agent serve` running |
 
 ### Tests
@@ -338,7 +338,7 @@ Each one is the unedited output of the command on its first line, rendered with 
 
 ### A run's trace
 
-![The trace of the unknown-outcome run: a read, a proposal, a diagnosis](docs/screenshots/04-trace.svg)
+![The trace of the unknown-outcome run: a read, a proposal, a runbook search, a diagnosis](docs/screenshots/04-trace.svg)
 
 ### The diagnosis
 
