@@ -11,7 +11,12 @@ import anthropic
 from anthropic.types import Message
 from pydantic import JsonValue
 
-from payflow_ops_agent.agent.budget import estimate_tokens, output_allowance, total_tokens
+from payflow_ops_agent.agent.budget import (
+    estimate_new_tokens,
+    estimate_tokens,
+    output_allowance,
+    total_tokens,
+)
 from payflow_ops_agent.agent.limits import Limits
 from payflow_ops_agent.agent.model import Model
 from payflow_ops_agent.agent.prompt import (
@@ -228,10 +233,11 @@ class _Run:
         return message
 
     def estimate_prompt(self, request: dict[str, Any]) -> int:
-        """An upper estimate of the next prompt: the last prompt and answer, plus what was added."""
+        """An upper estimate of the next prompt: the last call's real prompt and answer, plus a
+        conservative count of what was added since."""
         if self.measured_prompt is None:
             return estimate_tokens(len(json.dumps(request, default=str)))
-        return self.measured_prompt + estimate_tokens(self.unmeasured_chars)
+        return self.measured_prompt + estimate_new_tokens(self.unmeasured_chars)
 
     def run_tools(self, message: Message) -> list[dict[str, Any]]:
         results = []
