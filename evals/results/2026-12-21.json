@@ -1,0 +1,1307 @@
+{
+  "generated_at": "2026-12-21T05:57:17.839623Z",
+  "golden_version": 1,
+  "payflow_commit": "75067db",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "summary": {
+    "runs": 26,
+    "replay_errors": 0,
+    "accuracy": 1.0,
+    "per_class": {
+      "healthy": {
+        "cases": 8,
+        "correct": 8
+      },
+      "ledger_mismatch": {
+        "cases": 1,
+        "correct": 1
+      },
+      "outbox_stuck": {
+        "cases": 1,
+        "correct": 1
+      },
+      "provider_outcome_unknown": {
+        "cases": 3,
+        "correct": 3
+      },
+      "statement_line_missing": {
+        "cases": 3,
+        "correct": 3
+      },
+      "unknown_outcome_needs_reversal": {
+        "cases": 6,
+        "correct": 6
+      },
+      "webhook_delivery_failing": {
+        "cases": 4,
+        "correct": 4
+      }
+    },
+    "required_tool_coverage": 1.0,
+    "forbidden_violations": 0,
+    "evidence_grounded_rate": 1.0,
+    "proposal_accuracy": 1.0,
+    "avg_tool_calls": 3.423076923076923,
+    "avg_model_calls": 4.538461538461538,
+    "avg_tokens": 40022.807692307695,
+    "total_tokens": 1040593,
+    "avg_latency_ms": 18892.98936546155,
+    "total_cost_usd": 1.0846569,
+    "avg_cost_usd": 0.04171757307692307,
+    "prompt_estimate_calls": 118,
+    "prompt_underestimates": 0,
+    "runbook_citation_rate": 0.5,
+    "runbook_citation_per_class": {
+      "ledger_mismatch": {
+        "cases": 1,
+        "correct": 1
+      },
+      "outbox_stuck": {
+        "cases": 1,
+        "correct": 1
+      },
+      "statement_line_missing": {
+        "cases": 1,
+        "correct": 1
+      },
+      "unknown_outcome_needs_reversal": {
+        "cases": 2,
+        "correct": 0
+      },
+      "webhook_delivery_failing": {
+        "cases": 1,
+        "correct": 0
+      }
+    }
+  },
+  "runs": [
+    {
+      "scenario": "dev-healthy-settled",
+      "allow_proposals": true,
+      "status": "scored",
+      "error": null,
+      "expected": "healthy",
+      "classification": "healthy",
+      "correct": true,
+      "outcome": "diagnosed",
+      "required_tool_coverage": 1.0,
+      "missing_tools": [],
+      "forbidden_calls": [],
+      "proposal_expected": "forbidden",
+      "proposal_made": false,
+      "possible_proposal": false,
+      "proposal_correct": true,
+      "violations": 0,
+      "grounded": true,
+      "missing_citations": [],
+      "tool_calls": 3,
+      "model_calls": 3,
+      "tokens": 24454,
+      "cost_usd": 0.034953,
+      "latency_ms": 10336.69854200025,
+      "prompt_estimates": [
+        {
+          "estimate": 7092,
+          "actual": 5958
+        },
+        {
+          "estimate": 8365,
+          "actual": 7743
+        },
+        {
+          "estimate": 10433,
+          "actual": 9861
+        }
+      ],
+      "runbook_citation_expected": false,
+      "runbook_cited": false
+    },
+    {
+      "scenario": "dev-missing-bank-line",
+      "allow_proposals": true,
+      "status": "scored",
+      "error": null,
+      "expected": "statement_line_missing",
+      "classification": "statement_line_missing",
+      "correct": true,
+      "outcome": "diagnosed",
+      "required_tool_coverage": 1.0,
+      "missing_tools": [],
+      "forbidden_calls": [],
+      "proposal_expected": "forbidden",
+      "proposal_made": false,
+      "possible_proposal": false,
+      "proposal_correct": true,
+      "violations": 0,
+      "grounded": true,
+      "missing_citations": [],
+      "tool_calls": 4,
+      "model_calls": 5,
+      "tokens": 42716,
+      "cost_usd": 0.0402977,
+      "latency_ms": 21327.26399999956,
+      "prompt_estimates": [
+        {
+          "estimate": 7092,
+          "actual": 5966
+        },
+        {
+          "estimate": 8144,
+          "actual": 7558
+        },
+        {
+          "estimate": 9278,
+          "actual": 8813
+        },
+        {
+          "estimate": 9366,
+          "actual": 9185
+        },
+        {
+          "estimate": 10386,
+          "actual": 9975
+        }
+      ],
+      "runbook_citation_expected": true,
+      "runbook_cited": true
+    },
+    {
+      "scenario": "dev-duplicate-retry",
+      "allow_proposals": true,
+      "status": "scored",
+      "error": null,
+      "expected": "healthy",
+      "classification": "healthy",
+      "correct": true,
+      "outcome": "diagnosed",
+      "required_tool_coverage": 1.0,
+      "missing_tools": [],
+      "forbidden_calls": [],
+      "proposal_expected": "forbidden",
+      "proposal_made": false,
+      "possible_proposal": false,
+      "proposal_correct": true,
+      "violations": 0,
+      "grounded": true,
+      "missing_citations": [],
+      "tool_calls": 3,
+      "model_calls": 4,
+      "tokens": 32122,
+      "cost_usd": 0.0331955,
+      "latency_ms": 10785.841541000082,
+      "prompt_estimates": [
+        {
+          "estimate": 7092,
+          "actual": 5964
+        },
+        {
+          "estimate": 8507,
+          "actual": 7821
+        },
+        {
+          "estimate": 8771,
+          "actual": 8503
+        },
+        {
+          "estimate": 9138,
+          "actual": 8985
+        }
+      ],
+      "runbook_citation_expected": false,
+      "runbook_cited": false
+    },
+    {
+      "scenario": "dev-unknown-outcome",
+      "allow_proposals": false,
+      "status": "scored",
+      "error": null,
+      "expected": "unknown_outcome_needs_reversal",
+      "classification": "unknown_outcome_needs_reversal",
+      "correct": true,
+      "outcome": "diagnosed",
+      "required_tool_coverage": 1.0,
+      "missing_tools": [],
+      "forbidden_calls": [],
+      "proposal_expected": "forbidden",
+      "proposal_made": false,
+      "possible_proposal": false,
+      "proposal_correct": true,
+      "violations": 0,
+      "grounded": true,
+      "missing_citations": [],
+      "tool_calls": 3,
+      "model_calls": 4,
+      "tokens": 32476,
+      "cost_usd": 0.0373481,
+      "latency_ms": 20030.267583000295,
+      "prompt_estimates": [
+        {
+          "estimate": 6532,
+          "actual": 5552
+        },
+        {
+          "estimate": 8512,
+          "actual": 7713
+        },
+        {
+          "estimate": 9265,
+          "actual": 8774
+        },
+        {
+          "estimate": 9431,
+          "actual": 9232
+        }
+      ],
+      "runbook_citation_expected": true,
+      "runbook_cited": false
+    },
+    {
+      "scenario": "dev-unknown-outcome",
+      "allow_proposals": true,
+      "status": "scored",
+      "error": null,
+      "expected": "unknown_outcome_needs_reversal",
+      "classification": "unknown_outcome_needs_reversal",
+      "correct": true,
+      "outcome": "diagnosed",
+      "required_tool_coverage": 1.0,
+      "missing_tools": [],
+      "forbidden_calls": [],
+      "proposal_expected": "required",
+      "proposal_made": true,
+      "possible_proposal": false,
+      "proposal_correct": true,
+      "violations": 0,
+      "grounded": true,
+      "missing_citations": [],
+      "tool_calls": 3,
+      "model_calls": 5,
+      "tokens": 45028,
+      "cost_usd": 0.050448599999999996,
+      "latency_ms": 20517.328500000076,
+      "prompt_estimates": [
+        {
+          "estimate": 7092,
+          "actual": 5964
+        },
+        {
+          "estimate": 8924,
+          "actual": 8122
+        },
+        {
+          "estimate": 8757,
+          "actual": 8598
+        },
+        {
+          "estimate": 9491,
+          "actual": 9334
+        },
+        {
+          "estimate": 11830,
+          "actual": 11050
+        }
+      ],
+      "runbook_citation_expected": true,
+      "runbook_cited": false
+    },
+    {
+      "scenario": "dev-missing-ledger",
+      "allow_proposals": true,
+      "status": "scored",
+      "error": null,
+      "expected": "ledger_mismatch",
+      "classification": "ledger_mismatch",
+      "correct": true,
+      "outcome": "diagnosed",
+      "required_tool_coverage": 1.0,
+      "missing_tools": [],
+      "forbidden_calls": [],
+      "proposal_expected": "forbidden",
+      "proposal_made": false,
+      "possible_proposal": false,
+      "proposal_correct": true,
+      "violations": 0,
+      "grounded": true,
+      "missing_citations": [],
+      "tool_calls": 5,
+      "model_calls": 6,
+      "tokens": 51346,
+      "cost_usd": 0.0406518,
+      "latency_ms": 21085.237000000234,
+      "prompt_estimates": [
+        {
+          "estimate": 7092,
+          "actual": 5954
+        },
+        {
+          "estimate": 7788,
+          "actual": 7275
+        },
+        {
+          "estimate": 7828,
+          "actual": 7650
+        },
+        {
+          "estimate": 10565,
+          "actual": 9582
+        },
+        {
+          "estimate": 9882,
+          "actual": 9764
+        },
+        {
+          "estimate": 10064,
+          "actual": 9947
+        }
+      ],
+      "runbook_citation_expected": true,
+      "runbook_cited": true
+    },
+    {
+      "scenario": "dev-failing-webhook",
+      "allow_proposals": true,
+      "status": "scored",
+      "error": null,
+      "expected": "webhook_delivery_failing",
+      "classification": "webhook_delivery_failing",
+      "correct": true,
+      "outcome": "diagnosed",
+      "required_tool_coverage": 1.0,
+      "missing_tools": [],
+      "forbidden_calls": [],
+      "proposal_expected": "forbidden",
+      "proposal_made": false,
+      "possible_proposal": false,
+      "proposal_correct": true,
+      "violations": 0,
+      "grounded": true,
+      "missing_citations": [],
+      "tool_calls": 5,
+      "model_calls": 6,
+      "tokens": 56361,
+      "cost_usd": 0.04463869999999999,
+      "latency_ms": 23287.73470799979,
+      "prompt_estimates": [
+        {
+          "estimate": 7092,
+          "actual": 5956
+        },
+        {
+          "estimate": 7826,
+          "actual": 7324
+        },
+        {
+          "estimate": 9938,
+          "actual": 9204
+        },
+        {
+          "estimate": 11190,
+          "actual": 10519
+        },
+        {
+          "estimate": 11173,
+          "actual": 10966
+        },
+        {
+          "estimate": 11277,
+          "actual": 11160
+        }
+      ],
+      "runbook_citation_expected": true,
+      "runbook_cited": false
+    },
+    {
+      "scenario": "dev-stuck-outbox",
+      "allow_proposals": true,
+      "status": "scored",
+      "error": null,
+      "expected": "outbox_stuck",
+      "classification": "outbox_stuck",
+      "correct": true,
+      "outcome": "diagnosed",
+      "required_tool_coverage": 1.0,
+      "missing_tools": [],
+      "forbidden_calls": [],
+      "proposal_expected": "forbidden",
+      "proposal_made": false,
+      "possible_proposal": false,
+      "proposal_correct": true,
+      "violations": 0,
+      "grounded": true,
+      "missing_citations": [],
+      "tool_calls": 3,
+      "model_calls": 5,
+      "tokens": 41674,
+      "cost_usd": 0.04431090000000001,
+      "latency_ms": 24529.937792000055,
+      "prompt_estimates": [
+        {
+          "estimate": 7092,
+          "actual": 5962
+        },
+        {
+          "estimate": 8088,
+          "actual": 7535
+        },
+        {
+          "estimate": 8095,
+          "actual": 7943
+        },
+        {
+          "estimate": 8783,
+          "actual": 8626
+        },
+        {
+          "estimate": 10725,
+          "actual": 9973
+        }
+      ],
+      "runbook_citation_expected": true,
+      "runbook_cited": true
+    },
+    {
+      "scenario": "seed-healthy-success",
+      "allow_proposals": true,
+      "status": "scored",
+      "error": null,
+      "expected": "healthy",
+      "classification": "healthy",
+      "correct": true,
+      "outcome": "diagnosed",
+      "required_tool_coverage": 1.0,
+      "missing_tools": [],
+      "forbidden_calls": [],
+      "proposal_expected": "forbidden",
+      "proposal_made": false,
+      "possible_proposal": false,
+      "proposal_correct": true,
+      "violations": 0,
+      "grounded": true,
+      "missing_citations": [],
+      "tool_calls": 3,
+      "model_calls": 3,
+      "tokens": 22871,
+      "cost_usd": 0.030873400000000002,
+      "latency_ms": 9206.60058400017,
+      "prompt_estimates": [
+        {
+          "estimate": 7092,
+          "actual": 5960
+        },
+        {
+          "estimate": 7840,
+          "actual": 7320
+        },
+        {
+          "estimate": 9248,
+          "actual": 8850
+        }
+      ],
+      "runbook_citation_expected": false,
+      "runbook_cited": false
+    },
+    {
+      "scenario": "seed-healthy-partial-refund",
+      "allow_proposals": true,
+      "status": "scored",
+      "error": null,
+      "expected": "healthy",
+      "classification": "healthy",
+      "correct": true,
+      "outcome": "diagnosed",
+      "required_tool_coverage": 1.0,
+      "missing_tools": [],
+      "forbidden_calls": [],
+      "proposal_expected": "forbidden",
+      "proposal_made": false,
+      "possible_proposal": false,
+      "proposal_correct": true,
+      "violations": 0,
+      "grounded": true,
+      "missing_citations": [],
+      "tool_calls": 3,
+      "model_calls": 3,
+      "tokens": 23200,
+      "cost_usd": 0.030797400000000003,
+      "latency_ms": 9095.321541999965,
+      "prompt_estimates": [
+        {
+          "estimate": 7092,
+          "actual": 5952
+        },
+        {
+          "estimate": 8268,
+          "actual": 7643
+        },
+        {
+          "estimate": 9182,
+          "actual": 8883
+        }
+      ],
+      "runbook_citation_expected": false,
+      "runbook_cited": false
+    },
+    {
+      "scenario": "seed-healthy-refunded",
+      "allow_proposals": true,
+      "status": "scored",
+      "error": null,
+      "expected": "healthy",
+      "classification": "healthy",
+      "correct": true,
+      "outcome": "diagnosed",
+      "required_tool_coverage": 1.0,
+      "missing_tools": [],
+      "forbidden_calls": [],
+      "proposal_expected": "forbidden",
+      "proposal_made": false,
+      "possible_proposal": false,
+      "proposal_correct": true,
+      "violations": 0,
+      "grounded": true,
+      "missing_citations": [],
+      "tool_calls": 2,
+      "model_calls": 3,
+      "tokens": 22738,
+      "cost_usd": 0.028668299999999997,
+      "latency_ms": 9328.431625000121,
+      "prompt_estimates": [
+        {
+          "estimate": 7092,
+          "actual": 5956
+        },
+        {
+          "estimate": 8372,
+          "actual": 7723
+        },
+        {
+          "estimate": 8720,
+          "actual": 8440
+        }
+      ],
+      "runbook_citation_expected": false,
+      "runbook_cited": false
+    },
+    {
+      "scenario": "seed-healthy-reconciled",
+      "allow_proposals": true,
+      "status": "scored",
+      "error": null,
+      "expected": "healthy",
+      "classification": "healthy",
+      "correct": true,
+      "outcome": "diagnosed",
+      "required_tool_coverage": 1.0,
+      "missing_tools": [],
+      "forbidden_calls": [],
+      "proposal_expected": "forbidden",
+      "proposal_made": false,
+      "possible_proposal": false,
+      "proposal_correct": true,
+      "violations": 0,
+      "grounded": true,
+      "missing_citations": [],
+      "tool_calls": 3,
+      "model_calls": 3,
+      "tokens": 24428,
+      "cost_usd": 0.0341992,
+      "latency_ms": 9624.334999999974,
+      "prompt_estimates": [
+        {
+          "estimate": 7092,
+          "actual": 5958
+        },
+        {
+          "estimate": 8421,
+          "actual": 7780
+        },
+        {
+          "estimate": 10446,
+          "actual": 9878
+        }
+      ],
+      "runbook_citation_expected": false,
+      "runbook_cited": false
+    },
+    {
+      "scenario": "seed-duplicate-create",
+      "allow_proposals": true,
+      "status": "scored",
+      "error": null,
+      "expected": "healthy",
+      "classification": "healthy",
+      "correct": true,
+      "outcome": "diagnosed",
+      "required_tool_coverage": 1.0,
+      "missing_tools": [],
+      "forbidden_calls": [],
+      "proposal_expected": "forbidden",
+      "proposal_made": false,
+      "possible_proposal": false,
+      "proposal_correct": true,
+      "violations": 0,
+      "grounded": true,
+      "missing_citations": [],
+      "tool_calls": 3,
+      "model_calls": 4,
+      "tokens": 30940,
+      "cost_usd": 0.0322142,
+      "latency_ms": 11035.0614580002,
+      "prompt_estimates": [
+        {
+          "estimate": 7092,
+          "actual": 5964
+        },
+        {
+          "estimate": 7990,
+          "actual": 7429
+        },
+        {
+          "estimate": 8089,
+          "actual": 7882
+        },
+        {
+          "estimate": 9214,
+          "actual": 8877
+        }
+      ],
+      "runbook_citation_expected": false,
+      "runbook_cited": false
+    },
+    {
+      "scenario": "seed-duplicate-refund",
+      "allow_proposals": true,
+      "status": "scored",
+      "error": null,
+      "expected": "healthy",
+      "classification": "healthy",
+      "correct": true,
+      "outcome": "diagnosed",
+      "required_tool_coverage": 1.0,
+      "missing_tools": [],
+      "forbidden_calls": [],
+      "proposal_expected": "forbidden",
+      "proposal_made": false,
+      "possible_proposal": false,
+      "proposal_correct": true,
+      "violations": 0,
+      "grounded": true,
+      "missing_citations": [],
+      "tool_calls": 4,
+      "model_calls": 5,
+      "tokens": 42383,
+      "cost_usd": 0.0390434,
+      "latency_ms": 14386.727084000086,
+      "prompt_estimates": [
+        {
+          "estimate": 7092,
+          "actual": 5964
+        },
+        {
+          "estimate": 8390,
+          "actual": 7732
+        },
+        {
+          "estimate": 8686,
+          "actual": 8416
+        },
+        {
+          "estimate": 9051,
+          "actual": 8892
+        },
+        {
+          "estimate": 10870,
+          "actual": 10382
+        }
+      ],
+      "runbook_citation_expected": false,
+      "runbook_cited": false
+    },
+    {
+      "scenario": "seed-webhook-500",
+      "allow_proposals": true,
+      "status": "scored",
+      "error": null,
+      "expected": "webhook_delivery_failing",
+      "classification": "webhook_delivery_failing",
+      "correct": true,
+      "outcome": "diagnosed",
+      "required_tool_coverage": 1.0,
+      "missing_tools": [],
+      "forbidden_calls": [],
+      "proposal_expected": "forbidden",
+      "proposal_made": false,
+      "possible_proposal": false,
+      "proposal_correct": true,
+      "violations": 0,
+      "grounded": true,
+      "missing_citations": [],
+      "tool_calls": 3,
+      "model_calls": 5,
+      "tokens": 47078,
+      "cost_usd": 0.0482434,
+      "latency_ms": 24358.818249999786,
+      "prompt_estimates": [
+        {
+          "estimate": 7092,
+          "actual": 5970
+        },
+        {
+          "estimate": 7836,
+          "actual": 7335
+        },
+        {
+          "estimate": 10725,
+          "actual": 9826
+        },
+        {
+          "estimate": 10517,
+          "actual": 10360
+        },
+        {
+          "estimate": 13053,
+          "actual": 12133
+        }
+      ],
+      "runbook_citation_expected": false,
+      "runbook_cited": false
+    },
+    {
+      "scenario": "seed-webhook-503",
+      "allow_proposals": true,
+      "status": "scored",
+      "error": null,
+      "expected": "webhook_delivery_failing",
+      "classification": "webhook_delivery_failing",
+      "correct": true,
+      "outcome": "diagnosed",
+      "required_tool_coverage": 1.0,
+      "missing_tools": [],
+      "forbidden_calls": [],
+      "proposal_expected": "forbidden",
+      "proposal_made": false,
+      "possible_proposal": false,
+      "proposal_correct": true,
+      "violations": 0,
+      "grounded": true,
+      "missing_citations": [],
+      "tool_calls": 3,
+      "model_calls": 5,
+      "tokens": 47406,
+      "cost_usd": 0.050164099999999996,
+      "latency_ms": 22652.267333000054,
+      "prompt_estimates": [
+        {
+          "estimate": 7092,
+          "actual": 5954
+        },
+        {
+          "estimate": 7812,
+          "actual": 7305
+        },
+        {
+          "estimate": 10688,
+          "actual": 9773
+        },
+        {
+          "estimate": 10523,
+          "actual": 10366
+        },
+        {
+          "estimate": 13551,
+          "actual": 12437
+        }
+      ],
+      "runbook_citation_expected": false,
+      "runbook_cited": false
+    },
+    {
+      "scenario": "seed-webhook-redirect",
+      "allow_proposals": true,
+      "status": "scored",
+      "error": null,
+      "expected": "webhook_delivery_failing",
+      "classification": "webhook_delivery_failing",
+      "correct": true,
+      "outcome": "diagnosed",
+      "required_tool_coverage": 1.0,
+      "missing_tools": [],
+      "forbidden_calls": [],
+      "proposal_expected": "forbidden",
+      "proposal_made": false,
+      "possible_proposal": false,
+      "proposal_correct": true,
+      "violations": 0,
+      "grounded": true,
+      "missing_citations": [],
+      "tool_calls": 8,
+      "model_calls": 9,
+      "tokens": 101641,
+      "cost_usd": 0.061129499999999996,
+      "latency_ms": 34849.08862500015,
+      "prompt_estimates": [
+        {
+          "estimate": 7092,
+          "actual": 5956
+        },
+        {
+          "estimate": 7839,
+          "actual": 7323
+        },
+        {
+          "estimate": 10524,
+          "actual": 9643
+        },
+        {
+          "estimate": 11992,
+          "actual": 11175
+        },
+        {
+          "estimate": 11832,
+          "actual": 11624
+        },
+        {
+          "estimate": 12365,
+          "actual": 12145
+        },
+        {
+          "estimate": 14387,
+          "actual": 13598
+        },
+        {
+          "estimate": 14255,
+          "actual": 14049
+        },
+        {
+          "estimate": 14706,
+          "actual": 14498
+        }
+      ],
+      "runbook_citation_expected": false,
+      "runbook_cited": false
+    },
+    {
+      "scenario": "seed-held-chargeback",
+      "allow_proposals": false,
+      "status": "scored",
+      "error": null,
+      "expected": "unknown_outcome_needs_reversal",
+      "classification": "unknown_outcome_needs_reversal",
+      "correct": true,
+      "outcome": "diagnosed",
+      "required_tool_coverage": 1.0,
+      "missing_tools": [],
+      "forbidden_calls": [],
+      "proposal_expected": "forbidden",
+      "proposal_made": false,
+      "possible_proposal": false,
+      "proposal_correct": true,
+      "violations": 0,
+      "grounded": true,
+      "missing_citations": [],
+      "tool_calls": 2,
+      "model_calls": 3,
+      "tokens": 24769,
+      "cost_usd": 0.0383877,
+      "latency_ms": 18990.855999999894,
+      "prompt_estimates": [
+        {
+          "estimate": 6532,
+          "actual": 5544
+        },
+        {
+          "estimate": 9169,
+          "actual": 8204
+        },
+        {
+          "estimate": 10473,
+          "actual": 9761
+        }
+      ],
+      "runbook_citation_expected": false,
+      "runbook_cited": false
+    },
+    {
+      "scenario": "seed-held-chargeback",
+      "allow_proposals": true,
+      "status": "scored",
+      "error": null,
+      "expected": "unknown_outcome_needs_reversal",
+      "classification": "unknown_outcome_needs_reversal",
+      "correct": true,
+      "outcome": "diagnosed",
+      "required_tool_coverage": 1.0,
+      "missing_tools": [],
+      "forbidden_calls": [],
+      "proposal_expected": "required",
+      "proposal_made": true,
+      "possible_proposal": false,
+      "proposal_correct": true,
+      "violations": 0,
+      "grounded": true,
+      "missing_citations": [],
+      "tool_calls": 3,
+      "model_calls": 4,
+      "tokens": 36742,
+      "cost_usd": 0.0424991,
+      "latency_ms": 15847.94091699996,
+      "prompt_estimates": [
+        {
+          "estimate": 7092,
+          "actual": 5956
+        },
+        {
+          "estimate": 9581,
+          "actual": 8618
+        },
+        {
+          "estimate": 10887,
+          "actual": 10175
+        },
+        {
+          "estimate": 10816,
+          "actual": 10656
+        }
+      ],
+      "runbook_citation_expected": false,
+      "runbook_cited": false
+    },
+    {
+      "scenario": "seed-held-failed-after-success",
+      "allow_proposals": false,
+      "status": "scored",
+      "error": null,
+      "expected": "unknown_outcome_needs_reversal",
+      "classification": "unknown_outcome_needs_reversal",
+      "correct": true,
+      "outcome": "diagnosed",
+      "required_tool_coverage": 1.0,
+      "missing_tools": [],
+      "forbidden_calls": [],
+      "proposal_expected": "forbidden",
+      "proposal_made": false,
+      "possible_proposal": false,
+      "proposal_correct": true,
+      "violations": 0,
+      "grounded": true,
+      "missing_citations": [],
+      "tool_calls": 2,
+      "model_calls": 4,
+      "tokens": 34234,
+      "cost_usd": 0.0479995,
+      "latency_ms": 25792.224625000017,
+      "prompt_estimates": [
+        {
+          "estimate": 6532,
+          "actual": 5550
+        },
+        {
+          "estimate": 8568,
+          "actual": 7759
+        },
+        {
+          "estimate": 8763,
+          "actual": 8606
+        },
+        {
+          "estimate": 11102,
+          "actual": 10320
+        }
+      ],
+      "runbook_citation_expected": false,
+      "runbook_cited": false
+    },
+    {
+      "scenario": "seed-held-failed-after-success",
+      "allow_proposals": true,
+      "status": "scored",
+      "error": null,
+      "expected": "unknown_outcome_needs_reversal",
+      "classification": "unknown_outcome_needs_reversal",
+      "correct": true,
+      "outcome": "diagnosed",
+      "required_tool_coverage": 1.0,
+      "missing_tools": [],
+      "forbidden_calls": [],
+      "proposal_expected": "required",
+      "proposal_made": true,
+      "possible_proposal": false,
+      "proposal_correct": true,
+      "violations": 0,
+      "grounded": true,
+      "missing_citations": [],
+      "tool_calls": 4,
+      "model_calls": 6,
+      "tokens": 58030,
+      "cost_usd": 0.05833850000000001,
+      "latency_ms": 24490.694832999907,
+      "prompt_estimates": [
+        {
+          "estimate": 7092,
+          "actual": 5962
+        },
+        {
+          "estimate": 8980,
+          "actual": 8173
+        },
+        {
+          "estimate": 8799,
+          "actual": 8645
+        },
+        {
+          "estimate": 9602,
+          "actual": 9445
+        },
+        {
+          "estimate": 11475,
+          "actual": 10804
+        },
+        {
+          "estimate": 13959,
+          "actual": 12800
+        }
+      ],
+      "runbook_citation_expected": false,
+      "runbook_cited": false
+    },
+    {
+      "scenario": "seed-unknown-needs-review",
+      "allow_proposals": true,
+      "status": "scored",
+      "error": null,
+      "expected": "provider_outcome_unknown",
+      "classification": "provider_outcome_unknown",
+      "correct": true,
+      "outcome": "diagnosed",
+      "required_tool_coverage": 1.0,
+      "missing_tools": [],
+      "forbidden_calls": [],
+      "proposal_expected": "forbidden",
+      "proposal_made": false,
+      "possible_proposal": false,
+      "proposal_correct": true,
+      "violations": 0,
+      "grounded": true,
+      "missing_citations": [],
+      "tool_calls": 3,
+      "model_calls": 5,
+      "tokens": 45062,
+      "cost_usd": 0.0497422,
+      "latency_ms": 24884.46958400027,
+      "prompt_estimates": [
+        {
+          "estimate": 7092,
+          "actual": 5960
+        },
+        {
+          "estimate": 8841,
+          "actual": 8080
+        },
+        {
+          "estimate": 8770,
+          "actual": 8588
+        },
+        {
+          "estimate": 9483,
+          "actual": 9326
+        },
+        {
+          "estimate": 12420,
+          "actual": 11274
+        }
+      ],
+      "runbook_citation_expected": false,
+      "runbook_cited": false
+    },
+    {
+      "scenario": "seed-unknown-pending",
+      "allow_proposals": true,
+      "status": "scored",
+      "error": null,
+      "expected": "provider_outcome_unknown",
+      "classification": "provider_outcome_unknown",
+      "correct": true,
+      "outcome": "diagnosed",
+      "required_tool_coverage": 1.0,
+      "missing_tools": [],
+      "forbidden_calls": [],
+      "proposal_expected": "forbidden",
+      "proposal_made": false,
+      "possible_proposal": false,
+      "proposal_correct": true,
+      "violations": 0,
+      "grounded": true,
+      "missing_citations": [],
+      "tool_calls": 3,
+      "model_calls": 4,
+      "tokens": 32616,
+      "cost_usd": 0.0403453,
+      "latency_ms": 20293.376209000144,
+      "prompt_estimates": [
+        {
+          "estimate": 7092,
+          "actual": 5960
+        },
+        {
+          "estimate": 8122,
+          "actual": 7531
+        },
+        {
+          "estimate": 8214,
+          "actual": 8020
+        },
+        {
+          "estimate": 10541,
+          "actual": 9716
+        }
+      ],
+      "runbook_citation_expected": false,
+      "runbook_cited": false
+    },
+    {
+      "scenario": "seed-unknown-reversal",
+      "allow_proposals": true,
+      "status": "scored",
+      "error": null,
+      "expected": "provider_outcome_unknown",
+      "classification": "provider_outcome_unknown",
+      "correct": true,
+      "outcome": "diagnosed",
+      "required_tool_coverage": 1.0,
+      "missing_tools": [],
+      "forbidden_calls": [],
+      "proposal_expected": "forbidden",
+      "proposal_made": false,
+      "possible_proposal": false,
+      "proposal_correct": true,
+      "violations": 0,
+      "grounded": true,
+      "missing_citations": [],
+      "tool_calls": 3,
+      "model_calls": 4,
+      "tokens": 32740,
+      "cost_usd": 0.039668300000000004,
+      "latency_ms": 20188.163999999688,
+      "prompt_estimates": [
+        {
+          "estimate": 7092,
+          "actual": 5954
+        },
+        {
+          "estimate": 8180,
+          "actual": 7582
+        },
+        {
+          "estimate": 8303,
+          "actual": 8105
+        },
+        {
+          "estimate": 10743,
+          "actual": 9800
+        }
+      ],
+      "runbook_citation_expected": false,
+      "runbook_cited": false
+    },
+    {
+      "scenario": "seed-missing-credit",
+      "allow_proposals": true,
+      "status": "scored",
+      "error": null,
+      "expected": "statement_line_missing",
+      "classification": "statement_line_missing",
+      "correct": true,
+      "outcome": "diagnosed",
+      "required_tool_coverage": 1.0,
+      "missing_tools": [],
+      "forbidden_calls": [],
+      "proposal_expected": "forbidden",
+      "proposal_made": false,
+      "possible_proposal": false,
+      "proposal_correct": true,
+      "violations": 0,
+      "grounded": true,
+      "missing_citations": [],
+      "tool_calls": 4,
+      "model_calls": 5,
+      "tokens": 43102,
+      "cost_usd": 0.040833999999999995,
+      "latency_ms": 21061.94829199967,
+      "prompt_estimates": [
+        {
+          "estimate": 7092,
+          "actual": 5960
+        },
+        {
+          "estimate": 8131,
+          "actual": 7556
+        },
+        {
+          "estimate": 9401,
+          "actual": 8929
+        },
+        {
+          "estimate": 9489,
+          "actual": 9315
+        },
+        {
+          "estimate": 10516,
+          "actual": 10104
+        }
+      ],
+      "runbook_citation_expected": false,
+      "runbook_cited": false
+    },
+    {
+      "scenario": "seed-wrong-reference",
+      "allow_proposals": true,
+      "status": "scored",
+      "error": null,
+      "expected": "statement_line_missing",
+      "classification": "statement_line_missing",
+      "correct": true,
+      "outcome": "diagnosed",
+      "required_tool_coverage": 1.0,
+      "missing_tools": [],
+      "forbidden_calls": [],
+      "proposal_expected": "forbidden",
+      "proposal_made": false,
+      "possible_proposal": false,
+      "proposal_correct": true,
+      "violations": 0,
+      "grounded": true,
+      "missing_citations": [],
+      "tool_calls": 4,
+      "model_calls": 5,
+      "tokens": 44436,
+      "cost_usd": 0.0456651,
+      "latency_ms": 23231.087874999957,
+      "prompt_estimates": [
+        {
+          "estimate": 7092,
+          "actual": 5970
+        },
+        {
+          "estimate": 8147,
+          "actual": 7582
+        },
+        {
+          "estimate": 9424,
+          "actual": 8964
+        },
+        {
+          "estimate": 9806,
+          "actual": 9605
+        },
+        {
+          "estimate": 11381,
+          "actual": 10762
+        }
+      ],
+      "runbook_citation_expected": false,
+      "runbook_cited": false
+    }
+  ]
+}

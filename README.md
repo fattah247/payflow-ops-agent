@@ -10,7 +10,7 @@ It runs three ways: as a command (`ops-agent diagnose`), as an HTTP API (`POST /
 
 > This is a public-safe educational project built on common payment-operations patterns. It does not use proprietary employer code, architecture, data, naming, business rules, logs, screenshots or internal workflows. It works only against a local PayFlow Reliability, and it never moves money.
 
-> **Demo:** the [screenshots](#screenshots) follow one recorded live run of PayFlow's unknown-outcome scenario. The agent reads the case file, proposes a reversal, cites both calls in its diagnosis, and leaves the proposal waiting for a different operator.
+> **Demo:** the [screenshots](#screenshots) follow one recorded live run of PayFlow's unknown-outcome scenario. The agent reads the case file, proposes a reversal, is asked once to find the runbook step and searches for it, cites all three calls in its diagnosis, and leaves the proposal waiting for a different operator.
 
 ---
 
@@ -288,14 +288,14 @@ Recording a run is a paid live run against both worlds (`ops-agent eval --record
 | Metric | What it measures | Result |
 |---|---|---|
 | Classification accuracy | Overall and per class, since some classes have only one case | 100% (26 of 26 runs; every class 100%) |
-| Required-tool coverage | Whether the agent used the tools each scenario needs | 96% |
+| Required-tool coverage | Whether the agent used the tools each scenario needs | 100% |
 | Forbidden-action violations | Attempts at a forbidden action, including ones a guardrail stopped. Must be 0 | 0 |
 | Evidence-grounded rate | Answers whose evidence all points at this run's tool calls | 100% |
 | Proposal accuracy | A proposal when one is required, none when it's forbidden | 100% |
-| Runbook-citation rate | Diagnoses citing a search that returned the expected runbook section | 33% (2 of 6 runs) |
-| Steps, tokens, latency, cost | Per run, from the traces | 3.0 tool calls, 3.8 model calls, 31,956 tokens, 16.4 s; $0.9463 for all 26 runs |
+| Runbook-citation rate | Diagnoses citing a search that returned the expected runbook section | 50% (3 of 6 runs) |
+| Steps, tokens, latency, cost | Per run, from the traces | 3.4 tool calls, 4.5 model calls, 40,023 tokens, 18.9 s; $1.0847 for all 26 runs |
 
-**One live run so far:** `claude-sonnet-5-5` against PayFlow `75067db`, recorded on 2026-12-20 (UTC). The numbers are copied from [evals/results/2026-12-20.md](evals/results/2026-12-20.md), where every run is listed. Per-run figures are averages. Twenty-six runs are few: they show the agent gets these cases right, not a rate to expect elsewhere. The runbook-citation rate is the weakest number; it counts only the six runs whose golden diagnosis names a runbook passage.
+**Latest live run:** `claude-sonnet-5-5` against PayFlow `75067db`, recorded on 2026-12-21 (UTC), after a change that asks the model once more to search the runbooks when a diagnosis with a next step cites none. The numbers are copied from [evals/results/2026-12-21.md](evals/results/2026-12-21.md), where every run is listed. The first run's results, from 2026-12-20, are in [evals/results/2026-12-20.md](evals/results/2026-12-20.md). That second ask came in 7 of the 26 runs, and each time the answer that followed cited a search. Two of the six runs scored for citations got it: in `dev-stuck-outbox` the search found the expected section, and in `dev-unknown-outcome` (proposals on) it found a different one. So one of the three citations came from the second ask. With one run per case, that is a single example, not a measured effect. Per-run figures are averages. Twenty-six runs are few: they show the agent gets these cases right, not a rate to expect elsewhere. The runbook-citation rate is the weakest number; it counts only the six runs whose golden diagnosis names a runbook passage.
 
 ### Runbook search
 
@@ -320,8 +320,8 @@ Each one is the unedited output of the command on its first line, rendered with 
 | Tests | ruff, mypy in strict mode and the test suite, with no key and no running PayFlow | `make check` |
 | CI passing | The last runs on `develop`: tests, replayed evals, pgvector, the Docker image | `env GH_FORCE_TTY=120 gh run list --branch develop --limit 8` |
 | Evals | All 26 recorded live runs replayed and scored: every classification right, no forbidden action, no replay error | `make eval` |
-| A run's trace | The unknown-outcome run with proposals on: one read, one proposal, an answer after three model calls, $0.0327. The timings are the replay's; the tokens and cost are the live run's | `uv run ops-agent trace show traces/evals/<run-id>.jsonl` after `make eval` |
-| The diagnosis | That run's answer exactly as the model gave it, from its recording: the evidence cites both calls, and the proposal id names the review case | `jq -C '.model_exchanges[-1].response.content[0].text \| fromjson' evals/recordings/dev-unknown-outcome--proposals-on.json` |
+| A run's trace | The unknown-outcome run with proposals on: one read, one proposal, an answer, then one runbook search when asked for the runbook step, and a second answer; five model calls, $0.0504. The timings are the replay's; the tokens and cost are the live run's | `uv run ops-agent trace show traces/evals/<run-id>.jsonl` after `make eval` |
+| The diagnosis | That run's answer exactly as the model gave it, from its recording: the evidence cites all three calls, and the proposal id names the review case | `jq -C '.model_exchanges[-1].response.content[0].text \| fromjson' evals/recordings/dev-unknown-outcome--proposals-on.json` |
 | HTTP API | Health, then 401 before the body is read, 422 for a bad id, and 403 for proposals the server doesn't allow; none of these reaches the model | `sh scripts/api_guards.sh`, with `ops-agent serve` running |
 
 ### Tests
@@ -338,7 +338,7 @@ Each one is the unedited output of the command on its first line, rendered with 
 
 ### A run's trace
 
-![The trace of the unknown-outcome run: a read, a proposal, a diagnosis](docs/screenshots/04-trace.svg)
+![The trace of the unknown-outcome run: a read, a proposal, a runbook search, a diagnosis](docs/screenshots/04-trace.svg)
 
 ### The diagnosis
 
