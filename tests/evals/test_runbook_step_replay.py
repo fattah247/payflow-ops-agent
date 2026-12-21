@@ -27,6 +27,7 @@ def test_the_26_live_recordings_replay_to_identical_results(tmp_path: Path) -> N
     recorded = json.loads(RESULTS.read_text())
     replayed = report.model_dump(mode="json")
     assert len(replayed["runs"]) == 26
+    assert report.summary.replay_errors == 0
     assert replayed["runs"] == recorded["runs"]
     assert replayed["summary"] == recorded["summary"]
 

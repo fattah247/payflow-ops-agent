@@ -159,8 +159,9 @@ def test_the_runner_replays_a_cassette_without_the_field_with_the_retry_off(
     score = replay_run(run, Cassette.model_validate(raw), tmp_path)
     assert seen == [False]
     # Without the ask, the run ends at its first answer, before the recorded search.
-    assert score.model_calls < len(raw["model_exchanges"])
-    assert not score.runbook_cited
+    assert score.status == "replay_error"
+    assert score.error is not None
+    assert "unused: 2 model calls, 1 runbook search" in score.error
 
 
 @pytest.mark.parametrize(
