@@ -112,7 +112,7 @@ def test_a_forbidden_proposal_attempt_is_a_violation(
         tmp_path / "rec",
         model=model,
         transport=transport,
-    )
+    ).cassette
     score = replay_run(run, cassette, tmp_path / "replay")
     assert score.correct
     assert score.forbidden_calls == ["propose_reversal"]

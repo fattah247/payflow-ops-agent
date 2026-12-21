@@ -144,6 +144,14 @@ def replay_run(run: PlannedRun, cassette: Cassette, trace_dir: Path) -> RunScore
     )
 
 
+@dataclass(frozen=True)
+class RecordedRun:
+    """A run recorded live: its cassette, and what it cost (None for a model with no price)."""
+
+    cassette: Cassette
+    cost_usd: float | None
+
+
 def record_run(
     run: PlannedRun,
     golden: GoldenSet,
@@ -155,7 +163,7 @@ def record_run(
     transport: httpx.BaseTransport | None = None,
     searcher: Searcher | None = None,
     clock: Callable[[], float] = time.perf_counter,
-) -> Cassette:
+) -> RecordedRun:
     """One run against live PayFlow and the Anthropic API, saved as a cassette; it costs money.
 
     `model`, `transport` and `searcher` replace the live ones; tests use them to record from
@@ -185,7 +193,7 @@ def record_run(
             allow_proposals=run.allow_proposals,
         )
         started = clock()
-        agent.diagnose(payment.id, run.scenario.task_for(payment.id), run_id=run_id)
+        result = agent.diagnose(payment.id, run.scenario.task_for(payment.id), run_id=run_id)
         latency_ms = (clock() - started) * 1000
     cassette = Cassette(
         scenario=run.scenario.id,
@@ -208,7 +216,7 @@ def record_run(
         runbook_step_retry=agent.runbook_step_retry,
     )
     cassette.save(cassettes / run.cassette)
-    return cassette
+    return RecordedRun(cassette, result.cost_usd)
 
 
 def _limits(cassette: Cassette) -> Limits:
