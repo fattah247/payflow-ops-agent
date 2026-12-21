@@ -3,6 +3,7 @@
 import argparse
 import ipaddress
 import json
+import math
 import sys
 import tempfile
 from collections.abc import Sequence
@@ -290,8 +291,8 @@ def _eval(args: argparse.Namespace) -> int:
     if args.record:
         if args.max_spend_usd is None:
             return _usage_error("--record needs --max-spend-usd: a paid run never starts uncapped")
-        if args.max_spend_usd <= 0:
-            return _usage_error("--max-spend-usd must be more than 0")
+        if not math.isfinite(args.max_spend_usd) or args.max_spend_usd <= 0:
+            return _usage_error("--max-spend-usd must be a finite number of dollars above 0")
         return _record(
             golden, settings, args.cassettes, trace_dir, args.scenario, args.max_spend_usd
         )
@@ -355,7 +356,11 @@ def _record(
             if spent > max_spend_usd:
                 return _spend_stop(spent, f"the spend passed ${max_spend_usd:.2f}")
     except (MissingSettingError, LookupError, ToolNotOfferedError) as exc:
+        _spend_stop(spent, "an error ended the recording")
         return _usage_error(str(exc))
+    except BaseException:
+        _spend_stop(spent, "an unexpected error ended the recording")
+        raise
     print(f"ops-agent: recorded {len(runs)} run(s) for ${spent:.4f}", file=sys.stderr)
     return EXIT_DIAGNOSED
 

@@ -106,7 +106,9 @@ def test_spend_past_the_cap_stops_before_the_next_run(
     ("flags", "model", "message"),
     [
         ((), "claude-opus-5-5", "--record needs --max-spend-usd"),
-        (("--max-spend-usd", "0"), "claude-opus-5-5", "must be more than 0"),
+        (("--max-spend-usd", "0"), "claude-opus-5-5", "finite number of dollars above 0"),
+        (("--max-spend-usd", "nan"), "claude-opus-5-5", "finite number of dollars above 0"),
+        (("--max-spend-usd", "inf"), "claude-opus-5-5", "finite number of dollars above 0"),
         (("--max-spend-usd", "5"), "a-model-with-no-price", "isn't in the price table"),
     ],
 )
@@ -159,3 +161,30 @@ def test_the_runner_replays_a_cassette_without_the_field_with_the_retry_off(
     # Without the ask, the run ends at its first answer, before the recorded search.
     assert score.model_calls < len(raw["model_exchanges"])
     assert not score.runbook_cited
+
+
+@pytest.mark.parametrize(
+    ("error", "code"),
+    [(LookupError("no payment for that lookup"), 2), (RuntimeError("boom"), None)],
+)
+def test_an_error_mid_recording_reports_the_spend_so_far(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    error: Exception,
+    code: int | None,
+) -> None:
+    started: list[str] = []
+
+    def fails_second(run: Any, *args: Any) -> RecordedRun:
+        started.append(run.cassette)
+        if len(started) == 2:
+            raise error
+        return RecordedRun(cassette=None, cost_usd=0.25)  # type: ignore[arg-type]
+
+    if code is None:
+        with pytest.raises(RuntimeError, match="boom"):
+            record(monkeypatch, tmp_path, "--max-spend-usd", "10", recorder=fails_second)
+    else:
+        assert record(monkeypatch, tmp_path, "--max-spend-usd", "10", recorder=fails_second) == code
+    assert "stopped recording at $0.2500" in capsys.readouterr().err
