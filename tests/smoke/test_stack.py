@@ -230,8 +230,7 @@ def test_runbooks_index_and_every_golden_citation_is_found(stack: Stack, tmp_pat
             continue
         for entry in citation.any_of:
             heading = entry.partition("#")[2]
-            # The most the tool lets the model ask for. A bare alert heading ranks low (finding in
-            # checks.md, S-STRESS-E2E): PayflowLedgerInvariantViolated comes back 8th of 8.
+            # The most the tool lets the model ask for.
             passages = searcher.search(heading, MAX_K)
             if not any(citation.matches(p.path, p.heading_path) for p in passages):
                 missing.append(f"{scenario.id}: {entry}")
