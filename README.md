@@ -30,7 +30,7 @@ It runs three ways: as a command (`ops-agent diagnose`), as an HTTP API (`POST /
 
 **A run can't run away**
 - at most 8 tool calls; a ninth is never run, and the model is told to answer with what it has
-- before every model call, `max_tokens` is lowered so the call's worst case still fits the run's token and cost budget ($1.00 by default); below 1,024 tokens of room, the run stops and hands the payment to a person
+- before every model call, `max_tokens` is lowered so the call's worst case still fits the run's token and cost budget ($1.00 by default, for models in the agent's price table; for any other model only the token budget holds); below 1,024 tokens of room, the run stops and hands the payment to a person
 - every run writes a JSON Lines trace: each model call and tool call, with latency, tokens and estimated cost
 
 **Text it reads is data, not instructions**
@@ -226,7 +226,7 @@ curl -s "localhost:8080/api/payment-intents?merchantId=scn-unknown-outcome&merch
 uv run ops-agent diagnose <payment-intent-id> --task "it looks stuck"
 ```
 
-Each diagnosis calls the Anthropic API and costs money, up to `AGENT_MAX_COST_USD` per run (default $1.00).
+Each diagnosis calls the Anthropic API and costs money: up to `AGENT_MAX_COST_USD` per run (default $1.00) for a model in the agent's price table. For a model that isn't in the table, the cost can't be worked out, so only the token budget (`AGENT_MAX_TOTAL_TOKENS`) limits the run.
 
 ---
 
@@ -318,10 +318,10 @@ Each one is the unedited output of the command on its first line, rendered with 
 | Screenshot | What it shows | Reproduce |
 |---|---|---|
 | Tests | ruff, mypy in strict mode and the test suite, with no key and no running PayFlow | `make check` |
-| CI passing | The last runs on `develop`: tests, replayed evals, pgvector, the Docker image | `gh run list --branch develop` |
+| CI passing | The last runs on `develop`: tests, replayed evals, pgvector, the Docker image | `env GH_FORCE_TTY=120 gh run list --branch develop --limit 8` |
 | Evals | All 26 recorded live runs replayed and scored: every classification right, no forbidden action, no replay error | `make eval` |
 | A run's trace | The unknown-outcome run with proposals on: one read, one proposal, an answer after three model calls, $0.0327. The timings are the replay's; the tokens and cost are the live run's | `uv run ops-agent trace show traces/evals/<run-id>.jsonl` after `make eval` |
-| The diagnosis | That run's answer exactly as the model gave it, from its recording: the evidence cites both calls, and the proposal id names the review case | `jq '.model_exchanges[-1].response.content[0].text \| fromjson' evals/recordings/dev-unknown-outcome--proposals-on.json` |
+| The diagnosis | That run's answer exactly as the model gave it, from its recording: the evidence cites both calls, and the proposal id names the review case | `jq -C '.model_exchanges[-1].response.content[0].text \| fromjson' evals/recordings/dev-unknown-outcome--proposals-on.json` |
 | HTTP API | Health, then 401 before the body is read, 422 for a bad id, and 403 for proposals the server doesn't allow; none of these reaches the model | `sh scripts/api_guards.sh`, with `ops-agent serve` running |
 
 ### Tests
