@@ -31,7 +31,7 @@ def utc_now() -> datetime:
 
 
 class TraceRecorder:
-    """Appends events to `<trace_dir>/<run_id>.jsonl`, flushing each line as it is written."""
+    """Writes one run's events to `<trace_dir>/<run_id>.jsonl`, flushing each line as it goes."""
 
     def __init__(
         self,
@@ -51,7 +51,8 @@ class TraceRecorder:
 
     def __enter__(self) -> Self:
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self._file = self.path.open("a", encoding="utf-8")
+        # A fresh file per run: a replay reuses its recording's run id; appending mixed two runs.
+        self._file = self.path.open("w", encoding="utf-8")
         return self
 
     def __exit__(
