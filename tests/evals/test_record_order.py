@@ -7,7 +7,7 @@ import pytest
 
 from payflow_ops_agent import cli
 from payflow_ops_agent.evals.golden import load_golden
-from payflow_ops_agent.evals.runner import planned_runs
+from payflow_ops_agent.evals.runner import RecordedRun, planned_runs
 
 from .scripted_runs import GOLDEN
 
@@ -27,12 +27,24 @@ def recorded_order(
 ) -> list[tuple[str, bool]]:
     seen: list[tuple[str, bool]] = []
 
-    def record_run(run: Any, *args: Any) -> None:
+    def record_run(run: Any, *args: Any) -> RecordedRun:
         seen.append((run.scenario.id, run.allow_proposals))
+        return RecordedRun(cassette=None, cost_usd=0.01)  # type: ignore[arg-type]
 
     monkeypatch.setattr(cli, "record_run", record_run)
     monkeypatch.chdir(tmp_path)
-    argv = ["eval", "--record", "--golden", str(GOLDEN), "--cassettes", str(tmp_path), *extra]
+    monkeypatch.setenv("ANTHROPIC_MODEL", "claude-opus-5-5")
+    argv = [
+        "eval",
+        "--record",
+        "--max-spend-usd",
+        "100",
+        "--golden",
+        str(GOLDEN),
+        "--cassettes",
+        str(tmp_path),
+        *extra,
+    ]
     assert cli.main(argv) == cli.EXIT_DIAGNOSED
     return seen
 
