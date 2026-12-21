@@ -1,8 +1,9 @@
 """Cassettes: one scenario run's model responses and PayFlow exchanges, recorded and replayed.
 
 Recording wraps the real Anthropic client and the real HTTP transport. Replaying serves the same
-answers back with no network, and fails loudly when the agent asks for anything not recorded,
-so a replayed run either repeats the recorded one or reports that it diverged.
+answers back with no network, and fails loudly when the agent asks for anything not recorded or
+leaves a recorded answer unused, so a replayed run either repeats the recorded one or reports
+that it diverged.
 """
 
 import json
@@ -134,6 +135,10 @@ class ReplayModel:
         self.served += 1
         return Message.model_validate(exchange.response)
 
+    @property
+    def unused(self) -> int:
+        return len(self._exchanges) - self.served
+
 
 class RecordingModel:
     """Wraps a real model and keeps each response for the cassette."""
@@ -201,6 +206,10 @@ class ReplaySearcher:
         self.served.append(passages)
         return passages
 
+    @property
+    def unused(self) -> int:
+        return sum(len(queue) for queue in self._queues.values())
+
 
 class ReplayTransport(httpx.BaseTransport):
     """Answers each request with the recorded exchange for the same method, path, query, body."""
@@ -230,6 +239,10 @@ class ReplayTransport(httpx.BaseTransport):
             content=(exchange.text or "").encode("utf-8"),
             request=request,
         )
+
+    @property
+    def unused(self) -> int:
+        return sum(len(queue) for queue in self._queues.values())
 
 
 KEPT_HEADERS = ("content-type", "x-next-after", "x-request-id", "idempotent-replayed")

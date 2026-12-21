@@ -90,17 +90,42 @@ def replay_all(
     )
 
 
+def check_all_used(
+    name: str,
+    model: ReplayModel,
+    transport: ReplayTransport,
+    searcher: ReplaySearcher | None,
+    cassette: Cassette,
+) -> None:
+    """A replay that leaves recorded answers unused ran a different path than the recording."""
+    searches = len(cassette.runbook_searches) if searcher is None else searcher.unused
+    left = {
+        "model call": model.unused,
+        "PayFlow exchange": transport.unused,
+        "runbook search": searches,
+    }
+    unused = [f"{count} {kind}{'' if count == 1 else 's'}" for kind, count in left.items() if count]
+    if unused:
+        total = sum(left.values())
+        raise CassetteMismatchError(
+            f"{name} left {total} recorded answer{'' if total == 1 else 's'} unused:"
+            f" {', '.join(unused)}"
+        )
+
+
 def replay_run(run: PlannedRun, cassette: Cassette, trace_dir: Path) -> RunScore:
     expect = run.scenario.expectation_for(run.allow_proposals)
     if (cassette.scenario, cassette.allow_proposals) != (run.scenario.id, run.allow_proposals):
         return replay_error(
             run.scenario.id, run.allow_proposals, expect, "cassette is for another run"
         )
+    transport = ReplayTransport(cassette.http_exchanges)
+    model = ReplayModel(cassette.model_exchanges)
     client = PayFlowClient(
         REPLAY_BASE_URL,
         SecretStr("replay"),
         retry=RetryPolicy(max_retries=int(cassette.limits.get("payflow_max_retries", 3))),
-        transport=ReplayTransport(cassette.http_exchanges),
+        transport=transport,
         sleep=lambda seconds: None,
     )
     try:
@@ -119,7 +144,7 @@ def replay_run(run: PlannedRun, cassette: Cassette, trace_dir: Path) -> RunScore
             tools = ToolBox(api, [*READ_TOOLS, *offered])
             check_offered(expect, tools, run.allow_proposals)
             agent = Agent(
-                ReplayModel(cassette.model_exchanges),
+                model,
                 cassette.model,
                 tools,
                 _limits(cassette),
@@ -130,6 +155,7 @@ def replay_run(run: PlannedRun, cassette: Cassette, trace_dir: Path) -> RunScore
             result = agent.diagnose(
                 payment.id, run.scenario.task_for(payment.id), run_id=cassette.run_id
             )
+        check_all_used(run.cassette, model, transport, searcher, cassette)
     except (CassetteMismatchError, LookupError, ToolNotOfferedError) as exc:
         return replay_error(run.scenario.id, run.allow_proposals, expect, str(exc))
     events = read_trace(result.trace_path)
