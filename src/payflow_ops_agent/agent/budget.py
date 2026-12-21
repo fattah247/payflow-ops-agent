@@ -13,9 +13,8 @@ from payflow_ops_agent.tracing.pricing import estimate_cost
 
 # The first prompt, estimated whole: the recorded runs' first prompts were 84-85% of this.
 CHARS_PER_TOKEN = 2
-# Text added since the last call (tool results, feedback), and the framing of a new turn. The
-# recorded runs used up to 0.588 tokens per added character (1.7 characters a token) plus a
-# fixed cost per turn; with these, none of their 74 later calls was underestimated.
+# Added text and a new turn's framing: the recorded runs used up to 0.588 tokens per added
+# character, and with these values none of their 74 later calls was underestimated.
 NEW_CHARS_PER_TOKEN = 1.5
 NEW_TURN_TOKENS = 100
 MIN_OUTPUT_TOKENS = 1024
