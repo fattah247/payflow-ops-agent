@@ -63,9 +63,16 @@ for `seeded`), point `PAYFLOW_BASE_URL` at it, and record its cases.
 ```bash
 world=dev   # then again with world=seeded, against the seeded PayFlow
 for id in $(uv run python -c "import sys, yaml; print(' '.join(s['id'] for s in yaml.safe_load(open('evals/golden.yaml'))['scenarios'] if s['world'] == sys.argv[1]))" "$world"); do
-  PAYFLOW_BASE_URL=http://localhost:8080 uv run ops-agent eval --record --scenario "$id"
+  PAYFLOW_BASE_URL=http://localhost:8080 uv run ops-agent eval --record --max-spend-usd 2 --scenario "$id"
 done
 ```
+
+`--record` won't start without `--max-spend-usd`. Before each run it checks that the spend so far,
+plus that run's cost budget (`AGENT_MAX_COST_USD`), stays within the cap; otherwise it stops and
+exits 1. The spend is added up from each run's own result, the same numbers its trace gets. A model
+missing from the price table can't be counted, so `--record` refuses it. The cap covers one command,
+here one scenario of at most two runs, so a loop like the one above needs its own running total to
+cap a whole world.
 
 Replay (`make eval`) is the same for both worlds: cassettes hold every PayFlow answer.
 
