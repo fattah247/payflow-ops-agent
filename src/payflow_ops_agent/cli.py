@@ -3,6 +3,7 @@
 import argparse
 import ipaddress
 import json
+import math
 import sys
 import tempfile
 from collections.abc import Sequence
@@ -45,7 +46,8 @@ from payflow_ops_agent.tools.payflow_api import PayFlowApi
 from payflow_ops_agent.tools.read_tools import READ_TOOLS
 from payflow_ops_agent.tools.registry import ToolBox
 from payflow_ops_agent.tools.runbook_tool import search_runbooks_tool
-from payflow_ops_agent.tracing import TraceRecorder, read_trace, render_trace
+from payflow_ops_agent.tracing import TraceRecorder, Usage, read_trace, render_trace
+from payflow_ops_agent.tracing.pricing import estimate_cost
 from payflow_ops_agent.tracing.show import printable
 
 EXIT_DIAGNOSED = 0
@@ -90,6 +92,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="Record new cassettes against live PayFlow and the Anthropic API instead (paid).",
     )
     evaluate.add_argument("--scenario", help="With --record: only this scenario id.")
+    evaluate.add_argument(
+        "--max-spend-usd",
+        type=float,
+        help="Required with --record: a run starts only if the spend so far plus one run's cost"
+        " budget (AGENT_MAX_COST_USD) stays within this many dollars.",
+    )
     evaluate.set_defaults(handler=_eval)
 
     index = commands.add_parser(
@@ -281,7 +289,15 @@ def _eval(args: argparse.Namespace) -> int:
     settings = Settings()
     trace_dir = settings.trace_dir / "evals"
     if args.record:
-        return _record(golden, settings, args.cassettes, trace_dir, args.scenario)
+        if args.max_spend_usd is None:
+            return _usage_error("--record needs --max-spend-usd: a paid run never starts uncapped")
+        if not math.isfinite(args.max_spend_usd) or args.max_spend_usd <= 0:
+            return _usage_error("--max-spend-usd must be a finite number of dollars above 0")
+        return _record(
+            golden, settings, args.cassettes, trace_dir, args.scenario, args.max_spend_usd
+        )
+    if args.max_spend_usd is not None:
+        return _usage_error("--max-spend-usd only applies with --record")
     missing = missing_cassettes(golden, args.cassettes)
     if missing:
         return _usage_error(
@@ -302,21 +318,56 @@ def _eval(args: argparse.Namespace) -> int:
 
 
 def _record(
-    golden: GoldenSet, settings: Settings, cassettes: Path, trace_dir: Path, only: str | None
+    golden: GoldenSet,
+    settings: Settings,
+    cassettes: Path,
+    trace_dir: Path,
+    only: str | None,
+    max_spend_usd: float,
 ) -> int:
     runs = [run for run in planned_runs(golden) if only is None or run.scenario.id == only]
     if not runs:
         return _usage_error(f"no scenario {only!r} in the golden set")
+    try:
+        model = settings.require_model()
+    except MissingSettingError as exc:
+        return _usage_error(str(exc))
+    if estimate_cost(model, Usage()) is None:
+        return _usage_error(
+            f"{model} isn't in the price table, so the spend can't be counted against"
+            " --max-spend-usd; nothing was recorded"
+        )
+    per_run = settings.agent_max_cost_usd
     print(
-        f"ops-agent: recording {len(runs)} live run(s); this calls the paid API.", file=sys.stderr
+        f"ops-agent: recording {len(runs)} live run(s); this calls the paid API"
+        f" (cap ${max_spend_usd:.2f}, up to ${per_run:.2f} a run).",
+        file=sys.stderr,
     )
+    spent = 0.0
     try:
         for run in runs:
-            record_run(run, golden, settings, cassettes, trace_dir)
-            print(f"recorded {cassettes / run.cassette}")
+            if spent + per_run > max_spend_usd:
+                return _spend_stop(spent, f"one more run could pass ${max_spend_usd:.2f}")
+            recorded = record_run(run, golden, settings, cassettes, trace_dir)
+            if recorded.cost_usd is None:
+                return _spend_stop(spent, f"{run.cassette} has no cost to count")
+            spent += recorded.cost_usd
+            print(f"recorded {cassettes / run.cassette} (${spent:.4f} spent so far)")
+            if spent > max_spend_usd:
+                return _spend_stop(spent, f"the spend passed ${max_spend_usd:.2f}")
     except (MissingSettingError, LookupError, ToolNotOfferedError) as exc:
+        _spend_stop(spent, "an error ended the recording")
         return _usage_error(str(exc))
+    except BaseException:
+        _spend_stop(spent, "an unexpected error ended the recording")
+        raise
+    print(f"ops-agent: recorded {len(runs)} run(s) for ${spent:.4f}", file=sys.stderr)
     return EXIT_DIAGNOSED
+
+
+def _spend_stop(spent: float, why: str) -> int:
+    print(f"ops-agent: stopped recording at ${spent:.4f}: {why}", file=sys.stderr)
+    return EXIT_NEEDS_HUMAN
 
 
 def build_embedder(settings: Settings) -> Embedder:
